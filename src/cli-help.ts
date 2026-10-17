@@ -46,11 +46,11 @@ export const CLI_COMMANDS: readonly CliCommandContract[] = [
   { name: "watch", families: ["platform"], summary: "Report declaration changes, or inspect once.", usages: ["usl watch --source FILE [--once]"], notes: ["Emits JSONL status updates; without --once, keeps watching."] },
   { name: "mcp", families: ["platform"], summary: "Start the configured local stdio MCP server.", usages: ["usl mcp [--config FILE.json]"], notes: ["stdout is reserved for MCP protocol messages during execution."] },
   { name: "adapt", families: ["adapter"], summary: "Adapt an existing graph without changing its native resource IDs.", usages: [
-    "usl adapt --graph FILE.json --namespace NAME [--format property-graph|resource-graph]",
+    "usl adapt --graph FILE.json --namespace NAME [--format property-graph|resource-graph|federation]",
     "    [--profile PROFILE.json] [--kg-source SOURCE] [--operation check|context|observe|jsonld]",
     "    [--focus UID] [--target UID] [--compact] [--link REL_UID]",
     "    [--allow-locator LOC | --deny-all] [--max-resources N] [--out FILE]",
-  ], notes: ["--focus, --target and --compact require context; --focus is required for context.", "--profile and jsonld require resource-graph; --kg-source is only for property-graph.", "--link, --allow-locator and --deny-all require observe. --link and --allow-locator may be repeated."] },
+  ], notes: ["--focus, --target and --compact require context; --focus is required for context.", "--profile and jsonld require resource-graph; --kg-source is only for property-graph. Federation namespace must exactly match --namespace.", "--link, --allow-locator and --deny-all require observe. --link and --allow-locator may be repeated."] },
   { name: "capability-discover", families: ["capability"], summary: "Search host-registered capability catalogs.", usages: ["usl capability-discover --config FILE --input REQUEST.json [--out FILE]"] },
   { name: "capability-preflight", families: ["capability"], summary: "Check capability invocation conditions without executing it.", usages: ["usl capability-preflight --config FILE --input REQUEST.json [--out FILE]"] },
   { name: "cli-list", families: ["host"], summary: "List host-registered CLI actions.", usages: ["usl cli-list --config FILE"] },

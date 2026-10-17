@@ -5,11 +5,12 @@ import { assertJsonData, DEFAULT_USL_POLICY, type UslOperationPolicy } from "./a
 import { parseLocator } from "./locator.js"
 import { adaptPropertyGraph } from "./integrations/property-graph.js"
 import { adaptResourceGraph } from "./integrations/resource-graph.js"
+import { adaptFederatedGraph } from "./integrations/federation.js"
 import { readUtf8Bounded } from "./bounded-read.js"
 import { parseDomainProfile } from "./domain-profile.js"
 import { parseCapabilityCatalog } from "./capability-catalog.js"
 
-export interface FileGraphConnection { readonly graph: string; readonly namespace: string; readonly kgSource?: string; readonly format?: "property-graph" | "resource-graph"; readonly profile?: string }
+export interface FileGraphConnection { readonly graph: string; readonly namespace: string; readonly kgSource?: string; readonly format?: "property-graph" | "resource-graph" | "federation"; readonly profile?: string }
 export interface UslMcpFileConfig {
   readonly policy: UslOperationPolicy
   readonly programs: Readonly<Record<string, string>>
@@ -38,8 +39,9 @@ const connections = (input: unknown, base: string): Readonly<Record<string, File
     const entry = record(raw, `connection ${id}`)
     keys(entry, ["graph", "namespace", "kgSource", "format", "profile"], `connection ${id}`)
     const format = entry.format
-    if (format !== undefined && format !== "property-graph" && format !== "resource-graph") throw new Error("invalid connection format")
+    if (format !== undefined && format !== "property-graph" && format !== "resource-graph" && format !== "federation") throw new Error("invalid connection format")
     if (format === "resource-graph" && entry.kgSource !== undefined) throw new Error("resource-graph uses explicit locators, not kgSource")
+    if (format === "federation" && entry.kgSource !== undefined) throw new Error("federation members declare any property-graph kgSource in the federation input")
     if (entry.profile !== undefined && format !== "resource-graph") throw new Error("profile requires resource-graph")
     const namespace = text(entry.namespace, "namespace")
     if (namespace !== namespace.trim()) throw new Error("namespace must not have surrounding whitespace")
@@ -94,6 +96,11 @@ export const fileConnectionResolver = (input: Readonly<Record<string, FileGraphC
     if (connection.format === "resource-graph") {
       const profile = connection.profile === undefined ? undefined : parseDomainProfile(JSON.parse(await readUtf8Bounded(connection.profile, maxBytes)))
       return Either.getOrThrowWith(adaptResourceGraph(raw, { namespace: connection.namespace, ...(profile === undefined ? {} : { profile }) }), failure => failure)
+    }
+    if (connection.format === "federation") {
+      const adapted = Either.getOrThrowWith(adaptFederatedGraph(raw), failure => failure)
+      if (adapted.plan.namespace !== connection.namespace) throw new Error("federation namespace must match registered connection namespace")
+      return adapted
     }
     return Either.getOrThrowWith(adaptPropertyGraph(raw, { namespace: connection.namespace,
       ...(connection.kgSource === undefined ? {} : { kgSource: connection.kgSource }) }), failure => failure)

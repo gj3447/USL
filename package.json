@@ -163,6 +163,10 @@
     "./native-agent-http": {
       "types": "./dist/src/addons/native-agent-http.d.ts",
       "import": "./dist/src/addons/native-agent-http.js"
+    },
+    "./federation": {
+      "types": "./dist/src/integrations/federation.d.ts",
+      "import": "./dist/src/integrations/federation.js"
     }
   },
   "engines": {

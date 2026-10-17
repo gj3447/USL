@@ -7,6 +7,7 @@ import { connectUsl } from "./adapters.js"
 import { DEFAULT_USL_POLICY } from "./application.js"
 import { adaptPropertyGraph } from "./integrations/property-graph.js"
 import { adaptResourceGraph, resourceGraphJsonLd } from "./integrations/resource-graph.js"
+import { adaptFederatedGraph } from "./integrations/federation.js"
 import { writeTextAtomic } from "./storage.js"
 import { readUtf8Bounded } from "./bounded-read.js"
 import { PlatformUsageError } from "./cli-platform.js"
@@ -34,8 +35,9 @@ export const runAdapterCommand = async (argv: readonly string[]): Promise<boolea
   const graph = required(parsed.graph, "graph"), namespace = required(parsed.namespace, "namespace")
   const operation = parsed.operation ?? "check"
   const format = parsed.format ?? "property-graph"
-  if (!["property-graph", "resource-graph"].includes(format)) throw new PlatformUsageError("--format must be property-graph or resource-graph")
+  if (!["property-graph", "resource-graph", "federation"].includes(format)) throw new PlatformUsageError("--format must be property-graph, resource-graph or federation")
   if (format === "resource-graph" && parsed["kg-source"] !== undefined) throw new PlatformUsageError("resource-graph uses explicit locators, not --kg-source")
+  if (format === "federation" && parsed["kg-source"] !== undefined) throw new PlatformUsageError("federation members declare any property-graph kgSource in the federation input")
   if (parsed.profile !== undefined && format !== "resource-graph") throw new PlatformUsageError("--profile requires resource-graph")
   if (!["check", "context", "observe", "jsonld"].includes(operation)) throw new PlatformUsageError("--operation must be check, context, observe or jsonld")
   if (operation === "jsonld" && format !== "resource-graph") throw new PlatformUsageError("jsonld requires --format resource-graph")
@@ -51,8 +53,10 @@ export const runAdapterCommand = async (argv: readonly string[]): Promise<boolea
   const resourceOptions = { namespace, ...(profile === undefined ? {} : { profile }) }
   const usl = connectUsl({
     read: () => Effect.tryPromise(() => readUtf8Bounded(graph, DEFAULT_USL_POLICY.maxInputBytes)),
-    adapt: (raw) => format === "resource-graph" ? adaptResourceGraph(raw, resourceOptions)
-      : adaptPropertyGraph(raw, { namespace, ...(parsed["kg-source"] === undefined ? {} : { kgSource: parsed["kg-source"] }) }),
+    adapt: (raw) => format === "federation" ? Either.flatMap(adaptFederatedGraph(raw), adapted => adapted.plan.namespace === namespace
+      ? Either.right(adapted) : Either.left(new Error("federation namespace must match --namespace")))
+      : format === "resource-graph" ? adaptResourceGraph(raw, resourceOptions)
+        : adaptPropertyGraph(raw, { namespace, ...(parsed["kg-source"] === undefined ? {} : { kgSource: parsed["kg-source"] }) }),
     policy: { ...DEFAULT_USL_POLICY, maxResources, allowedLocators: parsed["allow-locator"] ?? [] },
   })
   const action = operation === "check" ? usl.check(undefined)

@@ -1,0 +1,202 @@
+# USL · HSWM · HOH · 입운구 · 인역강 통합
+
+USL의 `federation/v1` 어댑터는 여러 owner가 제공한 graph snapshot을 하나의
+namespace에서 탐색하고, 명시적으로 선택한 관계를 기존 HSWM 전달 계약으로
+넘긴다. SDK, `usl adapt --format federation`, 등록된 MCP file connection에서
+사용할 수 있다. 원격 운영 서비스나 학습기를 자동으로 시작하지 않는다.
+
+## 대상과 질문
+
+| Owner | 입력 또는 소비 계약 | 확인하는 질문 |
+| --- | --- | --- |
+| HOH (`github:repo:1403344750`) | `backendReality` → `realityPropertyGraph` | 선택한 backend component가 어느 원본 owner에 속하는가? |
+| THE_GREAT_FLOW, 인역강 (`github:repo:1403344274`) | `workspace.make_graph` → `usl_projection` | 명시적으로 선택한 문맥에서 다른 owner 자원까지 경로가 있는가? |
+| orbital_motion_cloud, 입운구 (`github:repo:1403344489`) | `graph/placement.usl.json`; `make_plan`, `validate_plan`, `invariant` | 배치 후보가 등록·관측 조건을 지키고, 위치 변경이 의미를 보존하는가? |
+| HSWM | `captureUslNativeSnapshot`; native/Python `hswm-usl project` | 같은 USL snapshot·관측·읽기 범위가 두 구현에서 같은 결과가 되는가? |
+
+위 repository와 KG의 인물/페르소나 개념은 별개다. 페르소나 간 연관성으로
+repository 동일성이나 실행 권한을 추론하지 않는다. 통합 시험의 bridge도
+owner가 주장한 사실이 아닌, 시험 호출자가 선언한 문맥 연결이다.
+
+```mermaid
+flowchart LR
+  H[HOH property graph] --> F[USL federation]
+  T[인역강 property graph] --> F
+  O[입운구 resource graph] --> F
+  F --> C[명시 bridge와 제한된 문맥 탐색]
+  F --> S[명시 link 선택과 전체 역할 보존]
+  S --> R[읽기 정책에 따른 USL 관측]
+  R --> P[HSWM snapshot 검증과 두 projector]
+  B[별도 USL 배치 시험 graph] --> Q[실제 OMC planner와 invariant]
+```
+
+마지막 배치 시험은 합성 host·관측·자원을 사용한다. HSWM 결과가 실제 OMC
+이동을 실행하는 운영 파이프라인을 이 다이어그램이 주장하지는 않는다.
+
+## 입력과 정체성
+
+구현은 [federation.ts](../src/integrations/federation.ts), 회귀 검사는
+[federation.test.ts](../test/federation.test.ts)에 있다.
+
+`FederationInput`은 다음 필드를 받는다.
+
+- `schema: "usl-federation/v1"`, `namespace`
+- `members`: `id`, `format` (`property-graph` 또는 `resource-graph`), 원본 JSON
+  문자열 `source`. Property graph에만 `kgSource`를 지정할 수 있다.
+- `bridges`: 호출자가 선언하는 `id`, `description`, `participants`.
+  각 participant는 `role`, `member`, owner의 native resource ID인 `resource`다.
+- 선택적 `selection.links`: 결과에 남길 정확한 link identity 목록.
+
+`federationIdentity(member, nativeId)`는 JSON tuple 문자열을 반환한다.
+`federationBridgeIdentity(id)`는 owner ID로 사용할 수 없는 `$bridge` 공간을
+사용한다. 같은 native ID 또는 locator를 쓰는 서로 다른 owner를 자동 합치지
+않는다. Owner alias와 native ID를 유지하면 checkout 위치를 바꾸어도 identity는
+유지된다. Locator를 바꾸면 source/plan digest는 달라지므로 기존 pin은 재검토한다.
+이 어댑터 자체는 파일 복사·백업·workspace 재바인딩을 수행하지 않는다.
+
+Bridge는 2~16개의 서로 다른 role, 최소 2개의 owner, 존재하는 resource를
+요구한다. Role은 방향을 해석하는 근거이며, bridge 자체에는 자동 실행 순서나
+인과 의미가 없다. 의미 설명은 `CALLER_DECLARATION`, `NOT_EVALUATED`,
+`NOT_GRANTED`를 기록한다. Bridge가 없어도 각 owner 내부 관계는 보존되지만,
+owner 사이 경로를 새로 만들지는 않는다.
+
+선택은 전체 입력 검증 후 적용한다. 선택한 hyperedge의 participant와 meaning을
+통째로 보존하며, 다른 incident edge를 자동 추가하지 않는다. 단항 자원 설명이
+필요하면 `resourceDescriptorId(nativeId)`로 얻은 link도 명시 선택한다. 빈 목록,
+중복, 없는 link는 실패한다. 선택 밖의 잘못된 owner graph도 실패한다.
+
+전체 원문과 선택은 하나의 `source.digest`에 묶인다. 결과 receipt는 기존 계약에
+따라 source·plan·identity·결과를 묶는다. 원문 순서만 바뀌어도 raw digest는
+달라질 수 있다. Digest로 원문을 복원할 수는 없으므로 재현 가능한 장기 기록에는
+owner revision 또는 원문 snapshot의 별도 보존이 필요하다.
+
+입력은 최대 1 MiB, owner는 8개, bridge와 선택 link는 각각 128개다. 소비자의
+상한은 별개다. HSWM은 자원·meaning·link 목록마다 최대 64개를 받는다. 실제
+세 owner의 전체 snapshot은 57 resources, 67 links였고 bridge를 추가하면
+68 links가 되어 이 상한을 넘었다. 통합 시험은 bridge와 선택 OMC 단항 설명만
+전달한다. 상한을 올리거나 관계를 조용히 잘라내지 않는다.
+
+## 사용
+
+SDK에서는 기존 `connectUsl`의 `adapt`에 `adaptFederatedGraph`를 넣는다.
+원본을 얻는 `read` 콜백과 관측 allowlist는 호출자가 제공한다.
+
+```ts
+import { Effect } from "effect"
+import { connectUsl } from "usl/adapters"
+import { DEFAULT_USL_POLICY } from "usl/application"
+import { adaptFederatedGraph, federationIdentity } from "usl/federation"
+
+// raw는 owner가 선택한 source 문자열들과 bridge를 담은 FederationInput JSON.
+const usl = connectUsl({
+  read: () => Effect.succeed(raw),
+  adapt: adaptFederatedGraph,
+  policy: { ...DEFAULT_USL_POLICY, allowedLocators: [] },
+})
+const result = await Effect.runPromise(usl.context(undefined, {
+  focus: federationIdentity("hoh", "component:python-feedback"),
+  target: federationIdentity("great_flow", "workspace:persona:monsoon"),
+}))
+```
+
+로컬 원문에는 private 경로가 포함될 수 있으므로 owner의 ignored 설정 영역에
+보관한다. 예시 namespace `ecosystem.selected`는 입력값과 정확히 일치해야 한다.
+
+```sh
+npm run usl -- adapt --format federation \
+  --graph .usl/local/ecosystem.json --namespace ecosystem.selected --operation check
+npm run usl -- adapt --format federation \
+  --graph .usl/local/ecosystem.json --namespace ecosystem.selected \
+  --operation context --focus '["hoh","component:python-feedback"]' \
+  --target '["great_flow","workspace:persona:monsoon"]'
+```
+
+기존 MCP config의 `connections`에 다음 항목을 등록할 수 있다. 전체 config의
+`allowedLocators`, byte/resource 상한과 다른 필수 필드는 기존 계약 그대로다.
+Graph 경로는 config 파일 기준이며 tool 입력은 파일 경로를 받지 않는다.
+
+```json
+{
+  "ecosystem": {
+    "graph": "ecosystem.json",
+    "namespace": "ecosystem.selected",
+    "format": "federation"
+  }
+}
+```
+
+CLI와 MCP는 외부에 지정한 namespace와 graph의 namespace가 다르면 거부한다.
+`check`·문맥 탐색 성공은 locator 읽기나 HSWM 실행 권한이 아니다.
+
+## 검증과 현재 운영 경계 — 2026-10-17
+
+[실제 owner snapshot 검사](../test/ecosystem-native.integration.ts)는 명시한
+로컬 checkout에서 HOH·인역강·입운구의 현행 코드를 사용한다. 고정된 시험 시간은
+현재 데이터의 관측 시각 또는 owner revision pin이라는 뜻이 아니다.
+
+| 검사 | 결과와 해석 |
+| --- | --- |
+| 실제 세 owner snapshot → USL → HSWM native/Python | 명시 경로 `FOUND`, resolver 호출 0회, 두 projector `UNRESOLVED` 일치 |
+| 합성 memory resolver → 두 HSWM projector | `READY`; 운영 owner 데이터/모델/권한을 검증한 결과는 아님 |
+| 실제 CLI·stdio MCP | federation 입력 처리 및 외부 namespace 불일치 거부 |
+| 잘못된 bridge·source·selection, receipt 변조, 읽기 범위 취소 | 거부 |
+| [실제 OMC planner 함수](../test/ecosystem-omc.integration.ts) + 합성 입력 | 계획 생성; stale 관측·config 변조·미등록 자원·의미 변조 거부 |
+| OMC 기존 private 등록과 `status` | 검토한 두 source pin만 갱신한 뒤 로컬 상태 조회 정상 |
+| HOH 운영 access record | 이 작업환경의 문서상 기본 위치에 없음. 다른 호스트/컨테이너의 등록 여부는 확인하지 않음 |
+| 실제 HSWM 학습, HOH 모델 호출, OMC 이동 | 이번 통합에서 실행·검증하지 않음 |
+
+HSWM은 USL이 이미 지원하는 단항 resource description을 거부하고 있었다.
+HSWM commit `c41073c8ecccece83528cd00036ea572c99f1907`에서 Python/native
+validator를 1~16 roles에 맞췄다. 0 role·중복 role·participant 불일치 거부는
+유지했다. 해당 native 17개, Python 20개 회귀 검사와 native build가 통과했다.
+HSWM 전체 `npm run check`는 이 변경 밖의 기존 untracked OMC export 파일의
+Effect lint 오류 16건으로 실패했다. 전체 HSWM 검사가 통과했다는 주장은 하지 않는다.
+
+USL의 위 통합·인접 회귀 명령은 27개 모두 통과했다. 이전 DGX 변경 뒤 오래된
+두 테스트 pin은 기존 native 시험 묶음을 실제 재실행하여 80 PASS로 갱신했다.
+현재 근거는 [checks.json](../research/native-development/implementation/checks.json),
+그 근거에 연결된 [개발 graph](../research/native-development/implementation/graph.json)에
+있다. 이 갱신은 과거 계획의 `PLANNED` 항목을 완료로 바꾸지 않는다.
+
+전체 USL 회귀는 별도 managed bulk scratch에서 시도했으나 NFS UID 매핑 때문에
+Git fixture가 `dubious ownership`으로 반복 실패하여 중단했다. 종료 후 해당
+process group의 잔류 process는 없었다. Storage guard가 SSD tier를 허용하지
+않는 상태여서 SSD로 우회하지 않았다. 따라서 **전체 회귀 PASS는 미확인**이다.
+현재 Python 환경에는 `rdflib`가 없어 갱신된 native 근거의 RDF 검증도 실행되지
+못했다. 저장소의 고정 의존성을 임시 managed 환경에 준비하려던 시도는 storage
+guard의 `Thin pool is critical` 거부로 시작되지 않았다. RDF PASS로 기록하지 않았다.
+
+별도 로컬 운영 진단인 OMC pin 검토에서는 등록 판본과 현재 `fleet.py`의 기존 `exec` argv·transport와
+import 경로가 같음을 확인했다. 추가된 명령은 별도 분기다. `status`는 fleet·USL
+실행 없이 source pin과 로컬 state를 읽는다. `resource-bindings.ts`의 경로 정규화도
+이 POSIX 환경의 기존 mapping을 바꾸지 않는다. 두 hash 외 private 등록 필드와
+파일 mode는 보존했고 private backup 하나를 남겼다. `observe`, `init`, `apply`,
+SSH, 이동, HSWM 실행은 이 복구에 포함되지 않았다.
+
+통합 회귀 실행은 다음과 같다. 네 `USL_ECOSYSTEM_*_ROOT` 환경 변수에 owner가
+선택한 절대 checkout 경로를 먼저 지정해야 한다. 테스트는 이를 자동 탐색하지 않는다.
+USL의 기존 npm 의존성(`tsx` 포함), HSWM native dist build, HOH backend/ts의
+TypeScript 실행 의존성이 준비되어 있어야 한다. `/usr/bin/python3`에서 HSWM의
+`src`와 OMC placement의 순수 함수 의존성을 import할 수 있어야 한다.
+
+```sh
+USL_ECOSYSTEM_NATIVE_TEST=1 TSX_DISABLE_CACHE=1 node --import tsx --test \
+  test/federation.test.ts test/federation-cli.test.ts \
+  test/ecosystem-native.integration.ts test/ecosystem-omc.integration.ts \
+  test/hswm-integration.test.ts test/adapters.test.ts test/adapter-boundaries.test.ts
+npm run typecheck
+npm run build
+python3 -B scripts/check-docs.py
+```
+
+필요한 root 변수는 `USL_ECOSYSTEM_HSWM_ROOT`, `USL_ECOSYSTEM_HOH_ROOT`,
+`USL_ECOSYSTEM_GREAT_FLOW_ROOT`, `USL_ECOSYSTEM_OMC_ROOT`다. `*.integration.ts`는
+기본 `npm test`에서 제외된다. 외부 checkout이 없는 CI를 통합 성공으로 표시하지
+않도록 opt-in 실행을 분리했다. Source export와 projector subprocess는 timeout과
+입출력 상한을 가지며 parent의 credential 환경을 전달하지 않는다.
+
+다음 운영 연결은 [owner 연결 규칙](agent-rules/OWNER.md)의 등록·수신자·목적·전송·
+범위·만료·철회·도달성 확인이 갖춰진 경로에서 진행한다. HOH는 실제 배포 환경의
+`hoh/hswm-access@1`과 endpoint/model 일치가 필요하고, OMC 실제 계획/이동에는
+등록 자산과 신선한 owner 관측이 필요하다. 이 문서는 grant를 생성하지 않는다.
+USL이 지원하지 않는 운영 API나 HSWM W 학습이 graph link만으로 생기지는 않는다.
