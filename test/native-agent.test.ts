@@ -62,6 +62,36 @@ test("P10 compaction aborts the active turn, revokes its context, then permits a
   assert.equal(fresh.report.status, "COMPLETED"); assert.equal(fresh.report.contextEpoch, 2)
 })
 
+test("P10 enforces the live probe input contract before any CLI effect", async t => {
+  const inputSchema = { type: "object", required: ["probe"], properties: { probe: { const: "usl-compatibility" } }, additionalProperties: false }
+  const fixture = await nativeDispatchFixture(t, { inputSchema })
+  const config = JSON.parse(await readFile(fixture.host.registration.cli.configFile, "utf8"))
+  let argumentsValue: { probe?: string; extra?: boolean } = {}
+  const session = createNativeAgentSession({ harnessId: "urn:test:native-agent:harness:probe-contract",
+    dispatch: fixture.host, tool: config.actions[0]!.descriptor,
+    model: { id: fixture.host.registration.targetId, complete: async request => {
+      assert.deepEqual(request.tool.parameters, inputSchema)
+      return { kind: "tool", name: "usl_action", arguments: argumentsValue }
+    } },
+    read: async () => ({ bytes: await readFile(`${fixture.workspace}/rule.json`), revision: "r1" }),
+    instructionOrder: fixture.snapshot.manifest.requiredSources.map(source => source.id),
+  }, { sessionId: "urn:test:native-agent:session:probe-contract" })
+  const rejected = [{}, { probe: "wrong" }, { probe: "usl-compatibility", extra: true }]
+  for (const [index, value] of rejected.entries()) {
+    argumentsValue = value
+    const result = await runNativeAgentTurn(session, turn(`probe-contract-invalid-${index}`))
+    assert.equal(result.report.status, "HOLD", JSON.stringify(result.report))
+    assert.ok(result.report.reasons.includes("DISPATCH_PREPARATION_HELD"))
+    assert.equal(result.dispatch, null)
+    await assert.rejects(readFile(fixture.marker), /ENOENT/u)
+  }
+  argumentsValue = { probe: "usl-compatibility" }
+  const accepted = await runNativeAgentTurn(session, turn("probe-contract-valid"))
+  assert.equal(accepted.report.status, "COMPLETED", JSON.stringify(accepted.report))
+  assert.equal(accepted.dispatch?.report.status, "SUCCEEDED")
+  assert.equal(await readFile(fixture.marker, "utf8"), "ran\n")
+})
+
 test("P10 serializes opaque sessions, maps model timeout to UNKNOWN, and hands off only to a new target", async t => {
   let release!: () => void, entered!: () => void
   const wait = new Promise<void>(resolve => { release = resolve })

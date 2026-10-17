@@ -15,7 +15,8 @@ test("live native agent accepts one real tool proposal and dispatches the synthe
   const model = createNativeAgentChatModel({ id: "urn:test:live-agent:model", endpoint, model: modelName,
     allowHttp: process.env.USL_LIVE_ALLOW_HTTP === "1", maxTokens: 1024, timeoutMs: 45_000,
     maxRequestBytes: 16_384, maxResponseBytes: 65_536 })
-  const fixture = await nativeDispatchFixture(t)
+  const fixture = await nativeDispatchFixture(t, { inputSchema: { type: "object", required: ["probe"],
+    properties: { probe: { const: "usl-compatibility" } }, additionalProperties: false } })
   const config: { actions: { descriptor: unknown }[] } = JSON.parse(await readFile(fixture.host.registration.cli.configFile, "utf8"))
   const tool = parseCapability(config.actions[0]?.descriptor)
   let calls = 0, completion: NativeAgentCompletion | undefined, modelError: string | undefined
@@ -42,6 +43,9 @@ test("live native agent accepts one real tool proposal and dispatches the synthe
   assert.equal(calls, 1)
   if (result.dispatch?.report.status !== "SUCCEEDED") assert.equal(marker, null, "unsuccessful proposal must not create the marker")
   assert.equal(completion?.kind, "tool", `real tool call required; ${modelError ?? result.report.status}`)
+  assert.ok(completion?.kind === "tool")
+  assert.equal(completion.name, "usl_action")
+  assert.deepEqual(completion.arguments, { probe: "usl-compatibility" })
   assert.equal(result.report.status, "COMPLETED")
   assert.equal(result.dispatch?.report.status, "SUCCEEDED")
   assert.equal(marker, "ran\n")
@@ -51,4 +55,6 @@ test("live native agent accepts one real tool proposal and dispatches the synthe
   assert.ok(replay.report.reasons.includes("AGENT_INVOCATION_REUSED"))
   assert.equal(calls, 1)
   assert.equal(await readFile(fixture.marker, "utf8"), "ran\n")
+  t.diagnostic(JSON.stringify({ expectedArgumentsMatched: true, replayStatus: replay.report.status,
+    replayReasons: replay.report.reasons, modelRequestsAfterReplay: calls, markerWritesAfterReplay: 1 }))
 })
