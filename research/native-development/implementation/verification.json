@@ -1,122 +1,76 @@
 {
   "schema": "usl-native-implementation-verification/v1",
   "authorityClass": "SECONDARY_AI",
-  "recordedAt": "2026-10-12 05:41:25 UTC",
-  "scope": "LOCAL_LINUX_NATIVE_AGENT_HTTP_CHAT_HARNESS_CLI_DISPATCH_AND_GRAPH_ONLY",
+  "recordedAt": "2026-10-17 12:52:08 UTC",
+  "scope": "LOCAL_NATIVE_IMPLEMENTATION_EVIDENCE_REFRESH",
   "pins": {
     "scripts/build-native-implementation.py": "sha256:7132f7c2aec14edb9de5e7dcce530aec6079c1e176beac3dd577f723902316d2",
-    "scripts/validate-native-implementation.py": "sha256:b23c049867bd68bda080044e74a069555e308a6b0d47dc9085b9dce49682df67",
     "test/native-implementation.test.ts": "sha256:e42212f1c210efc6a7347b0e87c81ad5860e0591c8f134e93d6132ef84aabcd1",
-    "research/native-development/implementation/graph.json": "sha256:733dbf4235fcfa0056078f93fbf969840e26d3e4d126216544e621b88867e206",
-    "research/native-development/implementation/trace.jsonld": "sha256:e5b833e2863004952cdddb9665aa78876d1b1644807d2c512580f754823bdd7c",
-    "research/native-development/implementation/shapes.ttl": "sha256:fd3501663c105c8be16871f7d42a3c8870a5f8c2260b03b7bb5954ad4579a4ea",
-    "research/native-development/implementation/checks.json": "sha256:102eb9a29e3c6710266ca3a749de9005aaa0954b386ecb324e3d9ccee4b4bf23",
-    "research/native-development/implementation/test-output.tap": "sha256:a2bf1bae8c072211ce8126208d107f46e3a16ba419228469a34e27d9be079994",
-    "package.json": "sha256:78dd7d5bf2cab4b5605462253df148d4cc15d098d715a50f8c34665dbf2f9511",
-    "package-lock.json": "sha256:b1e641438d313a659ac432043de33f7283a2b652d764a4b704336c275cd1e1b3",
-    "test/native-dispatch-fixture.ts": "sha256:bb053c0c2bbd594268229bd57ddd7a62222ace58d34729207b0c76d18aa8b9aa",
+    "src/addons/native-profile.ts": "sha256:f7050a87b1227f5286c406f8f1c917224de492a2bee4291232d6bcbca26809d2",
+    "test/native-profile.test.ts": "sha256:7c4178d2f1dd782f8e79b090c6d3b3ffee970ba73236da25452008bc93bbe098",
+    "src/addons/native-profile-store.ts": "sha256:c10e006c29c6855fe8e0916688eeb35b9df40c1df93ba25e1b48afe9674e72c4",
+    "test/native-profile-store.test.ts": "sha256:442be03c10a8f1a33131136d974566b0028350b5360d4116dceb52c102195139",
+    "src/addons/native-observation.ts": "sha256:4c6a10e4dfabdb0037393f48a19da95b0603448ec9f83c05a2011c914855ec9e",
+    "test/native-observation.test.ts": "sha256:8ac0ac6d988029ac7845372d46109b2d9ac83e7a9fedf4a368bee525abbc765f",
+    "src/addons/native-profile-runtime.ts": "sha256:0abaa71f279177804205d4181bd52303d6f0a30192043ad1fd5e8808771ffd03",
+    "test/native-profile-runtime.test.ts": "sha256:f8fea0ecbf0d688068926b9eaadfb67642d2e07e1fcc0424ebd9bd31877527d0",
+    "src/addons/native-http.ts": "sha256:52387065384fec323c45b5c9a1a1b604327d8667016bef8da13537de19b13dda",
+    "test/native-http.test.ts": "sha256:5d4b11012f25d2a777b00335b651c8b50449db00547025761e58df82574bc242",
+    "src/addons/native-delivery.ts": "sha256:f119145bad8e697f659fe46bc17eb4c5898afa8bc4e4fdf2cce6327454d399b0",
+    "test/native-delivery.test.ts": "sha256:8e335e534f0ecc3e2536c8044cef126747e18f8deac72c6ab56f449b9dfaefe7",
+    "src/addons/native-dispatch.ts": "sha256:01b53ea9e49e286e075bcf4b6c005c2183cfaf30f225f66c0213a3e8cd6975b8",
+    "src/cli-host.ts": "sha256:21ab5ce0021e01bf6e92c6ceeadc081bbe8069992935e081ac81612bfe15e6fa",
+    "test/native-dispatch.test.ts": "sha256:abd8e6e7cca6af499e3922ce85fa1010f4500ee69c4b81dd0582f51ffb60e25e",
+    "test/cli-host.test.ts": "sha256:6aaf2b30401b4ec0d056283cb181d49e03227a4f18c45ef8a6102de966686844",
+    "test/native-dispatch-fixture.ts": "sha256:8e8bc7298122086e41de1949e7a808b97dfe50ff5e7434d945af6d35a1eb1063",
     "test/native-dispatch-fault.test.ts": "sha256:266e2ac0f8bc30e657c6421c240230e425b446210e175447d0e340935a619437",
     "src/addons/native-agent.ts": "sha256:8f5c539cb4130242e1c2836c093faab9fbad4ede9d71d9a14677f545770e1f1e",
     "src/addons/native-agent-http.ts": "sha256:1b79bc61ed6d8501ed50d2591e0118da1a5a112e09ba820e704f8af83d724beb",
-    "test/native-agent.test.ts": "sha256:7dfc56bffa533a0c126c2215024ab592d4872402944d9d51d8fac42b8781b942",
+    "test/native-agent.test.ts": "sha256:40f237967d0b2e570d72a361db3e6ab43c34bcb32b6be6795cc2457233096ff8",
     "test/native-agent-http.test.ts": "sha256:0e55be95cf7c5f88ff4d3a8d91e3dc904f7d59665c04243361028c5a3bf71e4c",
-    "docs/NATIVE_AGENT.md": "sha256:d3586394b8851ec0cae5b70259cd2ba5dddf4a9aec08377b6ff9842b53299e4d",
-    "docs/NATIVE_PROFILE.md": "sha256:cc70567fb95d2d0313e67d8775fbc4c0a958207ae7e1664dd221203bb411be3e",
-    "docs/NATIVE_IMPLEMENTATION.md": "sha256:5809db90b0075b54fbb00708fe9748a9a81c3f206e6c50a393caa3ff33e8c068",
-    "README.md": "sha256:ef88b635810e1fef0e5b3ee856bbd41a6d61be0a7cc7435fdea0301ebe57ba50"
-  },
-  "runtime": {
-    "node": "v24.20.0",
-    "git": "git version 2.47.3",
-    "typescript": "5.9.3",
-    "effect": "3.22.1"
+    "research/native-development/implementation/checks.json": "sha256:e161a72485cad88a3d2311b55adb62a8ea332f4e10dd0c439e8e63dbaa1abd0f",
+    "research/native-development/implementation/progress.json": "sha256:2f658c20ec46ed1b17cc52ce21a0cfb22582f2f12db4ad476d171abf2f8370f8",
+    "research/native-development/implementation/graph.json": "sha256:02b27cf1115270f11a0fbeb3c4c89a203346935a3194c2d85380ed1af429ce01",
+    "research/native-development/implementation/trace.jsonld": "sha256:ef081171d50a7159ff9812eca86ba418c4bdde26be5d8b5207f192134c3967c3",
+    "research/native-development/implementation/test-output.tap": "sha256:33dcca0aa2ddb87df978c8f6c9d498dfa46016944b6a2b3099a5988b10b642c3"
   },
   "checks": [
     {
-      "command": "79-test command and exact TAP result in checks.json",
+      "command": "env TSX_DISABLE_CACHE=1 TMPDIR=/dev/shm node --import tsx --test --test-reporter=tap test/native-profile.test.ts test/native-profile-store.test.ts test/native-observation.test.ts test/native-profile-runtime.test.ts test/native-http.test.ts test/native-delivery.test.ts test/native-dispatch.test.ts test/native-dispatch-fault.test.ts test/cli-host.test.ts test/native-agent.test.ts test/native-agent-http.test.ts",
       "status": "PASS",
-      "tests": 79,
-      "skipped": 0
-    },
-    {
-      "command": "node --import tsx --test test/native-implementation.test.ts test/native-development-plan.test.ts",
-      "status": "PASS",
-      "tests": 8,
-      "skipped": 0
-    },
-    {
-      "command": "node --import tsx --test test/cli-host-boundaries.test.ts test/cli-operation.test.ts test/cli-process.test.ts test/cli-recovery.test.ts",
-      "status": "PASS",
-      "tests": 23,
-      "skipped": 0
-    },
-    {
-      "command": "python3 scripts/validate-native-implementation.py",
-      "status": "PASS",
-      "rdflib": "7.6.0",
-      "pyshacl": "0.40.1",
-      "triples": 371,
-      "roleEdgesPreserved": 74,
-      "negativeCasesRejected": 7,
-      "implementedBounded": 8
-    },
-    {
-      "command": "python3 scripts/validate-native-development.py",
-      "status": "PASS",
-      "negativeCasesRejected": 8
-    },
-    {
-      "command": "python3 scripts/build-native-development.py --self-test",
-      "status": "PASS",
-      "negativeCasesRejected": 12
-    },
-    {
-      "command": "python3 scripts/build-native-development.py --check",
-      "status": "PASS"
+      "tests": 80,
+      "pass": 80,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "tapPath": "research/native-development/implementation/test-output.tap",
+      "tapSha256": "sha256:33dcca0aa2ddb87df978c8f6c9d498dfa46016944b6a2b3099a5988b10b642c3"
     },
     {
       "command": "python3 scripts/build-native-implementation.py --check",
-      "status": "PASS"
-    },
-    {
-      "command": "npm run typecheck",
-      "status": "PASS"
-    },
-    {
-      "command": "npm run build",
-      "status": "PASS"
-    },
-    {
-      "command": "built package self-reference imports for all nine native subpaths",
       "status": "PASS",
-      "imports": 9
+      "pending": ["P04", "P07", "P11", "P12"]
     },
     {
-      "command": "python3 scripts/check-docs.py",
+      "command": "npx tsx --test test/native-implementation.test.ts",
       "status": "PASS",
-      "brokenLinks": 0
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
     }
   ],
-  "limits": [
-    "Original 24 future acceptance specifications remain SPECIFIED_NOT_RUN.",
-    "P10 connects required-source staging, one model request, and at most one owner P09 CLI proposal; P04 relocation orchestration, P07 GitHub service API, P11 W integration, and P12 OMC pilot remain pending.",
-    "Live DGX is NOT_CONFIGURED_NOT_RUN. HTTP chat compatibility is verified with local loopback protocol fixtures, not a deployed DGX/vLLM server or actual model.",
-    "No live HSWM, GitHub service API, or OMC end-to-end execution.",
-    "Owner-store replay protection depends on preserved local history; duplicated or rolled-back writable registries do not provide global exactly-once.",
-    "Filesystem/HTTP observations and external effects are not atomic; UNKNOWN gates require explicit owner reconciliation after confirming process termination and outcome.",
-    "Owner callbacks and local registrations are trusted. Staging acknowledgement does not prove API receipt, model comprehension, instruction compliance, or control tools outside this harness.",
-    "Context invalidation requires host notifications. Sessions are process-local, bounded to 1024 invocation IDs, and callback cancellation is cooperative; model requests are not retried automatically."
+  "limitations": [
+    "This refresh reran only the bounded local 80-test native implementation evidence command, builder check, and native implementation test.",
+    "This refresh does not rerun the earlier live DGX probe.",
+    "Future acceptance statuses are unchanged."
   ],
   "previousVerification": {
-    "gitCommit": "e4260bc3dcc8fd2f3240d8f8fa409a106cf70dd7",
+    "gitCommit": "2e065df0ddf66a5b4737acc9205b6c7c0cec1a4c",
     "path": "research/native-development/implementation/verification.json",
-    "sha256": "sha256:c8763d38c993d9b5690b25eac4c8e2bf9dda51160b1148617daeb137bc796748"
-  },
-  "protocolReferences": [
-    {
-      "url": "https://docs.vllm.ai/en/latest/features/tool_calling/",
-      "checkedAt": "2026-10-12",
-      "role": "PRIMARY_PROTOCOL_DESIGN_REFERENCE_NOT_DEPLOYED_SERVER_EVIDENCE"
-    }
-  ]
+    "sha256": "sha256:cedd74774e80cf9b3a42850cb91dd15065e24f22f2d0c9db254d37b552726cfe"
+  }
 }
