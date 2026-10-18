@@ -14,10 +14,9 @@ import { compileSource } from "../src/language/compiler.js"
 import { planDigest } from "../src/language/digest.js"
 
 const root = fileURLToPath(new URL("..", import.meta.url))
-const tsx = fileURLToPath(new URL("../node_modules/tsx/dist/cli.mjs", import.meta.url))
 const cli = fileURLToPath(new URL("../src/cli.ts", import.meta.url))
 const run = promisify(execFile)
-const args = [tsx, cli, "adapt", "--format", "resource-graph", "--graph", "examples/fixtures/resource-graph.json", "--namespace", "example"]
+const args = ["--import", "tsx", cli, "adapt", "--format", "resource-graph", "--graph", "examples/fixtures/resource-graph.json", "--namespace", "example"]
 
 test("new resource graph CLI emits JSON-LD, navigates native IDs and rejects protocol confusion", async () => {
   const jsonld = await run(process.execPath, [...args, "--operation", "jsonld"], { cwd: root })
@@ -30,7 +29,7 @@ test("new resource graph CLI emits JSON-LD, navigates native IDs and rejects pro
 test("resource graph runs through real stdio MCP with host-selected format", async t => {
   const client = new Client({ name: "resource-graph-test", version: "1" })
   await client.connect(new StdioClientTransport({ command: process.execPath,
-    args: [tsx, cli, "mcp", "--config", "examples/usl.config.json"], cwd: root, stderr: "pipe" }))
+    args: ["--import", "tsx", cli, "mcp", "--config", "examples/usl.config.json"], cwd: root, stderr: "pipe" }))
   t.after(() => client.close())
   const context = await client.callTool({ name: "context", arguments: {
     connection: "resources", query: { focus: "example:spec", target: "example:proof" }, compact: true,

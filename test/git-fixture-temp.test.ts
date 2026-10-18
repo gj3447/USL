@@ -1,16 +1,17 @@
 import assert from "node:assert/strict"
-import { chmod, lstat, mkdir, mkdtemp, realpath, rm, symlink } from "node:fs/promises"
+import { chmod, lstat, mkdir, realpath, stat, symlink } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { test, type TestContext } from "node:test"
 import { gitFixtureParent, gitFixtureTemporary } from "./helpers/git-fixture-temp.js"
 
 test("Git fixture memory scratch requires an exact private non-symlink root", async t => {
-  const root = await mkdtemp(join(tmpdir(), "usl-git-fixture-parent-"))
-  t.after(() => rm(root, { recursive: true, force: true }))
-  await chmod(root, 0o700)
+  const root = await gitFixtureTemporary(t)
   assert.equal(await gitFixtureParent(root), root)
   assert.equal(await gitFixtureParent(""), await realpath(tmpdir()))
+  if ((await stat(tmpdir())).uid !== process.getuid?.()) {
+    await assert.rejects(gitFixtureParent(tmpdir()), /owned by this uid and mode 0700/)
+  }
   const link = join(root, "link")
   await symlink(root, link)
   await assert.rejects(gitFixtureParent(link), /canonical|symlink/)
@@ -22,9 +23,7 @@ test("Git fixture memory scratch requires an exact private non-symlink root", as
 })
 
 test("Git fixture child is private and registered for cleanup", async t => {
-  const parent = await mkdtemp(join(tmpdir(), "usl-git-fixture-cleanup-"))
-  t.after(() => rm(parent, { recursive: true, force: true }))
-  await chmod(parent, 0o700)
+  const parent = await gitFixtureTemporary(t)
   const callbacks: Array<NonNullable<Parameters<TestContext["after"]>[0]>> = []
   const registrar: Pick<TestContext, "after"> = { after: callback => { if (callback !== undefined) callbacks.push(callback) } }
   const child = await gitFixtureTemporary(registrar, parent)

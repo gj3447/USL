@@ -11,12 +11,12 @@ import { temporary } from "./fixtures.js"
 import { engineeringFixture } from "./engineering-adversarial-cases.js"
 
 const root = fileURLToPath(new URL("..", import.meta.url)), run = promisify(execFile)
-const tsx = fileURLToPath(new URL("../node_modules/tsx/dist/cli.mjs", import.meta.url)), cli = fileURLToPath(new URL("../src/cli.ts", import.meta.url))
+const cli = fileURLToPath(new URL("../src/cli.ts", import.meta.url))
 test("CLI profile is enforced on check and JSON-LD, and cannot overwrite the profile through an alias", async t => {
   const dir = await temporary(t), graphFile = join(dir, "graph.json"), profileFile = join(dir, "profile.json")
   const { graph, profile } = engineeringFixture(), encoded = JSON.stringify(profile)
   await writeFile(graphFile, JSON.stringify(graph)); await writeFile(profileFile, encoded)
-  const args = [tsx, cli, "adapt", "--format", "resource-graph", "--graph", graphFile, "--profile", profileFile, "--namespace", "profile.cli"]
+  const args = ["--import", "tsx", cli, "adapt", "--format", "resource-graph", "--graph", graphFile, "--profile", profileFile, "--namespace", "profile.cli"]
   const valid = await run(process.execPath, [...args, "--operation", "check"], { cwd: root })
   assert.equal(JSON.parse(valid.stdout).result.valid, true)
   const alias = join(dir, "alias.json"); await symlink(profileFile, alias)
@@ -34,7 +34,7 @@ test("real MCP enforces host-selected profile, refuses changed constraints and r
   await writeFile(configFile, JSON.stringify({ programs: {}, allowedLocators: [], maxResources: 16, maxInputBytes: 1048576, maxOutputBytes: 1048576,
     connections: { review: { graph: "graph.json", profile: "profile.json", format: "resource-graph", namespace: "profile.mcp" } } }))
   const client = new Client({ name: "profile-contract-test", version: "1" })
-  await client.connect(new StdioClientTransport({ command: process.execPath, args: [tsx, cli, "mcp", "--config", configFile], cwd: root, stderr: "pipe" }))
+  await client.connect(new StdioClientTransport({ command: process.execPath, args: ["--import", "tsx", cli, "mcp", "--config", configFile], cwd: root, stderr: "pipe" }))
   t.after(() => client.close())
   assert.equal((await client.callTool({ name: "check", arguments: { connection: "review" } })).isError, undefined)
   assert.equal((await client.callTool({ name: "check", arguments: { connection: "review", profile: {} } })).isError, true)

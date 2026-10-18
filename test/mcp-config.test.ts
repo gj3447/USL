@@ -11,7 +11,7 @@ import { startUslMcpServer } from "../src/mcp.js"
 import { temporary } from "./fixtures.js"
 
 const root = fileURLToPath(new URL("..", import.meta.url))
-const tsx = fileURLToPath(new URL("../node_modules/tsx/dist/cli.mjs", import.meta.url))
+const tsxLoader = fileURLToPath(new URL("../node_modules/tsx/dist/loader.mjs", import.meta.url))
 const cli = fileURLToPath(new URL("../src/cli.ts", import.meta.url))
 const graph = (description: string) => JSON.stringify({
   nodes: [
@@ -52,7 +52,7 @@ test("CLI MCP config reads a fresh configured graph, refuses an invalid newest g
   await writeFile(programPath, 'usl "0.1";\nnamespace "mcp_navigation";\nresource a = "file://fixture/a";\n')
   await writeFile(configPath, config("game.json"))
   const client = new Client({ name: "usl-mcp-config-test", version: "1" })
-  await client.connect(new StdioClientTransport({ command: process.execPath, args: [tsx, cli, "mcp", "--config", configPath], cwd: elsewhere, stderr: "pipe" }))
+  await client.connect(new StdioClientTransport({ command: process.execPath, args: ["--import", tsxLoader, cli, "mcp", "--config", configPath], cwd: elsewhere, stderr: "pipe" }))
   t.after(() => client.close())
   const call = (connection = "game") => client.callTool({ name: "context", arguments: { connection, query: { focus: "game:dash", target: "checkout:game" }, compact: true } })
   const first = await call()

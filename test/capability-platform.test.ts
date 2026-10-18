@@ -13,7 +13,6 @@ import { capabilityFixture } from "./engineering-adversarial-cases.js"
 import { temporary } from "./fixtures.js"
 
 const root = fileURLToPath(new URL("..", import.meta.url))
-const tsx = fileURLToPath(new URL("../node_modules/tsx/dist/cli.mjs", import.meta.url))
 const cli = fileURLToPath(new URL("../src/cli.ts", import.meta.url))
 const run = promisify(execFile)
 
@@ -82,7 +81,7 @@ test("file-configured catalogs are fresh for MCP and CLI, with registered input/
   await symlink(catalogFile, alias)
 
   const client = new Client({ name: "capability-platform-test", version: "1" })
-  await client.connect(new StdioClientTransport({ command: process.execPath, args: [tsx, cli, "mcp", "--config", configFile], cwd: root, stderr: "pipe" }))
+  await client.connect(new StdioClientTransport({ command: process.execPath, args: ["--import", "tsx", cli, "mcp", "--config", configFile], cwd: root, stderr: "pipe" }))
   t.after(() => client.close())
   const tools = await client.listTools()
   assert.ok(tools.tools.some(tool => tool.name === "capability_discover"))
@@ -93,15 +92,15 @@ test("file-configured catalogs are fresh for MCP and CLI, with registered input/
   const preflight = await client.callTool({ name: "capability_preflight", arguments: { catalog: "demo", selection: { connection: "owner", capability: "read", invocation: request } } })
   assert.equal(preflight.isError, undefined); assert.equal(content(preflight).status, "READY")
 
-  const cliDiscover = await run(process.execPath, [tsx, cli, "capability-discover", "--config", configFile, "--input", requestFile], { cwd: root })
+  const cliDiscover = await run(process.execPath, ["--import", "tsx", cli, "capability-discover", "--config", configFile, "--input", requestFile], { cwd: root })
   assert.equal(JSON.parse(cliDiscover.stdout).status, "FOUND")
   const preflightFile = join(dir, "preflight.json")
   await writeFile(preflightFile, JSON.stringify({ catalog: "demo", selection: { connection: "owner", capability: "read", invocation: request } }))
-  const cliPreflight = await run(process.execPath, [tsx, cli, "capability-preflight", "--config", configFile, "--input", preflightFile], { cwd: root })
+  const cliPreflight = await run(process.execPath, ["--import", "tsx", cli, "capability-preflight", "--config", configFile, "--input", preflightFile], { cwd: root })
   assert.equal(JSON.parse(cliPreflight.stdout).status, "READY")
-  await assert.rejects(run(process.execPath, [tsx, cli, "capability-discover", "--config", configFile, "--input", requestFile, "--out", configFile], { cwd: root }), /--out must differ/)
-  await assert.rejects(run(process.execPath, [tsx, cli, "capability-discover", "--config", configFile, "--input", requestFile, "--out", requestFile], { cwd: root }), /--out must differ/)
-  await assert.rejects(run(process.execPath, [tsx, cli, "capability-discover", "--config", configFile, "--input", requestFile, "--out", alias], { cwd: root }), /--out must differ/)
+  await assert.rejects(run(process.execPath, ["--import", "tsx", cli, "capability-discover", "--config", configFile, "--input", requestFile, "--out", configFile], { cwd: root }), /--out must differ/)
+  await assert.rejects(run(process.execPath, ["--import", "tsx", cli, "capability-discover", "--config", configFile, "--input", requestFile, "--out", requestFile], { cwd: root }), /--out must differ/)
+  await assert.rejects(run(process.execPath, ["--import", "tsx", cli, "capability-discover", "--config", configFile, "--input", requestFile, "--out", alias], { cwd: root }), /--out must differ/)
   assert.equal(await readFile(catalogFile, "utf8"), JSON.stringify(registered))
 
   const changed = structuredClone(registered) as any
@@ -117,7 +116,7 @@ test("file-configured catalogs are fresh for MCP and CLI, with registered input/
 
 test("MCP hides capability tools when no administrator catalog resolver exists", async t => {
   const client = new Client({ name: "capability-default-test", version: "1" })
-  await client.connect(new StdioClientTransport({ command: process.execPath, args: [tsx, cli, "mcp"], cwd: root, stderr: "pipe" }))
+  await client.connect(new StdioClientTransport({ command: process.execPath, args: ["--import", "tsx", cli, "mcp"], cwd: root, stderr: "pipe" }))
   t.after(() => client.close())
   const tools = await client.listTools()
   assert.equal(tools.tools.length, 9)

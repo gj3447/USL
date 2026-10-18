@@ -46,9 +46,8 @@ test("CLI and registered MCP file connections adapt explicit federation input wi
   await writeFile(configFile, JSON.stringify({ allowedLocators: [], maxResources: 8, maxInputBytes: 65_536, maxOutputBytes: 65_536,
     programs: {}, connections: { federation: { graph: "federation.json", namespace: "federation.cli", format: "federation" } } }), "utf8")
   const server = fileURLToPath(new URL("../src/mcp.ts", import.meta.url))
-  const tsx = fileURLToPath(new URL("../node_modules/tsx/dist/cli.mjs", import.meta.url))
   const client = new Client({ name: "usl-federation-mcp-test", version: "1" })
-  const transport = new StdioClientTransport({ command: process.execPath, args: [tsx, server, "--config", configFile], cwd: root, stderr: "pipe", env: childEnv })
+  const transport = new StdioClientTransport({ command: process.execPath, args: ["--import", "tsx", server, "--config", configFile], cwd: root, stderr: "pipe", env: childEnv })
   let connected = false
   try {
     await client.connect(transport); connected = true
