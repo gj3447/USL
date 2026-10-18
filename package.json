@@ -164,6 +164,10 @@
       "types": "./dist/src/addons/native-agent-http.d.ts",
       "import": "./dist/src/addons/native-agent-http.js"
     },
+    "./omc-placement": {
+      "types": "./dist/src/integrations/omc-placement.d.ts",
+      "import": "./dist/src/integrations/omc-placement.js"
+    },
     "./federation": {
       "types": "./dist/src/integrations/federation.d.ts",
       "import": "./dist/src/integrations/federation.js"

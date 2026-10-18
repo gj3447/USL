@@ -128,6 +128,120 @@ Graph 경로는 config 파일 기준이며 tool 입력은 파일 경로를 받�
 CLI와 MCP는 외부에 지정한 namespace와 graph의 namespace가 다르면 거부한다.
 `check`·문맥 탐색 성공은 locator 읽기나 HSWM 실행 권한이 아니다.
 
+## 저장공간과 배치의 상호 연결 — 2026-10-18
+
+입운구의 공간 리밸런싱은 USL 자원 연결을 소비하고, USL은 입운구가 확정한
+배치를 소비한다. 각 owner의 원본 ID와 실행 책임은 유지한다.
+
+```mermaid
+flowchart LR
+  S[storage-tier의 등록·관측·봉인] --> A[입운구 adaptive 어댑터]
+  U[명시 USL resource / representation 매핑] --> A
+  A --> G[USL 자원·작업 그래프와 순위 제안]
+  G --> C[storage-tier 기존 검증·백업·이동·원본 회수]
+  P[입운구 closed-file 배치 확정] --> E[export-current]
+  E --> R[USL placement 검증·위치 해석]
+  R --> U
+```
+
+두 이동 경로를 혼동하지 않는다. `placement.py`는 등록된 작은 closed file을
+복사·검증하고 locator를 바꾸며 원본을 보존한다. 큰 storage dataset의 실제
+이동과 원본 회수는 기존 `storage-tier adaptive cycle`이 담당한다. 새 그래프나
+순위 제안만으로 cycle이 실행되거나 데이터가 삭제되지 않는다.
+
+입운구 `scripts/storage_rebalance.py usl-adaptive`는 명시한 owner-local context,
+USL 매핑, current-placement 파일만 읽는다. `graph`는 원본 `storage:*` ID를
+유지한 `usl-resource-graph/v1`과 작업 목록을 만들고, 매핑한 USL ID와
+representation을 별도로 기록한다. 서로 다른 ID를 자동으로 같은 자원으로
+합치지 않는다. `submit`은 owner가 허용한 DEMOTE 후보의 기존
+`storage-agent-proposal/v1`만 만들며, `lease`는 기존 `storage-tier adaptive use`
+호출 제안을 만든다. KEEP 자원도 사용 보호 lease를 제안할 수 있지만 이동
+후보로 제출할 수는 없다. 만료·capability·봉인·registry/semantic pin을 검사한다.
+회수량은 `estimatedReclaimableBytes`이며 실제 회수 증거가 아니다.
+
+반대 방향은 [omc-placement.ts](../src/integrations/omc-placement.ts)의 공개 SDK
+`usl/omc-placement`가 담당한다. 입운구 `placement export-current`는 USL을
+호출하지 않고 확정 state와 COMPLETE operation receipt를 검사한 후
+`omc-usl-placement-current/v1`을 내보낸다. 부트스트랩 generation 0에는 operation이
+없다. 실행 중인 입운구 publisher 자체도 owner tool pin과 일치해야 한다.
+설정·state·등록된 도구 파일은 배치 자산으로 선택할 수 없고 hardlink 별칭도
+거부한다. 제어 파일을 고정해 두어 export와 USL 해석 사이의 부트스트랩 순환을
+피한다. 두 서비스가 서로를 자동 실행하는 구조는 아니다.
+
+소비자는 별도의 신뢰한 owner 경로에서 얻은 다음 expectation을 제공한다.
+
+- 현재 `stateGeneration`, `stateDigest`, `operationDigest`.
+- 검토한 `registrationDigest`, `semanticDigest`, `ownerImplementationDigest`.
+- 전체 export의 canonical JSON SHA-256인 `exportDigest`.
+- 선택적으로 이전 `{stateGeneration, stateDigest}` checkpoint.
+
+`stateDigest`는 원본 state가 없으면 행 내용을 검증할 수 없는 불투명한 해시다.
+따라서 전체 export pin도 필수다. 알 수 없는 입력에서 pin을 복사해서 자기 자신과
+비교하는 것은 인증이 아니다. 새 사용마다 owner의 현재 상태를 확인해야 하며,
+이 SDK가 원격 freshness나 권한을 스스로 조회하지는 않는다. 체크포인트는 rollback과
+같은 generation의 fork를 거부한다. 단순 과거 digest만으로 최신성을 증명하지 않는다.
+
+```ts
+import { resolveOmcPlacement, bindOmcPlacementGraph } from "usl/omc-placement"
+
+// currentExport와 expected는 신뢰한 owner transport/등록에서 각각 확인한다.
+// localRoots는 이 컴퓨터의 기존 등록. 이동 후에는 해당 root만 바꿀 수 있다.
+const selected = { resource: "usl:memory:example", representation: "memory-current" }
+const location = await resolveOmcPlacement(currentExport, expected, selected, {
+  workspaces: localRoots,
+})
+const rebound = await bindOmcPlacementGraph(ownerGraphJson, currentExport, expected,
+  [selected], { workspaces: localRoots })
+```
+
+Graph binding은 owner graph의 semantic digest도 비교하고 선택한 locator만 바꾼다.
+다른 소비자 graph에 연결할 때는 `resolveOmcPlacement`로 명시한 자원 하나를
+해석한 후 해당 소비자의 graph 계약을 적용한다. Workspace root는 export에서
+받지 않으며, 기존 resolver의 경로 범위·symlink 검사와 선택 규칙을 유지한다.
+Python owner와 JavaScript의 JSON 숫자·문자열 key 정규화가 달라 digest가
+일치하지 않는 graph도 거부한다. 이 비교를 범용 RDF/JSON canonicalization으로
+주장하지 않으며, 해시를 조용히 다시 발급해 의미 검사를 통과시키지 않는다.
+
+`CURRENT`는 **확정된 배치 상태**라는 뜻이다. `contentDigest`와 `contentBytes`는
+등록된 내용 pin이며 export/resolve가 현재 바이트를 읽었다는 뜻이 아니다.
+영수증은 `contentVerification: NOT_PERFORMED`, `access: NOT_GRANTED`를 명시한다.
+실제 읽기는 기존 scoped owner 권한으로 수행하고 `inspectResourceBinding` 등의
+bounded 관측에서 digest와 byte count를 다시 비교해야 한다. 이후 사용까지의
+원자적 동일성이나 자동 권한 갱신을 이 receipt가 보장하지 않는다.
+
+[회귀 검사](../test/omc-placement.test.ts)는 컴퓨터/root 변경, graph 의미 보존,
+오래된 상태·fork·행 변조·잘못된 등록·누락한 선택·경로 탈출 거부를 검사한다.
+배치 후 바이트가 바뀌면 위치 해석과 내용 검증이 서로 다른 결과를 내는 것도
+확인한다. 리밸런싱 후보가 없으면 NOT_READY이고, 공간 확보를 성공으로 표시하지 않는다.
+
+실제 기존 canary에서도 새 exporter → `resolveOmcPlacement` → graph binding →
+별도 bounded inspection을 실행했다. Fresh owner status·등록·publisher source를
+대조했고 generation 1과 stable ID를 유지한 481바이트 파일의 실제 해시가 일치했다.
+새 이동이나 원본 회수는 실행하지 않았다.
+
+- Owner exporter 구현: OMC `1bd6a5f`, USL 호환 storage graph 수정: `68ea981`.
+- Current export digest: `sha256:6c4981a3a16ada5934b46cd09a29c66bfc2130cc0903c6ccb928d0b40e3202e7`.
+- Content digest: `sha256:aed628e57bb98611fc7a582476801e006609cc3ea6e1963b5d1ca7081e02198a`, inspection `MATCH`.
+
+반대 방향의 Python adapter → 실제 USL `adaptResourceGraph` 시험도 합성 후보로
+통과했다. 처음 발견한 미지원 `urn:` locator를 scoped `kg://storage-tier/…`로
+고쳐 원본 storage ID를 유지했다. 이 KG locator는 graph 주소이며 실제 KG 등록이나
+읽기 권한을 만들지 않는다.
+
+**2026-10-18 13:36:40 UTC**의 실제 `storage-tier adaptive plan`은 56개 모두
+`KEEP / ALREADY_ON_BULK`, DEMOTE 0개였다. Plan digest는
+`sha256:345b9b436c8c8f1b7f7eb1fb0a9811fc78264781950a443a538d3d297b1ca263`이다.
+해당 storage ID들과 OMC 자산을 연결하는 실제 owner 매핑도 아직 없으므로 운영
+submit/lease/cycle은 실행하지 않았다. 실데이터 리밸런싱을 연결하려면 실제로
+같은 자원인 ID 쌍을 owner-local 매핑에 등록하고, 기존 storage owner가 새롭게
+허용한 이동 후보와 신선한 context를 받아야 한다. 합성 매핑으로 이 조건을
+대체하지 않는다. 현재 공간 여유 문제가 해결됐다는 주장은 하지 않는다.
+
+이번 USL 검증은 새 placement 및 기존 binding 회귀 16건, 실제 Python exporter와
+planner 통합 5건, strict typecheck·build·문서 링크 검사를 통과했다.
+전체 600건 회귀 결과는 아래의 이전 실행 기록이며 이번 변경 후 재실행한 결과로
+표시하지 않는다.
+
 ## 운영 종단 검증 — 2026-10-18
 
 [완료 작업 그래프](../research/ecosystem-completion/plan.graph.json)는 사용자 원문,
