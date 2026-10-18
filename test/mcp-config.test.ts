@@ -1,11 +1,12 @@
 import assert from "node:assert/strict"
+import { createHash } from "node:crypto"
 import { test } from "node:test"
 import { mkdir, readFile, writeFile } from "node:fs/promises"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { Client } from "@modelcontextprotocol/client"
 import { StdioClientTransport } from "@modelcontextprotocol/client/stdio"
-import { fileConnectionResolver, parseMcpConfig, readMcpConfig } from "../src/mcp-config.js"
+import { fileConnectionResolver, parseMcpConfig, readMcpConfig, type FileGraphConnection } from "../src/mcp-config.js"
 import { DEFAULT_USL_POLICY } from "../src/application.js"
 import { startUslMcpServer } from "../src/mcp.js"
 import { temporary } from "./fixtures.js"
@@ -20,6 +21,13 @@ const graph = (description: string) => JSON.stringify({
   ],
   relations: [{ uid: "game:implements", from_uid: "game:dash", to_uid: "checkout:game", type: "IMPLEMENTS", properties: { description } }],
 })
+const sha256 = (source: string) => `sha256:${createHash("sha256").update(source).digest("hex")}`
+const resourceGraph = JSON.stringify({ schema: "usl-resource-graph/v1", resources: [
+  { id: "fixture:resource", types: ["urn:fixture:Resource"], locator: "file://fixture/resource" },
+], meanings: [], links: [] })
+const federationGraph = JSON.stringify({ schema: "usl-federation/v1", namespace: "configured.federation", members: [
+  { id: "fixture", format: "property-graph", source: graph("federated declaration") },
+] })
 
 const config = (graphPath: string, programPath = "navigation.usl") => JSON.stringify({
   allowedLocators: [], maxResources: 4, maxInputBytes: 1_048_576, maxOutputBytes: 1_048_576,
@@ -32,6 +40,10 @@ test("MCP config requires exact JSON fields and safe limits", () => {
   assert.throws(() => parseMcpConfig(JSON.stringify({ allowedLocators: [], maxResources: -1, maxInputBytes: 1, maxOutputBytes: 1, programs: {} }), base), /maxResources must be a nonnegative safe integer/)
   assert.throws(() => parseMcpConfig(JSON.stringify({ allowedLocators: [], maxResources: 1, maxInputBytes: 1, maxOutputBytes: 1, programs: null }), base), /programs must be an object/)
   assert.throws(() => parseMcpConfig(JSON.stringify({ allowedLocators: [], maxResources: 1, maxInputBytes: 1, maxOutputBytes: 1, programs: {}, connections: null }), base), /connections must be an object/)
+  for (const expectedSourceDigest of ["sha256:ABC", "sha512:abcd", "a".repeat(64)]) {
+    assert.throws(() => parseMcpConfig(JSON.stringify({ allowedLocators: [], maxResources: 1, maxInputBytes: 1, maxOutputBytes: 1,
+      programs: {}, connections: { fixture: { graph: "fixture.json", namespace: "fixture", expectedSourceDigest } } }), base), /expectedSourceDigest must be sha256:<lowercase-hex>/)
+  }
 })
 
 test("file config resolves program and graph paths from its own directory and rejects an environment conflict", async (t) => {
@@ -88,6 +100,48 @@ test("native file connections capture registration and bound each graph read", a
   assert.equal((await resolve("game")).plan.namespace, "configured")
   await writeFile(file, " ".repeat(4097))
   await assert.rejects(resolve("game"), /source exceeds maxInputBytes/)
+})
+
+test("pinned file connections hash the exact bytes supplied to property, resource, and federation adapters", async (t) => {
+  const dir = await temporary(t)
+  const entries: ReadonlyArray<readonly [FileGraphConnection, string, string]> = [
+    [{ graph: join(dir, "property.json"), namespace: "configured.property", expectedSourceDigest: sha256(graph("pinned property")) }, graph("pinned property"), "property-graph/v2"],
+    [{ graph: join(dir, "resource.json"), namespace: "configured.resource", format: "resource-graph", expectedSourceDigest: sha256(resourceGraph) }, resourceGraph, "resource-graph/v1"],
+    [{ graph: join(dir, "federation.json"), namespace: "configured.federation", format: "federation", expectedSourceDigest: sha256(federationGraph) }, federationGraph, "federation/v1"],
+  ]
+  for (const [connection, source, adapter] of entries) {
+    await writeFile(connection.graph, source)
+    const adapted = await fileConnectionResolver({ fixture: connection }, 4096)("fixture")
+    assert.equal(adapted.source.adapter, adapter)
+  }
+})
+
+test("pinned file connections reject parseable byte tampering and cannot be repinned by caller mutation", async (t) => {
+  const dir = await temporary(t), file = join(dir, "graph.json")
+  const original = graph("original"), changed = `${graph("changed")}\n`
+  await writeFile(file, original)
+  const registration: Record<string, FileGraphConnection> = {
+    game: { graph: file, namespace: "configured", expectedSourceDigest: sha256(original) },
+  }
+  const resolve = fileConnectionResolver(registration, 4096)
+  await writeFile(file, changed)
+  registration.game = { ...registration.game!, expectedSourceDigest: sha256(changed) }
+  await assert.rejects(resolve("game"), /source digest does not match registered expectedSourceDigest/)
+})
+
+test("unpinned file connections retain fresh-read behavior while pinned oversized files fail before adaptation", async (t) => {
+  const dir = await temporary(t), file = join(dir, "graph.json")
+  await writeFile(file, graph("first"))
+  const unpinned = fileConnectionResolver({ game: { graph: file, namespace: "configured" } }, 4096)
+  const first = await unpinned("game")
+  await writeFile(file, graph("second"))
+  const second = await unpinned("game")
+  assert.notEqual(first.source.digest, second.source.digest)
+
+  const oversized = `${graph("within JSON but over limit")}${" ".repeat(4096)}`
+  await writeFile(file, oversized)
+  const pinned = fileConnectionResolver({ game: { graph: file, namespace: "configured", expectedSourceDigest: sha256(oversized) } }, 64)
+  await assert.rejects(pinned("game"), /source exceeds maxInputBytes/)
 })
 
 test("ambiguous or invalid MCP startup policy fails before opening program files", async () => {

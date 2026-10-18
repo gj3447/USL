@@ -46,7 +46,8 @@ unknown fields are rejected:
     "game-graph": {
       "graph": "native-graph.json",
       "namespace": "game.graph",
-      "kgSource": "game-kg"
+      "kgSource": "game-kg",
+      "expectedSourceDigest": "sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
     }
   }
 }
@@ -58,6 +59,22 @@ unknown fields are rejected:
 property-graph JSON file, namespace, and optional KG source. Every path is
 relative to the config file's directory. This makes the example portable as a
 directory: move it with its fixture files, or update the relative paths.
+
+`expectedSourceDigest` is optional for a registered file connection. When set,
+it must be `sha256:` followed by 64 lowercase hexadecimal characters and pins
+the exact raw bytes of that connection's `graph` file. USL performs its normal
+bounded read, hashes that same byte buffer before decoding or adapting it, and
+rejects any difference, including a parseable whitespace or newline edit. It
+does not pin a profile file. The pin is fixed in the startup registration: a
+client or later mutation of the configuration object cannot repin a resolver,
+and USL never updates it automatically.
+
+This is an integrity comparison only. A matching byte pin does not grant
+authority, prove that the graph owner is authorized, or establish freshness of
+the represented external resource. Leave it absent when the registered owner
+intentionally wants the existing per-request dynamic graph refresh behavior;
+the normal byte bound still applies and an invalid newest graph is returned as
+an error without falling back to an older graph.
 
 `USL_MCP_POLICY` supports the same shape for environments that cannot use a
 file; its relative paths use the startup working directory. The config is read

@@ -1,16 +1,25 @@
 /** Administrator-owned startup configuration. Tool inputs never become paths. */
 import { dirname, resolve } from "node:path"
+import { createHash } from "node:crypto"
 import { Either } from "effect"
 import { assertJsonData, DEFAULT_USL_POLICY, type UslOperationPolicy } from "./application.js"
 import { parseLocator } from "./locator.js"
 import { adaptPropertyGraph } from "./integrations/property-graph.js"
 import { adaptResourceGraph } from "./integrations/resource-graph.js"
 import { adaptFederatedGraph } from "./integrations/federation.js"
-import { readUtf8Bounded } from "./bounded-read.js"
+import { readBytesBounded, readUtf8Bounded } from "./bounded-read.js"
 import { parseDomainProfile } from "./domain-profile.js"
 import { parseCapabilityCatalog } from "./capability-catalog.js"
 
-export interface FileGraphConnection { readonly graph: string; readonly namespace: string; readonly kgSource?: string; readonly format?: "property-graph" | "resource-graph" | "federation"; readonly profile?: string }
+export interface FileGraphConnection {
+  readonly graph: string
+  readonly namespace: string
+  readonly kgSource?: string
+  readonly format?: "property-graph" | "resource-graph" | "federation"
+  readonly profile?: string
+  /** SHA-256 of the exact bounded graph-file bytes consumed by this connection. */
+  readonly expectedSourceDigest?: string
+}
 export interface UslMcpFileConfig {
   readonly policy: UslOperationPolicy
   readonly programs: Readonly<Record<string, string>>
@@ -25,6 +34,11 @@ const text = (value: unknown, label: string): string => {
   if (typeof value !== "string" || !value.trim()) throw new Error(`${label} must be a nonempty string`)
   return value
 }
+const sourceDigest = (value: unknown, label: string): string => {
+  const digest = text(value, label)
+  if (!/^sha256:[a-f0-9]{64}$/.test(digest)) throw new Error(`${label} must be sha256:<lowercase-hex>`)
+  return digest
+}
 const keys = (value: Record<string, unknown>, allowed: readonly string[], label: string) => {
   for (const key of Object.keys(value)) if (!allowed.includes(key)) throw new Error(`unknown ${label} field: ${key}`)
 }
@@ -37,7 +51,7 @@ const connections = (input: unknown, base: string): Readonly<Record<string, File
   return Object.freeze(Object.fromEntries(Object.entries(value).map(([id, raw]) => {
     text(id, "connection ID")
     const entry = record(raw, `connection ${id}`)
-    keys(entry, ["graph", "namespace", "kgSource", "format", "profile"], `connection ${id}`)
+    keys(entry, ["graph", "namespace", "kgSource", "format", "profile", "expectedSourceDigest"], `connection ${id}`)
     const format = entry.format
     if (format !== undefined && format !== "property-graph" && format !== "resource-graph" && format !== "federation") throw new Error("invalid connection format")
     if (format === "resource-graph" && entry.kgSource !== undefined) throw new Error("resource-graph uses explicit locators, not kgSource")
@@ -47,9 +61,11 @@ const connections = (input: unknown, base: string): Readonly<Record<string, File
     if (namespace !== namespace.trim()) throw new Error("namespace must not have surrounding whitespace")
     const kgSource = entry.kgSource
     if (kgSource !== undefined && (typeof kgSource !== "string" || !/^[A-Za-z0-9._-]+$/.test(kgSource))) throw new Error("invalid kgSource")
+    const expectedSourceDigest = entry.expectedSourceDigest === undefined ? undefined : sourceDigest(entry.expectedSourceDigest, "expectedSourceDigest")
     return [id, Object.freeze({ graph: resolve(base, text(entry.graph, "graph")), namespace,
       ...(entry.profile === undefined ? {} : { profile: resolve(base, text(entry.profile, "profile")) }),
-      ...(kgSource === undefined ? {} : { kgSource: kgSource as string }), ...(format === undefined ? {} : { format }) })]
+      ...(kgSource === undefined ? {} : { kgSource: kgSource as string }), ...(format === undefined ? {} : { format }),
+      ...(expectedSourceDigest === undefined ? {} : { expectedSourceDigest }) })]
   })))
 }
 
@@ -92,7 +108,12 @@ export const fileConnectionResolver = (input: Readonly<Record<string, FileGraphC
   return async id => {
     if (!Object.hasOwn(registered, id)) throw new Error(`unknown connection: ${id}`)
     const connection = registered[id]!
-    const raw = await readUtf8Bounded(connection.graph, maxBytes)
+    const bytes = await readBytesBounded(connection.graph, maxBytes)
+    const actualDigest = `sha256:${createHash("sha256").update(bytes).digest("hex")}`
+    if (connection.expectedSourceDigest !== undefined && actualDigest !== connection.expectedSourceDigest) {
+      throw new Error(`connection ${id} source digest does not match registered expectedSourceDigest`)
+    }
+    const raw = bytes.toString("utf8")
     if (connection.format === "resource-graph") {
       const profile = connection.profile === undefined ? undefined : parseDomainProfile(JSON.parse(await readUtf8Bounded(connection.profile, maxBytes)))
       return Either.getOrThrowWith(adaptResourceGraph(raw, { namespace: connection.namespace, ...(profile === undefined ? {} : { profile }) }), failure => failure)
