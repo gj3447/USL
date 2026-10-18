@@ -70,20 +70,27 @@
       "todo": 0
     },
     {
-      "command": "python3 scripts/validate-native-implementation.py",
-      "status": "NOT_RUN_DEPENDENCY_MISSING",
-      "missingPythonModule": "rdflib"
+      "command": "python3 -B scripts/validate-native-implementation.py (isolated managed environment; scripts/requirements-standards.txt)",
+      "status": "PASS",
+      "rdf": "PARSED",
+      "shacl": "CONFORMS",
+      "triples": 371,
+      "workItems": 12,
+      "implementedBounded": 8,
+      "roleEdgesPreserved": 74,
+      "negativeCasesRejected": 7
     }
   ],
   "limitations": [
     "This refresh reran only the bounded local 80-test native implementation evidence command, builder check, and native implementation test.",
-    "RDF/SHACL validation was not rerun because the active Python environment lacks rdflib; no PASS claim is made for it.",
     "This refresh does not rerun the earlier live DGX probe.",
-    "Future acceptance statuses are unchanged."
+    "Future acceptance statuses are unchanged.",
+    "RDF/SHACL follow-up passed in an isolated environment using scripts/requirements-standards.txt; earlier dependency failure is retained in Git history."
   ],
   "previousVerification": {
     "gitCommit": "a508cd3142b72f87847f9d86ef3ffd7de6b0470d",
     "path": "research/native-development/implementation/verification.json",
     "sha256": "sha256:c5e2780a83ecac7f883c561c947131c7e2f55fa203baddf556bd976ccb99201d"
-  }
+  },
+  "rdfFollowupAt": "2026-10-18T00:50:32Z"
 }

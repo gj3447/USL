@@ -128,7 +128,83 @@ Graph 경로는 config 파일 기준이며 tool 입력은 파일 경로를 받�
 CLI와 MCP는 외부에 지정한 namespace와 graph의 namespace가 다르면 거부한다.
 `check`·문맥 탐색 성공은 locator 읽기나 HSWM 실행 권한이 아니다.
 
-## 검증과 현재 운영 경계 — 2026-10-17
+## 운영 종단 검증 — 2026-10-18
+
+[완료 작업 그래프](../research/ecosystem-completion/plan.graph.json)는 사용자 원문,
+6개 요구사항, 8개 작업, 인수 조건, 선행 작업, owner 실행 조건과 실제 근거를
+연결한다. [검사](../test/ecosystem-completion.test.ts)는 요구사항→작업→인수 조건
+질의, 역할·타입·권한 출처, DAG, 다른 작업의 PASS 재사용과 실행 근거 누락을
+검증한다. 근거의 SHA-256은 보존한 결과를 식별한다. 이 기록 자체는 서명된
+owner 증명이나 새 접근 권한이 아니며, AI의 관측 요약을 사용자 정전으로 승격하지 않는다.
+
+HOH의 기존 배포 승인 기록과 현재 endpoint/model pin을 확인하고, 배포 runtime의
+bounded `authorize()` 검사를 통과했다. 이어서 실제 배포 이미지로 loopback에
+격리한 합성 사용자를 만들어 **DGX 모델 호출 → 귀속된 피드백 학습 → 중복 무효화 →
+재시작 → 학습 상태 유지 및 새 선택**을 실행했다. 모델 호출만으로는 학습 count가
+0이고, 피드백 한 번으로 1이 되며, 같은 피드백을 반복해도 늘지 않았다. 시험
+컨테이너는 종료 후 제거됐고 기존 서비스는 `chat: READY`,
+`hswm: CONNECTED_EXPERIMENTAL` 상태를 유지했다.
+
+- 실행 대상 receipt: `b1d53e2ff74e83be6caf6444e4843ca76f3eb7c9`
+- HOH verifier: `5dad0194ea2565dece09628bb297653115645055`, `--run-id 20261018-r1`
+- 결과 SHA-256: `05d344e2f0650a3467101702e10101be3eab59d77a814345a4080ff974357279`
+- Native HSWM: `1ad599af7cdd0f653078cafc34ca70267db96dee`
+
+`--run-id`는 기존 시험 결과를 덮어쓰지 않고 새 격리 실행을 할 수 있게 추가했다.
+잘못된 ID와 `--live --run-id` 조합은 거부한다. 실제 이미지 label과 receipt는
+일치한다. 추가 HOH 변경 `ee9f96405757d6e6c632e2e43ce1458b9307697f`는 다음 빌드부터
+revision/source label을 읽어 비교한 후 canary와 receipt 단계로 진행하게 한다.
+
+같은 HOH 결과 해시를 담은 **481바이트 합성 자원**을 입운구의 별도 private
+등록에 넣어 실제 배치했다. 새로 만든 두 대상에 각각 복사한 뒤 해시를 읽어
+검증했으며, 현재 USL resolver도 같은 내용을 해석했다. 안정 ID
+`usl:omc:isolated-canary:20261018`과 semantic digest는 유지됐고 locator는 변경됐다.
+원본을 보존했으므로 이 시험의 공간 회수량은 0이다. 앞서 기존 자원에 수행한
+`MATCH` 확인과 구별되는 실제 새 복사다.
+
+- Payload SHA-256: `aed628e57bb98611fc7a582476801e006609cc3ea6e1963b5d1ca7081e02198a`
+- OMC 결과 SHA-256: `17b5198b147b30fe529705404d2ebb27735a98de980c557e6b6d4b7e8f5add42`
+- 이동 전후 semantic digest: `sha256:f8f2a3948477bddbbb10ed392716e16b04d4538feb163d3c9403ebcf459f441c`
+- 후속 resolver 관측: `2026-10-18T00:42:31.934Z`, `PASS`
+
+이 종단 범위는 실제 모델·학습 메커니즘과 실제 저장소 이동을 사용하는 합성
+canary다. 사용자 데이터의 대규모 이동이나 추천 품질 개선을 측정하지 않았다.
+인역강은 별도의 실제 source snapshot 계약 검사에 포함되며, 위 canary가
+인역강 전체 업무를 실행했다는 뜻은 아니다. 개별 등록과 경로·권한 기록은
+owner의 ignored 영역에 남겨 두었다.
+
+HSWM 전체 native `npm run check`는 현재 owner 작업 트리에서 통과했다. 별도
+HSWM_LIKENESS 합성 positive control은 64 train/320 holdout episode의 admission,
+영속화, 다음 프로세스의 policy 재사용, rollback을 검증했다. 이 local control의
+provider 호출은 0이며, 실제 모델 호출의 근거는 위 HOH canary다.
+
+NFS all-squash의 UID 차이는 Git fixture만 관리되는 작은 tmpfs에 두어 해결한다.
+ORCA_SETTING `01cbbae`의 `proxmox-scratch --memory-bytes`는 기본값 0, 상한 64MiB로
+명시적으로 선택하며 UID·0700·tmpfs를 확인한다. 기존 bulk TMPDIR을 유지하고
+별도 memory 경로의 reservation·용량 검사·종료 후 정리를 수행한다. USL은 해당
+경로를 검증한 후 시험용 Git 디렉터리를 만든다. 전역 `safe.directory`나 실제
+Git 소유권 검사는 변경하지 않았다.
+
+길이가 긴 managed TMPDIR에서는 `tsx` CLI가 만드는 IPC socket도 실패했다.
+개발용 npm 명령과 시험 subprocess는 동일한 TypeScript loader를
+`node --import tsx`로 직접 실행한다. TMPDIR 위치를 가정하던 경로 검사도
+실제 선택된 임시 루트를 기준으로 비교한다.
+
+```sh
+proxmox-scratch run usl-regression --max-bytes 536870912 \
+  --memory-bytes 67108864 --timeout 900 -- \
+  node --import tsx --test --test-concurrency=2 test/*.test.ts
+```
+
+저장공간에서는 재생성 가능한 apt 캐시 350,691,328바이트를 정리하고 TRIM 후
+새 관측을 얻었다. 당시 pool은 97.62%, metadata 3.93%였다. SSD admission은
+계속 차단되고 bulk 작업도 매번 현재 용량과 lease 검사를 통과해야 한다. 이
+수치는 여유 공간 문제가 영구 해소됐다는 뜻이 아니다.
+
+전체 회귀와 독립 RDF 결과는 현재 실행 중이며, 최종 결과를 이 절과 작업
+그래프에 반영한다. 이전 실행이 실패하거나 중단된 사실을 PASS로 대체하지 않는다.
+
+## 이전 검증 기록 — 2026-10-17
 
 [실제 owner snapshot 검사](../test/ecosystem-native.integration.ts)는 명시한
 로컬 checkout에서 HOH·인역강·입운구의 현행 코드를 사용한다. 고정된 시험 시간은

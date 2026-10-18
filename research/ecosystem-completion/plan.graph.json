@@ -1,0 +1,1258 @@
+{
+  "schema": "usl-resource-graph/v1",
+  "resources": [
+    {
+      "id": "urn:usl:ecosystem-completion:request:2026-10-18",
+      "types": [
+        "urn:usl:ecosystem-completion:UserRequest"
+      ],
+      "locator": "file://usl-root/research/ecosystem-completion/plan.graph.json",
+      "metadata": {
+        "authorityClass": "USER_PRIMARY",
+        "source": "conversation:2026-10-18",
+        "utterance": "**실운영 종단 실행은 남아 있어.** HOH 모델 호출·HSWM 학습·입운구 실제 이동은 미실행이고, 전체 검증에는 NFS 소유권·저장공간·기존 HSWM lint 문제가 남았어 이거좀 싹다 될때까지 모든 문제 해결될때까지 작업 표준그래프 엔지니어링으로 작업계획 짠다음에 루프엔지니어링으로 작업 다될때까지 진행해줘봐",
+        "recordedAt": "2026-10-18T00:50:32Z"
+      }
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:requirement:R01",
+      "types": [
+        "urn:usl:ecosystem-completion:Requirement"
+      ],
+      "locator": "file://usl-root/research/ecosystem-completion/plan.graph.json",
+      "metadata": {
+        "authorityClass": "SECONDARY_AI",
+        "description": "검증 실행을 막는 저장공간·NFS 환경 문제를 해결한다."
+      }
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:requirement:R02",
+      "types": [
+        "urn:usl:ecosystem-completion:Requirement"
+      ],
+      "locator": "file://usl-root/research/ecosystem-completion/plan.graph.json",
+      "metadata": {
+        "authorityClass": "SECONDARY_AI",
+        "description": "HSWM 전체 native 검사 실패를 수정한다."
+      }
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:requirement:R03",
+      "types": [
+        "urn:usl:ecosystem-completion:Requirement"
+      ],
+      "locator": "file://usl-root/research/ecosystem-completion/plan.graph.json",
+      "metadata": {
+        "authorityClass": "SECONDARY_AI",
+        "description": "HOH의 실제 모델 호출을 기존 승인 범위에서 검증한다."
+      }
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:requirement:R04",
+      "types": [
+        "urn:usl:ecosystem-completion:Requirement"
+      ],
+      "locator": "file://usl-root/research/ecosystem-completion/plan.graph.json",
+      "metadata": {
+        "authorityClass": "SECONDARY_AI",
+        "description": "실제 결과 → HSWM 학습 → 다음 활성화의 상태 사용을 확인한다."
+      }
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:requirement:R05",
+      "types": [
+        "urn:usl:ecosystem-completion:Requirement"
+      ],
+      "locator": "file://usl-root/research/ecosystem-completion/plan.graph.json",
+      "metadata": {
+        "authorityClass": "SECONDARY_AI",
+        "description": "입운구가 등록된 닫힌 자원을 실제 이동하고 USL 연결을 보존하는지 검증한다."
+      }
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:requirement:R06",
+      "types": [
+        "urn:usl:ecosystem-completion:Requirement"
+      ],
+      "locator": "file://usl-root/research/ecosystem-completion/plan.graph.json",
+      "metadata": {
+        "authorityClass": "SECONDARY_AI",
+        "description": "동일한 선택 범위와 판본에서 전체 연결을 실행·검증한다."
+      }
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:workitem:T01",
+      "types": [
+        "urn:usl:ecosystem-completion:WorkItem"
+      ],
+      "locator": "file://usl-root/research/ecosystem-completion/plan.graph.json",
+      "metadata": {
+        "authorityClass": "SECONDARY_AI",
+        "title": "저장공간 admission 복구",
+        "owner": "ORCA_SETTING",
+        "lane": "storage",
+        "status": "VERIFIED",
+        "action": "현재 pool 및 owner의 정리/이동/TRIM 경로를 확인하고, 허용된 범위만 수행한다."
+      }
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:acceptance:T01",
+      "types": [
+        "urn:usl:ecosystem-completion:Acceptance"
+      ],
+      "locator": "file://usl-root/research/ecosystem-completion/plan.graph.json",
+      "metadata": {
+        "authorityClass": "SECONDARY_AI",
+        "description": "Current fresh storage guard admits the selected bounded job; no threshold relaxation.",
+        "status": "PASS",
+        "negative": "Missing approval, source/scope drift, failed or missing evidence cannot be reported as PASS."
+      }
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:workitem:T02",
+      "types": [
+        "urn:usl:ecosystem-completion:WorkItem"
+      ],
+      "locator": "file://usl-root/research/ecosystem-completion/plan.graph.json",
+      "metadata": {
+        "authorityClass": "SECONDARY_AI",
+        "title": "NFS Git fixture 소유권 해결",
+        "owner": "USL",
+        "lane": "nfs",
+        "status": "IN_PROGRESS",
+        "action": "소유자가 다른 bulk tmp에서도 본 작업이 생성한 fixture만 안전하게 검증하거나 owner가 승인한 동일 UID 실행 경로를 사용한다."
+      }
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:acceptance:T02",
+      "types": [
+        "urn:usl:ecosystem-completion:Acceptance"
+      ],
+      "locator": "file://usl-root/research/ecosystem-completion/plan.graph.json",
+      "metadata": {
+        "authorityClass": "SECONDARY_AI",
+        "description": "Git/worktree adversarial regressions pass with no global safe.directory or host-policy weakening.",
+        "status": "NOT_RUN",
+        "negative": "Missing approval, source/scope drift, failed or missing evidence cannot be reported as PASS."
+      }
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:workitem:T03",
+      "types": [
+        "urn:usl:ecosystem-completion:WorkItem"
+      ],
+      "locator": "file://usl-root/research/ecosystem-completion/plan.graph.json",
+      "metadata": {
+        "authorityClass": "SECONDARY_AI",
+        "title": "HSWM native lint/타입 수정",
+        "owner": "HSWM",
+        "lane": "lint",
+        "status": "VERIFIED",
+        "action": "현재 npm check 실패를 재현하고, 진행 중인 다른 변경을 보존하며 오류 원인을 수정한다."
+      }
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:acceptance:T03",
+      "types": [
+        "urn:usl:ecosystem-completion:Acceptance"
+      ],
+      "locator": "file://usl-root/research/ecosystem-completion/plan.graph.json",
+      "metadata": {
+        "authorityClass": "SECONDARY_AI",
+        "description": "HSWM native npm run check exits zero on the tested source revision.",
+        "status": "PASS",
+        "negative": "Missing approval, source/scope drift, failed or missing evidence cannot be reported as PASS."
+      }
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:workitem:T04",
+      "types": [
+        "urn:usl:ecosystem-completion:WorkItem"
+      ],
+      "locator": "file://usl-root/research/ecosystem-completion/plan.graph.json",
+      "metadata": {
+        "authorityClass": "SECONDARY_AI",
+        "title": "HOH 운영 모델 호출",
+        "owner": "HOH",
+        "lane": "model",
+        "status": "VERIFIED",
+        "action": "실제 배포된 기존 승인 record와 transport를 확인하고 bounded probe 후 선택한 합성 업무를 호출한다."
+      }
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:acceptance:T04",
+      "types": [
+        "urn:usl:ecosystem-completion:Acceptance"
+      ],
+      "locator": "file://usl-root/research/ecosystem-completion/plan.graph.json",
+      "metadata": {
+        "authorityClass": "SECONDARY_AI",
+        "description": "Deployed HOH model request succeeds with exact selected endpoint/model; no retry or scope widening.",
+        "status": "PASS",
+        "negative": "Missing approval, source/scope drift, failed or missing evidence cannot be reported as PASS."
+      }
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:workitem:T05",
+      "types": [
+        "urn:usl:ecosystem-completion:WorkItem"
+      ],
+      "locator": "file://usl-root/research/ecosystem-completion/plan.graph.json",
+      "metadata": {
+        "authorityClass": "SECONDARY_AI",
+        "title": "결과 학습과 다음 활성화",
+        "owner": "HSWM",
+        "lane": "learn",
+        "status": "VERIFIED",
+        "action": "기존 learner가 관측 결과를 반영하고 다음 실행이 새 상태를 쓰는지 owner runtime에서 검증한다."
+      }
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:acceptance:T05",
+      "types": [
+        "urn:usl:ecosystem-completion:Acceptance"
+      ],
+      "locator": "file://usl-root/research/ecosystem-completion/plan.graph.json",
+      "metadata": {
+        "authorityClass": "SECONDARY_AI",
+        "description": "Outcome, state transition, persisted state and subsequent activation share exact owner/scope/version evidence.",
+        "status": "PASS",
+        "negative": "Missing approval, source/scope drift, failed or missing evidence cannot be reported as PASS."
+      }
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:workitem:T06",
+      "types": [
+        "urn:usl:ecosystem-completion:WorkItem"
+      ],
+      "locator": "file://usl-root/research/ecosystem-completion/plan.graph.json",
+      "metadata": {
+        "authorityClass": "SECONDARY_AI",
+        "title": "실제 등록 자원 배치",
+        "owner": "orbital_motion_cloud",
+        "lane": "move",
+        "status": "VERIFIED",
+        "action": "새 관측으로 계획을 만들고, 등록 자원만 배치한 뒤 bytes·binding·원본 보존·복구 상태를 확인한다."
+      }
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:acceptance:T06",
+      "types": [
+        "urn:usl:ecosystem-completion:Acceptance"
+      ],
+      "locator": "file://usl-root/research/ecosystem-completion/plan.graph.json",
+      "metadata": {
+        "authorityClass": "SECONDARY_AI",
+        "description": "Owner apply completes for selected closed artifact; content hash, stable USL IDs and post-move resolution verified.",
+        "status": "PASS",
+        "negative": "Missing approval, source/scope drift, failed or missing evidence cannot be reported as PASS."
+      }
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:workitem:T07",
+      "types": [
+        "urn:usl:ecosystem-completion:WorkItem"
+      ],
+      "locator": "file://usl-root/research/ecosystem-completion/plan.graph.json",
+      "metadata": {
+        "authorityClass": "SECONDARY_AI",
+        "title": "선택한 HOH·HSWM·입운구·USL 종단 경로",
+        "owner": "USL",
+        "lane": "end_to_end",
+        "status": "VERIFIED",
+        "action": "동일 HOH canary의 모델 선택·학습·재시작 근거 해시를 담은 닫힌 시험 자원을 실제 입운구 배치와 USL 재바인딩까지 연결한다. 인역강 snapshot 계약은 T08에서 별도로 검증한다."
+      }
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:acceptance:T07",
+      "types": [
+        "urn:usl:ecosystem-completion:Acceptance"
+      ],
+      "locator": "file://usl-root/research/ecosystem-completion/plan.graph.json",
+      "metadata": {
+        "authorityClass": "SECONDARY_AI",
+        "description": "One correlated synthetic HOH model/learning/restart result is hash-bound into the actually relocated artifact, followed by stable semantic binding and current USL resolution; independent fixture successes cannot substitute.",
+        "status": "PASS",
+        "negative": "Missing approval, source/scope drift, failed or missing evidence cannot be reported as PASS."
+      }
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:workitem:T08",
+      "types": [
+        "urn:usl:ecosystem-completion:WorkItem"
+      ],
+      "locator": "file://usl-root/research/ecosystem-completion/plan.graph.json",
+      "metadata": {
+        "authorityClass": "SECONDARY_AI",
+        "title": "전체 회귀 및 RDF 검증",
+        "owner": "USL",
+        "lane": "regression",
+        "status": "IN_PROGRESS",
+        "action": "수정 판본에서 전체 default suite, 실제 opt-in 통합, 타입/빌드, RDF/SHACL과 문서 검사를 수행한다."
+      }
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:acceptance:T08",
+      "types": [
+        "urn:usl:ecosystem-completion:Acceptance"
+      ],
+      "locator": "file://usl-root/research/ecosystem-completion/plan.graph.json",
+      "metadata": {
+        "authorityClass": "SECONDARY_AI",
+        "description": "All selected checks pass; missing prerequisites or skipped live tests remain explicit and cannot count as success.",
+        "status": "NOT_RUN",
+        "negative": "Missing approval, source/scope drift, failed or missing evidence cannot be reported as PASS."
+      }
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:gate:G01",
+      "types": [
+        "urn:usl:ecosystem-completion:Gate"
+      ],
+      "locator": "file://usl-root/research/ecosystem-completion/plan.graph.json",
+      "metadata": {
+        "authorityClass": "SECONDARY_AI",
+        "owner": "HOH",
+        "condition": "Existing deployed hoh/hswm-access@1, exact endpoint/model, recipient, purpose, scope, expiry and revocation; bounded reachability.",
+        "status": "SATISFIED",
+        "observedAt": "2026-10-18",
+        "evidenceScope": "Existing deployed record checked, scoped authorize() endpoint/model pin and bounded reachability passed; record contents remain private.",
+        "expiresAt": "2026-11-13T15:44:36Z",
+        "scope": "RECORDED_EXECUTION_ONLY",
+        "checkedAt": "2026-10-18T00:42:08Z",
+        "revokedAtExecution": false
+      }
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:gate:G02",
+      "types": [
+        "urn:usl:ecosystem-completion:Gate"
+      ],
+      "locator": "file://usl-root/research/ecosystem-completion/plan.graph.json",
+      "metadata": {
+        "authorityClass": "SECONDARY_AI",
+        "owner": "HSWM",
+        "condition": "Existing owner learning/write admission and selected state; local test fixtures do not grant deployment authority.",
+        "status": "SATISFIED",
+        "observedAt": "2026-10-18",
+        "evidenceScope": "HOH existing authorized native runtime, isolated synthetic actor and one attributed feedback update; no production user profile mutated.",
+        "scope": "RECORDED_EXECUTION_ONLY",
+        "checkedAt": "2026-10-18T00:42:08Z"
+      }
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:gate:G03",
+      "types": [
+        "urn:usl:ecosystem-completion:Gate"
+      ],
+      "locator": "file://usl-root/research/ecosystem-completion/plan.graph.json",
+      "metadata": {
+        "authorityClass": "SECONDARY_AI",
+        "owner": "orbital_motion_cloud",
+        "condition": "Existing exact closed-artifact registration, fresh observation, reviewed plan and owner execution boundary.",
+        "status": "SATISFIED",
+        "observedAt": "2026-10-18",
+        "evidenceScope": "Explicit user requested operational test; unique owner-local synthetic resource registered in isolated state. Exact READY plan reviewed before one apply over existing registered owner transports. Source retained.",
+        "scope": "RECORDED_EXECUTION_ONLY",
+        "checkedAt": "2026-10-18T00:42:08Z"
+      }
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:evidence:baseline",
+      "types": [
+        "urn:usl:ecosystem-completion:Evidence"
+      ],
+      "locator": "git://usl-root@6b9b8bb:docs/ECOSYSTEM_INTEGRATION.md",
+      "metadata": {
+        "authorityClass": "SECONDARY_AI",
+        "description": "Historical 2026-10-17 bounded federation tests; not proof of present production readiness.",
+        "status": "HISTORICAL",
+        "observedAt": "2026-10-17",
+        "scope": "LOCAL_BOUNDED_ONLY"
+      }
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:evidence:native",
+      "types": [
+        "urn:usl:ecosystem-completion:Evidence"
+      ],
+      "locator": "git://usl-root@4d17c67:research/native-development/implementation/verification.json",
+      "metadata": {
+        "authorityClass": "SECONDARY_AI",
+        "description": "Historical 80-test native evidence refresh; independent from live ecosystem completion.",
+        "status": "HISTORICAL",
+        "observedAt": "2026-10-17",
+        "scope": "LOCAL_BOUNDED_ONLY"
+      }
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:evidence:hswm-check",
+      "types": [
+        "urn:usl:ecosystem-completion:Evidence"
+      ],
+      "locator": "file://usl-root/docs/ECOSYSTEM_INTEGRATION.md",
+      "metadata": {
+        "authorityClass": "SECONDARY_AI",
+        "status": "PASS",
+        "scope": "lint",
+        "observedAt": "2026-10-18T00:49:32Z",
+        "revision": "c41073c8ecccece83528cd00036ea572c99f1907",
+        "command": "npm run check (HSWM/src/hswm/effect-runtime)",
+        "description": "Current native TypeScript, Effect boundary and functional lint checks passed; historical 16 errors are absent. Source includes other writer changes; this is not a clean-revision claim.",
+        "workingTree": "DIRTY_OWNER_CHANGES",
+        "exitCode": 0,
+        "kind": "COMMAND_OBSERVATION",
+        "owner": "HSWM",
+        "resultSha256": "041a49b71e55fcfd5b041fd79db42d7b2157f7f1d4cde90845db3f34b43d60cf",
+        "postCheckSourceSha256": "33d4971a5454faa29cc19334e7f1e8568303a7b77bc4aedc06af95ce64011d1f",
+        "sourceStability": "PAIRED_REVISION_AND_368_FILE_BYTES_EQUAL",
+        "sourceFileCount": 368,
+        "startedAt": "2026-10-18T00:49:02Z",
+        "beforeSourceSha256": "33d4971a5454faa29cc19334e7f1e8568303a7b77bc4aedc06af95ce64011d1f",
+        "afterSourceSha256": "33d4971a5454faa29cc19334e7f1e8568303a7b77bc4aedc06af95ce64011d1f"
+      }
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:evidence:hoh-model",
+      "types": [
+        "urn:usl:ecosystem-completion:Evidence"
+      ],
+      "locator": "file://usl-root/docs/ECOSYSTEM_INTEGRATION.md",
+      "metadata": {
+        "authorityClass": "SECONDARY_AI",
+        "status": "PASS",
+        "scope": "model",
+        "observedAt": "2026-10-18T00:42:08Z",
+        "revision": "b1d53e2ff74e83be6caf6444e4843ca76f3eb7c9",
+        "command": "Pinned HOH verify-hoh-hswm.py via existing VM100 SSH, target receipt b1d53e2ff74e83be6caf6444e4843ca76f3eb7c9 --run-id 20261018-r1",
+        "description": "Existing deployed model transport made a real validated DGX native next-content selection; canary bound to loopback, removed after execution.",
+        "resultSha256": "05d344e2f0650a3467101702e10101be3eab59d77a814345a4080ff974357279",
+        "verifierRevision": "5dad0194ea2565dece09628bb297653115645055",
+        "verifierSha256": "e1a67c0ffb1d6d9a546aed6facd721a42181be8f37d27923682a8f7318fb69a0",
+        "imageDigest": "sha256:1700d92afd20a29c254aebf336bace8a235141f02212268980516a44afb1de72",
+        "nativeRevision": "1ad599af7cdd0f653078cafc34ca70267db96dee",
+        "dataKind": "ISOLATED_SYNTHETIC_ACTOR_REAL_MODEL",
+        "quality": "NOT_EVALUATED",
+        "runId": "20261018-r1",
+        "kind": "COMMAND_OBSERVATION",
+        "owner": "HOH"
+      }
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:evidence:hoh-learning",
+      "types": [
+        "urn:usl:ecosystem-completion:Evidence"
+      ],
+      "locator": "file://usl-root/docs/ECOSYSTEM_INTEGRATION.md",
+      "metadata": {
+        "authorityClass": "SECONDARY_AI",
+        "status": "PASS",
+        "scope": "learn",
+        "observedAt": "2026-10-18T00:42:08Z",
+        "revision": "b1d53e2ff74e83be6caf6444e4843ca76f3eb7c9",
+        "command": "Pinned HOH verify-hoh-hswm.py via existing VM100 SSH, target receipt b1d53e2ff74e83be6caf6444e4843ca76f3eb7c9 --run-id 20261018-r1",
+        "description": "Model-only count 0; one attributed feedback update count 1; duplicate is a no-op; canary restart preserves learned relation and subsequent fresh selection. Operational recommendation quality is not measured.",
+        "resultSha256": "05d344e2f0650a3467101702e10101be3eab59d77a814345a4080ff974357279",
+        "verifierRevision": "5dad0194ea2565dece09628bb297653115645055",
+        "verifierSha256": "e1a67c0ffb1d6d9a546aed6facd721a42181be8f37d27923682a8f7318fb69a0",
+        "imageDigest": "sha256:1700d92afd20a29c254aebf336bace8a235141f02212268980516a44afb1de72",
+        "nativeRevision": "1ad599af7cdd0f653078cafc34ca70267db96dee",
+        "dataKind": "ISOLATED_SYNTHETIC_ACTOR_REAL_MODEL",
+        "quality": "NOT_EVALUATED",
+        "runId": "20261018-r1",
+        "kind": "COMMAND_OBSERVATION",
+        "owner": "HSWM"
+      }
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:evidence:omc-transfer",
+      "types": [
+        "urn:usl:ecosystem-completion:Evidence"
+      ],
+      "locator": "file://usl-root/docs/ECOSYSTEM_INTEGRATION.md",
+      "metadata": {
+        "authorityClass": "SECONDARY_AI",
+        "status": "PASS",
+        "scope": "move",
+        "observedAt": "2026-10-18T00:42:08Z",
+        "revision": "22479d7049d5b8537d343dde91f303cd102cb704",
+        "command": "placement.py init; observe; plan; apply --operation usl-omc-canary-20261018-001; native bind-graph/check and JSON-LD projection",
+        "description": "Exactly one owner apply copied the closed 481-byte synthetic HOH-evidence artifact to two initially absent registered destinations, read back matching bytes, retained source and rebound stable USL identity/semantics.",
+        "payloadSha256": "aed628e57bb98611fc7a582476801e006609cc3ea6e1963b5d1ca7081e02198a",
+        "planFileSha256": "25fbea50250b0788b2ab15d55f6489146d129d2ded9d77583b754b0fe5cc120d",
+        "resultSha256": "17b5198b147b30fe529705404d2ebb27735a98de980c557e6b6d4b7e8f5add42",
+        "upstreamResultSha256": "05d344e2f0650a3467101702e10101be3eab59d77a814345a4080ff974357279",
+        "sourceBytes": 481,
+        "copiedDestinations": 2,
+        "sourceRetained": true,
+        "reclaimedBytes": 0,
+        "dataKind": "SYNTHETIC_CLOSED_ARTIFACT",
+        "binding": "STABLE_ID_AND_SEMANTICS_CHANGED_LOCATOR",
+        "kind": "COMMAND_OBSERVATION",
+        "owner": "orbital_motion_cloud"
+      }
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:evidence:correlated-canary",
+      "types": [
+        "urn:usl:ecosystem-completion:Evidence"
+      ],
+      "locator": "file://usl-root/docs/ECOSYSTEM_INTEGRATION.md",
+      "metadata": {
+        "authorityClass": "SECONDARY_AI",
+        "kind": "COMMAND_OBSERVATION",
+        "owner": "USL",
+        "status": "PASS",
+        "scope": "end_to_end",
+        "observedAt": "2026-10-18T00:42:31.934Z",
+        "revision": "7a7ae642f25d49d21f41b19da09d2fb75b4159e0",
+        "command": "HOH isolated canary -> exact-result-hash artifact -> OMC one apply -> current USL registered-resource resolver -> two target readbacks",
+        "resultSha256": "749590ce50aff0840ab8306f409252c47a32394a6b0142b5c20cf36ab0a1740f",
+        "digestRepresentation": "SHA256_OF_UTF8_SORTED_COMPACT_PROJECTION_JSON",
+        "projection": {
+          "schema": "usl-ecosystem-canary-projection/v1",
+          "stableID": "usl:omc:isolated-canary:20261018",
+          "locatorClass": "registered-workspace-file",
+          "payloadSha256": "aed628e57bb98611fc7a582476801e006609cc3ea6e1963b5d1ca7081e02198a",
+          "semanticBefore": "sha256:f8f2a3948477bddbbb10ed392716e16b04d4538feb163d3c9403ebcf459f441c",
+          "semanticAfter": "sha256:f8f2a3948477bddbbb10ed392716e16b04d4538feb163d3c9403ebcf459f441c",
+          "resolvedAt": "2026-10-18T00:42:31.934Z",
+          "resolverStatus": "PASS",
+          "upstreamResultSha256": "05d344e2f0650a3467101702e10101be3eab59d77a814345a4080ff974357279",
+          "omcResultSha256": "17b5198b147b30fe529705404d2ebb27735a98de980c557e6b6d4b7e8f5add42"
+        },
+        "description": "One bounded synthetic scenario correlates actual model/learning/restart evidence with actual artifact copying and subsequent USL consumption. This does not run the entire Great Flow workflow or measure recommendation efficacy."
+      }
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:evidence:managed-admission",
+      "types": [
+        "urn:usl:ecosystem-completion:Evidence"
+      ],
+      "locator": "file://usl-root/docs/ECOSYSTEM_INTEGRATION.md",
+      "metadata": {
+        "authorityClass": "SECONDARY_AI",
+        "kind": "COMMAND_OBSERVATION",
+        "owner": "ORCA_SETTING",
+        "status": "PASS",
+        "scope": "storage",
+        "observedAt": "2026-10-18T00:50:32Z",
+        "revision": "01cbbae0ad7124d38edaa66e613138348ab5040e",
+        "command": "proxmox-scratch run usl-rdf-recheck-20261018 --max-bytes 268435456 --timeout 600 -- selected RDF validation script",
+        "resultSha256": "f2bc0086ef55b2d9a20d7d82ed2ba08dcea74887a6754f130d53c62113f4e2a9",
+        "ownerLocalReceipt": "5d3c5f2c9bdb46b897f5b4f0a4258f7e",
+        "exitCode": 0,
+        "description": "Fresh managed bulk admission, bounded RDF dependency preparation and validation completed with original capacity thresholds. SSD remains denied; high pool pressure has not been claimed solved."
+      }
+    }
+  ],
+  "meanings": [
+    {
+      "id": "derivedFrom",
+      "description": "Requirement → UserRequest; exactly one user request per requirement; attribution only."
+    },
+    {
+      "id": "realizes",
+      "description": "WorkItem → Requirement; one or more requirements per task; intended work, no completion inference."
+    },
+    {
+      "id": "verifiedBy",
+      "description": "WorkItem → Acceptance; exactly one explicit criterion per task."
+    },
+    {
+      "id": "dependsOn",
+      "description": "WorkItem → WorkItem; prerequisite must be satisfied before dependent completion; acyclic."
+    },
+    {
+      "id": "gatedBy",
+      "description": "WorkItem → Gate; operational precondition, not created by this graph."
+    },
+    {
+      "id": "groundedIn",
+      "description": "WorkItem → Evidence; historical or current source support with explicit scope; not an execution grant."
+    },
+    {
+      "id": "observedBy",
+      "description": "WorkItem → Evidence; actual command/result supports only its recorded scope and time."
+    }
+  ],
+  "links": [
+    {
+      "id": "urn:usl:ecosystem-completion:link:0",
+      "meaning": "derivedFrom",
+      "participants": [
+        {
+          "role": "requirement",
+          "resource": "urn:usl:ecosystem-completion:requirement:R01"
+        },
+        {
+          "role": "source",
+          "resource": "urn:usl:ecosystem-completion:request:2026-10-18"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:1",
+      "meaning": "derivedFrom",
+      "participants": [
+        {
+          "role": "requirement",
+          "resource": "urn:usl:ecosystem-completion:requirement:R02"
+        },
+        {
+          "role": "source",
+          "resource": "urn:usl:ecosystem-completion:request:2026-10-18"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:2",
+      "meaning": "derivedFrom",
+      "participants": [
+        {
+          "role": "requirement",
+          "resource": "urn:usl:ecosystem-completion:requirement:R03"
+        },
+        {
+          "role": "source",
+          "resource": "urn:usl:ecosystem-completion:request:2026-10-18"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:3",
+      "meaning": "derivedFrom",
+      "participants": [
+        {
+          "role": "requirement",
+          "resource": "urn:usl:ecosystem-completion:requirement:R04"
+        },
+        {
+          "role": "source",
+          "resource": "urn:usl:ecosystem-completion:request:2026-10-18"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:4",
+      "meaning": "derivedFrom",
+      "participants": [
+        {
+          "role": "requirement",
+          "resource": "urn:usl:ecosystem-completion:requirement:R05"
+        },
+        {
+          "role": "source",
+          "resource": "urn:usl:ecosystem-completion:request:2026-10-18"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:5",
+      "meaning": "derivedFrom",
+      "participants": [
+        {
+          "role": "requirement",
+          "resource": "urn:usl:ecosystem-completion:requirement:R06"
+        },
+        {
+          "role": "source",
+          "resource": "urn:usl:ecosystem-completion:request:2026-10-18"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:6",
+      "meaning": "realizes",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T01"
+        },
+        {
+          "role": "requirement",
+          "resource": "urn:usl:ecosystem-completion:requirement:R01"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:7",
+      "meaning": "verifiedBy",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T01"
+        },
+        {
+          "role": "test",
+          "resource": "urn:usl:ecosystem-completion:acceptance:T01"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:8",
+      "meaning": "groundedIn",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T01"
+        },
+        {
+          "role": "artifact",
+          "resource": "urn:usl:ecosystem-completion:evidence:baseline"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:9",
+      "meaning": "realizes",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T02"
+        },
+        {
+          "role": "requirement",
+          "resource": "urn:usl:ecosystem-completion:requirement:R01"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:10",
+      "meaning": "verifiedBy",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T02"
+        },
+        {
+          "role": "test",
+          "resource": "urn:usl:ecosystem-completion:acceptance:T02"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:11",
+      "meaning": "groundedIn",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T02"
+        },
+        {
+          "role": "artifact",
+          "resource": "urn:usl:ecosystem-completion:evidence:baseline"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:12",
+      "meaning": "realizes",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T03"
+        },
+        {
+          "role": "requirement",
+          "resource": "urn:usl:ecosystem-completion:requirement:R02"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:13",
+      "meaning": "verifiedBy",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T03"
+        },
+        {
+          "role": "test",
+          "resource": "urn:usl:ecosystem-completion:acceptance:T03"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:14",
+      "meaning": "groundedIn",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T03"
+        },
+        {
+          "role": "artifact",
+          "resource": "urn:usl:ecosystem-completion:evidence:baseline"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:15",
+      "meaning": "realizes",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T04"
+        },
+        {
+          "role": "requirement",
+          "resource": "urn:usl:ecosystem-completion:requirement:R03"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:16",
+      "meaning": "verifiedBy",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T04"
+        },
+        {
+          "role": "test",
+          "resource": "urn:usl:ecosystem-completion:acceptance:T04"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:17",
+      "meaning": "groundedIn",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T04"
+        },
+        {
+          "role": "artifact",
+          "resource": "urn:usl:ecosystem-completion:evidence:baseline"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:18",
+      "meaning": "realizes",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T05"
+        },
+        {
+          "role": "requirement",
+          "resource": "urn:usl:ecosystem-completion:requirement:R04"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:19",
+      "meaning": "verifiedBy",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T05"
+        },
+        {
+          "role": "test",
+          "resource": "urn:usl:ecosystem-completion:acceptance:T05"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:20",
+      "meaning": "groundedIn",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T05"
+        },
+        {
+          "role": "artifact",
+          "resource": "urn:usl:ecosystem-completion:evidence:baseline"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:21",
+      "meaning": "realizes",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T06"
+        },
+        {
+          "role": "requirement",
+          "resource": "urn:usl:ecosystem-completion:requirement:R05"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:22",
+      "meaning": "verifiedBy",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T06"
+        },
+        {
+          "role": "test",
+          "resource": "urn:usl:ecosystem-completion:acceptance:T06"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:23",
+      "meaning": "groundedIn",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T06"
+        },
+        {
+          "role": "artifact",
+          "resource": "urn:usl:ecosystem-completion:evidence:baseline"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:24",
+      "meaning": "realizes",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T07"
+        },
+        {
+          "role": "requirement",
+          "resource": "urn:usl:ecosystem-completion:requirement:R06"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:25",
+      "meaning": "verifiedBy",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T07"
+        },
+        {
+          "role": "test",
+          "resource": "urn:usl:ecosystem-completion:acceptance:T07"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:26",
+      "meaning": "groundedIn",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T07"
+        },
+        {
+          "role": "artifact",
+          "resource": "urn:usl:ecosystem-completion:evidence:baseline"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:27",
+      "meaning": "realizes",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T08"
+        },
+        {
+          "role": "requirement",
+          "resource": "urn:usl:ecosystem-completion:requirement:R06"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:28",
+      "meaning": "verifiedBy",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T08"
+        },
+        {
+          "role": "test",
+          "resource": "urn:usl:ecosystem-completion:acceptance:T08"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:29",
+      "meaning": "groundedIn",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T08"
+        },
+        {
+          "role": "artifact",
+          "resource": "urn:usl:ecosystem-completion:evidence:baseline"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:30",
+      "meaning": "dependsOn",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T02"
+        },
+        {
+          "role": "prerequisite",
+          "resource": "urn:usl:ecosystem-completion:workitem:T01"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:31",
+      "meaning": "dependsOn",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T05"
+        },
+        {
+          "role": "prerequisite",
+          "resource": "urn:usl:ecosystem-completion:workitem:T03"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:32",
+      "meaning": "dependsOn",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T07"
+        },
+        {
+          "role": "prerequisite",
+          "resource": "urn:usl:ecosystem-completion:workitem:T04"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:33",
+      "meaning": "dependsOn",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T07"
+        },
+        {
+          "role": "prerequisite",
+          "resource": "urn:usl:ecosystem-completion:workitem:T05"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:34",
+      "meaning": "dependsOn",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T07"
+        },
+        {
+          "role": "prerequisite",
+          "resource": "urn:usl:ecosystem-completion:workitem:T06"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:35",
+      "meaning": "dependsOn",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T08"
+        },
+        {
+          "role": "prerequisite",
+          "resource": "urn:usl:ecosystem-completion:workitem:T01"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:36",
+      "meaning": "dependsOn",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T08"
+        },
+        {
+          "role": "prerequisite",
+          "resource": "urn:usl:ecosystem-completion:workitem:T02"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:37",
+      "meaning": "dependsOn",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T08"
+        },
+        {
+          "role": "prerequisite",
+          "resource": "urn:usl:ecosystem-completion:workitem:T03"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:38",
+      "meaning": "dependsOn",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T08"
+        },
+        {
+          "role": "prerequisite",
+          "resource": "urn:usl:ecosystem-completion:workitem:T07"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:39",
+      "meaning": "gatedBy",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T04"
+        },
+        {
+          "role": "gate",
+          "resource": "urn:usl:ecosystem-completion:gate:G01"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:40",
+      "meaning": "gatedBy",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T05"
+        },
+        {
+          "role": "gate",
+          "resource": "urn:usl:ecosystem-completion:gate:G02"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:41",
+      "meaning": "gatedBy",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T06"
+        },
+        {
+          "role": "gate",
+          "resource": "urn:usl:ecosystem-completion:gate:G03"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:observation:hswm-check",
+      "meaning": "observedBy",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T03"
+        },
+        {
+          "role": "artifact",
+          "resource": "urn:usl:ecosystem-completion:evidence:hswm-check"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:observation:hoh-model",
+      "meaning": "observedBy",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T04"
+        },
+        {
+          "role": "artifact",
+          "resource": "urn:usl:ecosystem-completion:evidence:hoh-model"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:observation:hoh-learning",
+      "meaning": "observedBy",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T05"
+        },
+        {
+          "role": "artifact",
+          "resource": "urn:usl:ecosystem-completion:evidence:hoh-learning"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:observation:omc-transfer",
+      "meaning": "observedBy",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T06"
+        },
+        {
+          "role": "artifact",
+          "resource": "urn:usl:ecosystem-completion:evidence:omc-transfer"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:observation:correlated-canary",
+      "meaning": "observedBy",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T07"
+        },
+        {
+          "role": "artifact",
+          "resource": "urn:usl:ecosystem-completion:evidence:correlated-canary"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:observation:managed-admission",
+      "meaning": "observedBy",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T01"
+        },
+        {
+          "role": "artifact",
+          "resource": "urn:usl:ecosystem-completion:evidence:managed-admission"
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "urn:usl:ecosystem-completion:request:2026-10-18"
+    ]
+  }
+}
