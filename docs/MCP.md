@@ -46,8 +46,7 @@ unknown fields are rejected:
     "game-graph": {
       "graph": "native-graph.json",
       "namespace": "game.graph",
-      "kgSource": "game-kg",
-      "expectedSourceDigest": "sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+      "kgSource": "game-kg"
     }
   }
 }
@@ -68,6 +67,9 @@ rejects any difference, including a parseable whitespace or newline edit. It
 does not pin a profile file. The pin is fixed in the startup registration: a
 client or later mutation of the configuration object cannot repin a resolver,
 and USL never updates it automatically.
+
+Add this field only with the actual digest obtained from the reviewed source;
+the example above intentionally retains the unpinned refresh behavior.
 
 This is an integrity comparison only. A matching byte pin does not grant
 authority, prove that the graph owner is authorized, or establish freshness of

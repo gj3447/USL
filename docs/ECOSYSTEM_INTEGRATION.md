@@ -347,6 +347,69 @@ Containerd 할당량 전체가 독점 thin block으로 반환된다는 가정에
 TRIM과 host pool 전후 관측으로 반환량을 확인한다. 현재는 이 전환을 실행하거나
 서비스를 중단하지 않았다.
 
+## 매핑 재검증과 원본 고정 — 2026-10-18
+
+등록된 snapshot을 실제 stdio MCP로 검사하면서, 기존 file connection은 내용이
+다른 유효 JSON으로 바뀌어도 새 입력으로 받아들인다는 점을 확인했다. 동적
+connection에는 의도한 동작이지만, 검토한 owner snapshot에는 고정된 원본 검사가
+필요하다. [MCP 설정](MCP.md)에 선택적 `expectedSourceDigest`를 추가했다.
+제한된 한 번의 파일 읽기에서 얻은 같은 바이트를 SHA-256으로 비교한 뒤
+decode/adapt한다. 내용이나 줄바꿈이 달라도 거부하고 이전 성공 결과로 대체하지
+않는다. 기존 pin 없는 connection의 동적 갱신은 유지한다.
+
+실제 두 private connection에도 앞서 검증한 파일 바이트 해시를 등록했다. 기존
+sidecar의 `graphDigest`는 key를 정렬한 JSON 해시이고 `sourceAdapterDigest`는
+compact JSON 문자열의 해시다. 새 설정의 pin은 **파일의 줄바꿈까지 포함한 원본
+바이트 해시**이므로 서로 혼동하지 않는다. 이것은 무결성 비교이며 owner 인증,
+관측 최신성, profile 파일의 고정, 읽기·이동 권한을 추가하지 않는다.
+
+[실제 MCP 회귀 검사](../test/owner-storage-mcp.integration.ts)는 private bundle을
+명시한 경우에만 실행하며 `historical` 모드를 요구한다. 원본은 읽기만 하고
+변조 시험은 0600 임시 사본에 수행한다. 공개 fixture에 private 경로를 복사하지
+않으며 실패 로그에도 MCP 응답 본문을 출력하지 않는다.
+
+- 원래 connection의 `check`, HOH repository→mount→filesystem→disk→pool의
+  정확한 5단계 경로, 입운구 policy→지정 dataset/capability 경로가 통과했다.
+- 두 connection의 `observe`는 모두 `DENIED`, resolver 호출 0이었다. 호출자가
+  읽기 범위를 넓히거나 다른 owner의 ID·없는 link·경로를 connection으로 전달하면 거부했다.
+- Bundle 전체를 다른 root로 복사해 같은 설정으로 실행했을 때 identity, source
+  pin, 문맥 결과가 같았다. 관계 삭제 및 줄바꿈 추가는 거부했고 원본 바이트로
+  복구하면 다시 성공했다. 이는 등록 bundle의 이동 시험이며 실제 다른 컴퓨터의
+  인증·네트워크·mount 환경까지 시험한 것은 아니다.
+
+현재 owner 입력은 별도로 확인했다. HOH `d8ebfe4`의 exporter는 명시적
+`--source-root`에서 관측 provenance의 source 바이트를 다시 해시하고 runtime
+host를 별도 pin한다. **15:35:50 UTC**의 새 읽기 전용 관측은 실제 USL에서
+repository→pool `FOUND`였고, 추가된 `RUNS_ON` 관계를 따라 최단 경로는 4단계였다.
+이전 14:58 관측은 현재 시각의 exporter 검사에서 stale로 거부됐다. 등록된 MCP
+bundle은 이전 스냅샷을 계속 명시적으로 조회하며 최신 관측으로 자동 교체하지 않는다.
+HOH exporter 검사 7개와 실제 portable binding의 root 이동 검사 1개가 통과했다.
+
+입운구 검사에는 opt-in 실제 USL adapter를 켜서 **19/19, skip 0**을 확인했다.
+새 native graph의 전체 digest는 과거 v2와 달랐지만, 선택한 58개 resource ID와
+57개 관계는 같았고 policy→지정 dataset/capability 질의가 다시 통과했다.
+과거 graph를 현재 원본으로 재핀하지 않았다. 기존 isolated canary도 현재
+publisher·등록·확정 state를 확인한 뒤 export→USL resolve→bind→bounded inspect를
+다시 수행했다. Generation 1, 동일 stable ID, 481바이트와 기존 content SHA-256이
+모두 일치했다. 이 재검증은 새 파일 이동·모델 호출·학습·공간 회수를 실행하지 않았다.
+
+재현 시 private config의 절대 경로와 검사할 dataset ID를 환경 변수로 지정한다.
+
+```sh
+USL_ECOSYSTEM_NATIVE_TEST=1 \
+USL_OWNER_STORAGE_SNAPSHOT_MODE=historical \
+USL_OWNER_STORAGE_MCP_CONFIG="$PWD/.usl/local/hoh-storage-mapping-20261018/mcp.json" \
+USL_OWNER_STORAGE_DATASET_ID=storage:dev01:hswm-research-source-20260928 \
+TSX_DISABLE_CACHE=1 node --import tsx --test test/owner-storage-mcp.integration.ts
+```
+
+최종 USL 검증은 전체 기본 회귀 **608/608, skip 0**, 위 실제 MCP 회귀
+**4/4**(상위 검사 1개와 시나리오 3개), strict typecheck·build·문서 링크 검사
+통과다. 전체 회귀는 15:41:54–15:46:18 UTC의 managed bulk 실행
+`2c47a69481994169a588db38a55d6718`, exit 0으로 기록됐다. 첫 시도는 공유 슬롯
+상한으로 시작 전에 거부됐고, 다른 작업이 정상 종료한 뒤 재시도했다. 한도를
+우회하거나 다른 작업을 중단하지 않았다.
+
 ## 운영 종단 검증 — 2026-10-18
 
 [완료 작업 그래프](../research/ecosystem-completion/plan.graph.json)는 사용자 원문,
