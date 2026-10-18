@@ -136,6 +136,9 @@ CLI와 MCP는 외부에 지정한 namespace와 graph의 namespace가 다르면 �
 질의, 역할·타입·권한 출처, DAG, 다른 작업의 PASS 재사용과 실행 근거 누락을
 검증한다. 근거의 SHA-256은 보존한 결과를 식별한다. 이 기록 자체는 서명된
 owner 증명이나 새 접근 권한이 아니며, AI의 관측 요약을 사용자 정전으로 승격하지 않는다.
+완료 작업은 지정된 정확한 근거 노드와 연결되어야 하며, 실행 관측은 당시
+owner 조건의 확인 시점·만료 범위를 만족해야 한다. 만료된 기록으로 새 실행을
+승인하지 않는다.
 
 HOH의 기존 배포 승인 기록과 현재 endpoint/model pin을 확인하고, 배포 runtime의
 bounded `authorize()` 검사를 통과했다. 이어서 실제 배포 이미지로 loopback에
@@ -201,8 +204,23 @@ proxmox-scratch run usl-regression --max-bytes 536870912 \
 계속 차단되고 bulk 작업도 매번 현재 용량과 lease 검사를 통과해야 한다. 이
 수치는 여유 공간 문제가 영구 해소됐다는 뜻이 아니다.
 
-전체 회귀와 독립 RDF 결과는 현재 실행 중이며, 최종 결과를 이 절과 작업
-그래프에 반영한다. 이전 실행이 실패하거나 중단된 사실을 PASS로 대체하지 않는다.
+검증 결과는 다음과 같다. 첫 전체 실행의 600개 중 8개 실패를 수정한 뒤 다시
+실행했고, 이전 실패·중단 기록은 해당 실행의 receipt로 남겼다.
+
+| 최종 검사 | 결과 |
+| --- | --- |
+| Managed NFS + 제한된 memory scratch에서 전체 default 회귀 | **600/600 PASS**, 실패·skip 0 |
+| 실제 HOH·인역강·OMC source와 HSWM native/Python opt-in 계약 검사 | **6/6 PASS**, skip 0 |
+| 독립 RDF/SHACL validator | **16/16 PASS** |
+| TypeScript, build, 문서 링크 | **PASS** |
+| 변경된 native 근거 재실행 | **80/80 PASS**, projection 회귀 **3/3 PASS** |
+| 마지막 완료 그래프·근거 교체·권한 기간 변조 검사 | **2/2 PASS** |
+
+최종 managed 실행은 `2baff13`의 코드·fixture 기준으로 수행했다. 이후 강화한
+완료 그래프 assertion과 최종 근거 반영은 해당 검사로 다시 검증했다. Managed
+실행이 종료된 후 private memory scratch와 lease도 정리됐다.
+선택한 8개 작업은 그래프에서 `VERIFIED`다. 과거 native 계획의 미래 인수 항목을
+소급 완료 처리하거나, 미실행 optional backend 검사까지 통과했다고 표시하지 않는다.
 
 ## 이전 검증 기록 — 2026-10-17
 

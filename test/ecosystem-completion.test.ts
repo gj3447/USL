@@ -25,6 +25,10 @@ const profile: DomainProfile = { schema: "usl-domain-profile/v1", id: prefix + "
 const role = (edge: ResourceGraph["links"][number], name: string) => edge.participants.find(p => p.role === name)?.resource
 const sha256 = /^[a-f0-9]{64}$/
 const commit = /^[a-f0-9]{40}$/
+const requiredEvidence: Record<string, string> = {
+  T01: "managed-admission", T02: "nfs-regression", T03: "hswm-check", T04: "hoh-model",
+  T05: "hoh-learning", T06: "omc-transfer", T07: "correlated-canary", T08: "regression-suite",
+}
 const instant = (value: unknown) => {
   assert.equal(typeof value, "string", "missing observation timestamp")
   assert.match(value as string, /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z$/, "invalid observation timestamp")
@@ -64,6 +68,9 @@ const validate = (graph: ResourceGraph) => {
     assert.equal(criteria[0], work.id.replace(":workitem:", ":acceptance:"), "criterion belongs to another task")
     if (work.metadata?.status !== "VERIFIED") continue
     assert.equal(resources.get(criteria[0]!)?.metadata?.status, "PASS", "completion needs criterion PASS")
+    const required = requiredEvidence[work.id.slice((prefix + "workitem:").length)]
+    assert.ok(required, "unknown work evidence contract")
+    assert.ok(targets(work.id, "observedBy", "artifact").includes(prefix + "evidence:" + required), "required evidence is not attached to this work")
     const evidence = targets(work.id, "observedBy", "artifact").map(id => resources.get(id)!)
     const matching = evidence.filter(e => e.metadata?.status === "PASS" && e.metadata?.scope === work.metadata?.lane)
     assert.ok(matching.length > 0, "completion lacks current scoped evidence")
@@ -83,6 +90,13 @@ const validate = (graph: ResourceGraph) => {
       assert.equal(gate?.owner, work.metadata?.owner, "wrong gate owner")
       assert.equal(gate?.scope, "RECORDED_EXECUTION_ONLY", "historical gate cannot grant future access")
       assert.ok(instant(gate?.checkedAt) <= recordedAt, "future gate check")
+      for (const e of matching) {
+        assert.ok(instant(e.metadata?.observedAt) >= instant(gate?.checkedAt), "observation predates its gate check")
+        if (gate?.expiresAt !== undefined) {
+          assert.equal(gate.revokedAtExecution, false, "revoked execution gate")
+          assert.ok(instant(e.metadata?.observedAt) < instant(gate.expiresAt), "observation is outside its gate window")
+        }
+      }
     }
   }
   const liveGate = resources.get(prefix + "gate:G01")?.metadata
@@ -173,5 +187,16 @@ test("graph rejects forged completion, authority/role reversal, missing evidence
   changeMetadata("gate:G01", { revokedAtExecution: true })
   changeMetadata("gate:G01", { expiresAt: "2020-01-01T00:00:00Z" })
   changeMetadata("evidence:correlated-canary", { resultSha256: "0".repeat(64) })
+  mutate(copy => {
+    const canonical = copy.resources.find(r => r.id === prefix + "evidence:hoh-model")!
+    const replacement = { ...structuredClone(canonical), id: canonical.id + ":unbound" }
+    copy.resources.push(replacement)
+    const edge = copy.links.find(l => l.meaning === "observedBy" && role(l, "work") === prefix + "workitem:T04")!
+    edge.participants.find(p => p.role === "artifact")!.resource = replacement.id
+  })
+  mutate(copy => {
+    copy.resources.find(r => r.id === prefix + "request:2026-10-18")!.metadata!.recordedAt = "2030-01-01T00:00:00Z"
+    copy.resources.find(r => r.id === prefix + "evidence:hoh-model")!.metadata!.observedAt = "2026-11-14T00:00:00Z"
+  })
   mutate(copy => copy.links.push({ ...structuredClone(copy.links[0]!), id: prefix + "duplicate-edge" }))
 })
