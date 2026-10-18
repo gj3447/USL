@@ -8,7 +8,6 @@
       "command": [
         "env",
         "TSX_DISABLE_CACHE=1",
-        "TMPDIR=/dev/shm",
         "node",
         "--import",
         "tsx",
@@ -26,8 +25,8 @@
         "test/native-agent.test.ts",
         "test/native-agent-http.test.ts"
       ],
-      "recordedAt": "2026-10-17 12:52:08 UTC",
-      "baseCommit": "2e065df0ddf66a5b4737acc9205b6c7c0cec1a4c",
+      "recordedAt": "2026-10-18 00:48:52 UTC",
+      "baseCommit": "a508cd3142b72f87847f9d86ef3ffd7de6b0470d",
       "revisionKind": "CURRENT_BYTE_SNAPSHOT",
       "pins": {
         "src/addons/native-profile.ts": "sha256:f7050a87b1227f5286c406f8f1c917224de492a2bee4291232d6bcbca26809d2",
@@ -35,7 +34,7 @@
         "src/addons/native-profile-store.ts": "sha256:c10e006c29c6855fe8e0916688eeb35b9df40c1df93ba25e1b48afe9674e72c4",
         "test/native-profile-store.test.ts": "sha256:442be03c10a8f1a33131136d974566b0028350b5360d4116dceb52c102195139",
         "src/addons/native-observation.ts": "sha256:4c6a10e4dfabdb0037393f48a19da95b0603448ec9f83c05a2011c914855ec9e",
-        "test/native-observation.test.ts": "sha256:8ac0ac6d988029ac7845372d46109b2d9ac83e7a9fedf4a368bee525abbc765f",
+        "test/native-observation.test.ts": "sha256:179abd68939954d741005fa8c766486204b4f48240e15eb6d081861f27437ec0",
         "src/addons/native-profile-runtime.ts": "sha256:0abaa71f279177804205d4181bd52303d6f0a30192043ad1fd5e8808771ffd03",
         "test/native-profile-runtime.test.ts": "sha256:f8fea0ecbf0d688068926b9eaadfb67642d2e07e1fcc0424ebd9bd31877527d0",
         "src/addons/native-http.ts": "sha256:52387065384fec323c45b5c9a1a1b604327d8667016bef8da13537de19b13dda",
@@ -55,7 +54,7 @@
       },
       "output": {
         "path": "research/native-development/implementation/test-output.tap",
-        "sha256": "sha256:33dcca0aa2ddb87df978c8f6c9d498dfa46016944b6a2b3099a5988b10b642c3"
+        "sha256": "sha256:0ed851c452aaa5eb9f989853759d07cf30f76c4c6f369b0889faf6fe6177210d"
       }
     }
   ],
@@ -65,7 +64,7 @@
     "src/addons/native-profile-store.ts": "sha256:c10e006c29c6855fe8e0916688eeb35b9df40c1df93ba25e1b48afe9674e72c4",
     "test/native-profile-store.test.ts": "sha256:442be03c10a8f1a33131136d974566b0028350b5360d4116dceb52c102195139",
     "src/addons/native-observation.ts": "sha256:4c6a10e4dfabdb0037393f48a19da95b0603448ec9f83c05a2011c914855ec9e",
-    "test/native-observation.test.ts": "sha256:8ac0ac6d988029ac7845372d46109b2d9ac83e7a9fedf4a368bee525abbc765f",
+    "test/native-observation.test.ts": "sha256:179abd68939954d741005fa8c766486204b4f48240e15eb6d081861f27437ec0",
     "src/addons/native-profile-runtime.ts": "sha256:0abaa71f279177804205d4181bd52303d6f0a30192043ad1fd5e8808771ffd03",
     "test/native-profile-runtime.test.ts": "sha256:f8fea0ecbf0d688068926b9eaadfb67642d2e07e1fcc0424ebd9bd31877527d0",
     "src/addons/native-http.ts": "sha256:52387065384fec323c45b5c9a1a1b604327d8667016bef8da13537de19b13dda",
