@@ -2,7 +2,7 @@
 """Run OMC's real read-only planner against a tiny federation fixture.
 
 This test bridge deliberately imports only OMC's placement module and calls
-``make_plan``, ``validate_plan`` and ``invariant``.  It never calls the OMC
+``make_plan``, ``validate_plan``, ``invariant`` and ``current_placement``. It never calls the OMC
 CLI, ``observe``, ``initialize``, ``apply`` or ``recover``; therefore it has
 no owner-registry, transfer, SSH, state-write or HSWM execution effect.
 """
@@ -19,7 +19,8 @@ INPUT_LIMIT = 64 * 1024
 OUTPUT_LIMIT = 16 * 1024
 SCHEMA = "usl-ecosystem-omc-readonly-input/1"
 OUTPUT_SCHEMA = "usl-ecosystem-omc-readonly-result/1"
-MODES = {"ready", "stale", "config-tamper", "unregistered", "semantic-mutation"}
+MODES = {"ready", "stale", "config-tamper", "unregistered", "semantic-mutation", "current-export"}
+PAYLOAD = b"portable OMC exporter fixture payload\n"
 
 
 class Refused(ValueError):
@@ -105,7 +106,8 @@ def fixture(placement, graph: dict, artifact: str, mode: str):
         "volumes": {"bulk20": {"reserve_bytes": 100, "source": "fixture-volume-a"},
                     "backup4": {"reserve_bytes": 100, "source": "fixture-volume-b"}},
         "assets": [{"resource": "omc:artifact:fixture", "representation": "fixture_rep", "data_class": "closed_artifact",
-                    "closed": True, "bytes": 40, "sha256": "a" * 64}],
+                    "closed": True, "bytes": len(PAYLOAD), "sha256": hashlib.sha256(PAYLOAD).hexdigest()}],
+        "workspaces": {"portable": "/synthetic/public-fixture"},
     }
     state = {"graph": graph, "generation": 0}
     observation = {"schema": "omc-hardware-observation/1", "observed_at_epoch": 1000, "host_uid": host["host_uid"],
@@ -127,6 +129,32 @@ def fixture(placement, graph: dict, artifact: str, mode: str):
     return host, state, observation, request, after
 
 
+def current_export(placement, graph: dict, artifact: str) -> dict:
+    """Exercise the OMC-owned exporter with only synthetic, in-memory state."""
+    host, state, _, _, _ = fixture(placement, graph, artifact, "current-export")
+    asset = host["assets"][0]
+    state.update({
+        "schema": "omc-placement-state/1",
+        "bindings": {"schema": "usl-resource-bindings/v1", "resources": [{
+            "id": asset["resource"], "representations": [{
+                "id": asset["representation"], "relation": "working-copy", "kind": "workspace",
+                "workspace": "portable", "path": "memory.txt", "digest": "sha256:" + asset["sha256"],
+            }],
+        }]},
+        "semantic_digest": placement.semantic(graph),
+        "last_operation": None,
+    })
+    current = placement.current_placement(host, state)
+    expected = {
+        "stateGeneration": current["stateGeneration"], "stateDigest": current["stateDigest"],
+        "exportDigest": placement.digest(current), "semanticDigest": current["semanticDigest"],
+        "registrationDigest": current["registrationDigest"],
+        "ownerImplementationDigest": current["provenance"]["ownerImplementationDigest"],
+        "operationDigest": current["operationDigest"],
+    }
+    return {"current": current, "expected": expected, "payload": PAYLOAD.decode("ascii")}
+
+
 def main() -> int:
     try:
         value = read_input()
@@ -141,6 +169,15 @@ def main() -> int:
         graph, selected, artifact = selected_artifact(raw)
         root = direct_root(value.get("omcRoot"))
         placement = load_placement(root)
+        if mode == "current-export":
+            exported = current_export(placement, graph, artifact)
+            result = {"schema": OUTPUT_SCHEMA, "status": "CURRENT_EXPORT_TEST_FIXTURE_ONLY",
+                      "executionAuthority": "NOT_CONNECTED", "sourceDigest": computed_source_digest,
+                      "selectedSource": selected, "ownerArtifact": artifact, "graph": graph, **exported}
+            text = json.dumps(result, ensure_ascii=False, separators=(",", ":"))
+            require(len(text.encode("utf-8")) <= OUTPUT_LIMIT, "output exceeds bound")
+            print(text)
+            return 0
         host, state, observation, request, after = fixture(placement, graph, artifact, mode)
         if mode == "semantic-mutation":
             placement.invariant(state["graph"], after, {artifact})

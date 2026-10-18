@@ -5,7 +5,12 @@ import { createHash } from "node:crypto"
 import { join } from "node:path"
 import { test } from "node:test"
 import { Either } from "effect"
+import { contractDigest } from "../src/contract-core.js"
+import { inspectResourceBinding } from "../src/binding-inspection.js"
+import { bindOmcPlacementGraph, captureOmcPlacementCurrent, resolveOmcPlacement, type OmcPlacementExpectation } from "../src/integrations/omc-placement.js"
 import { adaptResourceGraph, type ResourceGraph } from "../src/integrations/resource-graph.js"
+import { temporary } from "./fixtures.js"
+import { writeFile } from "node:fs/promises"
 
 const sourceDigest = (raw: string) => `sha256:${createHash("sha256").update(raw).digest("hex")}`
 const canonical = (value: unknown): unknown => Array.isArray(value) ? value.map(canonical)
@@ -73,7 +78,7 @@ const refusal = (error: unknown) => {
   return JSON.parse(stderr) as { status: string; executionAuthority: string; reason: string }
 }
 
-const invoke = async (mode: "ready" | "stale" | "config-tamper" | "unregistered" | "semantic-mutation", raw = JSON.stringify(bridgeGraph())) => {
+const invoke = async (mode: "ready" | "stale" | "config-tamper" | "unregistered" | "semantic-mutation" | "current-export", raw = JSON.stringify(bridgeGraph())) => {
   assert.ok(omcRoot, "USL_ECOSYSTEM_OMC_ROOT must name the OMC checkout")
   const adapted = Either.getOrThrowWith(adaptResourceGraph(raw, { namespace: "usl.ecosystem.omc.fixture" }), error => error)
   assert.equal(adapted.source.digest, sourceDigest(raw), "USL must validate the bridge before the owner function runs")
@@ -81,6 +86,33 @@ const invoke = async (mode: "ready" | "stale" | "config-tamper" | "unregistered"
     expected: { sourceDigest: adapted.source.digest }, mode }
   return run(JSON.stringify(input))
 }
+
+test("actual OMC exporter digest is consumed by USL without a byte or access claim", {
+  skip: process.env.USL_ECOSYSTEM_NATIVE_TEST !== "1", timeout: 10_000,
+}, async t => {
+  const output = JSON.parse((await invoke("current-export")).stdout) as {
+    schema: string; status: string; executionAuthority: string; graph: ResourceGraph; payload: string
+    current: unknown; expected: OmcPlacementExpectation
+  }
+  assert.equal(output.schema, "usl-ecosystem-omc-readonly-result/1")
+  assert.equal(output.status, "CURRENT_EXPORT_TEST_FIXTURE_ONLY")
+  assert.equal(output.executionAuthority, "NOT_CONNECTED")
+  assert.equal(contractDigest(output.current), output.expected.exportDigest, "Python OMC canonical digest must match USL")
+  const captured = captureOmcPlacementCurrent(output.current, output.expected)
+  assert.equal(captured.current.semanticDigest, omcSemanticDigest(output.graph))
+  const root = await temporary(t)
+  await writeFile(join(root, "memory.txt"), output.payload)
+  const selected = { resource: "omc:artifact:fixture", representation: "fixture_rep" }
+  const resolved = await resolveOmcPlacement(output.current, output.expected, selected, { workspaces: { portable: root } })
+  assert.equal(resolved.placementReceipt.contentVerification, "NOT_PERFORMED")
+  assert.equal(resolved.placementReceipt.access, "NOT_GRANTED")
+  const observation = await inspectResourceBinding(captured.bindings, selected, { workspaces: { portable: root }, maxBytes: 1024 })
+  assert.equal(observation.content.pinStatus, "MATCH")
+  const rebound = await bindOmcPlacementGraph(JSON.stringify(output.graph), output.current, output.expected, [selected], { workspaces: { portable: root } })
+  assert.deepEqual(rebound.graph.links, output.graph.links)
+  assert.deepEqual(rebound.graph.meanings, output.graph.meanings)
+  assert.equal(rebound.graph.resources.find(resource => resource.id === selected.resource)?.id, selected.resource)
+})
 
 test("USL federation selection reaches real OMC planning only in a fixture and retains provenance", {
   skip: process.env.USL_ECOSYSTEM_NATIVE_TEST !== "1", timeout: 10_000,
