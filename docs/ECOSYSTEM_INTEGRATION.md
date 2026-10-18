@@ -152,7 +152,8 @@ flowchart LR
 입운구 `scripts/storage_rebalance.py usl-adaptive`는 명시한 owner-local context,
 USL 매핑, current-placement 파일만 읽는다. `graph`는 원본 `storage:*` ID를
 유지한 `usl-resource-graph/v1`과 작업 목록을 만들고, 매핑한 USL ID와
-representation을 별도로 기록한다. 서로 다른 ID를 자동으로 같은 자원으로
+representation을 별도 매핑 노드와 `explicit-owner-storage-mapping` 관계로
+연결한다. 서로 다른 ID를 자동으로 같은 자원으로
 합치지 않는다. `submit`은 owner가 허용한 DEMOTE 후보의 기존
 `storage-agent-proposal/v1`만 만들며, `lease`는 기존 `storage-tier adaptive use`
 호출 제안을 만든다. KEEP 자원도 사용 보호 lease를 제안할 수 있지만 이동
@@ -219,21 +220,22 @@ bounded 관측에서 digest와 byte count를 다시 비교해야 한다. 이후 
 대조했고 generation 1과 stable ID를 유지한 481바이트 파일의 실제 해시가 일치했다.
 새 이동이나 원본 회수는 실행하지 않았다.
 
-- Owner exporter 구현: OMC `1bd6a5f`, USL 호환 storage graph 수정: `68ea981`.
+- Owner exporter 구현: OMC `1bd6a5f`, storage graph와 매핑 관계: `b3dff0a`.
 - Current export digest: `sha256:6c4981a3a16ada5934b46cd09a29c66bfc2130cc0903c6ccb928d0b40e3202e7`.
 - Content digest: `sha256:aed628e57bb98611fc7a582476801e006609cc3ea6e1963b5d1ca7081e02198a`, inspection `MATCH`.
 
 반대 방향의 Python adapter → 실제 USL `adaptResourceGraph` 시험도 합성 후보로
 통과했다. 처음 발견한 미지원 `urn:` locator를 scoped `kg://storage-tier/…`로
-고쳐 원본 storage ID를 유지했다. 이 KG locator는 graph 주소이며 실제 KG 등록이나
-읽기 권한을 만들지 않는다.
+고쳐 원본 storage ID를 유지했다. 저장 자원과 OMC 매핑의 scoped KG locator는
+`DECLARED_SYMBOLIC_UNRESOLVED`인 graph 주소이며 실제 KG 등록이나 읽기 권한을
+만들지 않는다.
 
 **2026-10-18 13:36:40 UTC**의 실제 `storage-tier adaptive plan`은 56개 모두
 `KEEP / ALREADY_ON_BULK`, DEMOTE 0개였다. Plan digest는
 `sha256:345b9b436c8c8f1b7f7eb1fb0a9811fc78264781950a443a538d3d297b1ca263`이다.
 해당 storage ID들과 OMC 자산을 연결하는 실제 owner 매핑도 아직 없으므로 운영
 submit/lease/cycle은 실행하지 않았다. 실데이터 리밸런싱을 연결하려면 실제로
-같은 자원인 ID 쌍을 owner-local 매핑에 등록하고, 기존 storage owner가 새롭게
+어떤 저장 자원과 배치 자원이 연결되는지 owner-local 매핑에 명시하고, 기존 storage owner가 새롭게
 허용한 이동 후보와 신선한 context를 받아야 한다. 합성 매핑으로 이 조건을
 대체하지 않는다. 현재 공간 여유 문제가 해결됐다는 주장은 하지 않는다.
 
