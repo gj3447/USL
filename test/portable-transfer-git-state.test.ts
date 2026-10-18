@@ -1,12 +1,12 @@
 import assert from "node:assert/strict"
 import { execFile as execFileCallback, spawn } from "node:child_process"
-import { cp, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises"
+import { cp, mkdir, readFile, rm, symlink, writeFile } from "node:fs/promises"
 import { createHash } from "node:crypto"
-import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { test } from "node:test"
 import { promisify } from "node:util"
 import { exportGitWorktreeState, verifyGitWorktreeState } from "../src/addons/portable-transfer-git-state.js"
+import { gitFixtureTemporary } from "./helpers/git-fixture-temp.js"
 
 const execFile = promisify(execFileCallback)
 const ownerNamespace = "urn:example:owner"
@@ -16,9 +16,8 @@ const gitEnv = (_cwd: string) => ({ PATH: process.env.PATH!, GIT_CONFIG_GLOBAL: 
 async function git(cwd: string, args: string[]) { return execFile("git", args, { cwd, env: gitEnv(cwd) }) }
 async function gitInput(cwd: string, args: string[], input: string | Buffer) { return new Promise<string>((resolve, reject) => { const child = spawn("git", args, { cwd, env: gitEnv(cwd), stdio: ["pipe", "pipe", "pipe"] }), out: Buffer[] = [], errors: Buffer[] = []; child.stdout.on("data", item => out.push(Buffer.from(item))); child.stderr.on("data", item => errors.push(Buffer.from(item))); child.on("error", reject); child.on("exit", code => code === 0 ? resolve(Buffer.concat(out).toString("utf8")) : reject(new Error(Buffer.concat(errors).toString("utf8")))); child.stdin.end(input) }) }
 async function cleanGitFixture(t: { after(callback: () => unknown): void }, objectFormat: "sha1" | "sha256" = "sha1") {
-  const root = await mkdtemp(join(tmpdir(), "usl-cp03-git-")), source = join(root, "source"), exports = join(root, "exports"), template = join(root, "empty-template")
+  const root = await gitFixtureTemporary(t), source = join(root, "source"), exports = join(root, "exports"), template = join(root, "empty-template")
   await Promise.all([mkdir(source), mkdir(exports), mkdir(template)])
-  t.after(() => rm(root, { recursive: true, force: true }))
   await git(source, ["init", `--template=${template}`, `--object-format=${objectFormat}`, "--initial-branch=main"])
   await git(source, ["config", "user.email", "cp03@example.test"]); await git(source, ["config", "user.name", "CP03"])
   await writeFile(join(source, "tracked.txt"), "base\n"); await writeFile(join(source, "rename-me.txt"), "rename\n")

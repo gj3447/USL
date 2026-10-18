@@ -8,6 +8,7 @@ import { contractDigest } from "../src/contract-core.js"
 import { executeCliAction, planCliAction, type CliHostConfig } from "../src/cli-host.js"
 import { digestSource } from "../src/language/digest.js"
 import { temporary } from "./fixtures.js"
+import { gitFixtureTemporary } from "./helpers/git-fixture-temp.js"
 
 const run = promisify(execFile)
 
@@ -15,7 +16,7 @@ type WorktreeFixture = Awaited<ReturnType<typeof setup>>
 
 /** Uses only a disposable local Git repository and the current Node runtime. */
 const setup = async (t: Parameters<typeof temporary>[0]) => {
-  const base = await temporary(t)
+  const base = await gitFixtureTemporary(t)
   const main = join(base, "main"), linked = join(base, "linked")
   const gitEnv = { PATH: "/usr/bin:/bin", GIT_CONFIG_NOSYSTEM: "1", GIT_CONFIG_GLOBAL: "/dev/null", LC_ALL: "C" }
   const git = async (cwd: string, ...args: string[]) => {

@@ -6,6 +6,7 @@ import { execFileSync } from "node:child_process"
 import { inspectResourceBinding } from "../src/binding-inspection.js"
 import { parseResourceBindings } from "../src/resource-bindings.js"
 import { temporary } from "./fixtures.js"
+import { gitFixtureTemporary } from "./helpers/git-fixture-temp.js"
 
 const git = (cwd: string, ...args: string[]) => execFileSync("git", ["-C", cwd, "-c", "core.hooksPath=/dev/null", ...args], { encoding: "utf8" }).trim()
 const localDocument = (path = "a.txt") => parseResourceBindings({ schema: "usl-resource-bindings/v1", resources: [{ id: "node:a", representations: [
@@ -14,7 +15,7 @@ const localDocument = (path = "a.txt") => parseResourceBindings({ schema: "usl-r
 ] }] })
 
 test("explicit workspace inspection hashes files and emits a redacted Git candidate", async t => {
-  const root = await temporary(t), repo = join(root, "repo"); await mkdir(repo); await writeFile(join(repo, "a.txt"), "hello")
+  const root = await gitFixtureTemporary(t), repo = join(root, "repo"); await mkdir(repo); await writeFile(join(repo, "a.txt"), "hello")
   git(repo, "init", "-q"); git(repo, "add", "a.txt"); git(repo, "-c", "user.name=x", "-c", "user.email=x@y", "commit", "-qm", "x")
   git(repo, "remote", "add", "origin", "ssh://alice:secret@gitHub.com:2222/owner/repo.git?access_token=secret#readme")
   await assert.rejects(inspectResourceBinding(localDocument(), { resource: "node:a" }, { workspaces: { r: repo } }), /explicit representation/)
@@ -34,7 +35,7 @@ test("explicit workspace inspection hashes files and emits a redacted Git candid
 })
 
 test("worktree facts survive a moved registered root and report a common Git directory", async t => {
-  const root = await temporary(t), repo = join(root, "repo"), moved = join(root, "moved"); await mkdir(repo); await writeFile(join(repo, "a.txt"), "hello")
+  const root = await gitFixtureTemporary(t), repo = join(root, "repo"), moved = join(root, "moved"); await mkdir(repo); await writeFile(join(repo, "a.txt"), "hello")
   git(repo, "init", "-q"); git(repo, "add", "a.txt"); git(repo, "-c", "user.name=x", "-c", "user.email=x@y", "commit", "-qm", "x")
   await rename(repo, moved); await writeFile(join(moved, "a.txt"), "changed")
   const report = await inspectResourceBinding(localDocument(), { resource: "node:a", representation: "local" }, { workspaces: { r: moved } })
@@ -44,7 +45,7 @@ test("worktree facts survive a moved registered root and report a common Git dir
 })
 
 test("a linked worktree uses the main checkout common Git directory", async t => {
-  const root = await temporary(t), main = join(root, "main"), worker = join(root, "worker"); await mkdir(main); await writeFile(join(main, "a.txt"), "hello")
+  const root = await gitFixtureTemporary(t), main = join(root, "main"), worker = join(root, "worker"); await mkdir(main); await writeFile(join(main, "a.txt"), "hello")
   git(main, "init", "-q"); git(main, "add", "a.txt"); git(main, "-c", "user.name=x", "-c", "user.email=x@y", "commit", "-qm", "x")
   git(main, "worktree", "add", "-q", "-b", "worker", worker)
   const report = await inspectResourceBinding(localDocument(), { resource: "node:a", representation: "local" }, { workspaces: { r: worker } })
@@ -53,7 +54,7 @@ test("a linked worktree uses the main checkout common Git directory", async t =>
 })
 
 test("ordinary directories and unborn repositories are distinguished without origin", async t => {
-  const root = await temporary(t), plain = join(root, "plain"), unborn = join(root, "unborn"); await mkdir(plain); await mkdir(unborn); await writeFile(join(plain, "big"), "abcdef"); await writeFile(join(unborn, "a.txt"), "x")
+  const root = await gitFixtureTemporary(t), plain = join(root, "plain"), unborn = join(root, "unborn"); await mkdir(plain); await mkdir(unborn); await writeFile(join(plain, "big"), "abcdef"); await writeFile(join(unborn, "a.txt"), "x")
   git(unborn, "init", "-q")
   const plainDoc = localDocument("plain")
   const folder = await inspectResourceBinding(plainDoc, { resource: "node:a", representation: "local" }, { workspaces: { r: root } })

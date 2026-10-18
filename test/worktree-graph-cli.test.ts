@@ -9,13 +9,14 @@ import { parseResourceBindings } from "../src/resource-bindings.js"
 import { inspectResourceBinding } from "../src/binding-inspection.js"
 import { digestSource } from "../src/language/digest.js"
 import { temporary } from "./fixtures.js"
+import { gitFixtureTemporary } from "./helpers/git-fixture-temp.js"
 
 const execute = promisify(execFile)
 const git = (cwd: string, ...args: string[]) => execFileSync("/usr/bin/git", ["-C", cwd, "-c", "core.hooksPath=/dev/null", "-c", "core.fsmonitor=false", ...args], {
   encoding: "utf8", env: { PATH: "/usr/bin:/bin", GIT_CONFIG_NOSYSTEM: "1", GIT_CONFIG_GLOBAL: "/dev/null", LC_ALL: "C" }, stdio: ["ignore", "pipe", "pipe"],
 }).trim()
 const fixture = async (t: TestContext) => {
-  const base = await temporary(t), main = join(base, "main"), worker = join(base, "worker")
+  const base = await gitFixtureTemporary(t), main = join(base, "main"), worker = join(base, "worker")
   await mkdir(join(main, "src"), { recursive: true }); await writeFile(join(main, "src/a.txt"), "main\n")
   git(main, "init", "-q", "-b", "main"); git(main, "add", "."); git(main, "-c", "user.name=fixture", "-c", "user.email=fixture@example.test", "commit", "-qm", "base")
   git(main, "worktree", "add", "-q", "-b", "worker", worker)

@@ -1,14 +1,14 @@
 import assert from "node:assert/strict"
 import { execFileSync } from "node:child_process"
 import { createHash } from "node:crypto"
-import { mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises"
-import { tmpdir } from "node:os"
+import { mkdir, rm, writeFile } from "node:fs/promises"
 import { join } from "node:path"
 import { test, type TestContext } from "node:test"
 import { exportCleanGitTransfer, importCleanGitTransfer } from "../src/addons/portable-transfer-git.js"
 import { rebindCleanGitRestore } from "../src/addons/portable-transfer-git-bindings.js"
 import { parseResourceBindings } from "../src/resource-bindings.js"
 import { prepareCheckoutGuard, recheckCheckoutGuard } from "../src/addons/checkout-guard.js"
+import { gitFixtureTemporary } from "./helpers/git-fixture-temp.js"
 
 const git = (cwd: string, ...args: string[]) => execFileSync("git", ["-C", cwd, "-c", "core.hooksPath=/dev/null", ...args], { encoding: "utf8", env: { PATH: process.env.PATH, GIT_CONFIG_NOSYSTEM: "1", GIT_CONFIG_GLOBAL: "/dev/null" }, stdio: ["ignore", "pipe", "pipe"] }).trim()
 const contents = Buffer.from("stable memory\n"), digest = "sha256:" + createHash("sha256").update(contents).digest("hex")
@@ -25,8 +25,7 @@ const bindings = (relation: "snapshot" | "working-copy" = "snapshot") => parseRe
   { id: "source", representations: [{ id: "source-url", kind: "locator", relation: "documentation", locator: "https://example.invalid/source" }] },
 ] })
 async function fixture(t: TestContext, freshnessMode: "HISTORICAL_SNAPSHOT" | "LOCAL_BRANCH" = "HISTORICAL_SNAPSHOT", multiple = false) {
-  const root = await mkdtemp(join(await realpath(tmpdir()), "usl-cp02-bindings-"))
-  t.after(() => rm(root, { recursive: true, force: true }))
+  const root = await gitFixtureTemporary(t)
   const source = join(root, "source"), backup = join(root, "backup"), output = join(root, "output")
   await Promise.all([mkdir(source), mkdir(backup), mkdir(output)])
   git(source, "init", "--initial-branch=main")

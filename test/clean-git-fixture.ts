@@ -1,16 +1,15 @@
 import { execFileSync } from "node:child_process"
 import { createHash } from "node:crypto"
-import { chmod, mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises"
-import { tmpdir } from "node:os"
+import { chmod, mkdir, writeFile } from "node:fs/promises"
 import { join } from "node:path"
 import type { TestContext } from "node:test"
 import { exportCleanGitTransfer } from "../src/addons/portable-transfer-git.js"
+import { gitFixtureTemporary } from "./helpers/git-fixture-temp.js"
 
 export const gitFixtureCommand = (cwd: string, ...args: string[]) => execFileSync("git", ["-C", cwd, "-c", "core.hooksPath=/dev/null", ...args], { encoding: "utf8", env: { PATH: process.env.PATH, GIT_CONFIG_NOSYSTEM: "1", GIT_CONFIG_GLOBAL: "/dev/null", LC_ALL: "C" }, stdio: ["ignore", "pipe", "pipe"] }).trim()
 export const byteDigest = (value: Uint8Array) => "sha256:" + createHash("sha256").update(value).digest("hex")
 export async function cleanGitFixture(t: TestContext, format: "sha1" | "sha256" = "sha1", extra: Record<string, string> = {}) {
-  const root = await mkdtemp(join(await realpath(tmpdir()), "usl-cp02-fixture-"))
-  t.after(() => rm(root, { recursive: true, force: true }))
+  const root = await gitFixtureTemporary(t)
   const source = join(root, "source"), backup = join(root, "backup"), output = join(root, "output")
   await Promise.all([mkdir(source), mkdir(backup), mkdir(output)])
   gitFixtureCommand(source, "init", "--template=", "--initial-branch=main", `--object-format=${format}`)

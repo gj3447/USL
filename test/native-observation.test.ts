@@ -7,12 +7,13 @@ import { observeNativeBinding, prepareNativeObservation, recheckNativeObservatio
 import { contractDigest } from "../src/contract-core.js"
 import { parseResourceBindings } from "../src/resource-bindings.js"
 import { temporary } from "./fixtures.js"
+import { gitFixtureTemporary } from "./helpers/git-fixture-temp.js"
 
 const git = (cwd: string, ...args: string[]) => execFileSync("/usr/bin/git", ["-C", cwd, "-c", "core.hooksPath=/dev/null", "-c", "commit.gpgsign=false", ...args], { encoding: "utf8", env: { PATH: "/usr/bin:/bin", GIT_CONFIG_NOSYSTEM: "1", GIT_CONFIG_GLOBAL: "/dev/null", LC_ALL: "C" } }).trim()
 const selection = { resource: "resource:native", representation: "worker-file" } as const
 const bindings = () => parseResourceBindings({ schema: "usl-resource-bindings/v1", resources: [{ id: "resource:native", representations: [{ id: "worker-file", relation: "working-copy", kind: "workspace", workspace: "worker", path: "note.txt" }] }] })
 const fixture = async (t: TestContext) => {
-  const root = await temporary(t), main = join(root, "main"), worker = join(root, "worker")
+  const root = await gitFixtureTemporary(t), main = join(root, "main"), worker = join(root, "worker")
   await mkdir(main); await writeFile(join(main, "note.txt"), "native bytes\n")
   git(main, "init", "-q"); git(main, "add", "."); git(main, "-c", "user.name=USL", "-c", "user.email=usl@example.invalid", "commit", "-qm", "base")
   git(main, "worktree", "add", "-q", "-b", "worker", worker)
@@ -79,7 +80,7 @@ test("P03 native observation fingerprints a symbolic-ref move even at the same c
 })
 
 test("P03 native observation recognizes a SHA-256 repository when host Git supports it", async t => {
-  const root = await temporary(t), repo = join(root, "sha256")
+  const root = await gitFixtureTemporary(t), repo = join(root, "sha256")
   await mkdir(repo); await writeFile(join(repo, "note.txt"), "hash format\n")
   try { git(repo, "init", "-q", "--object-format=sha256") } catch { t.skip("host Git lacks SHA-256 repository support"); return }
   git(repo, "add", "."); git(repo, "-c", "user.name=USL", "-c", "user.email=usl@example.invalid", "commit", "-qm", "sha256")

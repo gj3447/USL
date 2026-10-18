@@ -5,6 +5,7 @@ import * as path from "node:path"
 import { execFileSync } from "node:child_process"
 import { Effect, Layer } from "effect"
 import { Config, ResolversLive, type ResolverConfig } from "../src/resolve.js"
+import { gitFixtureTemporary } from "./helpers/git-fixture-temp.js"
 
 export const temporary = async (t: TestContext) => {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), "usl-test-"))
@@ -13,7 +14,7 @@ export const temporary = async (t: TestContext) => {
 }
 export const rpcResponse = (records: unknown) => new Response(JSON.stringify({ jsonrpc: "2.0", id: 1, result: { content: [{ type: "text", text: JSON.stringify(records) }] } }), { status: 200 })
 export const fixture = async (t: TestContext) => {
-  const dir = await temporary(t)
+  const dir = await gitFixtureTemporary(t)
   const repo = path.join(dir, "repo")
   await fs.mkdir(repo)
   const git = (...args: string[]) => execFileSync("git", ["-C", repo, "-c", "core.hooksPath=/dev/null", "-c", "commit.gpgsign=false", ...args], { encoding: "utf8" }).trim()

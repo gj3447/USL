@@ -5,6 +5,7 @@ import { tmpdir } from "node:os"
 import { join, resolve } from "node:path"
 import { test } from "node:test"
 import { promisify } from "node:util"
+import { gitFixtureTemporary } from "./helpers/git-fixture-temp.js"
 
 const execFile = promisify(execFileCallback)
 const command = ["--import", "tsx", "scripts/usl-git-export.ts"]
@@ -15,8 +16,7 @@ const git = (root: string, ...args: string[]) => execFile("git", ["-C", root, ..
 })
 
 test("CP01-1: standalone CLI exports an explicitly pinned clean repository", async t => {
-  const root = await mkdtemp(join(await realpath(tmpdir()), "usl-clean-git-cli-"))
-  t.after(() => rm(root, { recursive: true, force: true }))
+  const root = await gitFixtureTemporary(t)
   const sourceRoot = join(root, "source"), destinationParent = join(root, "output")
   await Promise.all([mkdir(sourceRoot), mkdir(destinationParent)])
   await git(sourceRoot, "init", "--initial-branch=main")

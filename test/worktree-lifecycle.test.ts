@@ -7,6 +7,7 @@ import { test, type TestContext } from "node:test"
 import { inspectResourceBinding } from "../src/binding-inspection.js"
 import { parseResourceBindings, resolveResourceRepresentation } from "../src/resource-bindings.js"
 import { temporary } from "./fixtures.js"
+import { gitFixtureTemporary } from "./helpers/git-fixture-temp.js"
 
 const gitEnvironment = (): NodeJS.ProcessEnv => {
   const environment: NodeJS.ProcessEnv = { ...process.env }
@@ -27,7 +28,7 @@ const bindings = (representations: readonly { readonly id: string; readonly work
 })
 
 const fixture = async (t: TestContext) => {
-  const root = await temporary(t), main = join(root, "main"), worker = join(root, "worker")
+  const root = await gitFixtureTemporary(t), main = join(root, "main"), worker = join(root, "worker")
   await mkdir(main)
   await writeFile(join(main, "note.txt"), "base\n")
   await writeFile(join(main, "visible.txt"), "visible\n")

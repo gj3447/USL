@@ -6,7 +6,7 @@ import { join } from "node:path"
 import { test, type TestContext } from "node:test"
 import { inspectCheckoutGuard, parseCheckoutGuardPolicy, prepareCheckoutGuard, recheckCheckoutGuard } from "../src/addons/checkout-guard.js"
 import { parseResourceBindings } from "../src/resource-bindings.js"
-import { temporary } from "./fixtures.js"
+import { gitFixtureTemporary } from "./helpers/git-fixture-temp.js"
 
 const git = (cwd: string, ...args: string[]): string => execFileSync("/usr/bin/git", ["-C", cwd, "-c", "core.hooksPath=/dev/null", "-c", "commit.gpgsign=false", ...args], {
   encoding: "utf8", env: { PATH: "/usr/bin:/bin", GIT_CONFIG_NOSYSTEM: "1", GIT_CONFIG_GLOBAL: "/dev/null", LC_ALL: "C" }, stdio: ["ignore", "pipe", "pipe"],
@@ -19,7 +19,7 @@ const document = () => parseResourceBindings({ schema: "usl-resource-bindings/v1
 ] }] })
 
 const fixture = async (t: TestContext) => {
-  const base = await temporary(t), main = join(base, "main"), worker = join(base, "worker")
+  const base = await gitFixtureTemporary(t), main = join(base, "main"), worker = join(base, "worker")
   await mkdir(main); await writeFile(join(main, "note.txt"), "same bytes\n"); await writeFile(join(main, "runner.mjs"), "export {}\n")
   git(main, "init", "-q"); git(main, "add", "."); git(main, "-c", "user.name=USL", "-c", "user.email=usl@example.invalid", "commit", "-qm", "base")
   git(main, "worktree", "add", "-q", "-b", "worker", worker)
@@ -81,7 +81,7 @@ test("DG01-C2: an owner may explicitly allow a dirty checkout and an unborn chec
   const allowed = await inspectCheckoutGuard(bindings, { resource: "resource:checkout", representation: "worker-file" }, f.policy("worker-checkout", f.head, "ALLOW_DIRTY"), f.host())
   assert.equal(allowed.status, "PASS", JSON.stringify(allowed)); assert.equal(allowed.observation?.dirty, true)
 
-  const base = await temporary(t), unborn = join(base, "unborn"); await mkdir(unborn); await writeFile(join(unborn, "note.txt"), "unborn\n"); git(unborn, "init", "-q")
+  const base = await gitFixtureTemporary(t), unborn = join(base, "unborn"); await mkdir(unborn); await writeFile(join(unborn, "note.txt"), "unborn\n"); git(unborn, "init", "-q")
   const unbornBindings = parseResourceBindings({ schema: "usl-resource-bindings/v1", resources: [{ id: "resource:unborn", representations: [{ id: "local", relation: "working-copy", kind: "workspace", workspace: "unborn", path: "note.txt" }] }] })
   const policy = { resource: "resource:unborn", representation: "local", checkoutId: "unborn-checkout", expectedHead: { kind: "UNBORN" as const }, dirtyPolicy: "ALLOW_DIRTY" }
   const report = await inspectCheckoutGuard(unbornBindings, { resource: "resource:unborn", representation: "local" }, policy, { workspaces: { unborn }, checkouts: { "unborn-checkout": { workspace: "unborn", root: unborn } } })
@@ -135,7 +135,7 @@ test("DG01-C2: malformed sparse configuration and unborn index changes fail clos
   git(f.worker, "config", "core.sparseCheckout", "not-a-boolean")
   hold(await inspectCheckoutGuard(bindings, { resource: "resource:checkout", representation: "worker-file" }, f.policy(), f.host()), "GIT_FACTS_UNAVAILABLE")
 
-  const base = await temporary(t), unborn = join(base, "unborn"); await mkdir(unborn); await writeFile(join(unborn, "note.txt"), "unborn\n"); git(unborn, "init", "-q")
+  const base = await gitFixtureTemporary(t), unborn = join(base, "unborn"); await mkdir(unborn); await writeFile(join(unborn, "note.txt"), "unborn\n"); git(unborn, "init", "-q")
   const unbornBindings = parseResourceBindings({ schema: "usl-resource-bindings/v1", resources: [{ id: "resource:unborn", representations: [{ id: "local", relation: "working-copy", kind: "workspace", workspace: "unborn", path: "note.txt" }] }] })
   const policy = { resource: "resource:unborn", representation: "local", checkoutId: "unborn-checkout", expectedHead: { kind: "UNBORN" as const }, dirtyPolicy: "ALLOW_DIRTY" }
   const host = { workspaces: { unborn }, checkouts: { "unborn-checkout": { workspace: "unborn", root: unborn } } }

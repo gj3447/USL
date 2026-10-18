@@ -1,18 +1,17 @@
 import assert from "node:assert/strict"
 import { execFileSync } from "node:child_process"
 import { watch, writeFileSync } from "node:fs"
-import { mkdir, mkdtemp, readdir, readFile, realpath, rm, symlink, writeFile } from "node:fs/promises"
-import { tmpdir } from "node:os"
+import { mkdir, readdir, readFile, rm, symlink, writeFile } from "node:fs/promises"
 import { join } from "node:path"
 import { test, type TestContext } from "node:test"
 import { exportCleanGitTransfer, parseCleanGitTransferManifest } from "../src/addons/portable-transfer-git.js"
+import { gitFixtureTemporary } from "./helpers/git-fixture-temp.js"
 
 const env = { PATH: process.env.PATH, GIT_CONFIG_NOSYSTEM: "1", GIT_CONFIG_GLOBAL: "/dev/null", LC_ALL: "C" }
 const git = (cwd: string, ...args: string[]) => execFileSync("git", ["-C", cwd, "-c", "core.hooksPath=/dev/null", ...args], { env, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim()
 
 async function fixture(t: TestContext, format: "sha1" | "sha256" = "sha1") {
-  const root = await mkdtemp(join(await realpath(tmpdir()), "usl-cp01-adversarial-"))
-  t.after(() => rm(root, { recursive: true, force: true }))
+  const root = await gitFixtureTemporary(t)
   const sourceRoot = join(root, "source"), destinationParent = join(root, "output")
   await Promise.all([mkdir(sourceRoot), mkdir(destinationParent)])
   git(sourceRoot, "init", "--initial-branch=main", `--object-format=${format}`)
