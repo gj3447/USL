@@ -2,7 +2,8 @@ import assert from "node:assert/strict"
 import { execFile } from "node:child_process"
 import { createHash } from "node:crypto"
 import { chmod, cp, mkdir, readFile, rm, symlink, writeFile } from "node:fs/promises"
-import { join } from "node:path"
+import { relative, join } from "node:path"
+import { tmpdir } from "node:os"
 import { promisify } from "node:util"
 import { test } from "node:test"
 import { fileURLToPath } from "node:url"
@@ -137,5 +138,8 @@ test("CLI resolves dataset evidence from a nested dataset and rejects a malforme
   const result = await command(["--handoff", invalid.handoffPath, "--host", invalid.hostPath, "--learner", invalid.learner])
   assert.equal(result.code, 1); assert.match(result.stderr, /validate receipt does not bind/)
   const calls = (await readFile(invalid.marker, "utf8")).trim().split("\n")
-  assert.equal(calls.length, 1); assert.match(calls[0]!, /^w validate \/(?:var\/)?tmp(?:\/orca)?\/usl-rule-weight-review-/)
+  assert.equal(calls.length, 1)
+  const [learnerCommand, operation, dataset] = calls[0]!.split(" ")
+  assert.equal(learnerCommand, "w"); assert.equal(operation, "validate")
+  assert.match(relative(tmpdir(), dataset!), /^usl-rule-weight-review-[A-Za-z0-9]+\/dataset\.json$/)
 })
