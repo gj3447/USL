@@ -244,6 +244,109 @@ planner 통합 5건, strict typecheck·build·문서 링크 검사를 통과했�
 전체 600건 회귀 결과는 아래의 이전 실행 기록이며 이번 변경 후 재실행한 결과로
 표시하지 않는다.
 
+## HOH 매핑과 추가 공간 회수 조사 — 2026-10-18
+
+HOH도 같은 USL 연결 계약을 사용한다. 기존 `backendReality → realityPropertyGraph`
+export는 API/MCP에 연결돼 있다. 별도 portable binding에는 현재 parser가 허용하지
+않는 root 부가 필드가 남아 있었고, HOH `c125cc4`에서 이를 제거했다. 원래 ID와
+representation 세 쌍은 유지했다.
+
+| 논리 자원 | Representation | Workspace 내 경로 |
+| --- | --- | --- |
+| `repository:hoh` | `hoh-interface-working-copy` | `.` |
+| `urn:hoh:recommendation-runtime` | `hoh-native-recommendation` | `backend/ts/src/programFeed/HswmNative.ts` |
+| `repository:company-backend` | `hoh-backend-working-copy` | `backend` |
+
+[실제 HOH binding 검사](../test/hoh-bindings.integration.ts)는 owner가 명시한
+checkout의 binding을 현재 USL로 읽고, 작은 임시 작업환경에서도 같은 ID·상대
+경로를 유지하는지 검증한다. 파일 내용 동일성이나 배포 이미지 갱신을 뜻하지 않는다.
+HOH unification 검사와 USL opt-in 검사 1건, typecheck가 통과했다.
+
+실제 배포의 저장 경로도 기존 승인된 대상으로 한정해 읽기 전용으로 확인했다.
+HOH의 `scripts/export-usl-storage.py`는 그 관측과 독립된 기대 해시·호스트·container
+범위·최대 900초 유효기간을 받아 다음 경로를 property graph로 만든다.
+
+```mermaid
+flowchart LR
+  H[HOH repository] --> D[관측한 deployment instance]
+  D --> M[data bind mount]
+  M --> F[VM100 ext4 filesystem]
+  F --> V[VM100 virtual disk]
+  V --> P[관측한 Proxmox node의 local-lvm pool]
+```
+
+관측 시각은 **14:58:34 UTC**이며, 실제 USL에서 repository→pool 경로가 5 hop
+`FOUND`였다. Filesystem과 virtual disk를 별도 자원으로 유지하고, pool ID에
+Proxmox node를 포함하므로 다른 호스트의 같은 이름인 `local-lvm`과 합쳐지지 않는다.
+CT307과 VM100은 별도 디스크지만 같은 pool에 속한다. CT307의 bulk dataset을
+HOH 데이터와 같은 것으로 취급하지 않는다. Container mount와 source provenance는
+owner-local 0600 관측 파일에 보관했다. 개인 workspace root와 credential을 공개
+등록하거나 새 접근 권한을 생성하지 않는다.
+
+- Exporter 보강: HOH `fa181c3`; focused pytest **6 PASS**.
+- 실제 관측 digest: `sha256:6a79b2c959448d6fef960522f93f31f4b2965c77f1a9429aac292fc421453d03`.
+- USL graph digest: `sha256:d8cc15fe452aeca5d7660e5521688bb01ac47e0af399565839dcb2d2a1296333`.
+
+이 관측은 배포·저장 구조의 당시 상태이며 지속적인 freshness나 바이트 검증이
+아니다. Exporter는 호스트를 직접 조회하거나 서비스를 변경하지 않는다. 후속
+실행은 새 owner 관측과 기존 scoped authorization을 별도로 확인해야 한다.
+
+저장소에는 작은 closed-file 배치와 독립적인 native registry projection을 추가했다.
+실제 `storage-adaptive-graph/v1`의 policy `MANAGES`와 `HOST_ADAPTER_FOR` 관계를
+USL graph에 옮긴다. **실제 storage ID 56개 + policy + OMC capability**, 자원 58개와
+관계 57개를 해석했고, 특정 등록 자원과 capability를 향한 USL 문맥 질의도 `FOUND`였다.
+이는 관리 관계이며 데이터 이동, KG 발행, HSWM 실행이나 접근 권한이 아니다.
+
+입운구 `62246ac`의 registry exporter는 독립된 native graph digest pin과 source
+참조·authority·edge endpoint·중복을 검사한다. `HOST_ADAPTER_FOR`를 원래 의미로
+보존하며 실행 준비 상태로 승격하지 않는다. 현재 private 원본 digest는
+`sha256:9434f293d1c3c45e0fec59b0ad59a34b9d36b56992f76c4372b5f72219c54ef0`이고,
+투영한 graph의 canonical digest는
+`sha256:b5c3f187cef4aea06cf3929d5d0bbe953db4c39dec64a2b51b0ebc25446a7b5b`이다.
+해시는 입력 식별자이며 source 자체의 인증이나 현재 파일 내용 확인을 대신하지 않는다.
+
+두 관측을 ignored `.usl/local/hoh-storage-mapping-20261018/`에 0600 snapshot으로
+등록했다. `mcp.json`의 고정 connection은 `hoh-storage`와 `omc-storage`이며,
+`allowedLocators`는 비어 있다. **15:06:12 UTC**에 실제 stdio MCP에서 다음을
+검증했고 임시 server/client를 종료했다.
+
+- 두 connection의 `check` 성공.
+- HOH repository→pool 5 hop, storage policy→등록 dataset 및 OMC capability 각 1 hop `FOUND`.
+- `observe`는 설정대로 `DENIED`, resolver 호출 0회.
+- OMC connection에서 HOH resource를 요청하면 unknown identity로 거부.
+
+관측 snapshot을 조회하는 로컬 도구 등록이며 백그라운드 service나 자동 갱신을
+설치한 것은 아니다. 새 실행의 admission에는 fresh owner 관측이 필요하다.
+HOH 저장 그래프 6개 pytest, 실제 portable binding 1개 opt-in 검사, OMC 관련
+unit 검사 18개가 통과했다. OMC의 별도 opt-in USL 검사는 기본 unit 실행에서
+제외하며 실제 adapter/MCP 호출 결과를 위에 따로 기록했다.
+
+새 용량 관측은 이전 97%대 기록과 구분한다. **14:53:45 UTC**의 `storage-guard`
+관측은 thin pool 85.05%, metadata 3.65%, root 여유 약 44.08GB였다. 이 차이를
+이번 매핑 작업의 회수 실적으로 귀속하지 않는다. 같은 시점의 등록된 cold dataset
+56개는 모두 bulk에 있어 DEMOTE 후보가 없었다.
+
+| 추가 조치 후보 | 현재 근거 | 판단 |
+| --- | --- | --- |
+| data-01 containerd를 별도 ext4 bulk로 이관 | 할당량 21,066,989,568B; 대상 여유 약 19.08TB | 실제 후보. 18개 container 중 15개 실행 중이며 무중단 failover 미검증 |
+| 같은 VG의 free extents로 pool 확장 | 1,652,555,776B | 용량 확장이지 회수가 아님. 80% 목표에 필요한 약 19.70GB를 해결하지 못함 |
+| 기존 cold dataset 추가 이동 | 56개 모두 `ALREADY_ON_BULK` | 현재 추가 회수 후보 없음 |
+
+Containerd 할당량 전체가 독점 thin block으로 반환된다는 가정에서만 pool은
+계산상 약 79.65%가 된다. `du` 할당량은 실제 반환량이 아니므로 현재 회수량은
+미측정이다. Owner plan은 `HOLD_SERVICE_CONTINUITY / NOT_EXECUTABLE`이며
+계획 digest는 `sha256:95b984e34db654f26ea5e311d098519515b028063d9463a273659f5cae39d233`이다.
+80%는 리밸런싱 해제 목표이고 SSD 작업 admission의 70% 기준과 다르다. 같은
+관측에서 70% 미만까지는 약 58.71GB가 필요하므로 이 후보 하나로 SSD 작업이
+재허용된다고 볼 수 없다. 현재 정책이 허용하는 작업은 계속 bulk를 사용한다.
+
+무중단 조건에서 다음 순서는 서비스별 임시 대체 경로와 복구를 먼저 검증하고,
+등록된 별도 저장소로 일관된 복사본을 만든 뒤 최종 쓰기를 정지·동기화하여 경로를
+전환하는 것이다. 기존 이미지·rollback 버전·container identity를 보존하고,
+기동·데이터·복구 검사가 통과한 뒤에만 기존 사본을 회수한다. 실제 파일 해제 후
+TRIM과 host pool 전후 관측으로 반환량을 확인한다. 현재는 이 전환을 실행하거나
+서비스를 중단하지 않았다.
+
 ## 운영 종단 검증 — 2026-10-18
 
 [완료 작업 그래프](../research/ecosystem-completion/plan.graph.json)는 사용자 원문,
