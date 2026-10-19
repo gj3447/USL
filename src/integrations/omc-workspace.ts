@@ -54,6 +54,7 @@ export interface OmcWorkspaceConsumerOptions {
 }
 export type OmcWorkspaceHoldReason =
   | "OWNER_CURRENT_UNAVAILABLE" | "OWNER_CURRENT_TIMEOUT" | "OWNER_CURRENT_INVALID" | "OWNER_CURRENT_DRIFT"
+  | "CONSUMER_BUSY"
   | "OWNER_PIN_MISMATCH" | "OWNER_ROLLBACK" | "OWNER_FORK" | "RESOURCE_MISMATCH"
   | "ROOT_UNREGISTERED" | "ROOT_UNAVAILABLE" | "ROOT_SYMLINK" | "ROOT_ESCAPE"
   | "LOCAL_ENTRY_UNAVAILABLE" | "LOCAL_ENTRY_SYMLINK" | "LOCAL_ENTRY_NOT_FILE"
@@ -72,6 +73,7 @@ export interface OmcWorkspaceReadHold { readonly status: "HOLD"; readonly reason
 export type OmcWorkspaceReadResult = OmcWorkspaceReadPass | OmcWorkspaceReadHold
 
 const MAX_BYTES = 16 * 1024 * 1024
+const MAX_PENDING_READS = 8
 const digest = (bytes: Uint8Array) => `sha256:${createHash("sha256").update(bytes).digest("hex")}`
 const beneath = (base: string, candidate: string) => {
   const relative = path.relative(base, candidate)
@@ -231,6 +233,7 @@ export const createOmcWorkspaceConsumer = (input: OmcWorkspaceConsumerOptions) =
   const ownerResourceId = contractText.parse(options.ownerResourceId)
   let accepted: Readonly<{ stateGeneration: number; stateDigest: string }> | undefined
   let tail: Promise<void> = Promise.resolve()
+  let pending = 0
 
   const one = async (): Promise<OmcWorkspaceReadResult> => {
     let before: ReturnType<typeof parseFetch>
@@ -276,8 +279,10 @@ export const createOmcWorkspaceConsumer = (input: OmcWorkspaceConsumerOptions) =
       consistency: "READ_ONLY_NON_ATOMIC" as const })
   }
   return freezeContract({ read: (): Promise<OmcWorkspaceReadResult> => {
+    if (pending >= MAX_PENDING_READS) return Promise.resolve(hold("CONSUMER_BUSY"))
+    pending++
     const result = tail.then(one, one)
     tail = result.then(() => undefined, () => undefined)
-    return result
+    return result.finally(() => { pending-- })
   } })
 }

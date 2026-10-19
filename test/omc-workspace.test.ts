@@ -121,3 +121,25 @@ test("workspace-current rejects a registered base reached through an ancestor sy
   const delayed = createOmcWorkspaceConsumer({ fetchCurrent: async signal => await new Promise((_resolve, reject) => signal.addEventListener("abort", () => reject(new Error("aborted")), { once: true })), bindings: bindings(payload), selection, ownerResourceId: "storage:fixture", allowedRoots: [realParent], timeoutMs: 1 })
   assert.deepEqual(await delayed.read(), { status: "HOLD", reason: "OWNER_CURRENT_TIMEOUT" })
 })
+
+test("workspace-current bounds serialized pending reads and reuses a released slot", async t => {
+  const base = await temporary(t), root = join(base, "root"), payload = "closed policy\n"
+  await mkdir(root); await writeFile(join(root, "policy.json"), payload)
+  const value = current(root)
+  let calls = 0, release: (() => void) | undefined, started: (() => void) | undefined
+  const gate = new Promise<void>(resolve => { release = resolve })
+  const firstFetch = new Promise<void>(resolve => { started = resolve })
+  const consumer = createOmcWorkspaceConsumer({ fetchCurrent: async () => {
+    calls++
+    if (calls === 1) { started?.(); await gate }
+    return { current: value, expectation: expected(value) }
+  }, bindings: bindings(payload), selection, ownerResourceId: "storage:fixture", allowedRoots: [base] })
+  const first = consumer.read()
+  await firstFetch
+  const queued = Array.from({ length: 7 }, () => consumer.read())
+  assert.deepEqual(await consumer.read(), { status: "HOLD", reason: "CONSUMER_BUSY" })
+  assert.equal(calls, 1, "overflow must not invoke the owner")
+  release?.()
+  for (const result of await Promise.all([first, ...queued])) assert.equal(result.status, "PASS")
+  assert.equal((await consumer.read()).status, "PASS", "a completed read releases its queue slot")
+})
