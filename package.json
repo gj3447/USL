@@ -168,6 +168,10 @@
       "types": "./dist/src/integrations/omc-placement.d.ts",
       "import": "./dist/src/integrations/omc-placement.js"
     },
+    "./omc-workspace": {
+      "types": "./dist/src/integrations/omc-workspace.d.ts",
+      "import": "./dist/src/integrations/omc-workspace.js"
+    },
     "./federation": {
       "types": "./dist/src/integrations/federation.d.ts",
       "import": "./dist/src/integrations/federation.js"
