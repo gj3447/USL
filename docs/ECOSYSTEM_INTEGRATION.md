@@ -410,6 +410,102 @@ TSX_DISABLE_CACHE=1 node --import tsx --test test/owner-storage-mcp.integration.
 상한으로 시작 전에 거부됐고, 다른 작업이 정상 종료한 뒤 재시도했다. 한도를
 우회하거나 다른 작업을 중단하지 않았다.
 
+## 후속 실제 실행과 남은 이동 조건 — 2026-10-18/19
+
+사용자가 추가로 요청한 학습·실데이터 이동·공간 회수는 위 snapshot 검증과
+별도로 추적한다. 2026-10-18 23:54:25–23:55:09 UTC에 기존 로컬 모델 transport로
+새 HSWM contextual-bandit 상태 학습을 실행했다. 기존 등록은 보존하고 이번 요청을
+근거로 같은 authored Boolean 범위·26회 호출·45분 만료의 private 등록을 만들었다.
+Managed bulk job `6dd1ba8fa5ba432893a23345eda4b287`은 exit 0이며 임시 worker와
+scratch는 종료·정리됐다.
+
+| 새 실행의 관측 | 결과와 한계 |
+| --- | --- |
+| 실제 모델 호출 | 26회: baseline 8, train 8, final holdout 8, 새 프로세스 restart 2 |
+| 저장된 학습 상태 | LinUCB activation policy revision 8, canonical state revision 10 |
+| Holdout 정답 | 4/8 → 4/8; 개선 0%p. Restart 과제 정답 1/2 |
+| 변경 대상 | Activation 통계. LLM 본체 가중치 변경 없음 |
+| 데이터 범위 | 작성된 Boolean 과제. 실제 HOH 사용자 outcome 학습이나 자연 과제 일반화 근거가 아님 |
+
+결과 `summary.json` SHA-256은
+`74712ddc55046d4054d25ab56a5b9cfa5ecb512fca0f9e9e8383f0bda0f06f7a`다.
+Owner-local `verification-v4.json`은 응답 바이트, 고정 evaluator/inference 계약,
+선택한 역할, 상태 A/b 갱신, RDF parse를 재계산했다. 해당 파일 SHA-256은
+`f4d3fc26613d3b51a4b733f5e4bd1e8c0fabe18c548c9f017394af1b8daa12bc`다.
+과거 v3 checker의 source lock은 변경된 dist 파일 때문에 거부됐고 이를 새 PASS로
+바꾸지 않았다. 새 검사도 전체 SHACL 재실행, 독립 outcome 진위 인증, 실행 당시
+전체 runtime 바이트 고정이나 모델 revision 증명을 제공하지 않는다. 성능 개선이나
+운영 모델 승격을 주장하지 않는다.
+
+이 학습이 만든 **실제 revision-8 activation-policy 체크포인트 563 B**를
+2026-10-19에 OMC의 별도 private 등록으로 bulk20와 backup4에 복사했다. 두 대상은
+모두 `COPIED_AND_READBACK_VERIFIED`이며 원본은 보존했다. USL 리소스
+`usl:hswm:activation-policy:20261018:v4`와 표현 `hswm_activation_policy_v4_json`은
+유지되고, 새 배치 generation 1을 capture/resolve/bind한 뒤 primary의 bounded
+inspect가 SHA-256 `2ff849dab49898b69bcc5af59136f59060ca5020075eb607ad939c295c66fa1a`와
+`MATCH`였다. HSWM의 현재 `decodeActivationPolicy`도 새 primary 위치에서 이 내용을
+읽어 revision-8 정책으로 수용했다. 이 복사의 회수 공간은 **0 B**이며 live journal
+이전·운영 모델 승격·대용량 containerd 이전을 뜻하지 않는다.
+
+Private OMC apply receipt의 원문 SHA-256은
+`58894dff2261daaee6cae49afd656e557a357162109655f2d5126d661d58b9ea`,
+USL proof의 원문 SHA-256은
+`3f9fe389ccddc13067609503ab5a059e8f9f462513652a7a4293e96877ab7dc5`다.
+2026-10-19 13:44 UTC의 별도 native decode readback 기록 SHA-256은
+`378d72b546e62f63be80302bd4c2b3ec989fdc6d592369b8c15a4e278fa2a6b7`다.
+이는 당시 복사본과 decoder의 관측이며 최초 학습 실행 당시 runtime 고정 증거는 아니다.
+등록·계획·실행·현재 배치·검사 원문은 owner-local ignored 기록으로 보존했다.
+
+공간 회수는 기존 Proxmox native 경로에서 CT307 root-only TRIM과 VM100 guest-agent
+TRIM을 각각 한 번 실행해 exit 0을 확인했다. 같은 pool의 직접 LVM 관측은 각각
+**85.74% → 85.55%**, **85.56% → 85.47%**였다. 서로 다른 두 관측 구간이며
+동시 작업과 반올림이 있어 정확한 회수 바이트로 환산하지 않는다. 원본 파일·이미지·
+DB 삭제, 서비스 중단 또는 데이터 이동은 이 TRIM 실행에 포함되지 않는다.
+이 수치는 실행 담당 agent의 관측 보고다. 원시 실행 영수증과 정밀 타임스탬프는
+보존되지 않아, 별도 private 기록에 `ATTRIBUTED_AGENT_OBSERVATION_NO_RAW_RECEIPT`로
+표시했다. 위 체크포인트 복사의 보존된 원문 영수증과 같은 수준의 증거로 취급하지 않는다.
+
+대규모 실데이터 이동은 아직 실행되지 않았다. 최신 registry의 56개 dataset은
+이미 bulk에 있고, 닫힌 연구 캐시·보관함도 이미 이전됐다. 기존 CLI 판본 이전기의
+현재 후보는 0개이며 열려 있는 실행 파일은 보존했다. Data-01 containerd의 보존된
+2026-10-18 14:54 UTC 계획은 약 21.07GB와 전체 컨테이너 18개를 기록한다. 이후
+실행 중 15개라는 관측 보고는 새 native 계획 원문이 없어 최신 실행 조건으로
+확정하지 않았다. 무중단 전환이 검증되지 않아 `HOLD_SERVICE_CONTINUITY`가 유지된다.
+
+**대용량 storage-tier 자동 리밸런싱에서 USL 소비자 연결의 연속성은 아직 보장되지
+않는다.** ORCA의 `storage_relocation.py`는 복사·검증·cutover 후 기존 경로를
+심볼릭 링크로 바꾸고 자체 registry의 `resolved_path`를 갱신한다. 현재 이 경로가
+OMC placement generation을 발행하거나 USL binding을 자동으로 재설정하지는 않는다.
+USL 일반 resolver는 등록 root 밖으로 향하는 링크를 거부하며, native observation은
+root 내부 링크라도 거부하므로 기존 consumer는 `HOLD`할 수 있다. ID를 보존하는 것과
+실제 파일을 계속 읽을 수 있는 것은 별도 조건이다.
+
+필요한 연결은 이동 완료·목적지 readback 확인 후 owner가 같은 resource/representation
+ID에 새 **실제 경로**와 generation을 원자적으로 발행하고, 소비자가 독립적으로
+확인한 owner pins 및 이전 checkpoint로 다시 capture한 뒤 내용을 검사하는 것이다.
+이를 자동화하는 bridge는 미구현이다. [OMC 회귀 검사](../test/omc-placement.test.ts)는
+심볼릭 링크 전환 → 기존 준비 관측 `HOLD` → owner가 명시한 새 물리 배치에서 같은
+ID·내용 해시 `PASS` → 이전 generation rollback 거부를 확인한다. 이 fixture는 실제
+storage-tier 호출이나 자동 bridge 구현의 증거가 아니다.
+이 누락은 [작업 그래프](../research/ecosystem-completion/plan.graph.json)의 T09에
+`PLANNED`/`NOT_RUN`으로 연결했고, 실제 정책 복사 증거와 fixture 검사를 구분했다.
+기존 T01–T08의 과거 한정 검증을 전체 자동 리밸런싱 완료로 확장하지 않는다.
+
+별도 block-level 이전도 조사했다. Proxmox의 [디스크 이동 계약](https://github.com/proxmox/pve-docs/blob/master/generated/qm.1-synopsis.adoc)은
+원본 디스크를 기본적으로 보존하며, [실행 중인 VM의 storage 이동](https://pve.proxmox.com/wiki/Migrate_to_Proxmox_VE)도 지원한다.
+그러나 현재 등록된 두 NFS backup storage는 같은 서버 endpoint이고 images 용도로
+등록되어 있지 않다. 그 서버인 VM200의 boot disk를 자신이 제공하는 NFS에 옮기면
+부팅·I/O 순환 의존성이 생긴다. VM100의 이전은 새 images storage의 쓰기·소유권
+검증, 네트워크 부팅 의존성, backup/복구 검증을 먼저 해결해야 한다. 단순히 content
+설정만 바꾸어 실행 가능으로 표시하지 않는다.
+
+이 과정에서 HOH의 `HSWM_ACCESS_NOT_VERIFIED`는 실제 거부가 아니라 deployed
+runtime의 초기 `UNATTEMPTED`를 표시한 상태임도 확인했다. 상태를 구분하는 소스
+수정과 focused 검사만 수행했고 배포·재시작은 하지 않았다. HOH `c3ab845`는 공유
+`ProgramFeed.ts`에 있던 다른 작성자의 MapleLineage 변경도 함께 포함한 mixed
+commit이므로 독립적인 HSWM 수정 배포 단위로 사용하지 않는다. 기존 변경과
+history는 보존했다. 위 로컬 학습 결과를 이 HOH 배포의 실사용 학습으로 연결하지 않는다.
+
 ## 운영 종단 검증 — 2026-10-18
 
 [완료 작업 그래프](../research/ecosystem-completion/plan.graph.json)는 사용자 원문,

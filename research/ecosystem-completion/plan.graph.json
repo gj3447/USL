@@ -629,6 +629,109 @@
         ],
         "completionGraphFollowup": "Exact required evidence links and historical gate windows validated by test/ecosystem-completion.test.ts"
       }
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:request:rebalance-2026-10-19",
+      "types": [
+        "urn:usl:ecosystem-completion:UserRequest"
+      ],
+      "locator": "file://usl-root/research/ecosystem-completion/plan.graph.json",
+      "metadata": {
+        "authorityClass": "USER_PRIMARY",
+        "source": "conversation:2026-10-19",
+        "utterance": "입운구 리밸런싱해도 usl 은 깨지지 않는거지 ㅇㅇ?",
+        "recordedAt": "2026-10-19T13:45:24.996444Z"
+      }
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:requirement:R07",
+      "types": [
+        "urn:usl:ecosystem-completion:Requirement"
+      ],
+      "locator": "file://usl-root/research/ecosystem-completion/plan.graph.json",
+      "metadata": {
+        "authorityClass": "SECONDARY_AI",
+        "description": "리밸런싱 후 같은 USL 논리 ID의 내용 접근이 유지되는 범위와 자동 갱신의 누락을 검증하고, storage-tier 경로도 연결한다.",
+        "interpretation": "AI implementation interpretation of the user question; not new authority."
+      }
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:workitem:T09",
+      "types": [
+        "urn:usl:ecosystem-completion:WorkItem"
+      ],
+      "locator": "file://usl-root/research/ecosystem-completion/plan.graph.json",
+      "metadata": {
+        "authorityClass": "SECONDARY_AI",
+        "title": "storage-tier 완료 결과와 USL 배치 갱신 연결",
+        "owner": "orbital_motion_cloud",
+        "lane": "automatic_rebalance_binding",
+        "status": "PLANNED",
+        "action": "Owner가 검증한 storage-tier 완료 결과에서 같은 USL resource/representation ID에 새 물리 경로·generation을 발행한다. Consumer는 독립 pins와 이전 checkpoint로 다시 capture하고 내용을 검사한다.",
+        "scopeLimit": "Not implemented. Existing OMC closed-file transfer is a separate path; no service interruption is authorized by this plan."
+      }
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:acceptance:T09",
+      "types": [
+        "urn:usl:ecosystem-completion:Acceptance"
+      ],
+      "locator": "file://usl-root/research/ecosystem-completion/plan.graph.json",
+      "metadata": {
+        "authorityClass": "SECONDARY_AI",
+        "description": "Actual storage-tier relocation publishes fresh owner-pinned placement and current consumers read the same logical ID with verified content. Interrupted cutover, stale/forked generation, wrong hash and unregistered root remain rejected; retry is idempotent.",
+        "status": "NOT_RUN",
+        "negative": "A compatibility symlink, retained logical ID, fixture-only PASS or old OMC export cannot count as automatic continuity."
+      }
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:evidence:learned-policy-transfer-v4",
+      "types": [
+        "urn:usl:ecosystem-completion:Evidence"
+      ],
+      "locator": "file://usl-root/docs/ECOSYSTEM_INTEGRATION.md",
+      "metadata": {
+        "authorityClass": "SECONDARY_AI",
+        "kind": "COMMAND_OBSERVATION",
+        "owner": "orbital_motion_cloud",
+        "status": "PASS",
+        "scope": "CLOSED_LEARNED_POLICY_COPY_ONLY",
+        "observedAt": "2026-10-19T13:40:17.751Z",
+        "description": "Actual 563-byte learned revision-8 policy copied to two registered destinations; USL generation-1 remap and primary SHA MATCH. Source retained; no reclaim or storage-tier automatic bridge.",
+        "command": "placement.py apply --operation hswm-v4-policy-20261019; export-current; USL capture/resolve/bind/inspect",
+        "resource": "usl:hswm:activation-policy:20261018:v4",
+        "representation": "hswm_activation_policy_v4_json",
+        "stateGeneration": 1,
+        "payloadSha256": "2ff849dab49898b69bcc5af59136f59060ca5020075eb607ad939c295c66fa1a",
+        "resultSha256": "58894dff2261daaee6cae49afd656e557a357162109655f2d5126d661d58b9ea",
+        "uslProofSha256": "3f9fe389ccddc13067609503ab5a059e8f9f462513652a7a4293e96877ab7dc5",
+        "nativeDecodeObservedAt": "2026-10-19T13:44:18.509Z",
+        "nativeDecodeSha256": "378d72b546e62f63be80302bd4c2b3ec989fdc6d592369b8c15a4e278fa2a6b7",
+        "sourceRetained": true,
+        "reclaimedBytes": 0,
+        "authority": "NOT_GRANTED"
+      }
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:evidence:storage-tier-binding-gap",
+      "types": [
+        "urn:usl:ecosystem-completion:Evidence"
+      ],
+      "locator": "file://usl-root/test/omc-placement.test.ts",
+      "metadata": {
+        "authorityClass": "SECONDARY_AI",
+        "kind": "SOURCE_REVIEW_AND_REGRESSION",
+        "owner": "USL",
+        "status": "GAP_CONFIRMED",
+        "scope": "FIXTURE_AND_SOURCE_ONLY",
+        "recordedAt": "2026-10-19T13:45:24.996444Z",
+        "description": "Storage-tier updates its resolved_path without publishing OMC placement. Symlink cutover holds strict native consumers. Explicit fresh physical placement restores PASS/MATCH; rollback is rejected.",
+        "command": "TSX_DISABLE_CACHE=1 node --import tsx --test test/omc-placement.test.ts",
+        "testFileSha256": "656d25454b65112750a294e01df84e7909e9b054eb66ff9252d217bbeab08099",
+        "tests": 6,
+        "passed": 6,
+        "automaticBridge": "NOT_IMPLEMENTED"
+      }
     }
   ],
   "meanings": [
@@ -1361,11 +1464,82 @@
           "resource": "urn:usl:ecosystem-completion:evidence:regression-suite"
         }
       ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:derived:R07",
+      "meaning": "derivedFrom",
+      "participants": [
+        {
+          "role": "requirement",
+          "resource": "urn:usl:ecosystem-completion:requirement:R07"
+        },
+        {
+          "role": "source",
+          "resource": "urn:usl:ecosystem-completion:request:rebalance-2026-10-19"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:realizes:T09",
+      "meaning": "realizes",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T09"
+        },
+        {
+          "role": "requirement",
+          "resource": "urn:usl:ecosystem-completion:requirement:R07"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:verified:T09",
+      "meaning": "verifiedBy",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T09"
+        },
+        {
+          "role": "test",
+          "resource": "urn:usl:ecosystem-completion:acceptance:T09"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:grounded:T09:policy",
+      "meaning": "groundedIn",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T09"
+        },
+        {
+          "role": "artifact",
+          "resource": "urn:usl:ecosystem-completion:evidence:learned-policy-transfer-v4"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:grounded:T09:gap",
+      "meaning": "groundedIn",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T09"
+        },
+        {
+          "role": "artifact",
+          "resource": "urn:usl:ecosystem-completion:evidence:storage-tier-binding-gap"
+        }
+      ]
     }
   ],
   "provenance": {
     "sources": [
-      "urn:usl:ecosystem-completion:request:2026-10-18"
+      "urn:usl:ecosystem-completion:request:2026-10-18",
+      "urn:usl:ecosystem-completion:request:rebalance-2026-10-19"
     ]
   }
 }

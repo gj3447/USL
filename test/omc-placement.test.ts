@@ -1,10 +1,11 @@
 import assert from "node:assert/strict"
 import { createHash } from "node:crypto"
-import { readFile, symlink, writeFile } from "node:fs/promises"
+import { readFile, rm, symlink, writeFile } from "node:fs/promises"
 import { join } from "node:path"
 import { test } from "node:test"
 import { contractDigest } from "../src/contract-core.js"
 import { inspectResourceBinding } from "../src/binding-inspection.js"
+import { observeNativeBinding, prepareNativeObservation, recheckNativeObservation } from "../src/addons/native-observation.js"
 import { bindOmcPlacementGraph, captureOmcPlacementCurrent, resolveOmcPlacement, type OmcPlacementExpectation } from "../src/integrations/omc-placement.js"
 import { temporary } from "./fixtures.js"
 
@@ -133,4 +134,40 @@ test("OMC resolution snapshots callers and does not misreport stale content as v
   assert.notEqual(hash(await readFile(resolved.resolved.path!, "utf8")), resolved.resolved.expectedDigest)
   const observation = await inspectResourceBinding(captured.bindings, selected, { workspaces: { bulk: root }, maxBytes: 1024 })
   assert.equal(observation.content.pinStatus, "MISMATCH")
+})
+
+test("storage symlink cutover holds old consumers until an owner-pinned physical placement is captured", async t => {
+  const source = await temporary(t), bulk = await temporary(t)
+  await writeFile(join(source, "memory.txt"), payload)
+  const before = current(0, "source"), beforePins = pins(before)
+  const old = captureOmcPlacementCurrent(before, beforePins)
+  const prepared = await prepareNativeObservation(old.bindings, selected, { workspaces: { source }, maxBytes: 1024 })
+  assert.equal(prepared.report.status, "PASS")
+  assert.equal(prepared.report.content.pinStatus, "MATCH")
+
+  // Model a completed storage-tier cutover, which alone does not publish an OMC generation.
+  await writeFile(join(bulk, "memory.txt"), payload)
+  await rm(join(source, "memory.txt"))
+  await symlink(join(bulk, "memory.txt"), join(source, "memory.txt"))
+  const stale = await recheckNativeObservation(prepared)
+  assert.equal(stale.status, "HOLD")
+  assert.ok(stale.reasons.includes("LOCAL_CONTENT_UNAVAILABLE"))
+  assert.ok(stale.reasons.includes("PREPARED_OBSERVATION_STALE"))
+  await assert.rejects(resolveOmcPlacement(before, beforePins, selected, { workspaces: { source } }), /escape|outside/)
+
+  // The fixture owner explicitly publishes the new location; this is not an automatic bridge.
+  const after = current(1, "bulk")
+  const nextPins = { ...pins(after), previous: { stateGeneration: before.stateGeneration, stateDigest: before.stateDigest } }
+  const fresh = captureOmcPlacementCurrent(after, nextPins)
+  const resolved = await resolveOmcPlacement(after, nextPins, selected, { workspaces: { bulk } })
+  assert.equal(resolved.resolved.path, join(bulk, "memory.txt"))
+  const observed = await observeNativeBinding(fresh.bindings, selected, { workspaces: { bulk }, maxBytes: 1024 })
+  assert.equal(observed.status, "PASS")
+  assert.deepEqual(observed.selection, prepared.report.selection)
+  assert.equal(observed.content.pinStatus, "MATCH")
+  assert.equal(observed.content.digest, prepared.report.content.digest)
+  assert.equal(observed.capabilities.authority, "NOT_GRANTED")
+  assert.throws(() => captureOmcPlacementCurrent(before, {
+    ...beforePins, previous: { stateGeneration: after.stateGeneration, stateDigest: after.stateDigest },
+  }), /rollback/)
 })
