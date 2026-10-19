@@ -28,6 +28,7 @@ const commit = /^[a-f0-9]{40}$/
 const requiredEvidence: Record<string, string> = {
   T01: "managed-admission", T02: "nfs-regression", T03: "hswm-check", T04: "hoh-model",
   T05: "hoh-learning", T06: "omc-transfer", T07: "correlated-canary", T08: "regression-suite",
+  T09: "storage-workspace-completion",
 }
 const instant = (value: unknown) => {
   assert.equal(typeof value, "string", "missing observation timestamp")
@@ -67,6 +68,10 @@ const validate = (graph: ResourceGraph) => {
     assert.equal(criteria.length, 1, "task needs one explicit criterion")
     assert.equal(criteria[0], work.id.replace(":workitem:", ":acceptance:"), "criterion belongs to another task")
     if (work.metadata?.status !== "VERIFIED") continue
+    // T01–T08 keep their original historical boundary. A later follow-up has
+    // its own explicit verification record; it cannot rewrite that snapshot.
+    const verificationRecordedAt = work.id === prefix + "workitem:T09"
+      ? instant(work.metadata.verificationRecordedAt) : recordedAt
     assert.equal(resources.get(criteria[0]!)?.metadata?.status, "PASS", "completion needs criterion PASS")
     const required = requiredEvidence[work.id.slice((prefix + "workitem:").length)]
     assert.ok(required, "unknown work evidence contract")
@@ -81,7 +86,7 @@ const validate = (graph: ResourceGraph) => {
       assert.ok(typeof m.command === "string" && m.command.length > 10, "missing execution command")
       assert.match(String(m.revision), commit, "missing exact source revision")
       assert.match(String(m.resultSha256), sha256, "missing result digest")
-      assert.ok(instant(m.observedAt) <= recordedAt, "future execution evidence")
+      assert.ok(instant(m.observedAt) <= verificationRecordedAt, "future execution evidence")
     }
     for (const id of targets(work.id, "dependsOn", "prerequisite")) assert.equal(resources.get(id)?.metadata?.status, "VERIFIED", "unfinished prerequisite")
     for (const id of targets(work.id, "gatedBy", "gate")) {
@@ -187,6 +192,10 @@ test("graph rejects forged completion, authority/role reversal, missing evidence
   changeMetadata("gate:G01", { revokedAtExecution: true })
   changeMetadata("gate:G01", { expiresAt: "2020-01-01T00:00:00Z" })
   changeMetadata("evidence:correlated-canary", { resultSha256: "0".repeat(64) })
+  changeMetadata("workitem:T09", { verificationRecordedAt: "2020-01-01T00:00:00Z" })
+  mutate(copy => {
+    copy.links = copy.links.filter(l => !(l.meaning === "observedBy" && role(l, "work") === prefix + "workitem:T09"))
+  })
   mutate(copy => {
     const canonical = copy.resources.find(r => r.id === prefix + "evidence:hoh-model")!
     const replacement = { ...structuredClone(canonical), id: canonical.id + ":unbound" }

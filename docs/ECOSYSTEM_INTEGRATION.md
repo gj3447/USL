@@ -472,8 +472,8 @@ DB 삭제, 서비스 중단 또는 데이터 이동은 이 TRIM 실행에 포함
 실행 중 15개라는 관측 보고는 새 native 계획 원문이 없어 최신 실행 조건으로
 확정하지 않았다. 무중단 전환이 검증되지 않아 `HOLD_SERVICE_CONTINUITY`가 유지된다.
 
-**대용량 storage-tier 자동 리밸런싱에서 USL 소비자 연결의 연속성은 아직 보장되지
-않는다.** ORCA의 `storage_relocation.py`는 복사·검증·cutover 후 기존 경로를
+**후속 T09 구현 전에는 storage-tier 자동 리밸런싱에서 USL 소비자 연결의 연속성이
+보장되지 않았다.** 당시 ORCA의 `storage_relocation.py`는 복사·검증·cutover 후 기존 경로를
 심볼릭 링크로 바꾸고 자체 registry의 `resolved_path`를 갱신한다. 현재 이 경로가
 OMC placement generation을 발행하거나 USL binding을 자동으로 재설정하지는 않는다.
 USL 일반 resolver는 등록 root 밖으로 향하는 링크를 거부하며, native observation은
@@ -483,12 +483,12 @@ root 내부 링크라도 거부하므로 기존 consumer는 `HOLD`할 수 있다
 필요한 연결은 이동 완료·목적지 readback 확인 후 owner가 같은 resource/representation
 ID에 새 **실제 경로**와 generation을 원자적으로 발행하고, 소비자가 독립적으로
 확인한 owner pins 및 이전 checkpoint로 다시 capture한 뒤 내용을 검사하는 것이다.
-이를 자동화하는 bridge는 미구현이다. [OMC 회귀 검사](../test/omc-placement.test.ts)는
+당시에는 이를 자동화하는 bridge가 미구현이었다. [OMC 회귀 검사](../test/omc-placement.test.ts)는
 심볼릭 링크 전환 → 기존 준비 관측 `HOLD` → owner가 명시한 새 물리 배치에서 같은
 ID·내용 해시 `PASS` → 이전 generation rollback 거부를 확인한다. 이 fixture는 실제
 storage-tier 호출이나 자동 bridge 구현의 증거가 아니다.
 이 누락은 [작업 그래프](../research/ecosystem-completion/plan.graph.json)의 T09에
-`PLANNED`/`NOT_RUN`으로 연결했고, 실제 정책 복사 증거와 fixture 검사를 구분했다.
+처음 `PLANNED`/`NOT_RUN`으로 연결했다. 아래의 후속 구현·실행으로 한정된 완료 근거를 추가했다.
 기존 T01–T08의 과거 한정 검증을 전체 자동 리밸런싱 완료로 확장하지 않는다.
 
 별도 block-level 이전도 조사했다. Proxmox의 [디스크 이동 계약](https://github.com/proxmox/pve-docs/blob/master/generated/qm.1-synopsis.adoc)은
@@ -505,6 +505,67 @@ runtime의 초기 `UNATTEMPTED`를 표시한 상태임도 확인했다. 상태�
 `ProgramFeed.ts`에 있던 다른 작성자의 MapleLineage 변경도 함께 포함한 mixed
 commit이므로 독립적인 HSWM 수정 배포 단위로 사용하지 않는다. 기존 변경과
 history는 보존했다. 위 로컬 학습 결과를 이 HOH 배포의 실사용 학습으로 연결하지 않는다.
+
+## storage-tier workspace 연결 — 2026-10-19
+
+T09는 등록된 닫힌 디렉터리의 이동 결과를 **매 읽기마다 자동 반영**한다. USL의
+child resource ID·representation ID·상대 경로는 유지하고 workspace의 실제 root만
+바꾼다. 별도 `omc-usl-workspace-current/v1`을 사용하므로 기존 64MiB closed-file
+placement 계약에 디렉터리 manifest를 파일 내용 해시처럼 넣지 않는다.
+
+1. ORCA dataset에 미리 명시한 `usl_workspace`가 있으면, 실제 사본·전체 restic
+   복원·cutover를 검증한 후 원본 회수 전에 immutable outbox와 current pointer를
+   발행한다. 등록이 없는 기존 dataset은 자동으로 USL 읽기 권한이나 매핑을 얻지 않는다.
+2. OMC의 등록된 `workspace_placement.py resolve-for-read`가 이 pointer를 매번
+   확인한다. 같은 transaction은 재사용하고, rollback/fork·등록 변경·경로 탈출·
+   symlink·root inode 변경은 거부한다. 잠금과 상태 비교 후 새 generation을 발행한다.
+3. [USL consumer](../src/integrations/omc-workspace.ts)는 owner dataset ID와 child
+   USL ID를 구분한다. 독립적으로 등록한 root 범위와 내용 pin으로 최대 16MiB의
+   일반 파일을 읽고, 전후 owner snapshot과 경로 identity를 확인한 뒤 복사된 bytes를
+   반환한다. 진행·대기 중인 읽기는 consumer당 최대 8개이며 초과 요청은 owner
+   호출 없이 `HOLD/CONSUMER_BUSY`를 반환한다. 실패하면 `HOLD`이며 이전 bytes로 대체하지 않는다. 일반 폴더 경로를
+   안전상 거부하는 기존 native observation 정책은 유지한다.
+
+OMC의 고정 `workspace_placement_read.mjs --config PRIVATE_HOST`가 위 consumer를
+호출한다. 세대별 expectation 파일을 사람이 다시 쓰지 않고, 등록된 owner process가
+검증된 committed state에서 최신 expectation을 공급한다. 정적 등록은 config·child
+bindings·허용 root·OMC Python/Node adapter·USL 직접 runtime source closure와 lockfile·
+Node 판본을 고정한다. 설치된 모든 dependency 바이트나 전체 호스트의 무결성 인증을
+뜻하지 않는다. 이 경로는 owner-local이며 shared KG 발행·임의 command 실행을 추가하지 않는다.
+
+실제 검증에는 기존 학습 정책의 **새 닫힌 사본 563 B**를 사용했다. Managed job
+`d71bf179215644bca8287b1df19df13c`에서 rsync, restic backup, 전체 복원 대조, 원자
+경로 전환, 사본의 이전 원본 회수를 실제 수행했다. Transaction은
+`299209b738ff427fa57ab0da87b93125`다. 기존 HSWM 체크포인트 원본은 보존했다.
+최종 bytes SHA-256은 `2ff849dab49898b69bcc5af59136f59060ca5020075eb607ad939c295c66fa1a`다.
+
+[실제 소비 검사](../test/storage-workspace.integration.ts)는 이전 compatibility
+symlink에서 `HOLD`, 새 owner 배치에서 같은 USL ID·내용 해시 `PASS`, 같은 등록으로
+두 번 읽었을 때 같은 checkpoint를 확인했다. HSWM native decoder도 새 root의
+`policy.json`을 revision-8 정책으로 수용했다. 이동·USL readback·decode의 private
+원문을 묶은 완료 증거 SHA-256은
+`79d384d2c98252a959c81b1e831e738c5a9f1ef75d3704b9d346db07d678657c`다.
+
+ORCA 중단 복구 검사는 config→outbox, outbox→pointer, pointer→journal, 부분 회수
+단계에서 같은 publication과 pointer를 재사용하는지 확인했다. OMC fixture는 내용과
+등록/config 바이트를 그대로 둔 A→B root 전환을 검증했다. 경로·내용·등록 변조와
+rollback은 성공으로 승격되지 않는다. 실제 검증 중 최초 admission은 다른 두 작업의
+공용 한도 때문에 거부됐으며, 슬롯이 반환된 뒤 정상 admission으로 실행했다.
+
+지원 범위는 명시 등록된 sealed closed directory와 pin이 있는 일반 child 파일이다.
+읽기는 `READ_ONLY_NON_ATOMIC`이며 전환 중 재검사 실패는 일시 `HOLD`할 수 있다.
+기존 모든 애플리케이션이 이 consumer를 자동 채택하거나 live DB·실행 중 containerd를
+무중단 이전한다는 뜻은 아니다. 작은 검증 사본의 회수는 실질적인 순 물리 공간 회수량으로
+환산하지 않았으며, 앞서 보류한 Data-01 대규모 이전의 상태를 변경하지 않았다.
+
+이번 변경의 검증은 USL consumer 7건, graph 2건, 실제 owner readback 1건, ORCA
+storage 109건, OMC bridge/read 6건 및 기존 placement/storage 52건이 통과했다.
+최종 대기열 제한 코드에서도 실제 owner readback을 다시 통과했다. 이 코드 갱신은
+새 runtime pin·별도 private state로 명시 등록했으며, 기존 pin의 새 코드 거부와
+기존 검증 원문 보존도 확인했다. OMC 기존 검사 중 opt-in 한 건은 별도 환경을 지정해 추가 실행했다. Typecheck·build·
+문서 링크도 통과했다. 전체 USL default suite 재실행은 공용 managed job 한도에서
+세 차례 시작 전에 거부되어 **미실행**이다. 과거 전체 suite 성공을 이번 판본의
+재실행 결과로 사용하지 않는다.
 
 ## 운영 종단 검증 — 2026-10-18
 

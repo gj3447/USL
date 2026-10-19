@@ -666,9 +666,10 @@
         "title": "storage-tier 완료 결과와 USL 배치 갱신 연결",
         "owner": "orbital_motion_cloud",
         "lane": "automatic_rebalance_binding",
-        "status": "PLANNED",
+        "status": "VERIFIED",
         "action": "Owner가 검증한 storage-tier 완료 결과에서 같은 USL resource/representation ID에 새 물리 경로·generation을 발행한다. Consumer는 독립 pins와 이전 checkpoint로 다시 capture하고 내용을 검사한다.",
-        "scopeLimit": "Not implemented. Existing OMC closed-file transfer is a separate path; no service interruption is authorized by this plan."
+        "scopeLimit": "Verified registered closed-directory relocation and pinned regular child reads up to 16MiB. Unregistered datasets and live mutable services are outside this implementation. Local reads are non-atomic; failed refresh holds without stale fallback.",
+        "verificationRecordedAt": "2026-10-19T14:15:41.025990Z"
       }
     },
     {
@@ -679,8 +680,8 @@
       "locator": "file://usl-root/research/ecosystem-completion/plan.graph.json",
       "metadata": {
         "authorityClass": "SECONDARY_AI",
-        "description": "Actual storage-tier relocation publishes fresh owner-pinned placement and current consumers read the same logical ID with verified content. Interrupted cutover, stale/forked generation, wrong hash and unregistered root remain rejected; retry is idempotent.",
-        "status": "NOT_RUN",
+        "description": "Native closed-directory relocation publishes an owner workspace pointer before retirement. Registered per-read OMC reconciliation and USL byte verification preserve selected child IDs and digest; retries, changed pins, pointer rollback/fork and unsafe paths are tested. Real tiny canary includes restic full restore, physical cutover and HSWM native decode.",
+        "status": "PASS",
         "negative": "A compatibility symlink, retained logical ID, fixture-only PASS or old OMC export cannot count as automatic continuity."
       }
     },
@@ -722,7 +723,7 @@
         "authorityClass": "SECONDARY_AI",
         "kind": "SOURCE_REVIEW_AND_REGRESSION",
         "owner": "USL",
-        "status": "GAP_CONFIRMED",
+        "status": "HISTORICAL_GAP_CONFIRMED",
         "scope": "FIXTURE_AND_SOURCE_ONLY",
         "recordedAt": "2026-10-19T13:45:24.996444Z",
         "description": "Storage-tier updates its resolved_path without publishing OMC placement. Symlink cutover holds strict native consumers. Explicit fresh physical placement restores PASS/MATCH; rollback is rejected.",
@@ -730,7 +731,43 @@
         "testFileSha256": "656d25454b65112750a294e01df84e7909e9b054eb66ff9252d217bbeab08099",
         "tests": 6,
         "passed": 6,
-        "automaticBridge": "NOT_IMPLEMENTED"
+        "automaticBridge": "NOT_IMPLEMENTED_AT_RECORDED_REVIEW"
+      }
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:evidence:storage-workspace-completion",
+      "types": [
+        "urn:usl:ecosystem-completion:Evidence"
+      ],
+      "locator": "file://usl-root/docs/ECOSYSTEM_INTEGRATION.md",
+      "metadata": {
+        "authorityClass": "SECONDARY_AI",
+        "kind": "COMMAND_OBSERVATION",
+        "owner": "orbital_motion_cloud",
+        "status": "PASS",
+        "scope": "automatic_rebalance_binding",
+        "observedAt": "2026-10-19T14:15:41.025990Z",
+        "revision": "0c0da32dcc776194faee580a70c1087815ff6ae5",
+        "command": "Guarded native storage_relocation.relocate -> real restic full restore -> ORCA outbox/current -> registered workspace_placement_read.mjs -> USL consumer twice -> native HSWM decode",
+        "resultSha256": "79d384d2c98252a959c81b1e831e738c5a9f1ef75d3704b9d346db07d678657c",
+        "managedRun": "d71bf179215644bca8287b1df19df13c",
+        "transactionId": "299209b738ff427fa57ab0da87b93125",
+        "payloadSha256": "2ff849dab49898b69bcc5af59136f59060ca5020075eb607ad939c295c66fa1a",
+        "selectedBytes": 563,
+        "sourceKind": "ISOLATED_COPY_OF_ACTUAL_LEARNED_POLICY",
+        "originalHswmCheckpointPreserved": true,
+        "isolatedCopyRetired": true,
+        "netPhysicalSpaceReclaim": "NOT_MEASURED",
+        "sameConfigAndRegistrationOnRepeatedRead": true,
+        "ownerCommits": {
+          "ORCA_SETTING": "440408cc9001b752c3f0e9be907e95aaeccc940b",
+          "orbital_motion_cloud": "0c0da32dcc776194faee580a70c1087815ff6ae5",
+          "USL": "068dac253e440f032c8b43bc9e8b20fa6b253d74"
+        },
+        "scopeLimit": "REGISTERED_CLOSED_DIRECTORY_AND_PINNED_REGULAR_CHILD_ONLY",
+        "authority": "NOT_GRANTED",
+        "activeAndPendingReadLimit": 8,
+        "currentDefaultSuite": "NOT_STARTED_ADMISSION_REJECTED_3"
       }
     }
   ],
@@ -1532,6 +1569,20 @@
         {
           "role": "artifact",
           "resource": "urn:usl:ecosystem-completion:evidence:storage-tier-binding-gap"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:ecosystem-completion:link:observation:storage-workspace-completion",
+      "meaning": "observedBy",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:ecosystem-completion:workitem:T09"
+        },
+        {
+          "role": "artifact",
+          "resource": "urn:usl:ecosystem-completion:evidence:storage-workspace-completion"
         }
       ]
     }
