@@ -35,7 +35,7 @@ Copyright © 2026 **Ra Gyeongjun (라경준)**. **MetaHumotonic License 1.2**로
 - [사용자 매뉴얼](docs/USER_MANUAL.md) · [빠른 시작](docs/GETTING_STARTED.md) · [CLI](docs/CLI.md) · [MCP](docs/MCP.md)
 - [기존 `.usl` 문법](docs/LANGUAGE.md) · [TypeScript 코드 내장](docs/CODE_INTEGRATION.md)
 - [과거 설계·검증 기록](archive/README.md)
-- [개발 변천사·남은 작업·HSWM 연결 수준 감사](docs/DEVELOPMENT_LINEAGE.md) · [USL 이력 그래프와 바인딩](research/development-lineage/graph.json)
+- [최신 추적 파일·개별 그래프·개발 변천사·남은 작업](docs/DEVELOPMENT_LINEAGE.md) — `python3 -B scripts/build-development-lineage.py`로 통합 그래프·바인딩·전체 색인을 재생성하고, `--check-current`로 누락·변경 검사
 
 ## 연결을 표현하는 방법
 
@@ -101,7 +101,7 @@ JSON-LD 1.1/RDF 교환, PROV-O 출처 관계와 SHACL 구조 검사를 지원한
 
 Git·URL·환경 이동·필수 읽기·HSWM W·입운구 연결의 후속 개발은 [native 개발 그래프](docs/NATIVE_DEVELOPMENT_PLAN.md)에 모았다. 사용자 원문과 요구사항 10개, 개발 작업 12개, 수용 명세 24개를 근거·의존성·소유자 경계로 연결하며, 현재 구현과 앞으로 검증할 작업을 구분한다.
 
-후속 구현의 [native profile SDK](docs/NATIVE_PROFILE.md)는 프로필 계약·owner 저장소·Git/파일/HTTP 관측·환경 전환·필수 원문 전달·owner CLI 단일 실행 dispatcher와 [에이전트/HTTP 모델 연결](docs/NATIVE_AGENT.md)을 제공한다. [구현 진행 그래프](docs/NATIVE_IMPLEMENTATION.md)는 코드와 테스트의 실제 byte pin을 기존 작업 ID에 연결한다. 실제 DGX 접속 검증·W 연결·입운구 종단 pilot은 후속 작업이다.
+후속 구현의 [native profile SDK](docs/NATIVE_PROFILE.md)는 프로필 계약·owner 저장소·Git/파일/HTTP 관측·환경 전환·필수 원문 전달·owner CLI 단일 실행 dispatcher와 [에이전트/HTTP 모델 연결](docs/NATIVE_AGENT.md)을 제공한다. [구현 진행 그래프](docs/NATIVE_IMPLEMENTATION.md)는 코드와 테스트의 실제 byte pin을 기존 작업 ID에 연결한다. DGX 합성 도구 호출과 선택된 생태계·입운구·저장공간 이동 경로의 후속 검증은 [종단 근거](docs/ECOSYSTEM_INTEGRATION.md)에 있다. Native P04/P07/P11/P12 등 남은 계획과 각 실행의 제한 범위는 [통합 이력](docs/DEVELOPMENT_LINEAGE.md)에서 구분한다.
 
 ```sh
 npm run typecheck

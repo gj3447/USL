@@ -18,6 +18,19 @@ research/completion-plan/trace.jsonld
 research/development-plan/graph.jsonld
 research/development-plan/trace.jsonld
 research/development-lineage/trace.jsonld
+# Overflow bindings keep each SDK document within its 1024-resource contract.
+research/development-lineage/bindings-extra.json
+# All lineage views are reproducible from catalog, pinned Git objects and scripts.
+research/development-lineage/graph.json
+research/development-lineage/inventory.json
+research/development-lineage/bindings.json
+research/development-lineage/selections.json
+research/development-lineage/profile.json
+research/development-lineage/next.graph.json
+research/development-lineage/philosophy.graph.json
+research/development-lineage/mcp.json
+research/development-lineage/host.json
+research/development-lineage/views/
 research/native-development/graph.jsonld
 research/native-development/trace.jsonld
 research/standards-coverage/graph.jsonld

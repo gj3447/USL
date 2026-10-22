@@ -93,6 +93,8 @@ jobs:
       - run: node --import tsx scripts/build-syntax-cli-architecture.ts --check
       - run: python3 scripts/validate-syntax-cli-architecture.py
       - run: python3 -B scripts/build-development-lineage.py --check
+      - run: python3 -B scripts/build-development-lineage.py --check-current
+      - run: python3 -B scripts/test_lineage_coverage.py
       - run: node --import tsx scripts/build-completion-plan.ts --check
       - run: python3 scripts/validate-completion-plan.py
       - run: python3 -B scripts/build-native-development.py --check

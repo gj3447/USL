@@ -1,14 +1,17 @@
 """Build a pinned, local development history and remaining-work view; never execute it.
 
-Usage: python3 scripts/build-development-lineage.py [--check]
+Usage: python3 scripts/build-development-lineage.py [--check | --check-current]
 The catalog's sourceCommit bounds history. Updating it is an explicit editorial
 change; a later HEAD does not silently rewrite historical evidence.
 """
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 import subprocess
+from collections import Counter
+from lineage_coverage import inventory as repository_inventory, projection_inputs, current_drift, work_uid, GENERATED, generated_path
 
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = "research/development-lineage"
@@ -26,7 +29,7 @@ def sha(data):
 
 
 # Regenerable JSON-LD is not committed; its digest lock lives in the generated document.
-LOCKED = [FOLDER + "/trace.jsonld"]
+LOCKED = sorted(GENERATED - {"docs/DEVELOPMENT_LINEAGE.md"})
 DOC = "docs/DEVELOPMENT_LINEAGE.md"
 
 
@@ -103,6 +106,11 @@ def build():
                 "digest": resources[uid]["metadata"]["sha256"]}
 
     for row in [
+        ("snapshot_section", "snapshot", "Snapshot", "section", "RepositorySection", "Navigation to a complete versioned repository section, not execution authority"),
+        ("section_artifact", "section", "RepositorySection", "source", "Source", "Every tracked artifact occurs in exactly one repository section at the stated revision"),
+        ("snapshot_graph", "snapshot", "Snapshot", "document", "GraphDocument", "Pinned native graph document; its IDs remain scoped to that document"),
+        ("document_work", "document", "GraphDocument", "reference", "WorkReference", "Exact JSON Pointer to declared work; recorded status is not re-executed or promoted"),
+        ("snapshot_input", "snapshot", "Snapshot", "input", "ProjectionInput", "Current local projection input; independent of the historical Git snapshot"),
         ("snapshot_subject", "snapshot", "Snapshot", "subject", "ConceptReference", "Local view is about an existing stable KG concept; does not write or redefine it"),
         ("snapshot_request", "snapshot", "Snapshot", "statement", "UserStatement", "This AI view responds to the verbatim user request"),
         ("snapshot_milestone", "snapshot", "Snapshot", "milestone", "Milestone", "Navigation entry to an AI-selected historical milestone"),
@@ -158,6 +166,8 @@ def build():
         "scope": "EXISTING_KG_ID_NO_CANON_REDEFINITION"}, documentation("README.md"))
     edge("snapshot_subject", catalog["id"], "sym:Concept:usl")
     edge("snapshot_request", catalog["id"], catalog["userRequest"]["id"])
+    node(catalog["refreshRequest"]["id"], "UserStatement", catalog["refreshRequest"])
+    edge("snapshot_request", catalog["id"], catalog["refreshRequest"]["id"])
     commits = []
     for line in git("log", "--reverse", "--topo-order", "--format=%H%x09%T%x09%P%x09%cI%x09%s", base).decode().splitlines():
         commit, tree, parents, committed_at, subject = line.split("\t", 4)
@@ -289,6 +299,39 @@ def build():
         edge("frame_operational_context", philosophy["id"], facet["id"])
     for item in catalog["competencyQuestions"]:
         node(item["id"], "CompetencyQuestion", item)
+
+    coverage = repository_inventory(base)
+    inputs = projection_inputs()
+    section_counts = Counter(item["section"] for item in coverage["artifacts"])
+    for section, count in sorted(section_counts.items()):
+        section_id = node("section:usl-lineage:" + section, "RepositorySection",
+                          {"section": section, "artifactCount": count, "sourceCommit": base})
+        edge("snapshot_section", catalog["id"], section_id)
+    for artifact in coverage["artifacts"]:
+        assert artifact["gitType"] == "blob", "Gitlink requires an explicit owner reference binding"
+        uid = source(artifact["path"])
+        resources[uid]["metadata"].update({k: artifact[k] for k in ("mode", "gitType", "gitObject", "bytes", "section")})
+        edge("section_artifact", "section:usl-lineage:" + artifact["section"], uid)
+    for document in coverage["graphs"]:
+        uid = source(document["path"])
+        resources[uid]["types"].append(NS + "GraphDocument")
+        resources[uid]["metadata"].update({"nativeSchema": document["schema"], "nativeScope": document["scope"],
+            "nativeResources": len(document["resources"]), "nativeLinks": len(document["links"]),
+            "nativeMeanings": len(document["meanings"])})
+        edge("snapshot_graph", catalog["id"], uid)
+        for work in document["work"]:
+            metadata = work["metadata"]
+            reference = node(work_uid(document["path"], work["nativeId"]), "WorkReference",
+                {"graphPath": document["path"], "nativeId": work["nativeId"], "selector": work["selector"],
+                 "nativeTypes": work["nativeTypes"], "nativeStatus": metadata.get("status", "NOT_DECLARED"),
+                 "title": metadata.get("title", metadata.get("workItem", work["nativeId"])),
+                 "nativeMetadataDigest": sha(encoded(metadata).encode()), "sourceCommit": base,
+                 "scope": "SOURCE_DECLARATION_NOT_NEW_EXECUTION", "authority": "SECONDARY_AI"}, documentation(document["path"]))
+            edge("document_work", uid, reference)
+    for item in inputs:
+        uid = node("input:usl-lineage:" + hashlib.sha256(item["path"].encode()).hexdigest()[:24], "ProjectionInput", item,
+                   {"kind": "workspace", "workspace": "usl", "path": item["path"], "relation": "documentation", "digest": item["sha256"]})
+        edge("snapshot_input", catalog["id"], uid)
     for (revision, _), uid in sources.items():
         edge("source_revision", uid, "commit:usl:" + revision)
 
@@ -321,9 +364,12 @@ def build():
     trace = {"@context": {"l": NS, "prov": PROV}, "@graph": trace_nodes}
     inventory = {"schema": "usl-development-lineage-inventory/v1", "sourceCommit": base,
                  "coverageScope": catalog["coverageScope"], "commits": commits,
+                 "repository": coverage, "projectionInputs": inputs,
                  "sources": [resources[uid]["metadata"] for uid in sources.values()],
                  "counts": {"commits": len(commits), "milestones": len(catalog["milestones"]), "packages": len(completion["packages"]),
                             "remainingTasks": len(catalog["remaining"]), "hswmFacets": len(catalog["hswmFacets"]),
+                            "artifacts": len(coverage["artifacts"]), "nativeGraphs": len(coverage["graphs"]),
+                            "workReferences": sum(len(d["work"]) for d in coverage["graphs"]),
                             "resources": len(resources), "links": len(edges)}}
     # A bounded induced view works with the ordinary CLI budget. Full history
     # remains available through an explicitly budgeted, deny-all MCP connection.
@@ -340,20 +386,58 @@ def build():
     philosophy_ids.update(item["id"] for item in catalog["hswmFacets"])
     philosophy_graph = {**graph, "resources": [r for r in graph["resources"] if r["id"] in philosophy_ids],
                         "links": [link for link in graph["links"] if all(p["resource"] in philosophy_ids for p in link["participants"])]}
+    def view(ids, links=None):
+        selected = set(ids) | {"input:usl-lineage:catalog", "activity:usl-lineage", "agent:usl-lineage"}
+        return {**graph, "resources": [r for r in graph["resources"] if r["id"] in selected],
+                "links": [link for link in graph["links"] if all(p["resource"] in selected for p in link["participants"])] if links is None else links}
+    overview_ids = next_ids | philosophy_ids | {r['id'] for r in graph['resources'] if any(NS + kind in r['types'] for kind in ('RepositorySection', 'GraphDocument', 'WorkReference'))}
+    views = {"views/overview.graph.json": view(overview_ids)}
+    for section in section_counts:
+        ids = {catalog['id'], 'section:usl-lineage:' + section, 'commit:usl:' + base}
+        ids.update(source(a['path']) for a in coverage['artifacts'] if a['section'] == section)
+        views['views/section-' + section + '.graph.json'] = view(ids)
+    visited = set()
+    for start in range(0, len(graph['links']), 96):
+        links = graph['links'][start:start + 96]
+        ids = {p['resource'] for link in links for p in link['participants']}
+        visited.update(ids)
+        views[f"views/page-{start // 96 + 1:03d}.graph.json"] = view(ids, links)
+    isolated = set(resources) - visited
+    if isolated:
+        views[f"views/page-{len(graph['links']) // 96 + 2:03d}.graph.json"] = view(isolated, [])
+    connections = {"usl-development-lineage": {"graph": "views/overview.graph.json", "profile": "profile.json", "namespace": "usl.development.lineage", "format": "resource-graph"}}
+    for name in views:
+        connections['usl-lineage-' + name.removeprefix('views/').removesuffix('.graph.json')] = {"graph": name, "profile": "profile.json", "namespace": "usl.development.lineage", "format": "resource-graph"}
+    inventory['views'] = list(views)
     outputs = {"graph.json": graph, "profile.json": profile, "trace.jsonld": trace,
                "next.graph.json": next_graph, "philosophy.graph.json": philosophy_graph,
                "mcp.json": {"allowedLocators": [], "maxResources": 64, "maxInputBytes": 16777216, "maxOutputBytes": 16777216,
-                   "programs": {}, "connections": {"usl-development-lineage": {"graph": "graph.json", "profile": "profile.json",
-                   "namespace": "usl.development.lineage", "format": "resource-graph"}}},
-               "bindings.json": {"schema": "usl-resource-bindings/v1", "resources": bindings},
+                   "programs": {}, "connections": connections},
+               "bindings.json": {"schema": "usl-resource-bindings/v1", "resources": bindings[:1024]},
+               "bindings-extra.json": {"schema": "usl-resource-bindings/v1", "resources": bindings[1024:]},
                "selections.json": selections, "inventory.json": inventory,
-               "host.json": {"schema": "usl-cli-host/v1", "bindings": "bindings.json", "workspaces": {"usl": "../.."}, "maxSourceBytes": 1048576, "actions": []}}
+               "host.json": {"schema": "usl-cli-host/v1", "bindings": "bindings.json", "workspaces": {"usl": "../.."}, "maxSourceBytes": 1048576, "actions": []}, **views}
     rendered = {FOLDER + "/" + name: encoded(value) for name, value in outputs.items()}
+    locked = sorted([*LOCKED, *[FOLDER + '/' + name for name in views]])
     rows = [
         "# USL 개발 변천사와 남은 작업", "",
         "기존 그래프는 CP03 작업 상태 복원·재연결 제안의 인수 근거까지 갖고 있다. 이번 뷰는 흩어진 계획·실행 기록을 Git 이력과 연결한다. **철학적 HSWM 최적화 정도와 특정 HSWM 소프트웨어의 실행 준비는 별도 평가다.** live HSWM 실행·학습 미입증을 철학적 HSWM 점수 0으로 해석하지 않는다.", "",
         f"기준 Git `{base}`, 기록일 {catalog['recordedOn']}. 이 기준에서 도달 가능한 **{len(commits)}개 커밋과 부모 관계 전체**, AI가 선정한 **{len(catalog['milestones'])}개 주요 단계**, 기존 **{len(completion['packages'])}개 CP 작업**, **{len(catalog['remaining'])}개 세부 잔여 작업**, **{len(catalog['hswmFacets'])}개 HSWM 연결 평가**를 담았다.", "",
-        "모든 대화·실행 이벤트의 전수 이력은 아니다. Git 메시지는 저장소 기록이고 단계 분류는 SECONDARY_AI다. 사용자 원문은 별도 UserStatement이며, 연결이나 분류가 canon·권한·실행 성공을 만들지 않는다. 이 그래프 자체를 추가한 이후의 커밋은 다음 명시적 갱신 전까지 포함되지 않는다.", "",
+        "Git 메시지는 저장소 기록이고 단계 분류는 SECONDARY_AI다. 사용자 원문은 별도 UserStatement이며, 연결이나 분류가 canon·권한·실행 성공을 만들지 않는다. 아래 전체 파일 색인은 기준 revision의 저장소 범위이며 비공개·ignored 파일, 외부 저장소 원문, 기록되지 않은 대화·실행은 포함하지 않는다.", "",
+        "## 최신 저장소 내용과 개별 그래프", "",
+        f"기준 revision의 추적 파일 **{len(coverage['artifacts'])}개 전부**를 경로·Git object·mode·bytes·SHA-256으로 연결했다. **{len(coverage['graphs'])}개 USL resource graph**의 native resource/meaning/link ID 전체와 **{sum(len(d['work']) for d in coverage['graphs'])}개 작업 참조**를 [inventory](../research/development-lineage/inventory.json)에 보존한다. 모든 파일은 섹션 → Source → Commit으로 탐색하고, 개별 그래프는 Snapshot → GraphDocument → WorkReference로 탐색한다.", "",
+        "파일 색인은 모든 문장을 의미 관계로 자동 분해했다는 뜻이 아니다. 실제 의미·역할·출처는 연결된 원본 그래프에 유지한다. 동일한 native ID가 여러 문서에 있어도 합치지 않으며 `graphPath + nativeId + selector`로 정확한 원문을 가리킨다. 과거 계획의 PLANNED와 후속 구현의 IMPLEMENTED_BOUNDED/VERIFIED를 모두 보존한다. 아래 상태는 해당 원문 선언이며 이번 실행의 검증 결과가 아니다.", "",
+        "| 저장소 영역 | 추적 파일 |", "|---|---:|",
+        *[f"| `{section}` | {count} |" for section, count in sorted(section_counts.items())], "",
+        "| 원본 그래프 | 자원 / 연결 | 작업 참조 |", "|---|---:|---:|",
+        *[f"| [{d['path']}](../{d['path']}) | {len(d['resources'])} / {len(d['links'])} | {len(d['work'])}" + (" (과거 자기 투영; 재귀 확장 제외)" if d['scope'] == 'PRIOR_SELF_PROJECTION' else "") + " |" for d in coverage['graphs']], "",
+        "### 최근 작업 상태", "",
+        "| 원본 그래프 | native 작업 ID | 선언된 상태 |", "|---|---|---|",
+        *[f"| `{d['path']}` | `{w['nativeId']}` | `{w['metadata'].get('status', 'NOT_DECLARED')}` |" for d in coverage['graphs'] if d['path'] in {"research/native-development/implementation/graph.json", "research/ecosystem-completion/plan.graph.json", "research/architecture/syntax-cli.graph.json"} for w in d['work']], "",
+        "Native의 P04/P07/P11/P12와 CLI의 C02/C03/C04는 원문에서 PLANNED다. 생태계 T01–T09의 VERIFIED는 각 원문이 제한한 실행 범위다. CP 잔여 작업과 이들 작업은 서로 다른 범위이며 한쪽의 완료를 다른 쪽에 자동 적용하지 않는다. 과거 native 계획의 DGX 미실행 선언은 이후 DGX 검증 근거를 대체하지 않는다. 최신 근거는 [native 구현](NATIVE_IMPLEMENTATION.md)과 [생태계 통합](ECOSYSTEM_INTEGRATION.md)을 함께 따라간다.", "",
+        "### 갱신과 최신성 검사", "",
+        "`--check`는 고정 revision의 재현성만 검사한다. `--check-current`는 HEAD·index·작업 트리·미추적 파일까지 대조해 새 내용이나 변경·삭제가 있으면 STALE로 실패한다. 이 뷰를 만드는 정확한 입력/생성물 경로만 자기 참조 예외다. 입력은 별도 `projectionInputs`에 현재 bytes digest를 보존하고 생성물은 재생성 일치를 검사한다. 커밋 이후 이력 변경만 있어도 파일 내용이 같으면 같은 내용 범위이며, 추가 커밋 수를 출력한다.", "",
+        "```sh", "python3 -B scripts/build-development-lineage.py --check-current", "python3 -B scripts/test_lineage_coverage.py", "```", "",
         "## 철학적 HSWM과 소프트웨어 구현", "",
         philosophy["interpretation"], "",
         "사용자는 주어진 범위에서 CHU가 최대로 최적화된 정도를 HSWM 수치로 볼 수 있다고 설명했다. 이어 현재 HSWM 소프트웨어는 미약하며 표준 그래프 엔지니어링의 HSWM 정도가 더 높을 수도 있다고 평가했다. 두 발화는 [결정 기록](DECISIONS.md)과 catalog의 `philosophy.userStatements`에 원문으로 보존했다. **사용자가 제시한 철학적 방향·평가와, 실제 비교 측정 결과는 구분한다.**", "",
@@ -381,8 +465,8 @@ def build():
         "  Assessment --> Run[과거 검증 실행] --> Test[개별 테스트] --> Acceptance[기존 인수 조건]",
         "  Run --> Commit", "  Run --> Source", "  HSWM[HSWM 연결 수준 평가] --> Source", "```", "",
         "그림은 읽기 순서다. 실제 관계 방향·역할·타입·필수 cardinality는 [profile](../research/development-lineage/profile.json)에 명시했다. 각 관계는 두 역할을 정확히 하나씩 갖는다. `parent`는 자식→부모, 의존 관계는 후속→선행이다. Git 부모 관계와 개별 의존 관계에만 비순환 검사를 적용하며, 그래프 전체에 DAG를 강제하지 않는다.", "",
-        "## 지금 남은 구체 작업", "",
-        "기존 [CP01–CP23 계획](COMPLETION_PLAN.md)을 대체하거나 범위를 줄이지 않는다. 아래는 현재 우선순위를 실행 단위로 구체화한 부분집합이다. CP08–20 등의 메모리 anchor·표준 교환·다기기 revision·CLI 호환성도 원래 ID와 의존성·인수 조건 그대로 연결되어 있다.", "",
+        "## 기존 CP 계획의 잔여 작업", "",
+        "기존 [CP01–CP23 계획](COMPLETION_PLAN.md)을 대체하거나 범위를 줄이지 않는다. 아래는 CP 범위의 우선순위이며 위 native·CLI·생태계 작업과 함께 확인한다. CP08–20 등의 메모리 anchor·표준 교환·다기기 revision·CLI 호환성도 원래 ID와 의존성·인수 조건 그대로 연결되어 있다.", "",
         "| 세부 작업 | 원래 작업 | 선행 | 완료 조건 / 반드시 거부할 경우 |", "|---|---|---|---|",
     ]
     for item in catalog["remaining"]:
@@ -405,7 +489,7 @@ def build():
     rows += ["", "원문 근거: [HSWM 연결](HSWM_CONNECTION.md), [adapter 경계](HSWM_INTEGRATION.md), [W 검토](RULE_WEIGHT_REVIEW.md), [세션 연결](../connections/hswm-likeness/README.md). H/S/W/M 약자의 의미를 이 작업에서 새로 정의하지 않았다. soft coefficient·후보 제안·합성 outcome을 canonical W·실제 개선·적용 결과와 동일시하지 않는다.", "",
         "현재 이 개발 이력의 `hswmExecution=NOT_READY`, `hswmAuthority=NOT_GRANTED`, `operationalLearning=NOT_ESTABLISHED`는 **특정 소프트웨어 통합·실행 경로**의 상태다. 철학적 최적화 정도는 별도 `NOT_MEASURED`이며 이 값들을 0점으로 환산하지 않는다. 원격 KG에는 새 그래프를 쓰지 않았고 HSWM 외부 경로를 읽거나 실행하지 않았다. 기존 KG bridge의 PUBLISHED_DRAFT / PROPOSED는 그 당시의 예비 안내 기록으로 보존한다.", "",
         "## USL 바인딩과 재현", "",
-        "모든 graph resource는 [bindings](../research/development-lineage/bindings.json)와 명시적 [selections](../research/development-lineage/selections.json)를 가진다. Git commit·원문 snapshot은 immutable Git locator를 사용하고, 계획/평가 등의 설명 표현은 `usl` workspace alias와 repository-relative catalog 경로를 사용한다. 설명 표현을 고른 것은 원문 증거를 읽은 것이 아니다. 원문은 그래프의 Source 노드로 따라가야 한다.", "",
+        "모든 graph resource는 [bindings](../research/development-lineage/bindings.json) 또는 재생성 `research/development-lineage/bindings-extra.json`에 바인딩되고 명시적 [selections](../research/development-lineage/selections.json)를 가진다. 각 바인딩 문서는 SDK의 1,024자원 한도를 지킨다. 두 문서를 하나의 SDK 문서로 합쳐 실행하지 않고, 필요한 자원·관계·출처로 범위를 좁혀 실행한다. 검증기는 모든 자원과 모든 관계를 나눠 두 root 사이 이동을 검사한다. Git commit·원문 snapshot은 immutable Git locator를 사용하고, 현재 생성 입력은 별도의 workspace 표현과 digest를 가진다. 설명 표현을 고른 것은 원문 증거를 읽은 것이 아니다.", "",
         "[host](../research/development-lineage/host.json)의 root는 저장소 상대 경로 `../..`이고 actions는 비어 있다. 개인 절대 경로·credential을 저장하지 않는다. 별도 폴더 배치에서는 owner가 root mapping을 바꾸되 기존 resource ID·역할은 유지한다. 실제 source 파일 내용 검사는 Git pin 검사로 수행하며, binding 자체는 파일 읽기 권한이나 내용 검증을 대신하지 않는다.", "",
         "```sh", "python3 -B scripts/build-development-lineage.py", "python3 -B scripts/build-development-lineage.py --check",
         "node --import tsx scripts/validate-development-lineage.ts",
@@ -414,30 +498,37 @@ def build():
         "```sh",
         "npm run usl -- adapt --format resource-graph --graph research/development-lineage/next.graph.json --profile research/development-lineage/profile.json --namespace usl.development.lineage --operation context --focus lineage:usl-development-2026-10-07 --target task:usl-remaining:coordinated-export --compact",
         "```", "",
-        "전체 graph는 컴파일 snapshot이 기본 CLI 입력 한도를 넘으므로, 원문·컴파일 snapshot 각각 최대 16 MiB로 제한한 기존 MCP 설정을 제공한다. 허용 locator는 비어 있고 외부 HSWM 연결이나 쓰기 동작을 등록하지 않는다.", "",
+        "전체 `graph.json`은 검증·교환용 색인이다. 전체를 한 번에 컴파일하면 코어 contract 한도를 넘으므로 실행용 MCP는 `views/overview.graph.json`을 기본으로 사용한다. `usl-lineage-section-src` 같은 영역별 연결과 `usl-lineage-page-001` 같은 완전 커버리지 페이지를 같은 설정에 등록한다. 각 뷰는 원본 ID·역할·metadata·출처를 보존하고, 페이지 합집합의 자원·관계가 전체 색인과 정확히 일치하는지 검증한다. 허용 locator는 비어 있고 외부 HSWM 연결이나 쓰기 동작을 등록하지 않는다.", "",
         "```sh", "npm run usl -- mcp --config research/development-lineage/mcp.json", "```", "",
         'MCP `context` 입력 예: `{"connection":"usl-development-lineage","query":{"focus":"lineage:usl-development-2026-10-07","target":"task:usl-remaining:coordinated-export","maxHops":1,"maxResources":64},"compact":true}`. 설정은 [mcp.json](../research/development-lineage/mcp.json)에 있다.', "",
         "Python RDF 검증은 기존 `scripts/requirements-standards.txt` 환경을 사용한다. TypeScript 검사는 기존 USL adapter/profile과 JSON-LD 변환, 두 임시 root 사이 바인딩 이동 시 ID·역할·원문 locator 보존을 검사한다. Python 검사는 실제 RDF/SHACL, 질의의 정확한 결과 집합, Git 부모·소스 hash·작업 의존성, 과장된 완료/권한 주장을 포함한 음성 사례를 검사한다. 런타임 기능 구현 인수와는 별도다.", "",
         "[catalog](../research/development-lineage/catalog.json) → [생성기](../scripts/build-development-lineage.py) → [USL graph](../research/development-lineage/graph.json) · JSON-LD/RDF `research/development-lineage/trace.jsonld` · [SHACL](../schemas/development-lineage/lineage.shacl.ttl). JSON-LD/RDF와 PROV-O 매핑·SHACL 구조 검증을 실제 사용하지만 프로젝트 어휘 자체가 보편 표준이거나 USL이 모든 그래프 표준의 상위호환이라는 주장은 하지 않는다.", "",
         "갱신할 때는 catalog의 기준 commit과 새 단계·남은 작업을 실제 근거로 수정한 뒤 생성·검증한다. 미래 PASS를 쓰거나 옛 receipt를 덮어쓰지 않는다. 모든 커밋을 매번 포함하려고 생성 결과 자신의 commit을 재귀적으로 pin할 필요는 없다.", "",
-        "JSON-LD trace는 catalog에서 재생성되는 산출물이라 Git에 넣지 않는다. `python3 -B scripts/build-development-lineage.py`로 생성하며, `--check`는 메모리에서 다시 만든 bytes의 SHA-256을 아래 lock과 비교한다(파일이 있으면 bytes도 비교).", "",
+        "그래프·색인·바인딩·MCP 설정·실행용 뷰는 모두 재생성 산출물이라 Git에 중복 저장하지 않는다. 원본 catalog·코드·Git revision과 아래 digest lock을 보존한다. `python3 -B scripts/build-development-lineage.py`로 생성하며, `--check`는 메모리에서 다시 만든 bytes의 SHA-256을 lock과 비교한다(파일이 있으면 bytes도 비교). 기존 커밋의 역사적 산출물은 Git 이력에 남는다.", "",
         "| 재생성 산출물 (Git 제외) | SHA-256 | bytes |", "|---|---|---|",
-        *[lock_row(path, rendered[path]) for path in LOCKED], "",
+        *[lock_row(path, rendered[path]) for path in locked], "",
     ]
-    rendered["docs/DEVELOPMENT_LINEAGE.md"] = "\n".join(rows)
+    # Ignored generated files are available after hydration, but are not GitHub
+    # links in a fresh checkout. Keep the committed catalog/schema links intact.
+    rendered["docs/DEVELOPMENT_LINEAGE.md"] = re.sub(
+        r"\[([^\]]+)\]\(\.\./(research/development-lineage/[^)]+)\)",
+        lambda match: f"`{match[2]}` ({match[1]}; 재생성)" if generated_path(match[2]) else match[0],
+        "\n".join(rows))
     return rendered, inventory
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Compare generated artifacts with the pinned catalog without writing")
+    parser.add_argument("--check-current", action="store_true", help="Also reject unindexed current repository content; implies --check")
     args = parser.parse_args()
+    args.check = args.check or args.check_current
     outputs, inventory = build()
     committed_doc = (ROOT / DOC).read_text() if args.check else ""
     hydration = {}
     for path, value in outputs.items():
         target = ROOT / path
-        if args.check and path in LOCKED:
+        if args.check and path != DOC:
             assert lock_row(path, value) in committed_doc.split("\n"), f"generated artifact drift (digest lock): {path}"
             if target.is_file():
                 assert target.read_text() == value, f"generated artifact drift: {path}"
@@ -449,4 +540,9 @@ if __name__ == "__main__":
         else:
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(value)
-    print(json.dumps({"mode": "CHECK" if args.check else "BUILD", **inventory["counts"], "sourceCommit": inventory["sourceCommit"], **({"hydration": hydration} if args.check else {})}))
+    freshness = {}
+    if args.check_current:
+        drift = current_drift(inventory["sourceCommit"])
+        assert not drift, "STALE: update catalog sourceCommit and regenerate; changed paths: " + ", ".join(drift)
+        freshness = {"currentContent": "MATCH", "commitsAfterSnapshot": int(git("rev-list", "--count", inventory["sourceCommit"] + "..HEAD"))}
+    print(json.dumps({"mode": "CHECK" if args.check else "BUILD", **inventory["counts"], "sourceCommit": inventory["sourceCommit"], **freshness, **({"hydration": hydration} if args.check else {})}))

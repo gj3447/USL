@@ -8,6 +8,33 @@ l:SourceShape a sh:NodeShape ;
   sh:property [ sh:path l:sourceCommit ; sh:minCount 1 ; sh:maxCount 1 ] ;
   sh:property [ sh:path l:sha256 ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^sha256:[0-9a-f]{64}$" ] .
 
+l:GraphDocumentShape a sh:NodeShape ;
+  sh:targetClass l:GraphDocument ;
+  sh:class l:Source ;
+  sh:property [ sh:path l:nativeSchema ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "usl-resource-graph/v1" ] ;
+  sh:property [ sh:path l:nativeResources ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ] ;
+  sh:property [ sh:path l:nativeLinks ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ] ;
+  sh:property [ sh:path l:document_work ; sh:class l:WorkReference ] .
+
+l:RepositorySectionShape a sh:NodeShape ;
+  sh:targetClass l:RepositorySection ;
+  sh:property [ sh:path l:section ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path l:section_artifact ; sh:minCount 1 ; sh:class l:Source ] .
+
+l:WorkReferenceShape a sh:NodeShape ;
+  sh:targetClass l:WorkReference ;
+  sh:property [ sh:path l:nativeId ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path l:graphPath ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path l:selector ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^/resources/[0-9]+$" ] ;
+  sh:property [ sh:path l:nativeMetadataDigest ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^sha256:[0-9a-f]{64}$" ] ;
+  sh:property [ sh:path l:scope ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "SOURCE_DECLARATION_NOT_NEW_EXECUTION" ] .
+
+l:ProjectionInputShape a sh:NodeShape ;
+  sh:targetClass l:ProjectionInput ;
+  sh:property [ sh:path l:path ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path l:sha256 ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^sha256:[0-9a-f]{64}$" ] ;
+  sh:property [ sh:path l:scope ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "CURRENT_PROJECTION_INPUT_NOT_PINNED_GIT_BLOB" ] .
+
 l:AcceptanceShape a sh:NodeShape ;
   sh:targetClass l:Acceptance ;
   sh:property [ sh:path l:execution ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "NOT_RUN" ] .

@@ -2,15 +2,15 @@
   "schema": "usl-development-lineage-catalog/v1",
   "id": "lineage:usl-development-2026-10-07",
   "authority": "SECONDARY_AI",
-  "recordedOn": "2026-10-07",
-  "sourceCommit": "0ba9e4191e8ca9a53d5ba9265ccab0834e7a1324",
+  "recordedOn": "2026-10-22",
+  "sourceCommit": "ee5a0b994c78eb99363a69a10f28b85851ecc568",
   "userRequest": {
     "id": "user:usl-lineage-request-2026-10-07",
     "authority": "USER_PRIMARY",
     "text": "남은 문제 표준그래프 엔지니어링으로 구축해주고 그 이때까지 USL 개발 변천사가 표준 그래프 엔지니어링, USL 으로 제대로 꼼꼼하게 바인딩 HSWM 화 되어있냐 ㅇㅇ?",
     "source": "CURRENT_CONVERSATION"
   },
-  "coverageScope": "ALL_COMMITS_REACHABLE_FROM_SOURCE_COMMIT; SELECTED_SEMANTIC_MILESTONES; NOT_ALL_CONVERSATIONS_OR_RUNTIME_EVENTS",
+  "coverageScope": "ALL_COMMITS_AND_TRACKED_ARTIFACTS_AT_SOURCE_COMMIT; ALL_NATIVE_RESOURCE_GRAPH_IDS; SCOPED_WORK_REFERENCES; CURRENT_PROJECTION_INPUTS; NOT_PRIVATE_OR_EXTERNAL_CONTENT",
   "boundaries": {
     "remoteKGWrite": "NOT_REQUESTED_OR_PERFORMED",
     "hswmExecution": "NOT_READY",
@@ -297,6 +297,231 @@
       "classificationAuthority": "SECONDARY_AI",
       "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
       "packageIds": []
+    },
+    {
+      "id": "milestone:usl:96bf698",
+      "commit": "96bf6989baccff43d6ff063171d9f5a7af3581e9",
+      "title": "개발 이력과 CP 잔여 작업 연결",
+      "sourcePath": "docs/DEVELOPMENT_LINEAGE.md",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": []
+    },
+    {
+      "id": "milestone:usl:64468ab",
+      "commit": "64468abef053b3c633405ed026576ce5c377b7fd",
+      "title": "철학적 HSWM 평가와 소프트웨어 준비도 분리",
+      "sourcePath": "docs/DEVELOPMENT_LINEAGE.md",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": []
+    },
+    {
+      "id": "milestone:usl:2565759",
+      "commit": "2565759c37a1d3ab9ec87823dac4032c641c024e",
+      "title": "기존 허락을 보존한 라이선스 전환",
+      "sourcePath": "LICENSE-NOTICE.md",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": []
+    },
+    {
+      "id": "milestone:usl:ed1ec88",
+      "commit": "ed1ec88d375175f1e3ea3fc09d5c7c2d77d3ffc9",
+      "title": "참여·정산 설계의 고정 연결",
+      "sourcePath": "connections/metahumocoin/README.md",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": []
+    },
+    {
+      "id": "milestone:usl:25a1489",
+      "commit": "25a1489a944b830d34eb1ec1f9b251d80848931f",
+      "title": "메모리 이동 검증과 조건부 바인딩 갱신",
+      "sourcePath": "docs/MEMORY_RELOCATION.md",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": []
+    },
+    {
+      "id": "milestone:usl:4732e54",
+      "commit": "4732e540e0c7b39bb904182122c8e6ba8b3475f5",
+      "title": "입운구와 인터넷 접합 그래프",
+      "sourcePath": "connections/omc-internet/graph.json",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": []
+    },
+    {
+      "id": "milestone:usl:be6e87f",
+      "commit": "be6e87f450169f8caa85cba9b18b26ae436e9657",
+      "title": "Native 요구·작업·수용 기준 그래프",
+      "sourcePath": "research/native-development/graph.json",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": []
+    },
+    {
+      "id": "milestone:usl:1ece09b",
+      "commit": "1ece09b4d3dc0c4fd2933ec6b51083889899d7d2",
+      "title": "Native 프로필 전환과 관측·필수 전달",
+      "sourcePath": "docs/NATIVE_PROFILE.md",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": []
+    },
+    {
+      "id": "milestone:usl:e4260bc",
+      "commit": "e4260bc3dcc8fd2f3240d8f8fa409a106cf70dd7",
+      "title": "Owner dispatcher와 지속 admission 검사",
+      "sourcePath": "src/addons/native-dispatch.ts",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": []
+    },
+    {
+      "id": "milestone:usl:1682ab7",
+      "commit": "1682ab78110fe047e0a754ab99329e6bf1cd98ce",
+      "title": "필수 문맥과 모델·owner 실행 연결",
+      "sourcePath": "docs/NATIVE_AGENT.md",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": []
+    },
+    {
+      "id": "milestone:usl:f1dd4f5",
+      "commit": "f1dd4f5d6d25b3a87efbc0eb5b8307b436e4b35d",
+      "title": "재생성 RDF의 Git 제외와 digest lock",
+      "sourcePath": "scripts/build-development-lineage.py",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": []
+    },
+    {
+      "id": "milestone:usl:0946da9",
+      "commit": "0946da940aef7fd5a1d0d73f5d803549c06c8336",
+      "title": "역사적 영수증의 원래 revision 검증",
+      "sourcePath": "scripts/validate-development-lineage.py",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": []
+    },
+    {
+      "id": "milestone:usl:7cc2398",
+      "commit": "7cc23982c9a93b27ebbe183073a96c5577ac21bd",
+      "title": "Windows 파일 locator 경계 수정",
+      "sourcePath": "src/resource-bindings.ts",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": []
+    },
+    {
+      "id": "milestone:usl:7d1a3f1",
+      "commit": "7d1a3f1a1d6d101273a97c70731e75f10c9026ba",
+      "title": "실제로 로드한 소스 폐포로 증거 pin 제한",
+      "sourcePath": "scripts/source-closure.ts",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": []
+    },
+    {
+      "id": "milestone:usl:2e065df",
+      "commit": "2e065df0ddf66a5b4737acc9205b6c7c0cec1a4c",
+      "title": "DGX native 도구 제한된 실행 검증",
+      "sourcePath": "docs/NATIVE_AGENT.md",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": []
+    },
+    {
+      "id": "milestone:usl:6b9b8bb",
+      "commit": "6b9b8bb67a082c771c7ee833bcc1f73f73506975",
+      "title": "HOH·인역강·입운구 그래프 연합 연결",
+      "sourcePath": "src/integrations/federation.ts",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": []
+    },
+    {
+      "id": "milestone:usl:ec79ed6",
+      "commit": "ec79ed62b22ab05f388fceef93fba6bfafd320cd",
+      "title": "Native 구현 근거 갱신",
+      "sourcePath": "research/native-development/implementation/graph.json",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": []
+    },
+    {
+      "id": "milestone:usl:2baff13",
+      "commit": "2baff13aa782290ddb52a1a101c47604d67841aa",
+      "title": "생태계 종단 작업과 실행 근거 연결",
+      "sourcePath": "research/ecosystem-completion/plan.graph.json",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": []
+    },
+    {
+      "id": "milestone:usl:ff087b6",
+      "commit": "ff087b6bf35eb47ede019b453a0b446600a4dc2c",
+      "title": "생태계 실행·회귀 검증 근거",
+      "sourcePath": "docs/ECOSYSTEM_INTEGRATION.md",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": []
+    },
+    {
+      "id": "milestone:usl:8aa6194",
+      "commit": "8aa6194fa464ff65f5e4dc8d43894bf744282704",
+      "title": "고정된 입운구 배치의 USL 소비",
+      "sourcePath": "src/integrations/omc-placement.ts",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": []
+    },
+    {
+      "id": "milestone:usl:a340f41",
+      "commit": "a340f41ae8a6f0e89e241b421d2bb30bcaa9fb70",
+      "title": "MCP 등록 그래프 원문 pin",
+      "sourcePath": "src/mcp-config.ts",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": []
+    },
+    {
+      "id": "milestone:usl:be31f7f",
+      "commit": "be31f7f23fd0666a175949e4ff3453ad7291bf90",
+      "title": "MCP owner 저장공간 매핑 검증",
+      "sourcePath": "docs/ECOSYSTEM_INTEGRATION.md",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": []
+    },
+    {
+      "id": "milestone:usl:f3a5e95",
+      "commit": "f3a5e9521e1d7994c361bb867bd187caed9e3f52",
+      "title": "입운구 현재 workspace 소비자",
+      "sourcePath": "src/integrations/omc-workspace.ts",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": []
+    },
+    {
+      "id": "milestone:usl:068dac2",
+      "commit": "068dac253e440f032c8b43bc9e8b20fa6b253d74",
+      "title": "Workspace 소비자 대기열 제한",
+      "sourcePath": "src/integrations/omc-workspace.ts",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": []
+    },
+    {
+      "id": "milestone:usl:ee5a0b9",
+      "commit": "ee5a0b994c78eb99363a69a10f28b85851ecc568",
+      "title": "Native 저장공간 이동 후 연결 연속성 검증",
+      "sourcePath": "research/ecosystem-completion/plan.graph.json",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": []
     }
   ],
   "nextTask": "task:usl-remaining:coordinated-export",
@@ -488,6 +713,18 @@
     {
       "id": "cq:usl-lineage:bindings",
       "question": "workspace를 옮겨도 resource ID와 link roles를 보존하고 원문 pin을 선택할 수 있는가?"
+    },
+    {
+      "id": "cq:usl-lineage:repository-coverage",
+      "question": "기준 revision의 모든 추적 파일과 native 그래프 ID가 정확한 원문 바이트로 연결되어 있는가?"
+    },
+    {
+      "id": "cq:usl-lineage:current-work",
+      "question": "Native P04/P07/P11/P12와 CLI C02/C03/C04의 PLANNED 및 생태계 T09의 제한된 VERIFIED를 다른 범위로 보존하는가?"
+    },
+    {
+      "id": "cq:usl-lineage:freshness",
+      "question": "새 파일·삭제·소스 변경을 최신성 검사에서 감지하고 생성물 자기 참조와 구분하는가?"
     }
   ],
   "philosophy": {
@@ -666,5 +903,12 @@
       "optimalityStatus": "NOT_PROVEN"
     },
     "implementationBoundary": "평가 관점과 비교 계약의 로컬 그래프다. 새 점수 계산기·학습기·HSWM 실행이나 측정된 순위를 구현했다고 주장하지 않는다."
+  },
+  "previousSourceCommit": "0ba9e4191e8ca9a53d5ba9265ccab0834e7a1324",
+  "refreshRequest": {
+    "id": "user:usl-lineage-refresh-2026-10-22",
+    "authority": "USER_PRIMARY",
+    "text": "최신 내용까지 바짐없이 정리 ㄱㄱ",
+    "source": "CURRENT_CONVERSATION_2026-10-22"
   }
 }

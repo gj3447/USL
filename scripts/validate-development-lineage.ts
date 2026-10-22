@@ -18,6 +18,8 @@ const ROOT = fileURLToPath(new URL("..", import.meta.url))
 const BASE = join(ROOT, "research", "development-lineage")
 const paths = {
   graph: join(BASE, "graph.json"), profile: join(BASE, "profile.json"), bindings: join(BASE, "bindings.json"),
+  extraBindings: join(BASE, "bindings-extra.json"),
+  overview: join(BASE, "views/overview.graph.json"), inventory: join(BASE, "inventory.json"),
   selections: join(BASE, "selections.json"), catalog: join(BASE, "catalog.json"), next: join(BASE, "next.graph.json"), philosophy: join(BASE, "philosophy.graph.json"), mcp: join(BASE, "mcp.json"),
 } as const
 const namespace = "usl.development.lineage"
@@ -149,7 +151,7 @@ const fullConnectionProbe = async (raw: string, profile: ReturnType<typeof parse
   assert.deepEqual(config.policy.allowedLocators, [], "lineage MCP policy must deny locator reads")
   assert.equal(config.policy.maxInputBytes, 16 * 1024 * 1024, "lineage MCP input budget must support the compiled full graph")
   assert.equal(config.policy.maxOutputBytes, 16 * 1024 * 1024, "lineage MCP output budget must support context")
-  assert.equal(config.connections?.["usl-development-lineage"]?.graph, paths.graph, "MCP connection must select the full graph")
+  assert.equal(config.connections?.["usl-development-lineage"]?.graph, paths.overview, "MCP connection must select the bounded overview")
   // Exercise the host-owned registered resolver once, then the normal native
   // adapter path used by an in-process connection/context request.
   const resolved = await fileConnectionResolver(config.connections ?? {}, config.policy.maxInputBytes)("usl-development-lineage")
@@ -167,18 +169,15 @@ const probeBindings = async (rawText: string, raw: ResourceGraph, bindings: Reso
   selections: readonly { readonly resource: string; readonly representation?: string }[]) => {
   const selected = workspaceSelections(bindings, selections)
   const workspaceNames = new Set(selected.map(value => value.representation.workspace))
-  assert.deepEqual([...workspaceNames], ["usl"], "workspace bindings must use only the usl workspace alias")
+  assert.ok([...workspaceNames].every(name => name === "usl"), "workspace bindings must use only the usl workspace alias")
   const localPaths = new Set(selected.map(value => value.representation.path))
-  assert.equal(localPaths.size, 1, "workspace probe requires exactly one unique relative path")
-  const sourceRelativePath = [...localPaths][0]!
-  assert.equal(sourceRelativePath, "research/development-lineage/catalog.json", "workspace binding must point to the lineage catalog")
-  const sourcePath = resolve(ROOT, sourceRelativePath)
-  if (!beneath(ROOT, sourcePath) || !(await stat(sourcePath)).isFile()) fail("workspace source path is not a repository file")
 
   const parent = await mkdtemp(join(tmpdir(), "usl-development-lineage-"))
   const rootA = join(parent, "root-a"), rootB = join(parent, "root-b")
   try {
-    for (const root of [rootA, rootB]) {
+    for (const sourceRelativePath of localPaths) for (const root of [rootA, rootB]) {
+      const sourcePath = resolve(ROOT, sourceRelativePath)
+      if (!beneath(ROOT, sourcePath) || !(await stat(sourcePath)).isFile()) fail("workspace source path is not a repository file")
       const target = resolve(root, sourceRelativePath)
       if (!beneath(root, target)) fail("workspace representation escapes temporary root")
       await mkdir(dirname(target), { recursive: true })
@@ -191,8 +190,8 @@ const probeBindings = async (rawText: string, raw: ResourceGraph, bindings: Reso
     for (const selectedValue of selected) {
       const a = first.graph.resources.find(resource => resource.id === selectedValue.resource)!
       const b = second.graph.resources.find(resource => resource.id === selectedValue.resource)!
-      assert.equal(a.locator, `file://lineage-probe${resolve(rootA, sourceRelativePath)}`)
-      assert.equal(b.locator, `file://lineage-probe${resolve(rootB, sourceRelativePath)}`)
+      assert.equal(a.locator, `file://lineage-probe${resolve(rootA, selectedValue.representation.path)}`)
+      assert.equal(b.locator, `file://lineage-probe${resolve(rootB, selectedValue.representation.path)}`)
     }
     for (const selection of selections) {
       const resource = bindings.resources.find(candidate => candidate.id === selection.resource)!
@@ -205,23 +204,70 @@ const probeBindings = async (rawText: string, raw: ResourceGraph, bindings: Reso
   } finally { await rm(parent, { recursive: true, force: true }) }
 }
 
+// Exercise every resource and link while preserving the production 1 MiB /
+// 1024-selection boundary. Each batch includes all endpoints and provenance.
+const probeAllBindings = async (raw: ResourceGraph, bindings: ResourceBindings,
+  selections: readonly { readonly resource: string; readonly representation?: string }[]) => {
+  const visitedResources = new Set<string>(), visitedLinks = new Set<string>()
+  const provenance = ["input:usl-lineage:catalog", "activity:usl-lineage", "agent:usl-lineage"]
+  const batch = async (links: ResourceGraph["links"], extraIds: readonly string[] = []) => {
+    const ids = new Set([...provenance, ...extraIds, ...links.flatMap(link => link.participants.map(p => p.resource))])
+    const graph = { ...raw, resources: raw.resources.filter(r => ids.has(r.id)), links }
+    const text = JSON.stringify(graph)
+    assert.ok(Buffer.byteLength(text) <= 1024 * 1024, "binding batch exceeds production input budget")
+    const selected = selections.filter(s => ids.has(s.resource))
+    assert.ok(selected.length <= 1024, "binding batch exceeds production selection budget")
+    await probeBindings(text, graph, { ...bindings, resources: bindings.resources.filter(r => ids.has(r.id)) }, selected)
+    for (const resource of graph.resources) visitedResources.add(resource.id)
+    for (const link of links) visitedLinks.add(link.id)
+  }
+  for (let offset = 0; offset < raw.links.length; offset += 128) await batch(raw.links.slice(offset, offset + 128))
+  const remaining = raw.resources.filter(r => !visitedResources.has(r.id)).map(r => r.id)
+  for (let offset = 0; offset < remaining.length; offset += 128) await batch([], remaining.slice(offset, offset + 128))
+  assert.deepEqual(visitedResources, new Set(raw.resources.map(r => r.id)), "binding probe omitted resources")
+  assert.deepEqual(visitedLinks, new Set(raw.links.map(r => r.id)), "binding probe omitted links")
+}
+
+const checkCoverageViews = async (full: ResourceGraph, profile: ReturnType<typeof parseDomainProfile>) => {
+  const inventory = record(await json(paths.inventory, 16 * 1024 * 1024), "inventory")
+  const viewNames: readonly unknown[] = Array.isArray(inventory.views) ? inventory.views : fail("missing executable view manifest")
+  if (viewNames.length === 0) fail("empty executable view manifest")
+  const resources = new Map(full.resources.map(r => [r.id, r])), links = new Map(full.links.map(l => [l.id, l]))
+  const coveredResources = new Set<string>(), coveredLinks = new Set<string>()
+  for (const value of viewNames) {
+    const name = typeof value === "string" && /^views\/(?:overview|page-\d{3}|section-[A-Za-z0-9_.-]+)\.graph\.json$/.test(value) ? value : fail("invalid view path")
+    const text = (await bytes(join(BASE, name), 16 * 1024 * 1024)).toString("utf8")
+    const view = unwrap(parseResourceGraph(text), "coverage view")
+    for (const resource of view.resources) assert.deepEqual(resource, resources.get(resource.id), "view rewrote a resource")
+    for (const link of view.links) assert.deepEqual(link, links.get(link.id), "view rewrote a relation")
+    assert.deepEqual(view.provenance, full.provenance, "view rewrote provenance")
+    unwrap(adaptResourceGraph(text, { namespace, profile }), `adapt view ${name}`)
+    unwrap(resourceGraphJsonLd(text, { namespace, profile }), `JSON-LD view ${name}`)
+    if (name.startsWith("views/page-")) {
+      for (const resource of view.resources) coveredResources.add(resource.id)
+      for (const link of view.links) coveredLinks.add(link.id)
+    }
+  }
+  assert.deepEqual(coveredResources, new Set(resources.keys()), "pages omit source resources")
+  assert.deepEqual(coveredLinks, new Set(links.keys()), "pages omit source relations")
+}
+
 const main = async () => {
   if (process.argv.length !== 2) fail("this validator accepts no arguments")
   await Promise.all(Object.values(paths).map(async path => { if (!(await stat(path)).isFile()) fail(`missing input: ${relative(ROOT, path)}`) }))
-  // Only the full graph follows the explicit MCP 16 MiB budget. Bindings keep
-  // their independently enforced 1 MiB compact-input boundary below.
+  // Full graph uses the explicit MCP budget; binding probes remain bounded batches.
   const rawText = (await bytes(paths.graph, 16 * 1024 * 1024)).toString("utf8")
   const raw = unwrap(parseResourceGraph(rawText), "resource graph")
+  const overviewText = (await bytes(paths.overview)).toString("utf8")
+  const overview = unwrap(parseResourceGraph(overviewText), "overview")
   const nextText = (await bytes(paths.next)).toString("utf8")
   const next = unwrap(parseResourceGraph(nextText), "next resource graph")
   const philosophyText = (await bytes(paths.philosophy)).toString("utf8")
   const philosophy = unwrap(parseResourceGraph(philosophyText), "philosophy resource graph")
-  // Binding has a deliberate 1 MiB input cap; generated presentation whitespace
-  // is not semantic graph data, so bind its compact parsed form.
-  const bindText = JSON.stringify(raw)
-  if (Buffer.byteLength(bindText, "utf8") > 1024 * 1024) fail("compact graph exceeds bindResourceGraph 1 MiB budget")
   const profile = parseDomainProfile(await json(paths.profile))
-  const bindings = parseResourceBindings(await json(paths.bindings))
+  const firstBindings = parseResourceBindings(await json(paths.bindings))
+  const extraBindings = parseResourceBindings(await json(paths.extraBindings))
+  const bindings: ResourceBindings = { ...firstBindings, resources: [...firstBindings.resources, ...extraBindings.resources] }
   const selectionsValue = await json(paths.selections)
   if (!Array.isArray(selectionsValue)) fail("selections must be an array")
   const selections = selectionsValue as readonly { readonly resource: string; readonly representation?: string }[]
@@ -229,30 +275,38 @@ const main = async () => {
   const selectedResources = new Set(selections.map(selection => selection.resource))
   if (selectedResources.size !== selections.length || selectedResources.size !== raw.resources.length || !raw.resources.every(resource => selectedResources.has(resource.id))) fail("selection coverage differs from graph resources")
   const bindingResources = new Set(bindings.resources.map(resource => resource.id))
-  if (bindingResources.size !== raw.resources.length || !raw.resources.every(resource => bindingResources.has(resource.id))) fail("binding coverage differs from graph resources")
+  if (bindingResources.size !== bindings.resources.length || bindingResources.size !== raw.resources.length || !raw.resources.every(resource => bindingResources.has(resource.id))) fail("binding coverage differs from graph resources")
+  const representationIds = bindings.resources.flatMap(resource => resource.representations.map(rep => rep.id))
+  assert.equal(new Set(representationIds).size, representationIds.length, "duplicate representation ID across binding documents")
   for (const selection of selections) {
     const resource = bindings.resources.find(candidate => candidate.id === selection.resource)
     if (!resource || typeof selection.representation !== "string" || !resource.representations.some(candidate => candidate.id === selection.representation)) fail(`invalid default selection: ${selection.resource}`)
   }
-  unwrap(adaptResourceGraph(rawText, { namespace, profile }), "adaptResourceGraph")
-  unwrap(resourceGraphJsonLd(rawText, { namespace, profile }), "resourceGraphJsonLd")
-  graphNegatives(raw, profile)
+  // The production profile/compiler has its own byte cap. Validate every
+  // native resource/link through exact, collectively exhaustive views.
+  await checkCoverageViews(raw, profile)
+  graphNegatives(overview, profile)
+  assertInducedSubset(raw, overview)
   assertInducedSubset(raw, next)
   assertInducedSubset(raw, philosophy)
   philosophySemantics(await json(paths.catalog), philosophy)
   unwrap(adaptResourceGraph(nextText, { namespace, profile }), "next adaptResourceGraph")
   unwrap(adaptResourceGraph(philosophyText, { namespace, profile }), "philosophy adaptResourceGraph")
-  await fullConnectionProbe(rawText, profile)
+  await fullConnectionProbe(overviewText, profile)
   await contextMustContainNativeIds(nextText, profile, DEFAULT_USL_POLICY)
   await contextMustContainNativeIds(philosophyText, profile, DEFAULT_USL_POLICY,
     "evaluation:hswm-philosophy:usl-v1", "comparison:hswm-philosophy:standards-vs-software")
   const fullPolicy = parseMcpConfig((await bytes(paths.mcp)).toString("utf8"), BASE, "development-lineage MCP config").policy
-  await contextMustContainNativeIds(rawText, profile, fullPolicy,
+  await contextMustContainNativeIds(overviewText, profile, fullPolicy,
     "evaluation:hswm-philosophy:usl-v1", "candidate:hswm-philosophy:standards-stack")
   await contextMustContainNativeIds(philosophyText, profile, DEFAULT_USL_POLICY,
     "evaluation:hswm-philosophy:usl-v1", "candidate:hswm-philosophy:standards-stack")
-  await probeBindings(bindText, raw, bindings, selections)
+  const latestDocument = overview.resources.find(r => r.metadata?.path === "research/ecosystem-completion/plan.graph.json") ?? fail("overview omitted ecosystem graph")
+  const latestWork = overview.resources.find(r => r.metadata?.nativeId === "urn:usl:ecosystem-completion:workitem:T09") ?? fail("overview omitted T09")
+  assert.equal(latestWork.metadata?.nativeStatus, "VERIFIED", "T09 declared status changed")
+  await contextMustContainNativeIds(overviewText, profile, fullPolicy, latestDocument.id, latestWork.id)
+  await probeAllBindings(raw, bindings, selections)
   process.stdout.write(`${JSON.stringify({ resources: raw.resources.length, meanings: raw.meanings.length, links: raw.links.length, nextResources: next.resources.length, nextLinks: next.links.length, philosophyResources: philosophy.resources.length, philosophyLinks: philosophy.links.length, selections: selections.length, negatives: 3, bindingProbe: "PASS", fullConnection: "PASS", defaultNextConnection: "PASS", philosophyContexts: "PASS", jsonld: "PASS" })}\n`)
 }
 
-main().catch(error => { process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`); process.exitCode = 1 })
+main().catch(error => { process.stderr.write(`${error instanceof Error ? error.stack : String(error)}\n`); process.exitCode = 1 })

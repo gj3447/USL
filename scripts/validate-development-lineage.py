@@ -2,7 +2,9 @@
 """Validate generated USL development lineage as a bounded historical view."""
 from __future__ import annotations
 import copy, hashlib, json, subprocess, sys
+from functools import lru_cache
 from pathlib import Path
+from lineage_coverage import inventory as repository_inventory, projection_inputs, work_uid
 from rdflib import Graph, Namespace, RDF
 from pyshacl import validate
 
@@ -25,6 +27,7 @@ def type_name(resource):
     return {x.removeprefix(str(NS)) for x in resource["types"] if x.startswith(str(NS))}
 def pair(link):
     return {x["role"]: x["resource"] for x in link["participants"]}
+@lru_cache(maxsize=None)
 def sha_blob(commit,path): return SHA(subprocess.check_output(["git","show",f"{commit}:{path}"],cwd=ROOT))
 def dag(edges, label):
     adjacent={}
@@ -52,6 +55,30 @@ def validate_model(catalog, graph, inventory, bindings):
             if uid not in resource: fail("dangling endpoint")
             if not (set(resource[uid]["types"]) & declared[role]): fail("reversed role/type endpoint")
     base=catalog["sourceCommit"]
+    coverage = repository_inventory(base)
+    if inventory.get("repository") != coverage: fail("repository artifact/native graph coverage mismatch")
+    if inventory.get("projectionInputs") != projection_inputs(): fail("current projection input digest mismatch")
+    source_by_path = {r["metadata"]["path"]: uid for uid,r in resource.items()
+                      if "Source" in type_name(r) and r["metadata"].get("sourceCommit") == base}
+    got_artifacts = {(pair(x)["section"], pair(x)["source"]) for x in graph["links"] if x["meaning"] == str(NS.section_artifact)}
+    expected_artifacts = {("section:usl-lineage:" + a["section"], source_by_path.get(a["path"])) for a in coverage["artifacts"]}
+    if any(uid is None for _, uid in expected_artifacts) or got_artifacts != expected_artifacts: fail("repository section/source exact coverage mismatch")
+    expected_work = {}
+    expected_work_edges = set()
+    for document in coverage["graphs"]:
+        for work in document["work"]:
+            uid = work_uid(document["path"], work["nativeId"])
+            expected_work[uid] = {"graphPath": document["path"], "nativeId": work["nativeId"], "selector": work["selector"],
+                "nativeTypes": work["nativeTypes"], "nativeStatus": work["metadata"].get("status", "NOT_DECLARED"),
+                "title": work["metadata"].get("title", work["metadata"].get("workItem", work["nativeId"])),
+                "nativeMetadataDigest": SHA((json.dumps(work["metadata"],ensure_ascii=False,indent=2)+"\n").encode()),
+                "sourceCommit": base, "scope": "SOURCE_DECLARATION_NOT_NEW_EXECUTION", "authority": "SECONDARY_AI"}
+            expected_work_edges.add((source_by_path[document["path"]], uid))
+    if {uid:r["metadata"] for uid,r in resource.items() if "WorkReference" in type_name(r)} != expected_work: fail("native work pointer/status/digest mismatch")
+    if {(pair(x)["document"],pair(x)["reference"]) for x in graph["links"] if x["meaning"] == str(NS.document_work)} != expected_work_edges: fail("native document/work exact relation mismatch")
+    if {pair(x)["document"] for x in graph["links"] if x["meaning"] == str(NS.snapshot_graph)} != {source_by_path[d["path"]] for d in coverage["graphs"]}: fail("snapshot native graph coverage mismatch")
+    input_nodes = {r["metadata"]["path"]:r["metadata"] for r in resource.values() if "ProjectionInput" in type_name(r)}
+    if input_nodes != {i["path"]:i for i in projection_inputs()}: fail("projection input graph coverage mismatch")
     commits=[]
     for row in git("log","--reverse","--topo-order","--format=%H%x09%T%x09%P%x09%cI%x09%s",base).splitlines():
         c,t,p,at,subject=row.split("\t",4); commits.append({"commit":c,"tree":t,"parents":p.split(),"committedAt":at,"subject":subject,"authority":"REPOSITORY_RECORD","claim":"COMMIT_EXISTS_NOT_RUNTIME_PASS"})
@@ -134,13 +161,14 @@ def validate_model(catalog, graph, inventory, bindings):
     # Snapshot is a navigable entrypoint, with all edges bounded by catalog IDs.
     snapshot_pairs=[(x["meaning"].removeprefix(str(NS)),pair(x)) for x in graph["links"] if pair(x).get("snapshot")==catalog["id"]]
     snapshot_single={name:p for name,p in snapshot_pairs if name in {"snapshot_subject","snapshot_request","snapshot_next"}}
-    if snapshot_single.get("snapshot_subject",{}).get("subject") != "sym:Concept:usl" or snapshot_single.get("snapshot_request",{}).get("statement") != catalog["userRequest"]["id"] or snapshot_single.get("snapshot_next",{}).get("task") != catalog["nextTask"]: fail("snapshot entrypoint tuple mismatch")
+    if snapshot_single.get("snapshot_subject",{}).get("subject") != "sym:Concept:usl" or snapshot_single.get("snapshot_next",{}).get("task") != catalog["nextTask"]: fail("snapshot entrypoint tuple mismatch")
+    if {p["statement"] for name,p in snapshot_pairs if name=="snapshot_request"} != {catalog["userRequest"]["id"],catalog["refreshRequest"]["id"]}: fail("snapshot request provenance mismatch")
     milestones={p["milestone"] for name,p in snapshot_pairs if name=="snapshot_milestone"}
     facets_at_snapshot={p["assessment"] for name,p in snapshot_pairs if name=="snapshot_facet"}
     if milestones != {x["id"] for x in catalog["milestones"]} or facets_at_snapshot != {x["id"] for x in catalog["hswmFacets"]}: fail("snapshot coverage tuple mismatch")
     scope=json.loads(subprocess.check_output(["git","show",f"{base}:research/architecture/hswm-like.plan.json"],cwd=ROOT))
     philosophy=catalog["philosophy"]
-    expected_statements={catalog["userRequest"]["id"]:catalog["userRequest"], **{x["id"]:x for x in scope["scopeCorrections"]}, **{x["id"]:x for x in philosophy["userStatements"]}}
+    expected_statements={catalog["userRequest"]["id"]:catalog["userRequest"], catalog["refreshRequest"]["id"]:catalog["refreshRequest"], **{x["id"]:x for x in scope["scopeCorrections"]}, **{x["id"]:x for x in philosophy["userStatements"]}}
     actual_statements={uid:r["metadata"] for uid,r in resource.items() if "UserStatement" in type_name(r)}
     if actual_statements != expected_statements: fail("USER_PRIMARY statement source/text mismatch")
     # Philosophy is an exact catalog projection but has non-negotiable unmeasured boundaries.
@@ -178,6 +206,8 @@ def rdf_checks(trace, graph, catalog):
     relationships=query("SELECT ?f ?t ?p WHERE { ?r a l:Relationship; l:from ?f; l:to ?t; l:predicate ?p }")
     if relationships != expected_relationships: fail("trace/native graph relationship tuple mismatch")
     if parents != {(f,t) for f,t,p in expected_relationships if p=="parent"}: fail("CQ parent tuple mismatch")
+    for predicate in ("snapshot_section", "section_artifact", "snapshot_graph", "document_work", "snapshot_input"):
+        if query(f"SELECT ?a ?b WHERE {{ ?a l:{predicate} ?b }}") != {(f,t) for f,t,p in expected_relationships if p==predicate}: fail("CQ repository coverage mismatch: " + predicate)
     for predicate in ("milestone_commit","milestone_source","milestone_package","package_criterion","depends_on","conditionally_depends_on","facet_source","statement_source","run_commit","run_receipt","run_source","run_test","test_acceptance","snapshot_philosophy","frame_statement","frame_context","frame_candidate","frame_dimension","frame_comparison","frame_operational_context","comparison_candidate","comparison_context","comparison_statement","dimension_package"):
         direct=query(f"SELECT ?a ?b WHERE {{ ?a l:{predicate} ?b }}")
         rel={(f,t) for f,t,p in relationships if p==predicate}
@@ -203,9 +233,12 @@ def must_reject_shacl(label, mutate, trace):
     if ok: fail("SHACL mutation accepted: "+label)
 
 def main():
-    subprocess.run([sys.executable,"scripts/build-development-lineage.py","--check"],cwd=ROOT,check=True,capture_output=True,text=True)
+    subprocess.run([sys.executable,"-B","scripts/build-development-lineage.py","--check"],cwd=ROOT,check=True,capture_output=True,text=True)
     if not (DIR/"trace.jsonld").is_file(): fail("NOT_HYDRATED: research/development-lineage/trace.jsonld is regenerated, not committed; run python3 -B scripts/build-development-lineage.py")
     catalog,graph,inventory,bindings,trace=map(load,["catalog.json","graph.json","inventory.json","bindings.json","trace.jsonld"])
+    extra = load("bindings-extra.json")
+    if len(bindings['resources']) > 1024 or len(extra['resources']) > 1024: fail("binding document exceeds SDK resource budget")
+    bindings = {**bindings, 'resources': bindings['resources'] + extra['resources']}
     resource=validate_model(catalog,graph,inventory,bindings)
     triples,relationships=rdf_checks(trace,graph,catalog)
     # Actual adversarial mutations, not counted comments.
@@ -218,6 +251,10 @@ def main():
     must_reject("reversed-milestone-source-roles",reversed_roles,catalog,graph,inventory,bindings)
     must_reject("dangling",lambda c,g,i,b:next(x for x in g["links"] if x["meaning"]==str(NS.parent))["participants"].__setitem__(0,{"role":"child","resource":"missing"}),catalog,graph,inventory,bindings)
     must_reject("duplicate-id",lambda c,g,i,b:g["resources"].append(copy.deepcopy(g["resources"][0])),catalog,graph,inventory,bindings)
+    must_reject("missing-repository-file",lambda c,g,i,b:i["repository"]["artifacts"].pop(),catalog,graph,inventory,bindings)
+    must_reject("missing-native-id",lambda c,g,i,b:i["repository"]["graphs"][0]["resources"].pop(),catalog,graph,inventory,bindings)
+    must_reject("promoted-native-work",lambda c,g,i,b:next(r for r in g["resources"] if "WorkReference" in type_name(r))["metadata"].__setitem__("nativeStatus","FABRICATED_PASS"),catalog,graph,inventory,bindings)
+    must_reject("missing-section-link",lambda c,g,i,b:g["links"].__delitem__(next(n for n,x in enumerate(g["links"]) if x["meaning"]==str(NS.section_artifact))),catalog,graph,inventory,bindings)
     must_reject("future-pass",lambda c,g,i,b:next(x for x in g["resources"] if "Acceptance" in type_name(x))["metadata"].__setitem__("execution","PASS"),catalog,graph,inventory,bindings)
     must_reject("hswm-ready",lambda c,g,i,b:next(x for x in g["resources"] if x["id"]==c["id"])["metadata"].__setitem__("hswmExecution","READY"),catalog,graph,inventory,bindings)
     must_reject("weight-learned",lambda c,g,i,b:next(x for x in g["resources"] if x["id"]=="assessment:usl-hswm:weight-learning")["metadata"].__setitem__("status","CANONICAL_W_LEARNED"),catalog,graph,inventory,bindings)
@@ -246,5 +283,5 @@ def main():
     must_reject_shacl("shacl-winner", lambda t: next(x for x in t["@graph"] if str(NS.ComparisonProposal) in x.get("@type",[])).__setitem__("l:winner","candidate:hswm-philosophy:standards-stack"), trace)
     must_reject_shacl("shacl-readiness-score", lambda t: next(x for x in t["@graph"] if str(NS.EvaluationFrame) in x.get("@type",[])).__setitem__("l:operationalReadinessIsScore",True), trace)
     must_reject_shacl("shacl-candidate-measured", lambda t: next(x for x in t["@graph"] if str(NS.EvaluationCandidate) in x.get("@type",[])).__setitem__("l:measurementStatus","MEASURED"), trace)
-    print(json.dumps({"status":"PASS","commits":len(inventory["commits"]),"packages":23,"criteria":47,"resources":len(graph["resources"]),"links":len(graph["links"]),"rdfTriples":triples,"relationships":relationships,"negativeMutations":23},ensure_ascii=False))
+    print(json.dumps({"status":"PASS","commits":len(inventory["commits"]),"packages":23,"criteria":47,"resources":len(graph["resources"]),"links":len(graph["links"]),"rdfTriples":triples,"relationships":relationships,"negativeMutations":27,"artifacts":len(inventory['repository']['artifacts'])},ensure_ascii=False))
 if __name__=="__main__": main()
