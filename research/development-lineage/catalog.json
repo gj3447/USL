@@ -3,7 +3,7 @@
   "id": "lineage:usl-development-2026-10-07",
   "authority": "SECONDARY_AI",
   "recordedOn": "2026-10-22",
-  "sourceCommit": "ee5a0b994c78eb99363a69a10f28b85851ecc568",
+  "sourceCommit": "fc406dad7bb52fa04db20775f97cd8d223a457da",
   "userRequest": {
     "id": "user:usl-lineage-request-2026-10-07",
     "authority": "USER_PRIMARY",
@@ -522,6 +522,15 @@
       "classificationAuthority": "SECONDARY_AI",
       "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
       "packageIds": []
+    },
+    {
+      "id": "milestone:usl:complete-lineage-index",
+      "commit": "fc406dad7bb52fa04db20775f97cd8d223a457da",
+      "title": "최신 전체 파일·native 그래프·작업 참조와 누락 검사 통합",
+      "sourcePath": "scripts/lineage_coverage.py",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": []
     }
   ],
   "nextTask": "task:usl-remaining:coordinated-export",
@@ -904,7 +913,7 @@
     },
     "implementationBoundary": "평가 관점과 비교 계약의 로컬 그래프다. 새 점수 계산기·학습기·HSWM 실행이나 측정된 순위를 구현했다고 주장하지 않는다."
   },
-  "previousSourceCommit": "0ba9e4191e8ca9a53d5ba9265ccab0834e7a1324",
+  "previousSourceCommit": "ee5a0b994c78eb99363a69a10f28b85851ecc568",
   "refreshRequest": {
     "id": "user:usl-lineage-refresh-2026-10-22",
     "authority": "USER_PRIMARY",
