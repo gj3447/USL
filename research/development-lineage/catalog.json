@@ -3,7 +3,7 @@
   "id": "lineage:usl-development-2026-10-07",
   "authority": "SECONDARY_AI",
   "recordedOn": "2026-10-24",
-  "sourceCommit": "8fc1ee0afda20203f71260ecb70c18cfc1b8ad24",
+  "sourceCommit": "ec67655942536e22417b62b7ab2b9df28e41ae51",
   "userRequest": {
     "id": "user:usl-lineage-request-2026-10-07",
     "authority": "USER_PRIMARY",
@@ -540,6 +540,15 @@
       "classificationAuthority": "SECONDARY_AI",
       "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
       "packageIds": []
+    },
+    {
+      "id": "milestone:usl:agent-context-2026-10-24",
+      "commit": "ec67655942536e22417b62b7ab2b9df28e41ae51",
+      "title": "문맥 보존 결함 수정과 HSWM 에이전트 역할·색인·메시지 연구 계약",
+      "sourcePath": "docs/AGENT_CONTEXT_RESEARCH_2026-10-24.md",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": []
     }
   ],
   "nextTask": "task:usl-remaining:coordinated-export",
@@ -922,7 +931,7 @@
     },
     "implementationBoundary": "평가 관점과 비교 계약의 로컬 그래프다. 새 점수 계산기·학습기·HSWM 실행이나 측정된 순위를 구현했다고 주장하지 않는다."
   },
-  "previousSourceCommit": "fc406dad7bb52fa04db20775f97cd8d223a457da",
+  "previousSourceCommit": "8fc1ee0afda20203f71260ecb70c18cfc1b8ad24",
   "refreshRequest": {
     "id": "user:usl-lineage-refresh-2026-10-22",
     "authority": "USER_PRIMARY",
