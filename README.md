@@ -29,6 +29,7 @@ Copyright © 2026 **Ra Gyeongjun (라경준)**. **MetaHumotonic License 1.2**로
 - [Lean 4 연결과 형식 검증](docs/LEAN4_INTEGRATION.md)
 - [AI native 어댑터·유사 기술 40항목 조사](docs/RESEARCH_AI_NATIVE_ADAPTERS_2026-09-22.md) · [개발 로드맵 제안](docs/AI_NATIVE_ADAPTER_ROADMAP.md)
 - [40항목 공학 보완 그래프·적대적 검증](docs/ENGINEERING_ADVERSARIAL_MATRIX.md) · [구현된 계약과 사용법](docs/ENGINEERING_CONTRACTS.md)
+- [2026-10-24 현재 구현 적대적 검증·재현 반례·관련 연구](docs/ADVERSARIAL_REVIEW_2026-10-24.md)
 - [AI용 기능 발견·사전검사: SDK·CLI·MCP](docs/CAPABILITY_CATALOG.md)
 - [Native profile·P09 dispatcher·P10 harness](docs/NATIVE_PROFILE.md) · [P10 HTTP model boundary](docs/NATIVE_AGENT.md)
 - [경로 이동·여러 표현·그래프에서 CLI 실행](docs/CLI_GRAPH_ARCHITECTURE.md) · [portable resource bindings](docs/RESOURCE_BINDINGS.md)
