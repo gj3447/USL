@@ -1,0 +1,689 @@
+{
+  "schema": "usl-resource-graph/v1",
+  "resources": [
+    {
+      "id": "urn:usl:agent-context-research:source:a2a",
+      "types": [
+        "http://www.w3.org/ns/prov#Entity",
+        "urn:usl:agent-research:Source"
+      ],
+      "locator": "https://a2a-protocol.org/latest/specification/",
+      "metadata": {
+        "title": "A2A specification",
+        "version": "official specification; release v1.0.1 checked separately",
+        "accessedOn": "2026-10-24",
+        "section": "3.4 Context and task identifiers; AgentCard; Message",
+        "sourceStatus": "PRIMARY_EXTERNAL",
+        "retrieval": "SELECTED_SECTIONS",
+        "contentDigest": "NOT_CAPTURED"
+      }
+    },
+    {
+      "id": "urn:usl:agent-context-research:finding:a2a",
+      "types": [
+        "urn:usl:agent-research:Finding"
+      ],
+      "locator": "kg://agent-context-proposal/urn:usl:agent-context-research:finding:a2a",
+      "metadata": {
+        "statement": "AgentCard describes discoverable capabilities; taskId and contextId group work and messages.",
+        "limitation": "A contextId does not prove exact bytes are cached, read, or authorized.",
+        "claimStatus": "AI_SOURCE_SUMMARY",
+        "efficacyForUSL": "NOT_TESTED"
+      }
+    },
+    {
+      "id": "urn:usl:agent-context-research:proposal:a2a",
+      "types": [
+        "urn:usl:agent-research:Proposal"
+      ],
+      "locator": "kg://agent-context-proposal/urn:usl:agent-context-research:proposal:a2a",
+      "metadata": {
+        "statement": "Keep protocol identity separate from context content pins.",
+        "status": "LOCAL_PROPOSED",
+        "authority": "NOT_GRANTED"
+      }
+    },
+    {
+      "id": "urn:usl:agent-context-research:source:a2a-release",
+      "types": [
+        "http://www.w3.org/ns/prov#Entity",
+        "urn:usl:agent-research:Source"
+      ],
+      "locator": "https://github.com/a2aproject/A2A/releases/tag/v1.0.1",
+      "metadata": {
+        "title": "A2A v1.0.1",
+        "version": "release tag v1.0.1; dated 2026-05-26; published May 28",
+        "accessedOn": "2026-10-24",
+        "section": "release notes",
+        "sourceStatus": "PRIMARY_EXTERNAL",
+        "retrieval": "SELECTED_SECTIONS",
+        "contentDigest": "NOT_CAPTURED"
+      }
+    },
+    {
+      "id": "urn:usl:agent-context-research:finding:a2a-release",
+      "types": [
+        "urn:usl:agent-research:Finding"
+      ],
+      "locator": "kg://agent-context-proposal/urn:usl:agent-context-research:finding:a2a-release",
+      "metadata": {
+        "statement": "The official release fixes HTTP media type, error mapping and TaskStatus specification details.",
+        "limitation": "This records the checked release; latest documentation is mutable.",
+        "claimStatus": "AI_SOURCE_SUMMARY",
+        "efficacyForUSL": "NOT_TESTED"
+      }
+    },
+    {
+      "id": "urn:usl:agent-context-research:proposal:a2a-release",
+      "types": [
+        "urn:usl:agent-research:Proposal"
+      ],
+      "locator": "kg://agent-context-proposal/urn:usl:agent-context-research:proposal:a2a-release",
+      "metadata": {
+        "statement": "Pin an eventual A2A transport to a reviewed version; this task implements no transport.",
+        "status": "LOCAL_PROPOSED",
+        "authority": "NOT_GRANTED"
+      }
+    },
+    {
+      "id": "urn:usl:agent-context-research:source:prov",
+      "types": [
+        "http://www.w3.org/ns/prov#Entity",
+        "urn:usl:agent-research:Source"
+      ],
+      "locator": "https://www.w3.org/TR/prov-o/",
+      "metadata": {
+        "title": "PROV-O",
+        "version": "W3C Recommendation 2013-04-30",
+        "accessedOn": "2026-10-24",
+        "section": "qualifiedAssociation, hadRole, hadPlan",
+        "sourceStatus": "PRIMARY_EXTERNAL",
+        "retrieval": "SELECTED_SECTIONS",
+        "contentDigest": "NOT_CAPTURED"
+      }
+    },
+    {
+      "id": "urn:usl:agent-context-research:finding:prov",
+      "types": [
+        "urn:usl:agent-research:Finding"
+      ],
+      "locator": "kg://agent-context-proposal/urn:usl:agent-context-research:finding:prov",
+      "metadata": {
+        "statement": "PROV distinguishes entities, activities, agents and roles qualified by an activity.",
+        "limitation": "Provenance statements do not validate the truth or permissions of the described activity.",
+        "claimStatus": "AI_SOURCE_SUMMARY",
+        "efficacyForUSL": "NOT_TESTED"
+      }
+    },
+    {
+      "id": "urn:usl:agent-context-research:proposal:prov",
+      "types": [
+        "urn:usl:agent-research:Proposal"
+      ],
+      "locator": "kg://agent-context-proposal/urn:usl:agent-context-research:proposal:prov",
+      "metadata": {
+        "statement": "Represent Agent, Run, ContextArtifact and role assignment separately; map qualified associations deliberately.",
+        "status": "LOCAL_PROPOSED",
+        "authority": "NOT_GRANTED"
+      }
+    },
+    {
+      "id": "urn:usl:agent-context-research:source:pointer",
+      "types": [
+        "http://www.w3.org/ns/prov#Entity",
+        "urn:usl:agent-research:Source"
+      ],
+      "locator": "https://www.rfc-editor.org/rfc/rfc6901.txt",
+      "metadata": {
+        "title": "JSON Pointer",
+        "version": "RFC 6901, April 2013",
+        "accessedOn": "2026-10-24",
+        "section": "sections 3–4",
+        "sourceStatus": "PRIMARY_EXTERNAL",
+        "retrieval": "SELECTED_SECTIONS",
+        "contentDigest": "NOT_CAPTURED"
+      }
+    },
+    {
+      "id": "urn:usl:agent-context-research:finding:pointer",
+      "types": [
+        "urn:usl:agent-research:Finding"
+      ],
+      "locator": "kg://agent-context-proposal/urn:usl:agent-context-research:finding:pointer",
+      "metadata": {
+        "statement": "JSON Pointer identifies a value within a JSON document with defined token escaping.",
+        "limitation": "The pointer alone does not bind a document revision or define the selected value serialization.",
+        "claimStatus": "AI_SOURCE_SUMMARY",
+        "efficacyForUSL": "NOT_TESTED"
+      }
+    },
+    {
+      "id": "urn:usl:agent-context-research:proposal:pointer",
+      "types": [
+        "urn:usl:agent-research:Proposal"
+      ],
+      "locator": "kg://agent-context-proposal/urn:usl:agent-context-research:proposal:pointer",
+      "metadata": {
+        "statement": "Bind selector to owner, source digest, revision, selected-byte digest and byte length.",
+        "status": "LOCAL_PROPOSED",
+        "authority": "NOT_GRANTED"
+      }
+    },
+    {
+      "id": "urn:usl:agent-context-research:source:g-memory",
+      "types": [
+        "http://www.w3.org/ns/prov#Entity",
+        "urn:usl:agent-research:Source"
+      ],
+      "locator": "https://arxiv.org/abs/2506.07398v2",
+      "metadata": {
+        "title": "G-Memory: Tracing Hierarchical Memory for Multi-Agent Systems",
+        "version": "arXiv v2, 2025-06-16",
+        "accessedOn": "2026-10-24",
+        "section": "abstract",
+        "sourceStatus": "PRIMARY_EXTERNAL",
+        "retrieval": "SELECTED_SECTIONS",
+        "contentDigest": "NOT_CAPTURED"
+      }
+    },
+    {
+      "id": "urn:usl:agent-context-research:finding:g-memory",
+      "types": [
+        "urn:usl:agent-research:Finding"
+      ],
+      "locator": "kg://agent-context-proposal/urn:usl:agent-context-research:finding:g-memory",
+      "metadata": {
+        "statement": "Insight, query and interaction graphs organize cross-trial memory and condensed collaboration trajectories.",
+        "limitation": "Published benchmark results do not establish USL or HSWM performance.",
+        "claimStatus": "AI_SOURCE_SUMMARY",
+        "efficacyForUSL": "NOT_TESTED"
+      }
+    },
+    {
+      "id": "urn:usl:agent-context-research:proposal:g-memory",
+      "types": [
+        "urn:usl:agent-research:Proposal"
+      ],
+      "locator": "kg://agent-context-proposal/urn:usl:agent-context-research:proposal:g-memory",
+      "metadata": {
+        "statement": "Keep source observations, reusable interpretations and task-specific index entries distinguishable.",
+        "status": "LOCAL_PROPOSED",
+        "authority": "NOT_GRANTED"
+      }
+    },
+    {
+      "id": "urn:usl:agent-context-research:source:pact",
+      "types": [
+        "http://www.w3.org/ns/prov#Entity",
+        "urn:usl:agent-research:Source"
+      ],
+      "locator": "https://arxiv.org/html/2606.05304v1",
+      "metadata": {
+        "title": "What Should Agents Say? Action-state Communication for Efficient Multi-Agent Systems",
+        "version": "arXiv v1, 2026-06-03; preprint",
+        "accessedOn": "2026-10-24",
+        "section": "sections 4.1–4.2; limitations",
+        "sourceStatus": "PRIMARY_EXTERNAL",
+        "retrieval": "SELECTED_SECTIONS",
+        "contentDigest": "NOT_CAPTURED"
+      }
+    },
+    {
+      "id": "urn:usl:agent-context-research:finding:pact",
+      "types": [
+        "urn:usl:agent-research:Finding"
+      ],
+      "locator": "kg://agent-context-proposal/urn:usl:agent-context-research:finding:pact",
+      "metadata": {
+        "statement": "PACT restricts shared handoffs to Action, State and Result, excluding intermediate deliberation.",
+        "limitation": "Benefits were studied in particular pipeline and interaction settings; short tasks and arbitrary topologies remain uncertain.",
+        "claimStatus": "AI_SOURCE_SUMMARY",
+        "efficacyForUSL": "NOT_TESTED"
+      }
+    },
+    {
+      "id": "urn:usl:agent-context-research:proposal:pact",
+      "types": [
+        "urn:usl:agent-research:Proposal"
+      ],
+      "locator": "kg://agent-context-proposal/urn:usl:agent-context-research:proposal:pact",
+      "metadata": {
+        "statement": "Use explicit action/state/result plus selected evidence references instead of repeating full histories.",
+        "status": "LOCAL_PROPOSED",
+        "authority": "NOT_GRANTED"
+      }
+    },
+    {
+      "id": "urn:usl:agent-context-research:source:gated",
+      "types": [
+        "http://www.w3.org/ns/prov#Entity",
+        "urn:usl:agent-research:Source"
+      ],
+      "locator": "https://arxiv.org/html/2609.00237v2",
+      "metadata": {
+        "title": "Learning What to Retain: Gated-Memory Routing for Efficient Collaboration in Multi-Agent LLM Systems",
+        "version": "arXiv v2, 2026-09-09; acceptance is author-reported",
+        "accessedOn": "2026-10-24",
+        "section": "section 6 and Limitations",
+        "sourceStatus": "PRIMARY_EXTERNAL",
+        "retrieval": "SELECTED_SECTIONS",
+        "contentDigest": "NOT_CAPTURED"
+      }
+    },
+    {
+      "id": "urn:usl:agent-context-research:finding:gated",
+      "types": [
+        "urn:usl:agent-research:Finding"
+      ],
+      "locator": "kg://agent-context-proposal/urn:usl:agent-context-research:finding:gated",
+      "metadata": {
+        "statement": "Memory write and retrieval gates curate execution state used for routing and adaptive halting.",
+        "limitation": "Verifiable closed-domain tasks and older open-weight backbones limit transfer; compute proxies are not wall-clock proof.",
+        "claimStatus": "AI_SOURCE_SUMMARY",
+        "efficacyForUSL": "NOT_TESTED"
+      }
+    },
+    {
+      "id": "urn:usl:agent-context-research:proposal:gated",
+      "types": [
+        "urn:usl:agent-research:Proposal"
+      ],
+      "locator": "kg://agent-context-proposal/urn:usl:agent-context-research:proposal:gated",
+      "metadata": {
+        "statement": "Keep context selection and retention decisions explicit; defer learned routing until outcome evidence exists.",
+        "status": "LOCAL_PROPOSED",
+        "authority": "NOT_GRANTED"
+      }
+    },
+    {
+      "id": "urn:usl:agent-context-research:source:proxifield",
+      "types": [
+        "http://www.w3.org/ns/prov#Entity",
+        "urn:usl:agent-research:Source"
+      ],
+      "locator": "https://arxiv.org/abs/2609.20889v1",
+      "metadata": {
+        "title": "Proxifield: Decentralized Multi-Agent Communication through Semantic Proximity",
+        "version": "arXiv v1, 2026-09-16; preprint",
+        "accessedOn": "2026-10-24",
+        "section": "abstract",
+        "sourceStatus": "PRIMARY_EXTERNAL",
+        "retrieval": "SELECTED_SECTIONS",
+        "contentDigest": "NOT_CAPTURED"
+      }
+    },
+    {
+      "id": "urn:usl:agent-context-research:finding:proxifield",
+      "types": [
+        "urn:usl:agent-research:Finding"
+      ],
+      "locator": "kg://agent-context-proposal/urn:usl:agent-context-research:finding:proxifield",
+      "metadata": {
+        "statement": "Sparse agent communication uses direct addressing, information needs, plan alignment and information complementarity.",
+        "limitation": "Evidence covers two task domains; semantic proximity supplies neither identity nor permission.",
+        "claimStatus": "AI_SOURCE_SUMMARY",
+        "efficacyForUSL": "NOT_TESTED"
+      }
+    },
+    {
+      "id": "urn:usl:agent-context-research:proposal:proxifield",
+      "types": [
+        "urn:usl:agent-research:Proposal"
+      ],
+      "locator": "kg://agent-context-proposal/urn:usl:agent-context-research:proposal:proxifield",
+      "metadata": {
+        "statement": "Use indexed coverage and information needs to propose recipients; verify exact identity and owner scope separately.",
+        "status": "LOCAL_PROPOSED",
+        "authority": "NOT_GRANTED"
+      }
+    },
+    {
+      "id": "urn:usl:agent-context-research:source:views",
+      "types": [
+        "http://www.w3.org/ns/prov#Entity",
+        "urn:usl:agent-research:Source"
+      ],
+      "locator": "https://www.ai-dc.ai/research/shared-memory-space/paper",
+      "metadata": {
+        "title": "Memory as a Shared Space: Retrieval Interfaces and View-Filtered Indexes for Persistent Agents",
+        "version": "author-hosted paper, 2026-10-09; independent peer review not established",
+        "accessedOn": "2026-10-24",
+        "section": "Appendix C, exposure audit; Appendix E",
+        "sourceStatus": "PRIMARY_EXTERNAL",
+        "retrieval": "SELECTED_SECTIONS",
+        "contentDigest": "NOT_CAPTURED"
+      }
+    },
+    {
+      "id": "urn:usl:agent-context-research:finding:views",
+      "types": [
+        "urn:usl:agent-research:Finding"
+      ],
+      "locator": "kg://agent-context-proposal/urn:usl:agent-context-research:finding:views",
+      "metadata": {
+        "statement": "The authors compare view-filtered shared indexes with agent-local and unrestricted memory retrieval.",
+        "limitation": "Their audit concerns selected benchmark partitions and judge-based outcomes; retrieval filtering alone is not a full privacy guarantee.",
+        "claimStatus": "AI_SOURCE_SUMMARY",
+        "efficacyForUSL": "NOT_TESTED"
+      }
+    },
+    {
+      "id": "urn:usl:agent-context-research:proposal:views",
+      "types": [
+        "urn:usl:agent-research:Proposal"
+      ],
+      "locator": "kg://agent-context-proposal/urn:usl:agent-context-research:proposal:views",
+      "metadata": {
+        "statement": "Filter accessible context before retrieval/ranking; never treat a prompt instruction or graph link as access control.",
+        "status": "LOCAL_PROPOSED",
+        "authority": "NOT_GRANTED"
+      }
+    },
+    {
+      "id": "urn:usl:agent-context-research:hswm-canon",
+      "types": [
+        "urn:usl:agent-research:Source"
+      ],
+      "locator": "kg://user-canon/sym:Concept:hswm",
+      "metadata": {
+        "originUid": "sym:Concept:hswm",
+        "originField": "user_utterance",
+        "sourceStatus": "USER_PRIMARY_QUOTE_FROM_KG",
+        "utterance": "HWAF 는 폐기하고 “승인된 정본 원자마다 책임 owner가 하나”라는 schema-relative 유일성뿐입니 이거로 생각해서 좀더 과학 철학에 입거해서 HSWM 사고 연구를 진행해줘봐봐 ㅇㅇ",
+        "recordDate": "2026-08-26",
+        "retrievedOn": "2026-10-24",
+        "liveOwnerFileVerification": "NOT_PERFORMED"
+      }
+    },
+    {
+      "id": "urn:usl:agent-context-research:hswm-interpretation",
+      "types": [
+        "urn:usl:agent-research:Finding"
+      ],
+      "locator": "kg://agent-context-proposal/urn:usl:agent-context-research:hswm-interpretation",
+      "metadata": {
+        "statement": "Describe agent coverage by schema snapshot, native atom/relation/transition and responsibility owner; avoid retired fixed HWAF components.",
+        "claimStatus": "AI_INTERPRETATION",
+        "canonSource": "urn:usl:agent-context-research:hswm-canon"
+      }
+    }
+  ],
+  "meanings": [
+    {
+      "id": "urn:usl:agent-context-research:source-finding",
+      "description": "A source is evidence for an explicitly attributed summary or interpretation; not a truth certificate."
+    },
+    {
+      "id": "urn:usl:agent-context-research:finding-proposal",
+      "description": "A finding motivates a local design proposal; not proof of implemented efficacy."
+    }
+  ],
+  "links": [
+    {
+      "id": "urn:usl:agent-context-research:evidence:a2a",
+      "meaning": "urn:usl:agent-context-research:source-finding",
+      "participants": [
+        {
+          "role": "source",
+          "resource": "urn:usl:agent-context-research:source:a2a"
+        },
+        {
+          "role": "finding",
+          "resource": "urn:usl:agent-context-research:finding:a2a"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:agent-context-research:design:a2a",
+      "meaning": "urn:usl:agent-context-research:finding-proposal",
+      "participants": [
+        {
+          "role": "finding",
+          "resource": "urn:usl:agent-context-research:finding:a2a"
+        },
+        {
+          "role": "proposal",
+          "resource": "urn:usl:agent-context-research:proposal:a2a"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:agent-context-research:evidence:a2a-release",
+      "meaning": "urn:usl:agent-context-research:source-finding",
+      "participants": [
+        {
+          "role": "source",
+          "resource": "urn:usl:agent-context-research:source:a2a-release"
+        },
+        {
+          "role": "finding",
+          "resource": "urn:usl:agent-context-research:finding:a2a-release"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:agent-context-research:design:a2a-release",
+      "meaning": "urn:usl:agent-context-research:finding-proposal",
+      "participants": [
+        {
+          "role": "finding",
+          "resource": "urn:usl:agent-context-research:finding:a2a-release"
+        },
+        {
+          "role": "proposal",
+          "resource": "urn:usl:agent-context-research:proposal:a2a-release"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:agent-context-research:evidence:prov",
+      "meaning": "urn:usl:agent-context-research:source-finding",
+      "participants": [
+        {
+          "role": "source",
+          "resource": "urn:usl:agent-context-research:source:prov"
+        },
+        {
+          "role": "finding",
+          "resource": "urn:usl:agent-context-research:finding:prov"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:agent-context-research:design:prov",
+      "meaning": "urn:usl:agent-context-research:finding-proposal",
+      "participants": [
+        {
+          "role": "finding",
+          "resource": "urn:usl:agent-context-research:finding:prov"
+        },
+        {
+          "role": "proposal",
+          "resource": "urn:usl:agent-context-research:proposal:prov"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:agent-context-research:evidence:pointer",
+      "meaning": "urn:usl:agent-context-research:source-finding",
+      "participants": [
+        {
+          "role": "source",
+          "resource": "urn:usl:agent-context-research:source:pointer"
+        },
+        {
+          "role": "finding",
+          "resource": "urn:usl:agent-context-research:finding:pointer"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:agent-context-research:design:pointer",
+      "meaning": "urn:usl:agent-context-research:finding-proposal",
+      "participants": [
+        {
+          "role": "finding",
+          "resource": "urn:usl:agent-context-research:finding:pointer"
+        },
+        {
+          "role": "proposal",
+          "resource": "urn:usl:agent-context-research:proposal:pointer"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:agent-context-research:evidence:g-memory",
+      "meaning": "urn:usl:agent-context-research:source-finding",
+      "participants": [
+        {
+          "role": "source",
+          "resource": "urn:usl:agent-context-research:source:g-memory"
+        },
+        {
+          "role": "finding",
+          "resource": "urn:usl:agent-context-research:finding:g-memory"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:agent-context-research:design:g-memory",
+      "meaning": "urn:usl:agent-context-research:finding-proposal",
+      "participants": [
+        {
+          "role": "finding",
+          "resource": "urn:usl:agent-context-research:finding:g-memory"
+        },
+        {
+          "role": "proposal",
+          "resource": "urn:usl:agent-context-research:proposal:g-memory"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:agent-context-research:evidence:pact",
+      "meaning": "urn:usl:agent-context-research:source-finding",
+      "participants": [
+        {
+          "role": "source",
+          "resource": "urn:usl:agent-context-research:source:pact"
+        },
+        {
+          "role": "finding",
+          "resource": "urn:usl:agent-context-research:finding:pact"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:agent-context-research:design:pact",
+      "meaning": "urn:usl:agent-context-research:finding-proposal",
+      "participants": [
+        {
+          "role": "finding",
+          "resource": "urn:usl:agent-context-research:finding:pact"
+        },
+        {
+          "role": "proposal",
+          "resource": "urn:usl:agent-context-research:proposal:pact"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:agent-context-research:evidence:gated",
+      "meaning": "urn:usl:agent-context-research:source-finding",
+      "participants": [
+        {
+          "role": "source",
+          "resource": "urn:usl:agent-context-research:source:gated"
+        },
+        {
+          "role": "finding",
+          "resource": "urn:usl:agent-context-research:finding:gated"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:agent-context-research:design:gated",
+      "meaning": "urn:usl:agent-context-research:finding-proposal",
+      "participants": [
+        {
+          "role": "finding",
+          "resource": "urn:usl:agent-context-research:finding:gated"
+        },
+        {
+          "role": "proposal",
+          "resource": "urn:usl:agent-context-research:proposal:gated"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:agent-context-research:evidence:proxifield",
+      "meaning": "urn:usl:agent-context-research:source-finding",
+      "participants": [
+        {
+          "role": "source",
+          "resource": "urn:usl:agent-context-research:source:proxifield"
+        },
+        {
+          "role": "finding",
+          "resource": "urn:usl:agent-context-research:finding:proxifield"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:agent-context-research:design:proxifield",
+      "meaning": "urn:usl:agent-context-research:finding-proposal",
+      "participants": [
+        {
+          "role": "finding",
+          "resource": "urn:usl:agent-context-research:finding:proxifield"
+        },
+        {
+          "role": "proposal",
+          "resource": "urn:usl:agent-context-research:proposal:proxifield"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:agent-context-research:evidence:views",
+      "meaning": "urn:usl:agent-context-research:source-finding",
+      "participants": [
+        {
+          "role": "source",
+          "resource": "urn:usl:agent-context-research:source:views"
+        },
+        {
+          "role": "finding",
+          "resource": "urn:usl:agent-context-research:finding:views"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:agent-context-research:design:views",
+      "meaning": "urn:usl:agent-context-research:finding-proposal",
+      "participants": [
+        {
+          "role": "finding",
+          "resource": "urn:usl:agent-context-research:finding:views"
+        },
+        {
+          "role": "proposal",
+          "resource": "urn:usl:agent-context-research:proposal:views"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:agent-context-research:canon-evidence",
+      "meaning": "urn:usl:agent-context-research:source-finding",
+      "participants": [
+        {
+          "role": "source",
+          "resource": "urn:usl:agent-context-research:hswm-canon"
+        },
+        {
+          "role": "finding",
+          "resource": "urn:usl:agent-context-research:hswm-interpretation"
+        }
+      ]
+    }
+  ]
+}

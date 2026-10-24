@@ -2,7 +2,8 @@
 import json
 import pathlib
 import subprocess
-from rdflib import Graph, Namespace, RDF, BNode, Literal
+from rdflib import Graph, Namespace, RDF, BNode, Literal, URIRef
+import tempfile
 from pyshacl import validate
 
 root = pathlib.Path(__file__).resolve().parents[1]
@@ -32,5 +33,20 @@ duplicate.add((links[0], usl.participant, copy))
 for predicate, value in data.predicate_objects(participant):
     duplicate.add((copy, predicate, value))
 assert not validate(duplicate, shacl_graph=shapes)[0], "Duplicate role was accepted"
+# A JSON string surviving export is insufficient: compare expanded RDF types.
+fixture = json.loads((root / "examples/fixtures/resource-graph.json").read_text())
+native_types = ["usl:Document", "usl1:Other", "prov:Custom", "urn:safe:Type"]
+fixture["resources"][0]["types"] = native_types
+with tempfile.TemporaryDirectory(prefix="usl-rdf-prefix-") as directory:
+    source = pathlib.Path(directory) / "graph.json"
+    source.write_text(json.dumps(fixture))
+    collision = subprocess.check_output([
+        "node", str(root / "dist/src/cli.js"), "adapt", "--format", "resource-graph",
+        "--graph", str(source), "--namespace", "prefix.fixture", "--operation", "jsonld",
+    ], cwd=root, text=True, timeout=30)
+    expanded = Graph().parse(data=collision, format="json-ld")
+    resource = next(expanded.subjects(usl.nativeId, Literal(fixture["resources"][0]["id"])))
+    assert set(expanded.objects(resource, RDF.type)) == {usl.Resource, *(URIRef(t) for t in native_types)}
+    assert validate(expanded, shacl_graph=shapes)[0], "Collision-safe vocabulary failed declaration SHACL"
 print(json.dumps({"jsonld": "PARSED", "shacl": "CONFORMS", "triples": len(data),
-                  "links": len(links), "negative_cases": 2}))
+                  "links": len(links), "negative_cases": 2, "native_type_collision": "PRESERVED"}))

@@ -83,6 +83,8 @@ export interface AgentContext {
 /** Pure navigation over a compiler-produced plan. Does not resolve or invoke resources.
  * Names are scoped by plan.namespace. All participants of an admitted link are retained;
  * distance=null denotes context only, not reachability under the requested routes.
+ * Unary declarations describe retained resources without creating a traversal step.
+ * They remain subject to maxLinks/maxVisits, including at zero hops or with no routes.
  */
 export const agentContext = (plan: SemanticPlan, query: NavigationQuery): Either.Either<AgentContext, NavigationError> => Either.try({
   try: () => {
@@ -140,6 +142,8 @@ export const agentContext = (plan: SemanticPlan, query: NavigationQuery): Either
       const currentPath = paths.get(at)!
       const depth = currentPath.steps.length
       for (const link of incidence.get(at) ?? []) {
+        // Preserve unary evidence separately, including context-only participants.
+        if (link.participants.length === 1) continue
         if (visits >= limits.maxVisits) { limitsReached.add("maxVisits"); break search }
         visits++
         const next = transitions(link, at)
@@ -162,6 +166,15 @@ export const agentContext = (plan: SemanticPlan, query: NavigationQuery): Either
           paths.set(step.to, { resource: step.to, steps: [...currentPath.steps, step] })
           queue.push(step.to)
         }
+      }
+    }
+    descriptions: for (const name of retainedResources.keys()) {
+      for (const link of incidence.get(name) ?? []) {
+        if (link.participants.length !== 1) continue
+        if (visits >= limits.maxVisits) { limitsReached.add("maxVisits"); break descriptions }
+        visits++
+        if (retainedLinks.size >= limits.maxLinks) { limitsReached.add("maxLinks"); continue }
+        retainedLinks.set(link.name, link)
       }
     }
     const complete = limitsReached.size === 0

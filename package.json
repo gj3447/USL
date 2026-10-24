@@ -12,6 +12,10 @@
     "usl-mcp": "./dist/src/mcp.js"
   },
   "exports": {
+    "./agent-context": {
+      "types": "./dist/src/addons/agent-context.d.ts",
+      "import": "./dist/src/addons/agent-context.js"
+    },
     "./native-profile": {
       "types": "./dist/src/addons/native-profile.d.ts",
       "import": "./dist/src/addons/native-profile.js"

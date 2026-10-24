@@ -1,0 +1,134 @@
+{
+  "notice": "Synthetic local fixture; no real agent, HSWM registration, or permission is represented.",
+  "model": {
+    "schema": "usl-agent-context-model/v1",
+    "status": "LOCAL_PROPOSED",
+    "agents": [
+      {
+        "id": "urn:usl:agent-demo:planner",
+        "owner": "urn:usl:agent-demo:owner"
+      },
+      {
+        "id": "urn:usl:agent-demo:reviewer",
+        "owner": "urn:usl:agent-demo:owner"
+      }
+    ],
+    "runs": [
+      {
+        "id": "urn:usl:agent-demo:planner-run",
+        "agent": "urn:usl:agent-demo:planner",
+        "epoch": 1
+      },
+      {
+        "id": "urn:usl:agent-demo:reviewer-run",
+        "agent": "urn:usl:agent-demo:reviewer",
+        "epoch": 3
+      }
+    ],
+    "schemas": [
+      {
+        "id": "urn:usl:agent-demo:schema",
+        "revision": "fixture-v1",
+        "digest": "sha256:5ede3c6508973e7b79a399a8f1a47eaa36bd399621e6c8b59907e3948b933f5b"
+      }
+    ],
+    "atoms": [
+      {
+        "id": "urn:usl:agent-demo:atom",
+        "schema": "urn:usl:agent-demo:schema",
+        "nativeId": "descriptor-coverage",
+        "owner": "urn:usl:agent-demo:owner",
+        "kind": "atom"
+      },
+      {
+        "id": "urn:usl:agent-demo:transition",
+        "schema": "urn:usl:agent-demo:schema",
+        "nativeId": "review-descriptor-change",
+        "owner": "urn:usl:agent-demo:owner",
+        "kind": "transition"
+      }
+    ],
+    "coverage": [
+      {
+        "id": "urn:usl:agent-demo:assignment-planner",
+        "run": "urn:usl:agent-demo:planner-run",
+        "atom": "urn:usl:agent-demo:atom",
+        "role": "responsible"
+      },
+      {
+        "id": "urn:usl:agent-demo:assignment-reviewer",
+        "run": "urn:usl:agent-demo:reviewer-run",
+        "atom": "urn:usl:agent-demo:transition",
+        "role": "proposes"
+      }
+    ],
+    "contexts": [
+      {
+        "id": "urn:usl:agent-demo:context-rule",
+        "pin": {
+          "owner": "urn:usl:agent-demo:owner",
+          "resource": "urn:usl:agent-demo:artifact-0",
+          "revision": "fixture-v1",
+          "sourceDigest": "sha256:f28bbd75f9d3e2783a7b19b9a6aae88097247c7ea5557cfaa7f23c32006c1f14",
+          "selector": {
+            "kind": "whole"
+          },
+          "digest": "sha256:f28bbd75f9d3e2783a7b19b9a6aae88097247c7ea5557cfaa7f23c32006c1f14",
+          "bytes": 153
+        },
+        "kind": "original",
+        "derivedFrom": []
+      },
+      {
+        "id": "urn:usl:agent-demo:context-observation",
+        "pin": {
+          "owner": "urn:usl:agent-demo:owner",
+          "resource": "urn:usl:agent-demo:artifact-1",
+          "revision": "fixture-v1",
+          "sourceDigest": "sha256:2b1749d4d9fd976cc3b1de8314cc46e92244cf9b16e0a6dfd259d95d5ec5abb9",
+          "selector": {
+            "kind": "whole"
+          },
+          "digest": "sha256:2b1749d4d9fd976cc3b1de8314cc46e92244cf9b16e0a6dfd259d95d5ec5abb9",
+          "bytes": 146
+        },
+        "kind": "observation",
+        "derivedFrom": []
+      }
+    ],
+    "index": [
+      {
+        "id": "urn:usl:agent-demo:index-0",
+        "run": "urn:usl:agent-demo:reviewer-run",
+        "atom": "urn:usl:agent-demo:atom",
+        "context": "urn:usl:agent-demo:context-rule"
+      },
+      {
+        "id": "urn:usl:agent-demo:index-1",
+        "run": "urn:usl:agent-demo:reviewer-run",
+        "atom": "urn:usl:agent-demo:atom",
+        "context": "urn:usl:agent-demo:context-observation"
+      }
+    ],
+    "messages": [
+      {
+        "id": "urn:usl:agent-demo:message",
+        "sender": "urn:usl:agent-demo:planner-run",
+        "receiver": "urn:usl:agent-demo:reviewer-run",
+        "taskId": "urn:usl:agent-demo:task",
+        "contextId": "urn:usl:agent-demo:conversation",
+        "action": "Review descriptor retention",
+        "state": "Focused regression checks passed; production impact unmeasured.",
+        "result": "Check counterexamples and report an outcome; do not promote a proposal automatically.",
+        "contexts": [
+          "urn:usl:agent-demo:context-rule",
+          "urn:usl:agent-demo:context-observation"
+        ]
+      }
+    ]
+  },
+  "payloads": {
+    "urn:usl:agent-demo:context-rule": "{\"constraints\": [\"source provenance\", \"explicit revision\", \"no authority from links\"], \"rule\": \"approved atoms have one responsibility owner per schema\"}",
+    "urn:usl:agent-demo:context-observation": "{\"action\": \"inspect descriptor coverage\", \"missing\": [\"production outcome\", \"task-quality evaluation\"], \"result\": \"isolated descriptors retained\"}"
+  }
+}

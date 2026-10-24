@@ -79,6 +79,9 @@ const expanded = adapt(large)
 let snapshotBoundary = "ACCEPTED"
 try { captureAdaptedGraph(expanded, DEFAULT_USL_POLICY.maxInputBytes) } catch (error) { snapshotBoundary = String(error) }
 emit("L1-metadata-amplification", "LIMITATION", { sourceBytes: size(large), snapshotBytes: size(expanded), defaultLimit: DEFAULT_USL_POLICY.maxInputBytes, snapshotBoundary })
+const descriptorSnapshot = Either.getOrThrow(adaptResourceGraph(JSON.stringify(large), { namespace: "audit", metadataMode: "descriptors" }))
+captureAdaptedGraph(descriptorSnapshot, DEFAULT_USL_POLICY.maxInputBytes)
+emit("L1-descriptor-profile", "PASS", { adapter: descriptorSnapshot.source.adapter, snapshotBytes: size(descriptorSnapshot), defaultLimit: DEFAULT_USL_POLICY.maxInputBytes })
 
 const pg = { nodes: [{ uid: "a", properties: { weight: 1 } }, { uid: "b", properties: {} }],
   relations: [{ uid: "ab", from_uid: "a", to_uid: "b", type: "RELATED", properties: { score: 0.1 } }] }
@@ -87,6 +90,9 @@ const pgAdapt = (input: unknown) => Either.getOrThrow(adaptPropertyGraph(JSON.st
 const pgBefore = pgAdapt(pg), pgAfter = pgAdapt(pgChanged)
 emit("L2-property-loss", "LIMITATION", { sourceChanged: pgBefore.source.digest !== pgAfter.source.digest,
   planChanged: planDigest(pgBefore.plan) !== planDigest(pgAfter.plan), nodeWeight: [1, 9], edgeScore: [0.1, 0.9] })
+const pgFull = (input: unknown) => Either.getOrThrow(adaptPropertyGraph(JSON.stringify(input), { namespace: "audit", kgSource: "fixture", preserveProperties: true }))
+assert.notEqual(planDigest(pgFull(pg).plan), planDigest(pgFull(pgChanged).plan))
+emit("L2-property-preserving-profile", "PASS", { adapter: pgFull(pg).source.adapter, nodeAndEdgePropertyChangesBound: true })
 
 const mutations: Array<(graph: ResourceGraph) => void> = [
   g => { g.resources.push(structuredClone(g.resources[0]!)) },

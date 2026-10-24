@@ -208,10 +208,17 @@ const ownerFetch = async (fetchCurrent: OmcWorkspaceConsumerOptions["fetchCurren
 /**
  * A serialized per-read consumer. The owner transport must independently pin
  * each returned current document. On a HOLD no previous bytes are returned.
+ * A timed-out transport keeps its slot until its promise actually settles.
+ * Ignoring cancellation therefore holds later reads instead of accumulating work.
  */
 export const createOmcWorkspaceConsumer = (input: OmcWorkspaceConsumerOptions) => {
   if (typeof input.fetchCurrent !== "function") throw new Error("fetchCurrent must be a function")
-  const fetchCurrent = input.fetchCurrent
+  const ownerTransport = input.fetchCurrent
+  let ownerCallPending = false
+  const fetchCurrent: OmcWorkspaceConsumerOptions["fetchCurrent"] = signal => {
+    ownerCallPending = true
+    return Promise.resolve().then(() => ownerTransport(signal)).finally(() => { ownerCallPending = false })
+  }
   const options = contractSnapshot({ bindings: input.bindings, selection: input.selection, allowedRoots: input.allowedRoots,
     ownerResourceId: input.ownerResourceId, ...(input.maxBytes === undefined ? {} : { maxBytes: input.maxBytes }),
     ...(input.timeoutMs === undefined ? {} : { timeoutMs: input.timeoutMs }) }) as Omit<OmcWorkspaceConsumerOptions, "fetchCurrent">
@@ -236,6 +243,7 @@ export const createOmcWorkspaceConsumer = (input: OmcWorkspaceConsumerOptions) =
   let pending = 0
 
   const one = async (): Promise<OmcWorkspaceReadResult> => {
+    if (ownerCallPending) return hold("CONSUMER_BUSY")
     let before: ReturnType<typeof parseFetch>
     try { before = parseFetch(await ownerFetch(fetchCurrent, timeoutMs)) } catch (error) {
       const message = error instanceof Error ? error.message : ""

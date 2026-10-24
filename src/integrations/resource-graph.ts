@@ -24,7 +24,9 @@ export const resourceGraphSchema = z.strictObject({
   provenance: z.strictObject({ sources: z.array(text), activity: text.optional(), agent: text.optional() }).optional(),
 })
 export type ResourceGraph = z.infer<typeof resourceGraphSchema>
-export type ResourceGraphOptions = { readonly namespace: string; readonly profile?: DomainProfile }
+export type ResourceGraphOptions = { readonly namespace: string; readonly profile?: DomainProfile;
+  /** Opt-in v2: link payloads refer to unary descriptors instead of copying metadata. */
+  readonly metadataMode?: "inline" | "descriptors" }
 const unwrap = <A, E>(value: Either.Either<A, E>): A => Either.getOrThrowWith(value, error => error)
 const fail = (detail: string): never => { throw new LanguageError({ phase: "compile", detail }) }
 const attempt = <T>(run: () => T): Either.Either<T, LanguageError> => Either.try({ try: run,
@@ -60,6 +62,8 @@ export const parseResourceGraph = (raw: string): Either.Either<ResourceGraph, La
 /** Unary descriptor links keep domain metadata visible without inventing reachability. */
 export const adaptResourceGraph = (raw: string, options: ResourceGraphOptions): Either.Either<AdaptedGraph, LanguageError> => attempt(() => {
   const graph = unwrap(parseResourceGraph(raw))
+  if (options.metadataMode !== undefined && options.metadataMode !== "inline" && options.metadataMode !== "descriptors") fail("invalid metadataMode")
+  const descriptorMode = options.metadataMode === "descriptors"
   const profile = options.profile === undefined ? undefined : parseDomainProfile(options.profile)
   const validation = profile === undefined ? undefined : checkResourceGraphProfile(graph, profile)
   if (validation?.status === "VIOLATES") fail(`domain profile violation: ${JSON.stringify(validation.issues)}`)
@@ -88,14 +92,14 @@ export const adaptResourceGraph = (raw: string, options: ResourceGraphOptions): 
     id: resource.id, types: [...new Set(resource.types)].sort(), metadata: resource.metadata ?? {},
   }]))
   for (const link of sorted(graph.links)) addLink(link.id, {
-    schema: "usl-role-link/v1", meaning: meanings.get(link.meaning), metadata: link.metadata ?? {},
+    schema: descriptorMode ? "usl-role-link/v2" : "usl-role-link/v1", meaning: meanings.get(link.meaning), metadata: link.metadata ?? {},
     ...(validation === undefined ? {} : { domainProfile: { id: profile!.id, version: profile!.version, digest: validation.profileDigest,
       checked: !validation.unprofiledLinks.includes(link.id), semanticTruth: "NOT_EVALUATED" } }),
-    resources: [...new Set(link.participants.map(participant => participant.resource))].sort().map(id => descriptors.get(id)),
+    resources: [...new Set(link.participants.map(participant => participant.resource))].sort().map(id => descriptorMode ? { id, descriptor: resourceDescriptorId(id) } : descriptors.get(id)),
     provenance: graph.provenance ?? null,
   }, link.participants)
   const plan = unwrap(compileProgram({ languageVersion: "0.1", namespace: options.namespace, declarations }))
-  return freeze({ plan, source: { adapter: "resource-graph/v1", digest: digestSource(raw) }, identities: { resources, links } })
+  return freeze({ plan, source: { adapter: descriptorMode ? "resource-graph/v2" : "resource-graph/v1", digest: digestSource(raw) }, identities: { resources, links } })
 })
 
 /** JSON-LD 1.1 representation of declarations, never asserted domain entailments. */
@@ -107,27 +111,37 @@ export const resourceGraphJsonLd = (raw: string, options: ResourceGraphOptions):
   const id = (kind: string, native: string) => `urn:usl:${encodeURIComponent(options.namespace)}:${kind}:${encodeURIComponent(native)}`
   const ref = (kind: string, native: string) => ({ "@id": id(kind, native) })
   const snapshot = `urn:usl:source:${digestSource(raw).slice(7)}`
+  // A native absolute IRI such as "usl:Document" must not become a compact IRI
+  // in our vocabulary. Choose aliases outside every supplied type's scheme.
+  const schemes = new Set(graph.resources.flatMap(resource => resource.types.map(type => type.slice(0, type.indexOf(":")))))
+  const prefix = (base: string) => {
+    let value = base, suffix = 0
+    while (schemes.has(value)) value = `${base}${++suffix}`
+    return value
+  }
+  const uslPrefix = prefix("usl"), provPrefix = prefix("prov")
+  const u = (term: string) => `${uslPrefix}:${term}`, p = (term: string) => `${provPrefix}:${term}`
   const provenance = {
-    "prov:wasDerivedFrom": [{ "@id": snapshot }, ...(graph.provenance?.sources ?? []).map(source => ref("resource", source))],
-    ...(graph.provenance?.activity ? { "prov:wasGeneratedBy": ref("resource", graph.provenance.activity) } : {}),
-    ...(graph.provenance?.agent ? { "prov:wasAttributedTo": ref("resource", graph.provenance.agent) } : {}),
+    [p("wasDerivedFrom")]: [{ "@id": snapshot }, ...(graph.provenance?.sources ?? []).map(source => ref("resource", source))],
+    ...(graph.provenance?.activity ? { [p("wasGeneratedBy")]: ref("resource", graph.provenance.activity) } : {}),
+    ...(graph.provenance?.agent ? { [p("wasAttributedTo")]: ref("resource", graph.provenance.agent) } : {}),
   }
   return freeze({
-    "@context": { usl: "urn:usl:vocab:", prov: "http://www.w3.org/ns/prov#" },
+    "@context": { [uslPrefix]: "urn:usl:vocab:", [provPrefix]: "http://www.w3.org/ns/prov#" },
     "@graph": [
-      { "@id": snapshot, "@type": "prov:Entity", "usl:sourceDigest": digestSource(raw) },
-      ...(validation === undefined ? [] : [{ "@id": `urn:usl:profile:${validation.profileDigest.slice(7)}`, "@type": "usl:DomainProfile",
-        "usl:profileDigest": validation.profileDigest, "usl:profile": { "@value": parseDomainProfile(options.profile), "@type": "@json" } }]),
-      ...graph.resources.map(resource => ({ ...ref("resource", resource.id), "@type": ["usl:Resource", ...resource.types],
-        "usl:nativeId": resource.id, "usl:locator": resource.locator,
-        "usl:metadata": { "@value": resource.metadata ?? {}, "@type": "@json" } })),
-      ...graph.meanings.map(meaning => ({ ...ref("meaning", meaning.id), "@type": "usl:Meaning", "usl:nativeId": meaning.id, "usl:description": meaning.description })),
-      ...graph.links.map(link => ({ ...ref("link", link.id), "@type": ["usl:Link", "prov:Entity"], ...provenance,
-        "usl:nativeId": link.id, "usl:status": "DECLARED", "usl:meaning": ref("meaning", link.meaning),
+      { "@id": snapshot, "@type": p("Entity"), [u("sourceDigest")]: digestSource(raw) },
+      ...(validation === undefined ? [] : [{ "@id": `urn:usl:profile:${validation.profileDigest.slice(7)}`, "@type": u("DomainProfile"),
+        [u("profileDigest")]: validation.profileDigest, [u("profile")]: { "@value": parseDomainProfile(options.profile), "@type": "@json" } }]),
+      ...graph.resources.map(resource => ({ ...ref("resource", resource.id), "@type": [u("Resource"), ...resource.types],
+        [u("nativeId")]: resource.id, [u("locator")]: resource.locator,
+        [u("metadata")]: { "@value": resource.metadata ?? {}, "@type": "@json" } })),
+      ...graph.meanings.map(meaning => ({ ...ref("meaning", meaning.id), "@type": u("Meaning"), [u("nativeId")]: meaning.id, [u("description")]: meaning.description })),
+      ...graph.links.map(link => ({ ...ref("link", link.id), "@type": [u("Link"), p("Entity")], ...provenance,
+        [u("nativeId")]: link.id, [u("status")]: "DECLARED", [u("meaning")]: ref("meaning", link.meaning),
         ...(validation === undefined || validation.unprofiledLinks.includes(link.id) ? {} : {
-          "usl:checkedAgainst": { "@id": `urn:usl:profile:${validation.profileDigest.slice(7)}` }, "usl:validationScope": "ROLE_TYPES_AND_METADATA" }),
-        "usl:participant": link.participants.map(participant => ({ "@type": "usl:Participant", "usl:role": participant.role, "usl:resource": ref("resource", participant.resource) })),
-        "usl:metadata": { "@value": link.metadata ?? {}, "@type": "@json" } })),
+          [u("checkedAgainst")]: { "@id": `urn:usl:profile:${validation.profileDigest.slice(7)}` }, [u("validationScope")]: "ROLE_TYPES_AND_METADATA" }),
+        [u("participant")]: link.participants.map(participant => ({ "@type": u("Participant"), [u("role")]: participant.role, [u("resource")]: ref("resource", participant.resource) })),
+        [u("metadata")]: { "@value": link.metadata ?? {}, "@type": "@json" } })),
     ],
   })
 })

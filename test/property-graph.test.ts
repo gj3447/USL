@@ -23,6 +23,22 @@ const graph = (changes: Record<string, unknown> = {}) => JSON.stringify({
   }}],
 })
 const adapt = (raw = graph()) => adaptPropertyGraph(raw, { namespace: "game.property-graph", kgSource: "game-kg" })
+test("opt-in property v3 retains JSON properties and binds node and edge changes to plan identity", () => {
+  const input = { nodes: [{ uid: "a", properties: { weight: 1 } }, { uid: "b" }], relations: [{ uid: "r", from_uid: "a", to_uid: "b", type: "rel", properties: { score: 0.1, nested: { flag: false, list: [2, null] } } }] }
+  const v3 = (value: unknown) => Either.getOrThrow(adaptPropertyGraph(JSON.stringify(value), { namespace: "props", kgSource: "fixture", preserveProperties: true }))
+  const before = v3(input), nodeChanged = structuredClone(input), edgeChanged = structuredClone(input)
+  nodeChanged.nodes[0]!.properties!.weight = 9; edgeChanged.relations[0]!.properties.score = 0.9
+  assert.equal(before.source.adapter, "property-graph/v3")
+  assert.notEqual(planDigest(before.plan), planDigest(v3(nodeChanged).plan))
+  assert.notEqual(planDigest(before.plan), planDigest(v3(edgeChanged).plan))
+  const meanings = before.plan.meanings.map(m => JSON.parse(m.description))
+  assert.ok(meanings.some(m => m.properties?.weight === 1))
+  assert.deepEqual(meanings.find(m => m.type === "rel").properties, input.relations[0]!.properties)
+  assert.equal(before.plan.links.filter(l => l.participants.length === 1).length, 2)
+  const reordered = JSON.parse(JSON.stringify(input).replace('"score":0.1,"nested":{"flag":false,"list":[2,null]}', '"nested":{"list":[2,null],"flag":false},"score":0.1'))
+  assert.equal(planDigest(before.plan), planDigest(v3(reordered).plan))
+  assert.ok(Either.isLeft(adaptPropertyGraph(JSON.stringify(input).replace('"weight":1', '"weight":1e999'), { namespace: "props", kgSource: "fixture", preserveProperties: true })))
+})
 const observe = async (adapted: PropertyGraphAdaptation) => await executeUslOperation("observe", {
   connection: "property-graph", options: { links: ["implements-dashboard"] },
 }, {

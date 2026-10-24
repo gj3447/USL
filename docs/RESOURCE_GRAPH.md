@@ -29,6 +29,8 @@ metadata에는 native 심볼, 버전, 문서 selector, 실행 세대, 데이터 
 
 선택적 `adaptResourceGraph(raw, { namespace, profile })`은 역할 타입·필수 metadata·허용 meaning을 변환 전에 검사한다. CLI는 `--profile FILE`, MCP 고정 연결은 `profile` 파일 경로를 사용한다. 생략하면 기존 동작을 유지한다. [profile 계약과 예제](ENGINEERING_CONTRACTS.md)를 참고한다.
 
+SDK에서 `metadataMode: "descriptors"`를 선택하면 adapter `resource-graph/v2`를 사용한다. 참여 자원 metadata를 연결마다 복제하지 않고 단항 descriptor를 참조한다. 기본값 `inline`은 기존 v1 표현을 유지한다. 문맥 탐색은 고립 자원·0-hop·context-only 자원의 단항 설명도 예산 안에서 보존하며, 누락된 설명이 있으면 incomplete로 보고한다. CLI/MCP 옵션은 기존 범위이며 이 모드는 SDK에서 선택한다. [수정·검증과 에이전트 문맥 계약](AGENT_CONTEXT_RESEARCH_2026-10-24.md).
+
 ```ts
 import { Effect } from "effect"
 import { connectUsl } from "usl/adapters"
@@ -73,3 +75,5 @@ MCP 설정의 연결 항목에 `"format": "resource-graph"`를 지정한다. 생
 `resourceGraphJsonLd(raw, { namespace })`와 CLI의 `--operation jsonld`는 JSON-LD 1.1을 반환한다. 원래 ID는 `usl:nativeId`로 보존하고, 교환용 IRI는 namespace·종류·원래 ID를 인코딩해 만든다. 원문 digest를 가진 PROV Entity를 출처로 둔다. 관계는 이름 있는 `usl:Link`와 역할 참여자 노드로 표현한다.
 
 `scripts/validate-rdf.py`는 실제 CLI 출력의 JSON-LD를 RDFLib로 파싱하고 pySHACL로 검사한다. 누락된 의미와 중복 역할을 넣은 두 반례도 거부해야 통과한다. 이 검사는 문법·구조에 대한 것이며 외부 관계의 참이나 서비스 가동을 증명하지 않는다.
+
+원래 타입이 `usl:Document`, `prov:Custom`처럼 내부 접두사와 같은 scheme을 쓰면 exporter가 내부 접두사를 바꿔 원래 IRI를 보존한다. 소비자는 고정 JSON key 접두사보다 확장된 vocabulary IRI를 기준으로 해석해야 한다. 독립 RDF 검사도 실제 확장된 `rdf:type` 집합을 대조한다.

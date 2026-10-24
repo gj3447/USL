@@ -6,6 +6,7 @@
 import { createHash } from "node:crypto"
 import { Either } from "effect"
 import { parseLocator } from "../locator.js"
+import { assertJsonData } from "../json-data.js"
 import { compileProgram } from "../language/compiler.js"
 import { digestSource } from "../language/digest.js"
 import { LanguageError, type MeaningContract, type Program, type SemanticPlan } from "../language/model.js"
@@ -28,10 +29,12 @@ const fail = (detail: string, phase: "parse" | "compile" = "compile"): never => 
 export interface PropertyGraphAdaptation {
   readonly plan: SemanticPlan
   /** v2 binds the directed native relation tuple and description presence. */
-  readonly source: { readonly adapter: "property-graph/v2"; readonly digest: string }
+  readonly source: { readonly adapter: "property-graph/v2" | "property-graph/v3"; readonly digest: string }
   readonly identities: { readonly resources: Readonly<Record<string, string>>; readonly links: Readonly<Record<string, string>> }
 }
-export interface PropertyGraphAdaptOptions { readonly namespace: string; readonly kgSource?: string }
+export interface PropertyGraphAdaptOptions { readonly namespace: string; readonly kgSource?: string;
+  /** v3 retains supplied JSON node/relation properties; v2 stays unchanged by default. */
+  readonly preserveProperties?: boolean }
 
 interface NodeInput { readonly uid: string; readonly properties: ObjectValue }
 interface ParticipantInput { readonly role: string; readonly uid: string }
@@ -43,6 +46,7 @@ interface RelationInput {
   readonly type: string
   readonly description: string
   readonly contract: MeaningContract | undefined
+  readonly properties: ObjectValue
   readonly participants: ReadonlyArray<ParticipantInput>
 }
 
@@ -123,7 +127,7 @@ const parseInput = (rawText: string, options: PropertyGraphAdaptOptions) => {
     const description = JSON.stringify({ schema: "property-graph-meaning/v2", type,
       direction: { from_uid: fromUid, to_uid: toUid }, description: properties.description ?? null })
     relations.push({ identity, ...(uid === undefined ? {} : { uid }), fromUid, toUid, type, description,
-      contract: checkedContract(properties.contract), participants: checkedParticipants(properties.participants, fromUid, toUid) })
+      properties, contract: checkedContract(properties.contract), participants: checkedParticipants(properties.participants, fromUid, toUid) })
   }
   return { nodes, relations }
 }
@@ -134,12 +138,23 @@ export const adaptPropertyGraph = (rawText: string, options: PropertyGraphAdaptO
     if (!object(options)) fail("property-graph options are required")
     // Capture each option before validation or compilation; later accessor reads
     // cannot splice a different namespace or fallback source into this snapshot.
-    const namespace = options.namespace, kgSource = options.kgSource
+    const namespace = options.namespace, kgSource = options.kgSource, preserveProperties = options.preserveProperties
+    if (preserveProperties !== undefined && typeof preserveProperties !== "boolean") fail("preserveProperties must be boolean")
     const capturedOptions: PropertyGraphAdaptOptions = { namespace, ...(kgSource === undefined ? {} : { kgSource }) }
     const parsed = parseInput(rawText, capturedOptions)
+    if (preserveProperties) {
+      parsed.nodes.forEach(node => assertJsonData(node.properties))
+      parsed.relations.forEach(relation => assertJsonData(relation.properties))
+    }
     const resourceNames = new Map(parsed.nodes.map((node) => [node.uid, identifier("pg_resource", node.uid)]))
     const declarations: Array<Program["declarations"][number]> = [...parsed.nodes].sort((a, b) => a.uid.localeCompare(b.uid)).map((node) => ({ tag: "resource", name: resourceNames.get(node.uid)!, locator: node.properties.locator === undefined ? `kg://${capturedOptions.kgSource}/${node.uid}` : node.properties.locator as string }))
     const links: Record<string, string> = Object.create(null) as Record<string, string>, resources: Record<string, string> = Object.fromEntries(resourceNames)
+    if (preserveProperties) for (const node of [...parsed.nodes].sort((a, b) => a.uid.localeCompare(b.uid))) {
+      const name = identifier("pg_descriptor", node.uid), meaning = identifier("pg_node_meaning", node.uid)
+      declarations.push({ tag: "meaning", name: meaning, roles: [{ name: "resource", kind: "any" }],
+        description: JSON.stringify({ schema: "property-graph-node/v3", uid: node.uid, properties: canonicalProperties(node.properties) }) })
+      declarations.push({ tag: "link", name, meaning, participants: [{ role: "resource", resource: resourceNames.get(node.uid)! }] })
+    }
     for (const relation of [...parsed.relations].sort((a, b) => a.identity.localeCompare(b.identity))) {
       const link = identifier("pg_link", relation.identity), meaning = identifier("pg_meaning", relation.identity)
       links[relation.identity] = link
@@ -150,12 +165,17 @@ export const adaptPropertyGraph = (rawText: string, options: PropertyGraphAdaptO
         checks: relation.contract.checks.map((check) => ({ name: check.name, description: check.description,
           evidenceRoles: check.evidenceRoles.map((role) => roleNames.get(role) ?? fail(`relation ${relation.identity} contract references unknown participant role ${role}`)) })),
       }
-      declarations.push({ tag: "meaning", name: meaning, roles, description: relation.description, ...(contract === undefined ? {} : { contract }) })
+      const description = preserveProperties ? JSON.stringify({ schema: "property-graph-meaning/v3", type: relation.type,
+        direction: { from_uid: relation.fromUid, to_uid: relation.toUid }, properties: canonicalProperties(relation.properties) }) : relation.description
+      declarations.push({ tag: "meaning", name: meaning, roles, description, ...(contract === undefined ? {} : { contract }) })
       declarations.push({ tag: "link", name: link, meaning, participants: relation.participants.map((participant) => ({ role: roleNames.get(participant.role)!, resource: resourceNames.get(participant.uid) ?? fail(`relation ${relation.identity} references missing participant`) })) })
     }
     const compiled = compileProgram({ languageVersion: "0.1", namespace: capturedOptions.namespace, declarations })
     if (Either.isLeft(compiled)) throw compiled.left
-    return freeze({ plan: compiled.right, source: { adapter: "property-graph/v2" as const, digest: digestSource(rawText) }, identities: { resources, links } })
+    return freeze({ plan: compiled.right, source: { adapter: preserveProperties ? "property-graph/v3" as const : "property-graph/v2" as const, digest: digestSource(rawText) }, identities: { resources, links } })
   },
   catch: (error) => error instanceof LanguageError ? error : new LanguageError({ phase: "compile", detail: String(error) }),
 })
+
+const canonicalProperties = (value: unknown): unknown => Array.isArray(value) ? value.map(canonicalProperties)
+  : object(value) ? Object.fromEntries(Object.entries(value).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0).map(([key, child]) => [key, canonicalProperties(child)])) : value

@@ -20,13 +20,13 @@
       ],
       "locator": "file://dev-01/home/lagyeongjun/CD/USL/research/engineering/receipt.json",
       "metadata": {
-        "runId": "urn:uuid:7b2ca0b1-51fb-47ae-8d48-36aca2559bbb",
+        "runId": "urn:uuid:a691ac11-24b3-4175-8fea-b32e52f3fa80",
         "scope": "LOCAL_USL_COUNTEREXAMPLES",
-        "receiptDigest": "sha256:33b1c7032af28c7d64c5027bea75a11e06da4811c60bdb5c3a4b33d16935861c",
+        "receiptDigest": "sha256:8cf717ca9e16ce4bf3d0bd4c021733fdb9be403a0882cb34a561d528dcf8e925",
         "verification": "HOST_REPORTED_LOCAL_TESTS",
         "upstreamExecution": "NOT_TESTED",
-        "startedAt": "2026-10-13T16:43:44.857Z",
-        "finishedAt": "2026-10-13T16:43:45.551Z"
+        "startedAt": "2026-10-24T07:20:07.031Z",
+        "finishedAt": "2026-10-24T07:20:07.749Z"
       }
     },
     {
@@ -88,7 +88,7 @@
       "locator": "file://dev-01/home/lagyeongjun/CD/USL/src/integrations/resource-graph.ts",
       "metadata": {
         "path": "src/integrations/resource-graph.ts",
-        "sourceDigest": "sha256:2571999d7e4e534bf29cabfc5893ce1addd1ec07b5b46d367867dfac6eb6c74b"
+        "sourceDigest": "sha256:99883e5a2c40ae86a25c46638e655b6d149b1f6ad002c87d7f492d51e27f0ed6"
       }
     },
     {
@@ -298,7 +298,7 @@
       "locator": "file://dev-01/home/lagyeongjun/CD/USL/src/mcp-config.ts",
       "metadata": {
         "path": "src/mcp-config.ts",
-        "sourceDigest": "sha256:d2e77e10dec777daaa9d777c9a14c6a10e3a0a2ec4776f655e2651eadeef9776"
+        "sourceDigest": "sha256:6ba80b13da5e3aa691ce7217b98eb3016ed418a30a2d4da4b9f7b82c73dead47"
       }
     },
     {
@@ -763,7 +763,7 @@
       "locator": "file://dev-01/home/lagyeongjun/CD/USL/src/language/navigation.ts",
       "metadata": {
         "path": "src/language/navigation.ts",
-        "sourceDigest": "sha256:26b815df829887a4cdbc5dbb8f1bf7d302aba219b04c342f4ebde048fa24951e"
+        "sourceDigest": "sha256:fc8c188f8eba9d3dc4086033490e12c77a8f9c5bc64c36b8f0235f7f8a67dfd0"
       }
     },
     {

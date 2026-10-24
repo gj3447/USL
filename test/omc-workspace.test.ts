@@ -143,3 +143,23 @@ test("workspace-current bounds serialized pending reads and reuses a released sl
   for (const result of await Promise.all([first, ...queued])) assert.equal(result.status, "PASS")
   assert.equal((await consumer.read()).status, "PASS", "a completed read releases its queue slot")
 })
+
+test("timed-out uncooperative owner retains its execution slot until actual settlement", async t => {
+  const base = await temporary(t), root = join(base, "root"), payload = "closed policy\n"
+  await mkdir(root); await writeFile(join(root, "policy.json"), payload)
+  const value = current(root)
+  let calls = 0, release: (() => void) | undefined
+  const gate = new Promise<void>(resolve => { release = resolve })
+  const consumer = createOmcWorkspaceConsumer({ fetchCurrent: async () => {
+    if (++calls === 1) await gate // Deliberately ignores AbortSignal.
+    return { current: value, expectation: expected(value) }
+  }, bindings: bindings(payload), selection, ownerResourceId: "storage:fixture", allowedRoots: [base], timeoutMs: 10 })
+  try {
+    assert.deepEqual(await consumer.read(), { status: "HOLD", reason: "OWNER_CURRENT_TIMEOUT" })
+    for (let i = 0; i < 12; i++) assert.deepEqual(await consumer.read(), { status: "HOLD", reason: "CONSUMER_BUSY" })
+    assert.equal(calls, 1, "a timed-out producer must not overlap the next producer")
+  } finally { release?.() }
+  await new Promise<void>(resolve => setImmediate(resolve))
+  assert.equal((await consumer.read()).status, "PASS", "a settled late result releases the slot, without using its stale bytes")
+  assert.equal(calls, 3, "fresh before/after owner observations are both required")
+})
