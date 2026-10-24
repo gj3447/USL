@@ -2,8 +2,8 @@
   "schema": "usl-development-lineage-catalog/v1",
   "id": "lineage:usl-development-2026-10-07",
   "authority": "SECONDARY_AI",
-  "recordedOn": "2026-10-22",
-  "sourceCommit": "fc406dad7bb52fa04db20775f97cd8d223a457da",
+  "recordedOn": "2026-10-24",
+  "sourceCommit": "8fc1ee0afda20203f71260ecb70c18cfc1b8ad24",
   "userRequest": {
     "id": "user:usl-lineage-request-2026-10-07",
     "authority": "USER_PRIMARY",
@@ -531,6 +531,15 @@
       "classificationAuthority": "SECONDARY_AI",
       "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
       "packageIds": []
+    },
+    {
+      "id": "milestone:usl:adversarial-audit-2026-10-24",
+      "commit": "8fc1ee0afda20203f71260ecb70c18cfc1b8ad24",
+      "title": "현재 구현 적대적 검증: 문맥 누락·owner 호출 누적과 관련 연구",
+      "sourcePath": "docs/ADVERSARIAL_REVIEW_2026-10-24.md",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": []
     }
   ],
   "nextTask": "task:usl-remaining:coordinated-export",
@@ -913,7 +922,7 @@
     },
     "implementationBoundary": "평가 관점과 비교 계약의 로컬 그래프다. 새 점수 계산기·학습기·HSWM 실행이나 측정된 순위를 구현했다고 주장하지 않는다."
   },
-  "previousSourceCommit": "ee5a0b994c78eb99363a69a10f28b85851ecc568",
+  "previousSourceCommit": "fc406dad7bb52fa04db20775f97cd8d223a457da",
   "refreshRequest": {
     "id": "user:usl-lineage-refresh-2026-10-22",
     "authority": "USER_PRIMARY",
