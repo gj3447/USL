@@ -3,7 +3,7 @@
   "id": "lineage:usl-development-2026-10-07",
   "authority": "SECONDARY_AI",
   "recordedOn": "2026-11-03",
-  "sourceCommit": "a68c46b98b44d79a8e4d4a1e332024862d8fac81",
+  "sourceCommit": "b7a91cf01321c0cf865e5da86ba898845117ecaa",
   "userRequest": {
     "id": "user:usl-lineage-request-2026-10-07",
     "authority": "USER_PRIMARY",
@@ -549,6 +549,21 @@
       "classificationAuthority": "SECONDARY_AI",
       "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
       "packageIds": []
+    },
+    {
+      "id": "milestone:usl:functional-assurance-v1",
+      "commit": "b7a91cf01321c0cf865e5da86ba898845117ecaa",
+      "title": "기능 완전성 범위·반례·출시 근거 계약",
+      "sourcePath": "docs/FUNCTIONAL_COMPLETENESS.md",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": [
+        "package:CP15",
+        "package:CP16",
+        "package:CP17",
+        "package:CP20",
+        "package:CP23"
+      ]
     }
   ],
   "nextTask": "task:usl-remaining:coordinated-export",
