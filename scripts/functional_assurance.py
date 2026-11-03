@@ -42,6 +42,26 @@ ROLES = {
     "uses_standard": (("plan", "Plan"), ("standard", "StandardReference")),
     "asks": (("plan", "Plan"), ("question", "CompetencyQuestion")),
 }
+MEANINGS = {
+    "has_profile": "Plan proposes this explicitly bounded qualification profile.",
+    "requires": "Profile must satisfy this requirement before claiming qualification in its scope.",
+    "extends": "Profile inherits all requirements of the prerequisite profile; no authority is inherited.",
+    "maps_to": "Existing work contributes to this scoped requirement; not equivalence, full package completion, or replacement of original dependencies.",
+    "has_case": "Requirement has a future positive or adversarial acceptance specification; not an executed test result.",
+    "based_on": "AI requirement interpretation cites a pinned original source; not source ratification of the interpretation.",
+    "documents": "Recorded finding identifies a risk relevant to the requirement.",
+    "fixed_by": "Finding records a focused fix at this original commit, not universal correctness.",
+    "supported_by": "Pinned code, regression definition or audit supports the recorded finding; not fresh execution evidence.",
+    "references": "Work reference preserves the original native identity, selector and declared state in its owner document.",
+    "source_revision": "Source bytes are pinned to this exact original Git revision.",
+    "has_stage": "Plan proposes this bounded execution stage.",
+    "depends_on": "Stage requires the preceding stage's stated exit condition; does not rewrite package dependencies.",
+    "schedules": "Stage selects the contribution described in its exit condition, not necessarily the entire referenced package.",
+    "responds_to": "AI proposal responds to the user's original request; does not imply user ratification.",
+    "about": "Proposal concerns an existing concept reference; not an identity merge or KG write.",
+    "uses_standard": "Proposal uses the stated standard within its declared scope, not a certification claim.",
+    "asks": "Plan is intended to answer this competency question with inspectable evidence.",
+}
 
 
 def require(value, message):
@@ -105,6 +125,7 @@ def validate_plan(plan):
     require(plan["schema"] == "usl-functional-assurance/v1" and plan["id"] == NS + "plan:v1", "contract version")
     require(plan["authority"] == "SECONDARY_AI" and plan["status"] == "PROPOSED", "plan authority/status")
     require(plan["boundaries"] == BOUNDARIES and plan["subject"] == "sym:Concept:usl", "authority boundary")
+    require(plan["mappingSemantics"] == "SCOPED_CONTRIBUTION_NOT_EQUIVALENCE", "work mapping cannot imply whole-package equivalence")
     require(plan["userRequest"]["authority"] == "USER_PRIMARY" and plan["userRequest"]["source"] == "CURRENT_CONVERSATION" and plan["userRequest"]["text"].strip(), "user provenance")
     require(re.fullmatch(r"[a-f0-9]{40}", plan["sourceCommit"]), "candidate baseline")
     groups = {name: indexed(plan[name], name) for name in ("sources", "workReferences", "requirements", "cases", "profiles", "findings", "stages", "standards", "competencyQuestions")}
@@ -201,7 +222,7 @@ def projections(plan):
         ident = NS + "link:" + digest(json.dumps([name, left, right]).encode())[7:]
         links.append({"id": ident, "meaning": NS + name, "participants": [{"role": role, "resource": key} for key, (role, _) in zip((left, right), ROLES[name])]})
 
-    node(plan["id"], "Plan", {k: plan[k] for k in ("schema", "authority", "status", "sourceCommit", "recordedOn", "interpretation", "boundaries")})
+    node(plan["id"], "Plan", {k: plan[k] for k in ("schema", "authority", "status", "sourceCommit", "recordedOn", "interpretation", "boundaries", "mappingSemantics")})
     node(NS + "request", "UserStatement", plan["userRequest"])
     node(plan["subject"], "ConceptReference", {"nativeId": plan["subject"], "authority": "REFERENCE_ONLY"}, "kg://canonical-neo4j/" + plan["subject"])
     node(NS + "activity", "Activity", {"execution": "LOCAL_GRAPH_PROJECTION_ONLY"})
@@ -219,10 +240,16 @@ def projections(plan):
                                   ("standards", "StandardReference", set()), ("competencyQuestions", "CompetencyQuestion", set())]:
         for item in plan[group]:
             locator = item["id"] if group == "standards" else default_locator
+            metadata = {k: v for k, v in item.items() if k not in omitted}
             if group == "workReferences":
                 source = groups["sources"][item["source"]]
                 locator = nodes[source["id"]]["locator"]
-            node(item["id"], kind, {k: v for k, v in item.items() if k not in omitted}, locator)
+                original = pointer(json.loads(blob(source["commit"], source["path"])), item["pointer"])
+                # Keep native dependency IDs scoped to their pinned document;
+                # this bounded view does not pretend to include their closure.
+                metadata["originalDependsOn"] = original.get("dependsOn", [])
+                metadata["originalConditionalDependencies"] = original.get("conditionalDependsOn", original.get("conditionalDependencies", []))
+            node(item["id"], kind, metadata, locator)
     edge("responds_to", plan["id"], NS + "request")
     edge("about", plan["id"], plan["subject"])
     for item in plan["standards"]:
@@ -254,7 +281,7 @@ def projections(plan):
             edge("schedules", item["id"], target)
     require(len({x["id"] for x in links}) == len(links), "duplicate projected link")
     graph = {"schema": "usl-resource-graph/v1", "resources": sorted(nodes.values(), key=lambda x: x["id"]),
-             "meanings": [{"id": NS + name, "description": f"Scoped functional assurance {name}; declaration, never authority or proof of completion."} for name in sorted(ROLES)],
+             "meanings": [{"id": NS + name, "description": MEANINGS[name]} for name in sorted(ROLES)],
              "links": sorted(links, key=lambda x: x["id"]), "provenance": {"sources": [plan["id"]], "activity": NS + "activity", "agent": NS + "agent"}}
     profile = {"schema": "usl-domain-profile/v1", "id": NS + "roles:v1", "version": "1", "closedMeanings": True,
                "meanings": [{"id": NS + name, "allowExtraRoles": False, "roles": [{"role": role, "required": True, "types": [NS + kind], "metadata": []} for role, kind in roles]} for name, roles in sorted(ROLES.items())]}

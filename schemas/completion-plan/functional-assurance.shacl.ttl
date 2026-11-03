@@ -6,6 +6,7 @@
 fa:PlanShape a sh:NodeShape ; sh:targetClass fa:Plan ;
   sh:property [ sh:path fa:status ; sh:hasValue "PROPOSED" ; sh:minCount 1 ; sh:maxCount 1 ] ;
   sh:property [ sh:path fa:authority ; sh:hasValue "SECONDARY_AI" ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path fa:mappingSemantics ; sh:hasValue "SCOPED_CONTRIBUTION_NOT_EQUIVALENCE" ; sh:minCount 1 ; sh:maxCount 1 ] ;
   sh:property [ sh:path fa:sourceCommit ; sh:pattern "^[a-f0-9]{40}$" ; sh:minCount 1 ; sh:maxCount 1 ] ;
   sh:property [ sh:path fa:has_profile ; sh:class fa:Profile ; sh:minCount 6 ; sh:maxCount 6 ] ;
   sh:property [ sh:path fa:responds_to ; sh:class fa:UserStatement ; sh:minCount 1 ; sh:maxCount 1 ] ;

@@ -1104,9 +1104,10 @@
       "title": "현재 baseline과 지원 계약 고정",
       "dependsOn": [],
       "work": [
+        "package:CP09",
         "package:CP20"
       ],
-      "exit": "지원표·실패/미실행 상태·candidate SHA·비용 예산을 고정하고 재현 가능한 full baseline을 확보한다."
+      "exit": "CP09의 지원표 정의와 CP20의 현재 baseline 검사 부분을 수행한다. candidate SHA·실패/미실행 상태·비용 예산을 고정한다. CP20 전체 완료를 주장하거나 원래 CP11/CP18/CP19 선행 조건을 없애지 않는다."
     },
     {
       "id": "urn:usl:functional-assurance:stage:2",
@@ -1175,5 +1176,6 @@
       "id": "urn:usl:functional-assurance:cq:provenance",
       "question": "사용자 원문·AI 해석·표준 문서·과거 실행 근거가 분리되어 있는가?"
     }
-  ]
+  ],
+  "mappingSemantics": "SCOPED_CONTRIBUTION_NOT_EQUIVALENCE"
 }

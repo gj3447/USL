@@ -79,6 +79,13 @@ class FunctionalAssuranceTests(unittest.TestCase):
         self.rejects(lambda p: p["sources"].append(copy.deepcopy(p["sources"][0])))
         self.rejects(lambda p: p["profiles"][0].update(id=p["sources"][0]["id"]))
 
+    def test_work_contribution_does_not_erase_original_dependencies(self):
+        self.rejects(lambda p: p.update(mappingSemantics="WHOLE_PACKAGE_EQUIVALENCE"))
+        graph, _, _ = projections(self.plan)
+        work = next(x for x in graph["resources"] if x["id"] == "package:CP20")
+        self.assertEqual(work["metadata"]["originalDependsOn"], ["package:CP11", "package:CP18", "package:CP19"])
+        self.assertNotIn(NS + "requirement:interchange", requirements_for(self.plan, NS + "profile:core"))
+
     def test_projection_preserves_exact_cli_and_fix_paths(self):
         graph, profile, _ = projections(self.plan)
         nodes = {x["id"]: x for x in graph["resources"]}
