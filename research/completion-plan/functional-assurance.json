@@ -1,0 +1,1179 @@
+{
+  "schema": "usl-functional-assurance/v1",
+  "id": "urn:usl:functional-assurance:plan:v1",
+  "authority": "SECONDARY_AI",
+  "status": "PROPOSED",
+  "sourceCommit": "1cb134b8e3007aac91cfab8cc1b286784c3fb072",
+  "recordedOn": "2026-11-03",
+  "subject": "sym:Concept:usl",
+  "userRequest": {
+    "authority": "USER_PRIMARY",
+    "source": "CURRENT_CONVERSATION",
+    "text": "해당 내용 표준그래프 엔지니어링으로 구축해주고 어떻게하면 기능적으로 완벽 완전해질지 좀 궁리좀 해줘볼수 있을까 ㅇㅇ?"
+  },
+  "interpretation": "완전성은 명시한 요구·환경·실패 상태·예산과 후보 판본에 상대적인 인수 판정이다. 코어·선택 profile·전체 제품 범위를 구별하며 그래프 구조 통과는 제품 완료가 아니다.",
+  "boundaries": {
+    "universalPerfection": "NOT_PROVEN",
+    "semanticTruth": "NOT_EVALUATED",
+    "authority": "NOT_GRANTED",
+    "hswmLearning": "NOT_ESTABLISHED",
+    "remotePublication": "NOT_PERFORMED"
+  },
+  "standards": [
+    {
+      "id": "https://www.w3.org/TR/json-ld11/",
+      "use": "JSON-LD 1.1 serialization and IRI identity",
+      "checkedOn": "2026-11-03"
+    },
+    {
+      "id": "https://www.w3.org/TR/prov-o/",
+      "use": "Entity/Activity/Agent and derivation provenance",
+      "checkedOn": "2026-11-03"
+    },
+    {
+      "id": "https://www.w3.org/TR/shacl/",
+      "use": "Executed RDF shape constraints; not semantic truth",
+      "checkedOn": "2026-11-03"
+    }
+  ],
+  "sources": [
+    {
+      "id": "urn:usl:functional-assurance:source:scope",
+      "path": "docs/SYNTAX_CLI_GRAPH_ARCHITECTURE.md",
+      "commit": "1cb134b8e3007aac91cfab8cc1b286784c3fb072",
+      "sha256": "sha256:1212aad9c7e5b2106a737d9bbbd16d31b5cfe44216290e5f58aa1904bef2ea24"
+    },
+    {
+      "id": "urn:usl:functional-assurance:source:audit",
+      "path": "audit/README.md",
+      "commit": "1cb134b8e3007aac91cfab8cc1b286784c3fb072",
+      "sha256": "sha256:d5916f13a658f656356caf948bfcb4e889510e6f66bb4b01f402283814cdb590"
+    },
+    {
+      "id": "urn:usl:functional-assurance:source:cli",
+      "path": "research/architecture/core-cli.plan.json",
+      "commit": "1cb134b8e3007aac91cfab8cc1b286784c3fb072",
+      "sha256": "sha256:f2e63859905bf13e94201ae3f1fcbcdd68aca2a82702cb6b431244d257cf0f4d"
+    },
+    {
+      "id": "urn:usl:functional-assurance:source:packages",
+      "path": "research/completion-plan/plan.json",
+      "commit": "1cb134b8e3007aac91cfab8cc1b286784c3fb072",
+      "sha256": "sha256:1df35f4fe2cc70e5cb3851471aa4bde19b4d83768c8ea044f0d16c20ec6be5b5"
+    },
+    {
+      "id": "urn:usl:functional-assurance:source:native",
+      "path": "research/native-development/plan.json",
+      "commit": "1cb134b8e3007aac91cfab8cc1b286784c3fb072",
+      "sha256": "sha256:ef7ca58eebb63bee52026c1dab18cf6fb853b04fd4b607c5e96949d3bba1a039"
+    },
+    {
+      "id": "urn:usl:functional-assurance:source:lineage",
+      "path": "research/development-lineage/catalog.json",
+      "commit": "1cb134b8e3007aac91cfab8cc1b286784c3fb072",
+      "sha256": "sha256:40c3aebaed32e5f4e1f62bd1f2039ce16df4c6577f86d1c4a03a9a75fed25fd2"
+    },
+    {
+      "id": "urn:usl:functional-assurance:source:standards",
+      "path": "docs/STANDARDS_COVERAGE.md",
+      "commit": "1cb134b8e3007aac91cfab8cc1b286784c3fb072",
+      "sha256": "sha256:28a9b96be8866ef29c83763043672056c74447c0ce4c9bb45b9a338a2b269318"
+    },
+    {
+      "id": "urn:usl:functional-assurance:source:invalid-plan-code",
+      "path": "src/language/runtime.ts",
+      "commit": "989276e9a7570e19d8fd286877be11e6ffb3cbcf",
+      "sha256": "sha256:42b9c44e46e068695b9c0d81d1f959d2533d724b78bed57e73a9257d26040209"
+    },
+    {
+      "id": "urn:usl:functional-assurance:source:invalid-plan-test",
+      "path": "test/observation-boundaries.test.ts",
+      "commit": "989276e9a7570e19d8fd286877be11e6ffb3cbcf",
+      "sha256": "sha256:92ad3433b91411143685e8291c2491d627d1e987d59fa17bfb22099e88448b9b"
+    },
+    {
+      "id": "urn:usl:functional-assurance:source:http-lifetime-code",
+      "path": "src/addons/native-http.ts",
+      "commit": "989276e9a7570e19d8fd286877be11e6ffb3cbcf",
+      "sha256": "sha256:1460e2f1bb14b9924ca75f5c70138fe9407836f022a48a9de99417f4659c81fe"
+    },
+    {
+      "id": "urn:usl:functional-assurance:source:http-lifetime-test",
+      "path": "test/native-http.test.ts",
+      "commit": "989276e9a7570e19d8fd286877be11e6ffb3cbcf",
+      "sha256": "sha256:8f985d9fff116e9a3a6800155721370c940921710896453e1ba2c959937fa731"
+    },
+    {
+      "id": "urn:usl:functional-assurance:source:fifo-code",
+      "path": "src/bounded-read.ts",
+      "commit": "989276e9a7570e19d8fd286877be11e6ffb3cbcf",
+      "sha256": "sha256:0c80a00c84b4bf7db9be2cf1c399c6911628192e7ef94f9de09fec695f081ce2"
+    },
+    {
+      "id": "urn:usl:functional-assurance:source:fifo-test",
+      "path": "test/bounded-read.test.ts",
+      "commit": "989276e9a7570e19d8fd286877be11e6ffb3cbcf",
+      "sha256": "sha256:a49e2372657de892213c907ecffd721227028a1d6a27092d08beebe0fab23b6a"
+    },
+    {
+      "id": "urn:usl:functional-assurance:source:git-resolver",
+      "path": "src/resolve.ts",
+      "commit": "a68c46b98b44d79a8e4d4a1e332024862d8fac81",
+      "sha256": "sha256:414daeff88f3c0211c52af69b591d769c3ee2824fa8943c8bf900fdb1eab01ab"
+    },
+    {
+      "id": "urn:usl:functional-assurance:source:git-tests",
+      "path": "test/resolve.test.ts",
+      "commit": "a68c46b98b44d79a8e4d4a1e332024862d8fac81",
+      "sha256": "sha256:2280873ce8388c88e4836a8776adf543a7ac907f16f56cca9bfacb6dda0a86ad"
+    }
+  ],
+  "workReferences": [
+    {
+      "id": "task:C02",
+      "nativeId": "task:C02",
+      "source": "urn:usl:functional-assurance:source:cli",
+      "pointer": "/tasks/1",
+      "title": "Adapted context traversal and compact-delivery parity",
+      "declaredStatus": "PLANNED"
+    },
+    {
+      "id": "task:C03",
+      "nativeId": "task:C03",
+      "source": "urn:usl:functional-assurance:source:cli",
+      "pointer": "/tasks/2",
+      "title": "Bounded pure-core stdin/file pipeline",
+      "declaredStatus": "PLANNED"
+    },
+    {
+      "id": "task:C04",
+      "nativeId": "task:C04",
+      "source": "urn:usl:functional-assurance:source:cli",
+      "pointer": "/tasks/3",
+      "title": "Built package-bin compatibility gate",
+      "declaredStatus": "PLANNED"
+    },
+    {
+      "id": "package:CP01",
+      "nativeId": "package:CP01",
+      "source": "urn:usl:functional-assurance:source:packages",
+      "pointer": "/packages/0",
+      "title": "Git 복구 profile 계약과 clean snapshot export",
+      "declaredStatus": "PLANNED"
+    },
+    {
+      "id": "package:CP02",
+      "nativeId": "package:CP02",
+      "source": "urn:usl:functional-assurance:source:packages",
+      "pointer": "/packages/1",
+      "title": "clean Git·여러 worktree 독립 복원과 재바인딩",
+      "declaredStatus": "PLANNED"
+    },
+    {
+      "id": "package:CP03",
+      "nativeId": "package:CP03",
+      "source": "urn:usl:functional-assurance:source:packages",
+      "pointer": "/packages/2",
+      "title": "dirty/index/untracked와 작업 중 상태 보존",
+      "declaredStatus": "PLANNED"
+    },
+    {
+      "id": "package:CP04",
+      "nativeId": "package:CP04",
+      "source": "urn:usl:functional-assurance:source:packages",
+      "pointer": "/packages/3",
+      "title": "submodule·LFS·alternates·partial/sparse 의존성 폐쇄",
+      "declaredStatus": "PLANNED"
+    },
+    {
+      "id": "package:CP05",
+      "nativeId": "package:CP05",
+      "source": "urn:usl:functional-assurance:source:packages",
+      "pointer": "/packages/4",
+      "title": "일관된 owner snapshot과 장애 중단 복구",
+      "declaredStatus": "PLANNED"
+    },
+    {
+      "id": "package:CP06",
+      "nativeId": "package:CP06",
+      "source": "urn:usl:functional-assurance:source:packages",
+      "pointer": "/packages/5",
+      "title": "Linux·macOS·Windows 실제 이식성 matrix",
+      "declaredStatus": "PLANNED"
+    },
+    {
+      "id": "package:CP07",
+      "nativeId": "package:CP07",
+      "source": "urn:usl:functional-assurance:source:packages",
+      "pointer": "/packages/6",
+      "title": "실기기 왕복 이동·백업 복구·규모 예산",
+      "declaredStatus": "PLANNED"
+    },
+    {
+      "id": "package:CP08",
+      "nativeId": "package:CP08",
+      "source": "urn:usl:functional-assurance:source:packages",
+      "pointer": "/packages/7",
+      "title": "문서·메모리 조각의 stable anchor 재탐색",
+      "declaredStatus": "PLANNED"
+    },
+    {
+      "id": "package:CP09",
+      "nativeId": "package:CP09",
+      "source": "urn:usl:functional-assurance:source:packages",
+      "pointer": "/packages/8",
+      "title": "지원 표준·용어·교환 profile registry",
+      "declaredStatus": "PLANNED"
+    },
+    {
+      "id": "package:CP10",
+      "nativeId": "package:CP10",
+      "source": "urn:usl:functional-assurance:source:packages",
+      "pointer": "/packages/9",
+      "title": "RDF·JSON-LD·property graph 실제 domain data 교환",
+      "declaredStatus": "PLANNED"
+    },
+    {
+      "id": "package:CP11",
+      "nativeId": "package:CP11",
+      "source": "urn:usl:functional-assurance:source:packages",
+      "pointer": "/packages/10",
+      "title": "RDFC canonical dataset digest와 자원 예산",
+      "declaredStatus": "PLANNED"
+    },
+    {
+      "id": "package:CP12",
+      "nativeId": "package:CP12",
+      "source": "urn:usl:functional-assurance:source:packages",
+      "pointer": "/packages/11",
+      "title": "다기기 revision DAG·actor/operation·충돌 보존",
+      "declaredStatus": "PLANNED"
+    },
+    {
+      "id": "package:CP13",
+      "nativeId": "package:CP13",
+      "source": "urn:usl:functional-assurance:source:packages",
+      "pointer": "/packages/12",
+      "title": "tombstone·옛 백업·장기 offline peer 복귀",
+      "declaredStatus": "PLANNED"
+    },
+    {
+      "id": "package:CP14",
+      "nativeId": "package:CP14",
+      "source": "urn:usl:functional-assurance:source:packages",
+      "pointer": "/packages/13",
+      "title": "복원된 실행 이력과 실제 owner 상태 대조",
+      "declaredStatus": "PLANNED"
+    },
+    {
+      "id": "package:CP15",
+      "nativeId": "package:CP15",
+      "source": "urn:usl:functional-assurance:source:packages",
+      "pointer": "/packages/14",
+      "title": "C02 adapt context 옵션·압축 전달 동등성",
+      "declaredStatus": "PLANNED"
+    },
+    {
+      "id": "package:CP16",
+      "nativeId": "package:CP16",
+      "source": "urn:usl:functional-assurance:source:packages",
+      "pointer": "/packages/15",
+      "title": "C03 순수 core bounded stdin",
+      "declaredStatus": "PLANNED"
+    },
+    {
+      "id": "package:CP17",
+      "nativeId": "package:CP17",
+      "source": "urn:usl:functional-assurance:source:packages",
+      "pointer": "/packages/16",
+      "title": "C04 배포 package bin 실제 실행 gate",
+      "declaredStatus": "PLANNED"
+    },
+    {
+      "id": "package:CP18",
+      "nativeId": "package:CP18",
+      "source": "urn:usl:functional-assurance:source:packages",
+      "pointer": "/packages/17",
+      "title": "질의·검증·추론·변경의 owner engine adapter",
+      "declaredStatus": "PLANNED"
+    },
+    {
+      "id": "package:CP19",
+      "nativeId": "package:CP19",
+      "source": "urn:usl:functional-assurance:source:packages",
+      "pointer": "/packages/18",
+      "title": "어휘·수입·HTTP와 기존 기술별 연동 profile",
+      "declaredStatus": "PLANNED"
+    },
+    {
+      "id": "package:CP20",
+      "nativeId": "package:CP20",
+      "source": "urn:usl:functional-assurance:source:packages",
+      "pointer": "/packages/19",
+      "title": "공식·독립 suite와74개 범위의 완료 증거",
+      "declaredStatus": "PLANNED"
+    },
+    {
+      "id": "package:CP21",
+      "nativeId": "package:CP21",
+      "source": "urn:usl:functional-assurance:source:packages",
+      "pointer": "/packages/20",
+      "title": "실제 운영 outcome으로 W 후보 평가",
+      "declaredStatus": "PLANNED"
+    },
+    {
+      "id": "package:CP22",
+      "nativeId": "package:CP22",
+      "source": "urn:usl:functional-assurance:source:packages",
+      "pointer": "/packages/21",
+      "title": "owner 검토·적용·rollback의 별도 운영 단계",
+      "declaredStatus": "PLANNED"
+    },
+    {
+      "id": "package:CP23",
+      "nativeId": "package:CP23",
+      "source": "urn:usl:functional-assurance:source:packages",
+      "pointer": "/packages/22",
+      "title": "전체 요구사항 통합 인수검사와 release 판정",
+      "declaredStatus": "PLANNED"
+    },
+    {
+      "id": "urn:usl:dev:work:P04",
+      "nativeId": "P04",
+      "source": "urn:usl:functional-assurance:source:native",
+      "pointer": "/workItems/3",
+      "title": "Dirty Git 이동 orchestration",
+      "declaredStatus": "PLANNED"
+    },
+    {
+      "id": "urn:usl:dev:work:P07",
+      "nativeId": "P07",
+      "source": "urn:usl:functional-assurance:source:native",
+      "pointer": "/workItems/6",
+      "title": "GitHub 서비스 adapter",
+      "declaredStatus": "PLANNED"
+    },
+    {
+      "id": "urn:usl:dev:work:P11",
+      "nativeId": "P11",
+      "source": "urn:usl:functional-assurance:source:native",
+      "pointer": "/workItems/10",
+      "title": "조합 확률·W review 연결",
+      "declaredStatus": "PLANNED"
+    },
+    {
+      "id": "urn:usl:dev:work:P12",
+      "nativeId": "P12",
+      "source": "urn:usl:functional-assurance:source:native",
+      "pointer": "/workItems/11",
+      "title": "입운구 bounded read-only pilot",
+      "declaredStatus": "PLANNED"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "urn:usl:functional-assurance:requirement:semantics",
+      "title": "정체성·역할·의미·원문 보존",
+      "work": [
+        "package:CP20"
+      ],
+      "baseline": "FOCUSED_EVIDENCE_ONLY",
+      "sources": [
+        "urn:usl:functional-assurance:source:scope",
+        "urn:usl:functional-assurance:source:audit"
+      ],
+      "cases": [
+        "urn:usl:functional-assurance:case:semantics:positive",
+        "urn:usl:functional-assurance:case:semantics:adversarial"
+      ]
+    },
+    {
+      "id": "urn:usl:functional-assurance:requirement:read-boundaries",
+      "title": "범위·예산·취소·원래 자원 읽기",
+      "work": [
+        "package:CP20"
+      ],
+      "baseline": "FOCUSED_EVIDENCE_ONLY",
+      "sources": [
+        "urn:usl:functional-assurance:source:scope",
+        "urn:usl:functional-assurance:source:audit"
+      ],
+      "cases": [
+        "urn:usl:functional-assurance:case:read-boundaries:positive",
+        "urn:usl:functional-assurance:case:read-boundaries:adversarial"
+      ]
+    },
+    {
+      "id": "urn:usl:functional-assurance:requirement:provenance",
+      "title": "커밋·시각·근거·관측의 분리",
+      "work": [
+        "package:CP09",
+        "package:CP20"
+      ],
+      "baseline": "FOCUSED_EVIDENCE_ONLY",
+      "sources": [
+        "urn:usl:functional-assurance:source:scope",
+        "urn:usl:functional-assurance:source:audit"
+      ],
+      "cases": [
+        "urn:usl:functional-assurance:case:provenance:positive",
+        "urn:usl:functional-assurance:case:provenance:adversarial"
+      ]
+    },
+    {
+      "id": "urn:usl:functional-assurance:requirement:adapt-parity",
+      "title": "C02 그래프 입력 탐색·compact 동등성",
+      "work": [
+        "task:C02",
+        "package:CP15"
+      ],
+      "baseline": "REPRODUCED_GAP",
+      "sources": [
+        "urn:usl:functional-assurance:source:scope",
+        "urn:usl:functional-assurance:source:audit"
+      ],
+      "cases": [
+        "urn:usl:functional-assurance:case:adapt-parity:positive",
+        "urn:usl:functional-assurance:case:adapt-parity:adversarial"
+      ]
+    },
+    {
+      "id": "urn:usl:functional-assurance:requirement:stdin",
+      "title": "C03 제한된 순수 stdin 파이프라인",
+      "work": [
+        "task:C03",
+        "package:CP16"
+      ],
+      "baseline": "REPRODUCED_GAP",
+      "sources": [
+        "urn:usl:functional-assurance:source:scope",
+        "urn:usl:functional-assurance:source:audit"
+      ],
+      "cases": [
+        "urn:usl:functional-assurance:case:stdin:positive",
+        "urn:usl:functional-assurance:case:stdin:adversarial"
+      ]
+    },
+    {
+      "id": "urn:usl:functional-assurance:requirement:package-bin",
+      "title": "C04 실제 배포 패키지 호환성",
+      "work": [
+        "task:C04",
+        "package:CP17"
+      ],
+      "baseline": "GATE_MISSING",
+      "sources": [
+        "urn:usl:functional-assurance:source:scope",
+        "urn:usl:functional-assurance:source:audit"
+      ],
+      "cases": [
+        "urn:usl:functional-assurance:case:package-bin:positive",
+        "urn:usl:functional-assurance:case:package-bin:adversarial"
+      ]
+    },
+    {
+      "id": "urn:usl:functional-assurance:requirement:release-evidence",
+      "title": "동일 후보 판본의 독립 전체 검증",
+      "work": [
+        "package:CP20"
+      ],
+      "baseline": "FULL_SUITE_NOT_RUN",
+      "sources": [
+        "urn:usl:functional-assurance:source:scope",
+        "urn:usl:functional-assurance:source:audit"
+      ],
+      "cases": [
+        "urn:usl:functional-assurance:case:release-evidence:positive",
+        "urn:usl:functional-assurance:case:release-evidence:adversarial"
+      ]
+    },
+    {
+      "id": "urn:usl:functional-assurance:requirement:symbols",
+      "title": "선택한 언어의 실제 함수·심볼 해석",
+      "work": [
+        "package:CP08",
+        "package:CP18"
+      ],
+      "baseline": "REPRODUCED_GAP",
+      "sources": [
+        "urn:usl:functional-assurance:source:scope",
+        "urn:usl:functional-assurance:source:audit"
+      ],
+      "cases": [
+        "urn:usl:functional-assurance:case:symbols:positive",
+        "urn:usl:functional-assurance:case:symbols:adversarial"
+      ]
+    },
+    {
+      "id": "urn:usl:functional-assurance:requirement:portable",
+      "title": "선택 profile의 원본 부재 복원·환경 이동",
+      "work": [
+        "package:CP01",
+        "package:CP02",
+        "package:CP03",
+        "package:CP04",
+        "package:CP05",
+        "package:CP06",
+        "package:CP07",
+        "package:CP12",
+        "package:CP13",
+        "package:CP14"
+      ],
+      "baseline": "PARTIAL_IMPLEMENTATION",
+      "sources": [
+        "urn:usl:functional-assurance:source:lineage",
+        "urn:usl:functional-assurance:source:audit"
+      ],
+      "cases": [
+        "urn:usl:functional-assurance:case:portable:positive",
+        "urn:usl:functional-assurance:case:portable:adversarial"
+      ]
+    },
+    {
+      "id": "urn:usl:functional-assurance:requirement:interchange",
+      "title": "선택한 표준 교환 profile의 의미 보존",
+      "work": [
+        "package:CP09",
+        "package:CP10",
+        "package:CP11",
+        "package:CP18",
+        "package:CP19"
+      ],
+      "baseline": "PARTIAL_IMPLEMENTATION",
+      "sources": [
+        "urn:usl:functional-assurance:source:scope",
+        "urn:usl:functional-assurance:source:standards"
+      ],
+      "cases": [
+        "urn:usl:functional-assurance:case:interchange:positive",
+        "urn:usl:functional-assurance:case:interchange:adversarial"
+      ]
+    },
+    {
+      "id": "urn:usl:functional-assurance:requirement:native",
+      "title": "선택 native/owner 연동의 실제 종단 근거",
+      "work": [
+        "urn:usl:dev:work:P04",
+        "urn:usl:dev:work:P07",
+        "urn:usl:dev:work:P11",
+        "urn:usl:dev:work:P12",
+        "package:CP21",
+        "package:CP22"
+      ],
+      "baseline": "PLANNED_OR_BOUNDED",
+      "sources": [
+        "urn:usl:functional-assurance:source:scope",
+        "urn:usl:functional-assurance:source:audit"
+      ],
+      "cases": [
+        "urn:usl:functional-assurance:case:native:positive",
+        "urn:usl:functional-assurance:case:native:adversarial"
+      ]
+    },
+    {
+      "id": "urn:usl:functional-assurance:requirement:end-to-end",
+      "title": "선택한 전체 제품 계약의 종단 인수",
+      "work": [
+        "package:CP23"
+      ],
+      "baseline": "NOT_QUALIFIED",
+      "sources": [
+        "urn:usl:functional-assurance:source:scope",
+        "urn:usl:functional-assurance:source:audit"
+      ],
+      "cases": [
+        "urn:usl:functional-assurance:case:end-to-end:positive",
+        "urn:usl:functional-assurance:case:end-to-end:adversarial"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "urn:usl:functional-assurance:case:semantics:positive",
+      "requirement": "urn:usl:functional-assurance:requirement:semantics",
+      "kind": "positive",
+      "expectation": "문법/TS/resource graph/property graph의 문서화한 공통 의미, 단항·고립 metadata, n항 역할, native ID와 출처가 왕복 및 탐색에서 보존된다.",
+      "matrix": [
+        "kg→kg",
+        "url→kg",
+        "git→kg",
+        "filesystem→kg",
+        "kg→filesystem",
+        "url→filesystem",
+        "filesystem→url",
+        "git→filesystem",
+        "unary/n-ary/0-hop/compact"
+      ],
+      "execution": "NOT_RUN",
+      "evidenceRequirement": "Exact candidate commit, source/descriptor pins, runtime/OS/toolchain, command, assertions, exit and failures/skips; independent oracle where claimed."
+    },
+    {
+      "id": "urn:usl:functional-assurance:case:semantics:adversarial",
+      "requirement": "urn:usl:functional-assurance:requirement:semantics",
+      "kind": "adversarial",
+      "expectation": "중복·dangling·잘못된 역할·별칭 충돌·budget 소진을 거부하거나 incomplete로 표시하고 false RESOLVES를 만들지 않는다.",
+      "matrix": [
+        "kg→kg",
+        "url→kg",
+        "git→kg",
+        "filesystem→kg",
+        "kg→filesystem",
+        "url→filesystem",
+        "filesystem→url",
+        "git→filesystem",
+        "unary/n-ary/0-hop/compact"
+      ],
+      "execution": "NOT_RUN",
+      "evidenceRequirement": "Exact candidate commit, source/descriptor pins, runtime/OS/toolchain, command, assertions, exit and failures/skips; independent oracle where claimed."
+    },
+    {
+      "id": "urn:usl:functional-assurance:case:read-boundaries:positive",
+      "requirement": "urn:usl:functional-assurance:requirement:read-boundaries",
+      "kind": "positive",
+      "expectation": "허용된 KG/Git/URL/filesystem만 읽고 bytes/time/concurrency를 제한하며 완료·거부·중단 뒤 handle/socket/producer를 추적한다.",
+      "matrix": [
+        "allowed/denied",
+        "success/failure/timeout/cancel",
+        "cooperative/noncooperative",
+        "SHA-1/SHA-256"
+      ],
+      "execution": "NOT_RUN",
+      "evidenceRequirement": "Exact candidate commit, source/descriptor pins, runtime/OS/toolchain, command, assertions, exit and failures/skips; independent oracle where claimed."
+    },
+    {
+      "id": "urn:usl:functional-assurance:case:read-boundaries:adversarial",
+      "requirement": "urn:usl:functional-assurance:requirement:read-boundaries",
+      "kind": "adversarial",
+      "expectation": "redirect/symlink/FIFO/무응답 callback/oversize/replace ref/hex ref/GIT_DIR 변이로 읽기 범위를 넓히거나 다른 판본을 반환하지 않는다.",
+      "matrix": [
+        "allowed/denied",
+        "success/failure/timeout/cancel",
+        "cooperative/noncooperative",
+        "SHA-1/SHA-256"
+      ],
+      "execution": "NOT_RUN",
+      "evidenceRequirement": "Exact candidate commit, source/descriptor pins, runtime/OS/toolchain, command, assertions, exit and failures/skips; independent oracle where claimed."
+    },
+    {
+      "id": "urn:usl:functional-assurance:case:provenance:positive",
+      "requirement": "urn:usl:functional-assurance:requirement:provenance",
+      "kind": "positive",
+      "expectation": "전체 commit OID·부모·원래 blob·source digest와 authoredAt/committedAt/resolvedAt의 서로 다른 뜻을 보존한다.",
+      "matrix": [
+        "commit/file/line",
+        "author-time ≠ committer-time ≠ observed-time",
+        "source/report/policy identity"
+      ],
+      "execution": "NOT_RUN",
+      "evidenceRequirement": "Exact candidate commit, source/descriptor pins, runtime/OS/toolchain, command, assertions, exit and failures/skips; independent oracle where claimed."
+    },
+    {
+      "id": "urn:usl:functional-assurance:case:provenance:adversarial",
+      "requirement": "urn:usl:functional-assurance:requirement:provenance",
+      "kind": "adversarial",
+      "expectation": "변경한 날짜·누락한 부모·stale pin·Git replace·위조 관측을 거부하며 조회 성공을 의미 진실성이나 권한으로 승격하지 않는다.",
+      "matrix": [
+        "commit/file/line",
+        "author-time ≠ committer-time ≠ observed-time",
+        "source/report/policy identity"
+      ],
+      "execution": "NOT_RUN",
+      "evidenceRequirement": "Exact candidate commit, source/descriptor pins, runtime/OS/toolchain, command, assertions, exit and failures/skips; independent oracle where claimed."
+    },
+    {
+      "id": "urn:usl:functional-assurance:case:adapt-parity:positive",
+      "requirement": "urn:usl:functional-assurance:requirement:adapt-parity",
+      "kind": "positive",
+      "expectation": "source context와 adapt context의 문서화한 공통 옵션이 같은 한도·역할·native ID·출력 계약을 가진다.",
+      "matrix": [
+        "max-hops/max-resources/max-links/max-visits",
+        "via",
+        "max-bytes/known-context/stats"
+      ],
+      "execution": "NOT_RUN",
+      "evidenceRequirement": "Exact candidate commit, source/descriptor pins, runtime/OS/toolchain, command, assertions, exit and failures/skips; independent oracle where claimed."
+    },
+    {
+      "id": "urn:usl:functional-assurance:case:adapt-parity:adversarial",
+      "requirement": "urn:usl:functional-assurance:requirement:adapt-parity",
+      "kind": "adversarial",
+      "expectation": "bad flags/negative limits/oversized compact/stale known-context를 거부하고 max-resources 정책을 확장하지 않는다.",
+      "matrix": [
+        "max-hops/max-resources/max-links/max-visits",
+        "via",
+        "max-bytes/known-context/stats"
+      ],
+      "execution": "NOT_RUN",
+      "evidenceRequirement": "Exact candidate commit, source/descriptor pins, runtime/OS/toolchain, command, assertions, exit and failures/skips; independent oracle where claimed."
+    },
+    {
+      "id": "urn:usl:functional-assurance:case:stdin:positive",
+      "requirement": "urn:usl:functional-assurance:requirement:stdin",
+      "kind": "positive",
+      "expectation": "check/compile/context의 --source -가 byte 제한을 먼저 적용하고 UTF-8·출처 label·stdout 계약을 보존한다.",
+      "matrix": [
+        "empty/exact-limit/over-limit",
+        "multibyte split",
+        "file/stdin equivalence"
+      ],
+      "execution": "NOT_RUN",
+      "evidenceRequirement": "Exact candidate commit, source/descriptor pins, runtime/OS/toolchain, command, assertions, exit and failures/skips; independent oracle where claimed."
+    },
+    {
+      "id": "urn:usl:functional-assurance:case:stdin:adversarial",
+      "requirement": "urn:usl:functional-assurance:requirement:stdin",
+      "kind": "adversarial",
+      "expectation": "무한/초과 stdin·잘못된 UTF-8·입출력 충돌을 거부하고 observe/실행 명령에 암묵적 stdin 권한을 만들지 않는다.",
+      "matrix": [
+        "empty/exact-limit/over-limit",
+        "multibyte split",
+        "file/stdin equivalence"
+      ],
+      "execution": "NOT_RUN",
+      "evidenceRequirement": "Exact candidate commit, source/descriptor pins, runtime/OS/toolchain, command, assertions, exit and failures/skips; independent oracle where claimed."
+    },
+    {
+      "id": "urn:usl:functional-assurance:case:package-bin:positive",
+      "requirement": "urn:usl:functional-assurance:requirement:package-bin",
+      "kind": "positive",
+      "expectation": "깨끗한 설치 위치에서 build/pack/install한 bin symlink로 help/check/context를 실행하고 SDK exports 및 MCP 초기화를 확인한다.",
+      "matrix": [
+        "Linux Node 22/24 initial qualification",
+        "isolated install path",
+        "moved cwd",
+        "package bin / SDK / MCP"
+      ],
+      "execution": "NOT_RUN",
+      "evidenceRequirement": "Exact candidate commit, source/descriptor pins, runtime/OS/toolchain, command, assertions, exit and failures/skips; independent oracle where claimed."
+    },
+    {
+      "id": "urn:usl:functional-assurance:case:package-bin:adversarial",
+      "requirement": "urn:usl:functional-assurance:requirement:package-bin",
+      "kind": "adversarial",
+      "expectation": "tsx/source tree/원래 cwd에 우연히 의존하는 배포, shebang 누락, missing export, 잘못된 exit를 검출한다.",
+      "matrix": [
+        "Linux Node 22/24 initial qualification",
+        "isolated install path",
+        "moved cwd",
+        "package bin / SDK / MCP"
+      ],
+      "execution": "NOT_RUN",
+      "evidenceRequirement": "Exact candidate commit, source/descriptor pins, runtime/OS/toolchain, command, assertions, exit and failures/skips; independent oracle where claimed."
+    },
+    {
+      "id": "urn:usl:functional-assurance:case:release-evidence:positive",
+      "requirement": "urn:usl:functional-assurance:requirement:release-evidence",
+      "kind": "positive",
+      "expectation": "선택한 지원표의 전체 회귀·타입·빌드·RDF/SHACL·Lean 해당 범위·문서·negative/property oracle를 같은 후보 commit에서 실행한다.",
+      "matrix": [
+        "candidate SHA and clean hydration",
+        "budgeted full suite",
+        "independent/mutation/metamorphic tests",
+        "p50/p95 bytes/latency/memory/process count with declared workload"
+      ],
+      "execution": "NOT_RUN",
+      "evidenceRequirement": "Exact candidate commit, source/descriptor pins, runtime/OS/toolchain, command, assertions, exit and failures/skips; independent oracle where claimed."
+    },
+    {
+      "id": "urn:usl:functional-assurance:case:release-evidence:adversarial",
+      "requirement": "urn:usl:functional-assurance:requirement:release-evidence",
+      "kind": "adversarial",
+      "expectation": "not-run/skip/timeout/flaky/stale 결과를 통과로 합산하지 않고 비협조 취소·실제 OS 미실행·부분 Lean 모델을 명시한다.",
+      "matrix": [
+        "candidate SHA and clean hydration",
+        "budgeted full suite",
+        "independent/mutation/metamorphic tests",
+        "p50/p95 bytes/latency/memory/process count with declared workload"
+      ],
+      "execution": "NOT_RUN",
+      "evidenceRequirement": "Exact candidate commit, source/descriptor pins, runtime/OS/toolchain, command, assertions, exit and failures/skips; independent oracle where claimed."
+    },
+    {
+      "id": "urn:usl:functional-assurance:case:symbols:positive",
+      "requirement": "urn:usl:functional-assurance:requirement:symbols",
+      "kind": "positive",
+      "expectation": "선택한 parser/index adapter가 전체 commit·언어/도구 버전·symbol ID와 정확한 선언 범위를 연결한다.",
+      "matrix": [
+        "TypeScript first proposed profile",
+        "definition/reference/overload/rename",
+        "unsupported languages explicit"
+      ],
+      "execution": "NOT_RUN",
+      "evidenceRequirement": "Exact candidate commit, source/descriptor pins, runtime/OS/toolchain, command, assertions, exit and failures/skips; independent oracle where claimed."
+    },
+    {
+      "id": "urn:usl:functional-assurance:case:symbols:adversarial",
+      "requirement": "urn:usl:functional-assurance:requirement:symbols",
+      "kind": "adversarial",
+      "expectation": "같은 이름의 다른 symbol, stale index, overload, rename, unsupported language를 파일 조회 성공으로 대신 처리하지 않는다.",
+      "matrix": [
+        "TypeScript first proposed profile",
+        "definition/reference/overload/rename",
+        "unsupported languages explicit"
+      ],
+      "execution": "NOT_RUN",
+      "evidenceRequirement": "Exact candidate commit, source/descriptor pins, runtime/OS/toolchain, command, assertions, exit and failures/skips; independent oracle where claimed."
+    },
+    {
+      "id": "urn:usl:functional-assurance:case:portable:positive",
+      "requirement": "urn:usl:functional-assurance:requirement:portable",
+      "kind": "positive",
+      "expectation": "원본이 없는 목적지에서 선택한 clean/dirty/index/untracked/worktree 상태를 복원하고 stable ID·역할·선택 표현과 실제 owner 상태를 대조한다.",
+      "matrix": [
+        "Linux/macOS/Windows actual runners when claimed",
+        "two physical devices for device claim",
+        "profile-specific dependencies",
+        "failure/restart/reconciliation"
+      ],
+      "execution": "NOT_RUN",
+      "evidenceRequirement": "Exact candidate commit, source/descriptor pins, runtime/OS/toolchain, command, assertions, exit and failures/skips; independent oracle where claimed."
+    },
+    {
+      "id": "urn:usl:functional-assurance:case:portable:adversarial",
+      "requirement": "urn:usl:functional-assurance:requirement:portable",
+      "kind": "adversarial",
+      "expectation": "중간 종료·dirty 변경·case/Unicode 충돌·외부 LFS/submodule/alternates 의존·tombstone 재등장을 숨긴 full restore를 거부한다.",
+      "matrix": [
+        "Linux/macOS/Windows actual runners when claimed",
+        "two physical devices for device claim",
+        "profile-specific dependencies",
+        "failure/restart/reconciliation"
+      ],
+      "execution": "NOT_RUN",
+      "evidenceRequirement": "Exact candidate commit, source/descriptor pins, runtime/OS/toolchain, command, assertions, exit and failures/skips; independent oracle where claimed."
+    },
+    {
+      "id": "urn:usl:functional-assurance:case:interchange:positive",
+      "requirement": "urn:usl:functional-assurance:requirement:interchange",
+      "kind": "positive",
+      "expectation": "지원하는 타입/역할/출처/데이터형·언어 태그·빈 노드 profile을 명시하고 독립 processor에서 export/import 의미와 손실 보고를 대조한다.",
+      "matrix": [
+        "JSON-LD 1.1 / PROV-O / SHACL current",
+        "RDFC only if selected and implemented",
+        "owner engine adapters instead of a new universal DB"
+      ],
+      "execution": "NOT_RUN",
+      "evidenceRequirement": "Exact candidate commit, source/descriptor pins, runtime/OS/toolchain, command, assertions, exit and failures/skips; independent oracle where claimed."
+    },
+    {
+      "id": "urn:usl:functional-assurance:case:interchange:adversarial",
+      "requirement": "urn:usl:functional-assurance:requirement:interchange",
+      "kind": "adversarial",
+      "expectation": "schema validation을 추론·표준 전체 적합성으로 과장하지 않고 unsupported/lossy 변환 및 remote context 범위를 명시한다.",
+      "matrix": [
+        "JSON-LD 1.1 / PROV-O / SHACL current",
+        "RDFC only if selected and implemented",
+        "owner engine adapters instead of a new universal DB"
+      ],
+      "execution": "NOT_RUN",
+      "evidenceRequirement": "Exact candidate commit, source/descriptor pins, runtime/OS/toolchain, command, assertions, exit and failures/skips; independent oracle where claimed."
+    },
+    {
+      "id": "urn:usl:functional-assurance:case:native:positive",
+      "requirement": "urn:usl:functional-assurance:requirement:native",
+      "kind": "positive",
+      "expectation": "P04/P07/P11/P12의 실제 owner 입력·scope·revision·수신·결과·대조를 독립적으로 연결하고 선택 기능만 승인된 host에서 검증한다.",
+      "matrix": [
+        "each selected owner adapter",
+        "expiry/revocation/stale pin",
+        "UNKNOWN reconciliation",
+        "baseline/holdout only for efficacy claims"
+      ],
+      "execution": "NOT_RUN",
+      "evidenceRequirement": "Exact candidate commit, source/descriptor pins, runtime/OS/toolchain, command, assertions, exit and failures/skips; independent oracle where claimed."
+    },
+    {
+      "id": "urn:usl:functional-assurance:case:native:adversarial",
+      "requirement": "urn:usl:functional-assurance:requirement:native",
+      "kind": "adversarial",
+      "expectation": "Git URL을 API 권한으로, receipt를 모델 이해로, 합성 W review를 학습 효능으로, operation key를 외부 효과 exactly-once로 바꾸지 않는다.",
+      "matrix": [
+        "each selected owner adapter",
+        "expiry/revocation/stale pin",
+        "UNKNOWN reconciliation",
+        "baseline/holdout only for efficacy claims"
+      ],
+      "execution": "NOT_RUN",
+      "evidenceRequirement": "Exact candidate commit, source/descriptor pins, runtime/OS/toolchain, command, assertions, exit and failures/skips; independent oracle where claimed."
+    },
+    {
+      "id": "urn:usl:functional-assurance:case:end-to-end:positive",
+      "requirement": "urn:usl:functional-assurance:requirement:end-to-end",
+      "kind": "positive",
+      "expectation": "작성→컴파일→탐색→관측→변경 비교→원본 부재 복원→재조회 시나리오를 선택 profile 조합과 실제 배포 artifact에서 실행한다.",
+      "matrix": [
+        "declared profile composition",
+        "exact candidate revision",
+        "independent end-user flow",
+        "fault injection at each boundary"
+      ],
+      "execution": "NOT_RUN",
+      "evidenceRequirement": "Exact candidate commit, source/descriptor pins, runtime/OS/toolchain, command, assertions, exit and failures/skips; independent oracle where claimed."
+    },
+    {
+      "id": "urn:usl:functional-assurance:case:end-to-end:adversarial",
+      "requirement": "urn:usl:functional-assurance:requirement:end-to-end",
+      "kind": "adversarial",
+      "expectation": "중간 단계 누락, 서로 다른 candidate 결과 혼합, 선택한 profile 은폐, 원문·역할·권한 경계 손실이 있으면 제품 완료를 선언하지 않는다.",
+      "matrix": [
+        "declared profile composition",
+        "exact candidate revision",
+        "independent end-user flow",
+        "fault injection at each boundary"
+      ],
+      "execution": "NOT_RUN",
+      "evidenceRequirement": "Exact candidate commit, source/descriptor pins, runtime/OS/toolchain, command, assertions, exit and failures/skips; independent oracle where claimed."
+    }
+  ],
+  "profiles": [
+    {
+      "id": "urn:usl:functional-assurance:profile:core",
+      "title": "코어 한정 출시",
+      "requires": [
+        "urn:usl:functional-assurance:requirement:semantics",
+        "urn:usl:functional-assurance:requirement:read-boundaries",
+        "urn:usl:functional-assurance:requirement:provenance",
+        "urn:usl:functional-assurance:requirement:adapt-parity",
+        "urn:usl:functional-assurance:requirement:stdin",
+        "urn:usl:functional-assurance:requirement:package-bin",
+        "urn:usl:functional-assurance:requirement:release-evidence"
+      ],
+      "extends": [],
+      "scope": "단순 바인딩·명시적 읽기·SDK/CLI/MCP; Linux Node 22/24를 첫 qualification으로 제안. 다른 OS는 미실행 상태를 유지한다.",
+      "status": "PROPOSED",
+      "releaseStatus": "NOT_READY"
+    },
+    {
+      "id": "urn:usl:functional-assurance:profile:symbols",
+      "title": "심볼 해석 추가",
+      "requires": [
+        "urn:usl:functional-assurance:requirement:symbols"
+      ],
+      "extends": [
+        "urn:usl:functional-assurance:profile:core"
+      ],
+      "scope": "선택한 언어/index profile만 주장하며 모든 언어 지원으로 확대하지 않는다.",
+      "status": "PROPOSED",
+      "releaseStatus": "NOT_READY"
+    },
+    {
+      "id": "urn:usl:functional-assurance:profile:portable",
+      "title": "이식·복원 추가",
+      "requires": [
+        "urn:usl:functional-assurance:requirement:portable"
+      ],
+      "extends": [
+        "urn:usl:functional-assurance:profile:core"
+      ],
+      "scope": "실제 선택한 OS·장치·Git 상태 profile의 복원 범위.",
+      "status": "PROPOSED",
+      "releaseStatus": "NOT_READY"
+    },
+    {
+      "id": "urn:usl:functional-assurance:profile:interchange",
+      "title": "표준 교환 추가",
+      "requires": [
+        "urn:usl:functional-assurance:requirement:interchange"
+      ],
+      "extends": [
+        "urn:usl:functional-assurance:profile:core"
+      ],
+      "scope": "공식 지원표에서 선택한 교환/조회 engine profile; 표준 전체의 상위집합을 주장하지 않는다.",
+      "status": "PROPOSED",
+      "releaseStatus": "NOT_READY"
+    },
+    {
+      "id": "urn:usl:functional-assurance:profile:native",
+      "title": "owner 연동 추가",
+      "requires": [
+        "urn:usl:functional-assurance:requirement:native"
+      ],
+      "extends": [
+        "urn:usl:functional-assurance:profile:core"
+      ],
+      "scope": "기존 owner 권한·계약에서 선택한 native 서비스와 review-only bridge.",
+      "status": "PROPOSED",
+      "releaseStatus": "NOT_READY"
+    },
+    {
+      "id": "urn:usl:functional-assurance:profile:product",
+      "title": "선언된 제품 범위 전체",
+      "requires": [
+        "urn:usl:functional-assurance:requirement:end-to-end"
+      ],
+      "extends": [
+        "urn:usl:functional-assurance:profile:symbols",
+        "urn:usl:functional-assurance:profile:portable",
+        "urn:usl:functional-assurance:profile:interchange",
+        "urn:usl:functional-assurance:profile:native"
+      ],
+      "scope": "이 v1에서 선택한 모든 범위의 결합. 무한한 모든 시스템·입력에서의 무결함 증명이 아니다.",
+      "status": "PROPOSED",
+      "releaseStatus": "NOT_READY"
+    }
+  ],
+  "findings": [
+    {
+      "id": "urn:usl:functional-assurance:finding:invalid-plan",
+      "title": "잘못된 SemanticPlan의 false RESOLVES",
+      "status": "FIXED_FOCUSED_ONLY",
+      "fixedBy": "989276e9a7570e19d8fd286877be11e6ffb3cbcf",
+      "evidence": [
+        "urn:usl:functional-assurance:source:invalid-plan-code",
+        "urn:usl:functional-assurance:source:invalid-plan-test",
+        "urn:usl:functional-assurance:source:audit"
+      ],
+      "testSource": "urn:usl:functional-assurance:source:invalid-plan-test",
+      "testSelector": "invalid semantic plans",
+      "requirement": "urn:usl:functional-assurance:requirement:semantics"
+    },
+    {
+      "id": "urn:usl:functional-assurance:finding:http-lifetime",
+      "title": "HTTP 헤더 거부 후 열린 연결",
+      "status": "FIXED_FOCUSED_ONLY",
+      "fixedBy": "989276e9a7570e19d8fd286877be11e6ffb3cbcf",
+      "evidence": [
+        "urn:usl:functional-assurance:source:http-lifetime-code",
+        "urn:usl:functional-assurance:source:http-lifetime-test",
+        "urn:usl:functional-assurance:source:audit"
+      ],
+      "testSource": "urn:usl:functional-assurance:source:http-lifetime-test",
+      "testSelector": "closes the response after early",
+      "requirement": "urn:usl:functional-assurance:requirement:read-boundaries"
+    },
+    {
+      "id": "urn:usl:functional-assurance:finding:fifo",
+      "title": "FIFO open 무기한 대기",
+      "status": "FIXED_FOCUSED_ONLY",
+      "fixedBy": "989276e9a7570e19d8fd286877be11e6ffb3cbcf",
+      "evidence": [
+        "urn:usl:functional-assurance:source:fifo-code",
+        "urn:usl:functional-assurance:source:fifo-test",
+        "urn:usl:functional-assurance:source:audit"
+      ],
+      "testSource": "urn:usl:functional-assurance:source:fifo-test",
+      "testSelector": "rejects a FIFO",
+      "requirement": "urn:usl:functional-assurance:requirement:read-boundaries"
+    },
+    {
+      "id": "urn:usl:functional-assurance:finding:git-replace",
+      "title": "같은 Git pin의 replace object 치환",
+      "status": "FIXED_FOCUSED_ONLY",
+      "fixedBy": "a68c46b98b44d79a8e4d4a1e332024862d8fac81",
+      "evidence": [
+        "urn:usl:functional-assurance:source:git-resolver",
+        "urn:usl:functional-assurance:source:git-tests",
+        "urn:usl:functional-assurance:source:audit"
+      ],
+      "testSource": "urn:usl:functional-assurance:source:git-tests",
+      "testSelector": "replacement refs",
+      "requirement": "urn:usl:functional-assurance:requirement:provenance"
+    },
+    {
+      "id": "urn:usl:functional-assurance:finding:git-environment",
+      "title": "GIT_DIR에 의한 등록 저장소 치환",
+      "status": "FIXED_FOCUSED_ONLY",
+      "fixedBy": "a68c46b98b44d79a8e4d4a1e332024862d8fac81",
+      "evidence": [
+        "urn:usl:functional-assurance:source:git-resolver",
+        "urn:usl:functional-assurance:source:git-tests",
+        "urn:usl:functional-assurance:source:audit"
+      ],
+      "testSource": "urn:usl:functional-assurance:source:git-tests",
+      "testSelector": "inherited repository environment",
+      "requirement": "urn:usl:functional-assurance:requirement:read-boundaries"
+    },
+    {
+      "id": "urn:usl:functional-assurance:finding:git-hex-ref",
+      "title": "hex ref를 commit object로 오인",
+      "status": "FIXED_FOCUSED_ONLY",
+      "fixedBy": "a68c46b98b44d79a8e4d4a1e332024862d8fac81",
+      "evidence": [
+        "urn:usl:functional-assurance:source:git-resolver",
+        "urn:usl:functional-assurance:source:git-tests",
+        "urn:usl:functional-assurance:source:audit"
+      ],
+      "testSource": "urn:usl:functional-assurance:source:git-tests",
+      "testSelector": "hex-named refs",
+      "requirement": "urn:usl:functional-assurance:requirement:provenance"
+    }
+  ],
+  "stages": [
+    {
+      "id": "urn:usl:functional-assurance:stage:1",
+      "title": "현재 baseline과 지원 계약 고정",
+      "dependsOn": [],
+      "work": [
+        "package:CP20"
+      ],
+      "exit": "지원표·실패/미실행 상태·candidate SHA·비용 예산을 고정하고 재현 가능한 full baseline을 확보한다."
+    },
+    {
+      "id": "urn:usl:functional-assurance:stage:2",
+      "title": "실제 배포 경로와 코어 CLI 공백",
+      "dependsOn": [
+        "urn:usl:functional-assurance:stage:1"
+      ],
+      "work": [
+        "task:C04",
+        "task:C02",
+        "task:C03"
+      ],
+      "exit": "package bin부터 검증하고 adapt parity와 bounded stdin을 구현한 뒤 core qualification 전체를 실행한다."
+    },
+    {
+      "id": "urn:usl:functional-assurance:stage:3",
+      "title": "선택 profile별 구현과 독립 검증",
+      "dependsOn": [
+        "urn:usl:functional-assurance:stage:2"
+      ],
+      "work": [
+        "package:CP08",
+        "package:CP07",
+        "package:CP10",
+        "urn:usl:dev:work:P04",
+        "urn:usl:dev:work:P07",
+        "urn:usl:dev:work:P11",
+        "urn:usl:dev:work:P12"
+      ],
+      "exit": "심볼·복원·표준 교환·owner 연동의 각 계약을 별도로 통과하고 의존 관계는 원래 owner 계획을 따른다."
+    },
+    {
+      "id": "urn:usl:functional-assurance:stage:4",
+      "title": "제품 조합 종단 인수와 변경 후 재검증",
+      "dependsOn": [
+        "urn:usl:functional-assurance:stage:3"
+      ],
+      "work": [
+        "package:CP23"
+      ],
+      "exit": "동일 후보의 전체 요구/반례/플랫폼 근거가 갖춰졌을 때만 해당 범위의 qualified release를 기록한다. 계약 또는 소스가 바뀌면 영향을 받는 근거를 무효화한다."
+    }
+  ],
+  "competencyQuestions": [
+    {
+      "id": "urn:usl:functional-assurance:cq:core-blockers",
+      "question": "코어 한정 출시를 막는 요구와 아직 실행하지 않은 검사는 무엇인가?"
+    },
+    {
+      "id": "urn:usl:functional-assurance:cq:git-fixes",
+      "question": "Git 관련 세 결함의 수정 커밋·시각·원래 소스·반례는 무엇인가?"
+    },
+    {
+      "id": "urn:usl:functional-assurance:cq:cli-work",
+      "question": "C02/C03/C04는 원래 어느 파일/JSON Pointer의 작업이며 어떤 완료 조건에 연결되는가?"
+    },
+    {
+      "id": "urn:usl:functional-assurance:cq:scope",
+      "question": "코어 완료와 선택 profile 및 전체 제품 완료는 어떻게 다른가?"
+    },
+    {
+      "id": "urn:usl:functional-assurance:cq:no-promotion",
+      "question": "과거 focused PASS만으로 이번 release를 완료 처리하지 않는가?"
+    },
+    {
+      "id": "urn:usl:functional-assurance:cq:provenance",
+      "question": "사용자 원문·AI 해석·표준 문서·과거 실행 근거가 분리되어 있는가?"
+    }
+  ]
+}

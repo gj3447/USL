@@ -50,6 +50,7 @@ jobs:
       - name: Hydrate locked research JSON-LD
         run: |
           node --import tsx scripts/build-completion-plan.ts
+          python3 -B scripts/functional_assurance.py build
           node --import tsx scripts/build-development-plan.ts
           python3 -B scripts/build-development-lineage.py
           python3 -B scripts/build-native-development.py
@@ -60,6 +61,9 @@ jobs:
           git diff --exit-code
           test -z "$(git status --porcelain)" || { git status --porcelain; exit 1; }
       - run: python3 scripts/check-docs.py
+      - run: python3 -B scripts/test_functional_assurance.py
+      - run: python3 -B scripts/functional_assurance.py check
+      - run: python3 -B scripts/functional_assurance.py validate
       - run: python3 -B scripts/test_install_workspace_linking_rules.py
       - run: python3 -B scripts/test_sync_github_workspace_rules.py
       - run: npm run test:lean

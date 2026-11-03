@@ -15,6 +15,10 @@ lean/.lake/
 # (generated docs or research/native-development/verification.json).
 research/completion-plan/graph.jsonld
 research/completion-plan/trace.jsonld
+# Functional-assurance projections are rebuilt from the versioned contract.
+research/completion-plan/functional.graph.json
+research/completion-plan/functional.profile.json
+research/completion-plan/functional.jsonld
 research/development-plan/graph.jsonld
 research/development-plan/trace.jsonld
 research/development-lineage/trace.jsonld

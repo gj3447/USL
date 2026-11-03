@@ -1,0 +1,81 @@
+@prefix fa: <urn:usl:functional-assurance:> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+fa:PlanShape a sh:NodeShape ; sh:targetClass fa:Plan ;
+  sh:property [ sh:path fa:status ; sh:hasValue "PROPOSED" ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path fa:authority ; sh:hasValue "SECONDARY_AI" ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path fa:sourceCommit ; sh:pattern "^[a-f0-9]{40}$" ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path fa:has_profile ; sh:class fa:Profile ; sh:minCount 6 ; sh:maxCount 6 ] ;
+  sh:property [ sh:path fa:responds_to ; sh:class fa:UserStatement ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path prov:wasGeneratedBy ; sh:class prov:Activity ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+fa:ProfileShape a sh:NodeShape ; sh:targetClass fa:Profile ;
+  sh:property [ sh:path fa:status ; sh:hasValue "PROPOSED" ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path fa:releaseStatus ; sh:hasValue "NOT_READY" ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path fa:requires ; sh:class fa:Requirement ; sh:minCount 1 ] ;
+  sh:property [ sh:path fa:extends ; sh:class fa:Profile ] .
+
+fa:CoreScopeShape a sh:NodeShape ; sh:targetNode <urn:usl:functional-assurance:profile:core> ;
+  sh:property [ sh:path fa:requires ; sh:minCount 7 ; sh:maxCount 7 ;
+    sh:in ( <urn:usl:functional-assurance:requirement:semantics>
+      <urn:usl:functional-assurance:requirement:read-boundaries>
+      <urn:usl:functional-assurance:requirement:provenance>
+      <urn:usl:functional-assurance:requirement:adapt-parity>
+      <urn:usl:functional-assurance:requirement:stdin>
+      <urn:usl:functional-assurance:requirement:package-bin>
+      <urn:usl:functional-assurance:requirement:release-evidence> ) ] ;
+  sh:property [ sh:path fa:extends ; sh:maxCount 0 ] .
+
+fa:RequirementShape a sh:NodeShape ; sh:targetClass fa:Requirement ;
+  sh:property [ sh:path fa:maps_to ; sh:class fa:WorkReference ; sh:minCount 1 ] ;
+  sh:property [ sh:path fa:based_on ; sh:class fa:Source ; sh:minCount 1 ] ;
+  sh:property [ sh:path fa:has_case ; sh:class fa:AcceptanceCase ; sh:minCount 2 ; sh:maxCount 2 ] ;
+  sh:property [ sh:path fa:has_case ; sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+    sh:qualifiedValueShape [ sh:property [ sh:path fa:kind ; sh:hasValue "positive" ] ] ] ;
+  sh:property [ sh:path fa:has_case ; sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+    sh:qualifiedValueShape [ sh:property [ sh:path fa:kind ; sh:hasValue "adversarial" ] ] ] .
+
+fa:CaseShape a sh:NodeShape ; sh:targetClass fa:AcceptanceCase ;
+  sh:property [ sh:path fa:execution ; sh:hasValue "NOT_RUN" ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path fa:kind ; sh:in ( "positive" "adversarial" ) ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path fa:expectation ; sh:datatype xsd:string ; sh:minLength 1 ; sh:minCount 1 ] ;
+  sh:property [ sh:path fa:evidenceRequirement ; sh:datatype xsd:string ; sh:minLength 1 ; sh:minCount 1 ] .
+
+fa:SourceShape a sh:NodeShape ; sh:targetClass fa:Source ;
+  sh:property [ sh:path fa:sha256 ; sh:pattern "^sha256:[a-f0-9]{64}$" ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path fa:commit ; sh:pattern "^[a-f0-9]{40}$" ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path fa:path ; sh:datatype xsd:string ; sh:minLength 1 ; sh:minCount 1 ] ;
+  sh:property [ sh:path fa:source_revision ; sh:class fa:Commit ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+fa:CommitShape a sh:NodeShape ; sh:targetClass fa:Commit ;
+  sh:property [ sh:path fa:commit ; sh:pattern "^[a-f0-9]{40}$" ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path fa:authoredAt ; sh:datatype xsd:dateTime ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path fa:committedAt ; sh:datatype xsd:dateTime ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path fa:claim ; sh:hasValue "GIT_RECORDED_TIME_NOT_TRUSTED_TIMESTAMP" ; sh:minCount 1 ] .
+
+fa:FindingShape a sh:NodeShape ; sh:targetClass fa:Finding ;
+  sh:property [ sh:path fa:status ; sh:hasValue "FIXED_FOCUSED_ONLY" ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path fa:fixed_by ; sh:class fa:Commit ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path fa:supported_by ; sh:class fa:Source ; sh:minCount 2 ] ;
+  sh:property [ sh:path fa:documents ; sh:class fa:Requirement ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+fa:WorkShape a sh:NodeShape ; sh:targetClass fa:WorkReference ;
+  sh:property [ sh:path fa:references ; sh:class fa:Source ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path fa:nativeId ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path fa:pointer ; sh:pattern "^/" ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+fa:UserShape a sh:NodeShape ; sh:targetClass fa:UserStatement ;
+  sh:property [ sh:path fa:authority ; sh:hasValue "USER_PRIMARY" ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path fa:source ; sh:hasValue "CURRENT_CONVERSATION" ; sh:minCount 1 ] ;
+  sh:property [ sh:path fa:text ; sh:datatype xsd:string ; sh:minLength 1 ; sh:minCount 1 ] .
+
+fa:StageShape a sh:NodeShape ; sh:targetClass fa:Stage ;
+  sh:property [ sh:path fa:schedules ; sh:class fa:WorkReference ; sh:minCount 1 ] ;
+  sh:property [ sh:path fa:depends_on ; sh:class fa:Stage ] ;
+  sh:property [ sh:path fa:exit ; sh:datatype xsd:string ; sh:minLength 1 ; sh:minCount 1 ] .
+
+fa:ActivityShape a sh:NodeShape ; sh:targetClass prov:Activity ;
+  sh:property [ sh:path prov:wasAssociatedWith ; sh:class prov:Agent ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path prov:used ; sh:class fa:Source ; sh:minCount 1 ] .
