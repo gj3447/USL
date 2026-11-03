@@ -9,9 +9,8 @@ import hashlib
 import json
 import re
 from pathlib import Path
-import subprocess
 from collections import Counter
-from lineage_coverage import inventory as repository_inventory, projection_inputs, current_drift, work_uid, GENERATED, generated_path
+from lineage_coverage import inventory as repository_inventory, projection_inputs, current_drift, work_uid, GENERATED, generated_path, git as repository_git, commit_records
 
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = "research/development-lineage"
@@ -39,7 +38,7 @@ def lock_row(path, text):
 
 
 def git(*args):
-    return subprocess.check_output(["git", *args], cwd=ROOT)
+    return repository_git(*args)
 
 
 def build():
@@ -168,12 +167,10 @@ def build():
     edge("snapshot_request", catalog["id"], catalog["userRequest"]["id"])
     node(catalog["refreshRequest"]["id"], "UserStatement", catalog["refreshRequest"])
     edge("snapshot_request", catalog["id"], catalog["refreshRequest"]["id"])
-    commits = []
-    for line in git("log", "--reverse", "--topo-order", "--format=%H%x09%T%x09%P%x09%cI%x09%s", base).decode().splitlines():
-        commit, tree, parents, committed_at, subject = line.split("\t", 4)
-        record = {"commit": commit, "tree": tree, "parents": parents.split(), "committedAt": committed_at,
-                  "subject": subject, "authority": "REPOSITORY_RECORD", "claim": "COMMIT_EXISTS_NOT_RUNTIME_PASS"}
-        commits.append(record)
+    commits = [{**record, "authority": "REPOSITORY_RECORD", "claim": "COMMIT_EXISTS_NOT_RUNTIME_PASS"}
+               for record in commit_records(base)]
+    for record in commits:
+        commit = record["commit"]
         node("commit:usl:" + commit, "Commit", record,
              {"kind": "locator", "relation": "snapshot", "locator": "git://github.com/gj3447/USL@" + commit})
     for record in commits:
@@ -424,6 +421,8 @@ def build():
         "기존 그래프는 CP03 작업 상태 복원·재연결 제안의 인수 근거까지 갖고 있다. 이번 뷰는 흩어진 계획·실행 기록을 Git 이력과 연결한다. **철학적 HSWM 최적화 정도와 특정 HSWM 소프트웨어의 실행 준비는 별도 평가다.** live HSWM 실행·학습 미입증을 철학적 HSWM 점수 0으로 해석하지 않는다.", "",
         f"기준 Git `{base}`, 기록일 {catalog['recordedOn']}. 이 기준에서 도달 가능한 **{len(commits)}개 커밋과 부모 관계 전체**, AI가 선정한 **{len(catalog['milestones'])}개 주요 단계**, 기존 **{len(completion['packages'])}개 CP 작업**, **{len(catalog['remaining'])}개 세부 잔여 작업**, **{len(catalog['hswmFacets'])}개 HSWM 연결 평가**를 담았다.", "",
         "Git 메시지는 저장소 기록이고 단계 분류는 SECONDARY_AI다. 사용자 원문은 별도 UserStatement이며, 연결이나 분류가 canon·권한·실행 성공을 만들지 않는다. 아래 전체 파일 색인은 기준 revision의 저장소 범위이며 비공개·ignored 파일, 외부 저장소 원문, 기록되지 않은 대화·실행은 포함하지 않는다.", "",
+        "커밋 노드는 전체 Git object ID·tree·부모·제목과 `authoredAt`(작성자 시각), `committedAt`(커미터 시각)을 시간대와 함께 보존한다. `git://github.com/gj3447/USL@<전체 커밋 ID>`는 커밋을, 뒤에 `:파일경로`를 붙이면 해당 판본의 파일을 가리킨다. Source → Commit의 `source_revision` 관계로 파일과 커밋을 탐색한다. Git의 replace overlay를 배제한 원래 객체를 기준으로 수집한다.", "",
+        "두 시각은 Git 객체에 기록된 값이며 작성자가 지정할 수 있다. 실제 작업 시각·서버 수신 시각·서명된 타임스탬프를 증명하지 않는다. 일반 resolver 응답의 `resolvedAt`은 조회 시각이다. 커밋 시각은 이 이력 그래프/`inventory.json`의 metadata로 별도 조회한다. 범용 Git metadata 조회 명령이 자동 추가된 것은 아니다.", "",
         "## 최신 저장소 내용과 개별 그래프", "",
         f"기준 revision의 추적 파일 **{len(coverage['artifacts'])}개 전부**를 경로·Git object·mode·bytes·SHA-256으로 연결했다. **{len(coverage['graphs'])}개 USL resource graph**의 native resource/meaning/link ID 전체와 **{sum(len(d['work']) for d in coverage['graphs'])}개 작업 참조**를 [inventory](../research/development-lineage/inventory.json)에 보존한다. 모든 파일은 섹션 → Source → Commit으로 탐색하고, 개별 그래프는 Snapshot → GraphDocument → WorkReference로 탐색한다.", "",
         "파일 색인은 모든 문장을 의미 관계로 자동 분해했다는 뜻이 아니다. 실제 의미·역할·출처는 연결된 원본 그래프에 유지한다. 동일한 native ID가 여러 문서에 있어도 합치지 않으며 `graphPath + nativeId + selector`로 정확한 원문을 가리킨다. 과거 계획의 PLANNED와 후속 구현의 IMPLEMENTED_BOUNDED/VERIFIED를 모두 보존한다. 아래 상태는 해당 원문 선언이며 이번 실행의 검증 결과가 아니다.", "",

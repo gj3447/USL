@@ -190,7 +190,12 @@ const resolveUrl = (l: UrlLocator, cfg: ResolverConfig): Effect.Effect<Resolutio
 
 const git = (cwd: string, args: ReadonlyArray<string>, maxBytes = 64 * 1024 * 1024): Effect.Effect<Buffer, Error> => Effect.async((resume) => {
   // One extra byte distinguishes an exact-limit Git blob from an oversized one.
-  const child = execFile("git", ["-C", cwd, ...args], { maxBuffer: maxBytes + 1, encoding: "buffer", timeout: 15_000 }, (err, stdout) => {
+  // A locator pins the original Git object, not a host-local replacement view.
+  // Ambient GIT_DIR / GIT_WORK_TREE must not redirect the registered checkout.
+  const child = execFile("git", ["--no-replace-objects", "-C", cwd, ...args], {
+    maxBuffer: maxBytes + 1, encoding: "buffer", timeout: 15_000,
+    env: { PATH: process.env.PATH, GIT_CONFIG_NOSYSTEM: "1", GIT_CONFIG_GLOBAL: process.platform === "win32" ? "NUL" : "/dev/null", GIT_OPTIONAL_LOCKS: "0", LC_ALL: "C" },
+  }, (err, stdout) => {
     if (err) resume(Effect.fail(err))
     else if ((stdout as Buffer).byteLength > maxBytes) resume(Effect.fail(new Error(`response exceeds ${maxBytes} bytes`)))
     else resume(Effect.succeed(stdout as Buffer))
@@ -204,7 +209,21 @@ const resolveGit = (l: GitLocator, cfg: ResolverConfig): Effect.Effect<Resolutio
   const local = Object.hasOwn(cfg.gitRepos, l.repo) ? cfg.gitRepos[l.repo] : undefined
   if (!local) return yield* failure(l, "IO", `no local checkout registered for ${l.repo} (USL_GIT_REPOS)`)
   yield* git(local, ["rev-parse", "--git-dir"]).pipe(Effect.mapError((e) => failure(l, "IO", `checkout unavailable: ${e.message.split("\n")[0]}`)))
-  const full = (yield* git(local, ["rev-parse", "--verify", `${l.commit ?? "HEAD"}^{commit}`]).pipe(Effect.mapError((e) => failure(l, "ORPHAN", `commit: ${e.message.split("\n")[0]}`)))).toString("utf8").trim()
+  let full: string
+  if (l.commit === undefined) {
+    full = (yield* git(local, ["rev-parse", "--verify", "HEAD^{commit}"]).pipe(Effect.mapError((e) => failure(l, "ORPHAN", `commit: ${e.message.split("\n")[0]}`)))).toString("utf8").trim()
+  } else {
+    // rev-parse <hex> can prefer a hex-named branch/tag over an object prefix.
+    // Enumerate object IDs directly and require one actual commit object.
+    const prefix = l.commit.toLowerCase()
+    const matches = (yield* git(local, ["rev-parse", `--disambiguate=${prefix}`], 8192).pipe(Effect.mapError((e) => failure(l, "IO", e.message.split("\n")[0]!)))).toString("utf8").trim().split("\n").filter(Boolean)
+    if (matches.length === 0) return yield* failure(l, "ORPHAN", "commit object was not found")
+    if (matches.length !== 1) return yield* failure(l, "AMBIGUOUS", "commit abbreviation matches multiple objects")
+    full = matches[0]!
+    if (!/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(full) || !full.startsWith(prefix)) return yield* failure(l, "IO", "invalid Git object identity")
+    const type = (yield* git(local, ["cat-file", "-t", full]).pipe(Effect.mapError((e) => failure(l, "ORPHAN", e.message.split("\n")[0]!)))).toString("utf8").trim()
+    if (type !== "commit") return yield* failure(l, "ORPHAN", `expected commit object, got ${type}`)
+  }
   if (l.path === undefined) return { locator: l, resolvedLocator: formatLocator({ ...l, commit: full }), contentHash: sha256(full), resolvedAt: now(), guaranteeLevel: "trust_host", matchCount: 1 }
   const objectType = (yield* git(local, ["cat-file", "-t", `${full}:${l.path}`]).pipe(Effect.mapError((e) => failure(l, "ORPHAN", `path at commit: ${e.message.split("\n")[0]}`)))).toString().trim()
   if (objectType !== "blob") return yield* failure(l, "AMBIGUOUS", `expected file blob, got ${objectType}`)

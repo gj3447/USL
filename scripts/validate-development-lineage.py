@@ -15,7 +15,7 @@ PROV = Namespace("http://www.w3.org/ns/prov#")
 SHA = lambda b: "sha256:" + hashlib.sha256(b).hexdigest()
 
 def load(name): return json.loads((DIR / name).read_text())
-def git(*args): return subprocess.check_output(["git", *args], cwd=ROOT).decode()
+def git(*args): return subprocess.check_output(["git", "--no-replace-objects", *args], cwd=ROOT).decode()
 def fail(message): raise AssertionError(message)
 def ids(rows):
     values=[r["id"] for r in rows]
@@ -28,7 +28,7 @@ def type_name(resource):
 def pair(link):
     return {x["role"]: x["resource"] for x in link["participants"]}
 @lru_cache(maxsize=None)
-def sha_blob(commit,path): return SHA(subprocess.check_output(["git","show",f"{commit}:{path}"],cwd=ROOT))
+def sha_blob(commit,path): return SHA(subprocess.check_output(["git","--no-replace-objects","show",f"{commit}:{path}"],cwd=ROOT))
 def dag(edges, label):
     adjacent={}
     for a,b in edges: adjacent.setdefault(a,set()).add(b)
@@ -80,11 +80,11 @@ def validate_model(catalog, graph, inventory, bindings):
     input_nodes = {r["metadata"]["path"]:r["metadata"] for r in resource.values() if "ProjectionInput" in type_name(r)}
     if input_nodes != {i["path"]:i for i in projection_inputs()}: fail("projection input graph coverage mismatch")
     commits=[]
-    for row in git("log","--reverse","--topo-order","--format=%H%x09%T%x09%P%x09%cI%x09%s",base).splitlines():
-        c,t,p,at,subject=row.split("\t",4); commits.append({"commit":c,"tree":t,"parents":p.split(),"committedAt":at,"subject":subject,"authority":"REPOSITORY_RECORD","claim":"COMMIT_EXISTS_NOT_RUNTIME_PASS"})
+    for row in git("log","--reverse","--topo-order","--format=%H%x09%T%x09%P%x09%aI%x09%cI%x09%s",base).splitlines():
+        c,t,p,authored,committed,subject=row.split("\t",5); commits.append({"commit":c,"tree":t,"parents":p.split(),"authoredAt":authored,"committedAt":committed,"subject":subject,"authority":"REPOSITORY_RECORD","claim":"COMMIT_EXISTS_NOT_RUNTIME_PASS"})
     if inventory["commits"] != commits: fail("Git rev-list/inventory tuple mismatch")
-    expected_commits={"commit:usl:"+x["commit"] for x in commits}
-    if {k for k,v in resource.items() if "Commit" in type_name(v)} != expected_commits: fail("commit resource coverage mismatch")
+    expected_commits={"commit:usl:"+x["commit"]:x for x in commits}
+    if {k:v["metadata"] for k,v in resource.items() if "Commit" in type_name(v)} != expected_commits: fail("commit resource metadata/coverage mismatch")
     parent_links={(pair(x)["child"],pair(x)["parent"]) for x in graph["links"] if x["meaning"]==str(NS.parent)}
     expected_parent={("commit:usl:"+x["commit"],"commit:usl:"+p) for x in commits for p in x["parents"]}
     if parent_links != expected_parent: fail("commit parent exact tuple mismatch")
@@ -97,8 +97,8 @@ def validate_model(catalog, graph, inventory, bindings):
             if m["sha256"] != sha_blob(m["sourceCommit"],m["path"]): fail("source blob digest mismatch")
             if "commit:usl:"+m["sourceCommit"] not in resource: fail("source revision endpoint missing")
     # historical package/criterion mappings exactly follow pinned completion plan
-    completion=json.loads(subprocess.check_output(["git","show",f"{base}:research/completion-plan/plan.json"],cwd=ROOT))
-    old=json.loads(subprocess.check_output(["git","show",f"{base}:research/development-plan/plan.json"],cwd=ROOT))
+    completion=json.loads(git("show",f"{base}:research/completion-plan/plan.json"))
+    old=json.loads(git("show",f"{base}:research/development-plan/plan.json"))
     packages={x["id"]:x for x in completion["packages"]}
     if len(packages)!=23 or len(old["criteria"])!=47 or inventory["counts"].get("packages") != 23: fail("pinned plan cardinality changed")
     package_records={uid:r["metadata"] for uid,r in resource.items() if "Package" in type_name(r)}
@@ -139,7 +139,7 @@ def validate_model(catalog, graph, inventory, bindings):
     milestone_edges={(pair(x)["milestone"],pair(x)["package"]) for x in graph["links"] if x["meaning"]==str(NS.milestone_package)}
     milestone_expected={(m["id"],p) for m in catalog["milestones"] for p in m["packageIds"]}
     if milestone_edges != milestone_expected: fail("milestone package exact tuple mismatch")
-    receipt=json.loads(subprocess.check_output(["git","show",f"{base}:research/clean-git-progress/receipt.json"],cwd=ROOT))
+    receipt=json.loads(git("show",f"{base}:research/clean-git-progress/receipt.json"))
     runs=[(uid,r) for uid,r in resource.items() if "RecordedRun" in type_name(r)]
     if len(runs)!=1: fail("recorded run cardinality mismatch")
     run_id,run=runs[0]
@@ -166,7 +166,7 @@ def validate_model(catalog, graph, inventory, bindings):
     milestones={p["milestone"] for name,p in snapshot_pairs if name=="snapshot_milestone"}
     facets_at_snapshot={p["assessment"] for name,p in snapshot_pairs if name=="snapshot_facet"}
     if milestones != {x["id"] for x in catalog["milestones"]} or facets_at_snapshot != {x["id"] for x in catalog["hswmFacets"]}: fail("snapshot coverage tuple mismatch")
-    scope=json.loads(subprocess.check_output(["git","show",f"{base}:research/architecture/hswm-like.plan.json"],cwd=ROOT))
+    scope=json.loads(git("show",f"{base}:research/architecture/hswm-like.plan.json"))
     philosophy=catalog["philosophy"]
     expected_statements={catalog["userRequest"]["id"]:catalog["userRequest"], catalog["refreshRequest"]["id"]:catalog["refreshRequest"], **{x["id"]:x for x in scope["scopeCorrections"]}, **{x["id"]:x for x in philosophy["userStatements"]}}
     actual_statements={uid:r["metadata"] for uid,r in resource.items() if "UserStatement" in type_name(r)}
@@ -243,6 +243,8 @@ def main():
     triples,relationships=rdf_checks(trace,graph,catalog)
     # Actual adversarial mutations, not counted comments.
     must_reject("missing-parent",lambda c,g,i,b:g["links"].__delitem__(next(n for n,x in enumerate(g["links"]) if x["meaning"]==str(NS.parent))),catalog,graph,inventory,bindings)
+    must_reject("forged-author-date",lambda c,g,i,b:next(x for x in g["resources"] if "Commit" in type_name(x))["metadata"].__setitem__("authoredAt","1900-01-01T00:00:00Z"),catalog,graph,inventory,bindings)
+    must_reject("forged-commit-date",lambda c,g,i,b:next(x for x in g["resources"] if "Commit" in type_name(x))["metadata"].__setitem__("committedAt","1900-01-01T00:00:00Z"),catalog,graph,inventory,bindings)
     must_reject("missing-source-pin",lambda c,g,i,b:next(x for x in g["resources"] if "Source" in type_name(x))["metadata"].pop("sha256"),catalog,graph,inventory,bindings)
     def reversed_roles(c,g,i,b):
         link=next(x for x in g["links"] if x["meaning"]==str(NS.milestone_source))
@@ -283,5 +285,5 @@ def main():
     must_reject_shacl("shacl-winner", lambda t: next(x for x in t["@graph"] if str(NS.ComparisonProposal) in x.get("@type",[])).__setitem__("l:winner","candidate:hswm-philosophy:standards-stack"), trace)
     must_reject_shacl("shacl-readiness-score", lambda t: next(x for x in t["@graph"] if str(NS.EvaluationFrame) in x.get("@type",[])).__setitem__("l:operationalReadinessIsScore",True), trace)
     must_reject_shacl("shacl-candidate-measured", lambda t: next(x for x in t["@graph"] if str(NS.EvaluationCandidate) in x.get("@type",[])).__setitem__("l:measurementStatus","MEASURED"), trace)
-    print(json.dumps({"status":"PASS","commits":len(inventory["commits"]),"packages":23,"criteria":47,"resources":len(graph["resources"]),"links":len(graph["links"]),"rdfTriples":triples,"relationships":relationships,"negativeMutations":27,"artifacts":len(inventory['repository']['artifacts'])},ensure_ascii=False))
+    print(json.dumps({"status":"PASS","commits":len(inventory["commits"]),"packages":23,"criteria":47,"resources":len(graph["resources"]),"links":len(graph["links"]),"rdfTriples":triples,"relationships":relationships,"negativeMutations":29,"artifacts":len(inventory['repository']['artifacts'])},ensure_ascii=False))
 if __name__=="__main__": main()

@@ -5,7 +5,7 @@ import { promises as fs } from "node:fs"
 import * as path from "node:path"
 import * as os from "node:os"
 import { parseLocator } from "../src/locator.js"
-import { resolveWith, type ResolverConfig } from "../src/resolve.js"
+import { resolveWith, sha256, type ResolverConfig } from "../src/resolve.js"
 import { fixture, rpcResponse } from "./fixtures.js"
 
 const cfg = (fetchImpl: typeof fetch, extra: Partial<ResolverConfig> = {}): ResolverConfig => ({ hostname: "test", gitRepos: {}, kgMcpUrl: "http://canonical.test/mcp", fetchImpl, ...extra })
@@ -106,4 +106,63 @@ test("Git blob observations apply the byte limit", async (t) => {
   const exact = { ...f.cfg, maxResponseBytes: Buffer.byteLength("first\nsecond\n") }
   assert.ok(Either.isRight(await resolve(exact, f.loc.git)))
   expectReason(await resolve({ ...exact, maxResponseBytes: 12 }, f.loc.git), "IO")
+})
+
+for (const replaced of ["commit", "blob"] as const) test(`Git pins read original objects despite ${replaced} replacement refs`, async t => {
+  const f = await fixture(t)
+  const originalBlob = f.git("rev-parse", `${f.commit}:source.txt`)
+  await fs.writeFile(path.join(f.repo, "source.txt"), "substituted\nbytes\n")
+  f.git("add", "source.txt")
+  f.git("-c", "user.name=USL Test", "-c", "user.email=usl-test@example.invalid", "commit", "-qm", "replacement")
+  const replacement = f.git("rev-parse", "HEAD")
+  f.git("replace", replaced === "commit" ? f.commit : originalBlob,
+    replaced === "commit" ? replacement : f.git("rev-parse", "HEAD:source.txt"))
+  // Establish that the local overlay really changes an ordinary Git read.
+  assert.equal(f.git("show", `${f.commit}:source.txt`), "substituted\nbytes")
+  for (const revision of [f.commit, f.commit.slice(0, 8)]) {
+    const result = await resolve(f.cfg, `git://fixture/repo@${revision}:source.txt`)
+    assert.ok(Either.isRight(result))
+    assert.equal(result.right.resolvedLocator, f.loc.git)
+    assert.equal(result.right.contentHash, sha256("first\nsecond\n"))
+  }
+  const line = await resolve(f.cfg, `${f.loc.git}@L1-L1`)
+  assert.ok(Either.isRight(line)); assert.equal(line.right.contentHash, sha256("first"))
+})
+
+test("Git registry selection is not overridden by inherited repository environment", async t => {
+  const registered = await fixture(t), other = await fixture(t)
+  await fs.writeFile(path.join(other.repo, "source.txt"), "unregistered repository\n")
+  other.git("add", "source.txt")
+  other.git("-c", "user.name=USL Test", "-c", "user.email=usl-test@example.invalid", "commit", "-qm", "foreign")
+  const beforeDir = process.env.GIT_DIR, beforeWorktree = process.env.GIT_WORK_TREE
+  let result: Awaited<ReturnType<typeof resolve>>
+  try {
+    process.env.GIT_DIR = path.join(other.repo, ".git")
+    process.env.GIT_WORK_TREE = other.repo
+    result = await resolve(registered.cfg, "git://fixture/repo")
+  } finally {
+    if (beforeDir === undefined) delete process.env.GIT_DIR; else process.env.GIT_DIR = beforeDir
+    if (beforeWorktree === undefined) delete process.env.GIT_WORK_TREE; else process.env.GIT_WORK_TREE = beforeWorktree
+  }
+  assert.ok(Either.isRight(result))
+  assert.equal(result.right.resolvedLocator, `git://fixture/repo@${registered.commit}`)
+})
+
+test("hex-named refs cannot replace or invent a commit-object pin", async t => {
+  const f = await fixture(t)
+  await fs.writeFile(path.join(f.repo, "source.txt"), "later revision\n")
+  f.git("add", "source.txt")
+  f.git("-c", "user.name=USL Test", "-c", "user.email=usl-test@example.invalid", "commit", "-qm", "later")
+  const abbreviated = f.commit.slice(0, 8)
+  f.git("branch", abbreviated, "HEAD")
+  const result = await resolve(f.cfg, `git://fixture/repo@${abbreviated}:source.txt`)
+  assert.ok(Either.isRight(result))
+  assert.equal(result.right.resolvedLocator, f.loc.git)
+  assert.equal(result.right.contentHash, sha256("first\nsecond\n"))
+  const nonexistent = "f".repeat(40)
+  assert.equal(f.git("rev-parse", `--disambiguate=${nonexistent}`), "")
+  f.git("branch", nonexistent, "HEAD")
+  expectReason(await resolve(f.cfg, `git://fixture/repo@${nonexistent}`), "ORPHAN")
+  const blob = f.git("rev-parse", "HEAD:source.txt")
+  expectReason(await resolve(f.cfg, `git://fixture/repo@${blob}`), "ORPHAN")
 })

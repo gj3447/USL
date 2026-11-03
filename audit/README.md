@@ -1,5 +1,72 @@
 # 검증 기록
 
+## 2026-11-03 기능 완전성·Git 커밋 연결 후속 검증
+
+**판정: 현재 USL은 기능적으로 완벽하거나 개발 계획 전체가 완료된 상태가 아니다.**
+수정 전 기준 `3b872fc`, Linux / Node 24.20.0 / Git 2.47.3 / Effect 3.22.1에서 검사했다.
+유한한 로컬 검사는 모든 환경·입력에서의 무결함을 증명하지 않는다. 아래는 SECONDARY_AI 평가다.
+
+### 새로 재현하고 수정한 커밋 연결 결함
+
+| 우선순위 | 반례 | 수정 범위 |
+|---|---|---|
+| P1 | Git replace ref가 commit 또는 blob을 대체하면 같은 pinned locator에서 다른 내용이 반환된다. | [resolver](../src/resolve.ts)와 이력 수집·검증의 Git 조회에 `--no-replace-objects`를 적용한다. |
+| P1 | 상속된 `GIT_DIR`/`GIT_WORK_TREE`가 등록된 저장소 대신 다른 저장소를 읽게 한다. | resolver Git subprocess의 환경을 제한해 등록된 checkout을 사용한다. |
+| P1 | 축약 해시와 같은 이름의 branch가 원래 object 대신 선택된다. 존재하지 않는 전체 해시도 같은 이름의 ref로 위장할 수 있다. | ref 이름 해석 대신 object prefix를 직접 열거하고 유일한 commit object인지 확인한다. 실제 객체가 없으면 ORPHAN, 여러 개면 AMBIGUOUS다. blob/tag ID를 commit ID로 승격하지 않는다. |
+
+[Git 회귀 테스트](../test/resolve.test.ts)의 신규 4개 검사가 수정 전 실패하고 수정 후 통과했다.
+공통 Git 작업 전체나 외부 서비스의 무결성을 증명한 것은 아니다. 변경 범위는 core resolver와 명시된 이력 수집 경로다.
+
+### 실제 지원과 남은 기능
+
+| 대상 | 이번 확인 |
+|---|---|
+| 커밋·해당 판본의 파일·줄 범위 | 지원. 실제 빌드 CLI에서 아래 두 자원은 RESOLVES이며 파일 hash를 원래 Git blob과 대조했다. 저장소 ID에 대한 로컬 checkout 등록과 읽기 scope가 필요하다. |
+| 커밋 시각·부모·출처 | 기존 `committedAt`에 `authoredAt`을 추가해 시각과 시간대를 구분한다. 다른 작성/커밋 시각 및 replacement ref를 가진 합성 Git 저장소로 검증했다. [개발 이력](../docs/DEVELOPMENT_LINEAGE.md)의 Commit metadata 및 inventory에 보존한다. |
+| Git 함수/심볼 선택 | 문법은 보존하지만 `::observeProgram` 실제 조회는 AMBIGUOUS: 별도 symbol adapter가 필요하다. 파일/줄 조회 성공을 심볼 확인으로 집계하지 않는다. |
+| adapt 탐색 옵션 | `adapt --operation context --max-hops 1`은 exit 64 / unknown option. C02가 남아 있다. |
+| 순수 CLI stdin | 유효한 선언을 stdin으로 보내도 `check --source -`는 exit 1 / ENOENT로 실패한다. C03가 남아 있다. |
+| 배포된 package bin 검사 | `node dist/src/cli.js check`는 PASS. 설치된 bin symlink의 지속적인 CI gate(C04)까지 구현됐다는 뜻은 아니다. |
+| native 후속 구현 | P04/P07/P11/P12는 기존 계획에서 PLANNED다. 이번 Git 수정을 그 기능들의 완료로 집계하지 않는다. |
+| 의미·권한·표준 범위 | 의미 진실성은 NOT_EVALUATED이고 링크는 권한을 주지 않는다. 범용 RDF/OWL 추론·SPARQL 엔진 등은 [명시된 지원 범위](../docs/STANDARDS_COVERAGE.md) 밖이다. 의도적인 범위 경계와 개발 결함을 구별한다. |
+
+```usl
+usl "0.1";
+namespace "git.commit.audit";
+resource revision = "git://github.com/gj3447/USL@989276e9a7570e19d8fd286877be11e6ffb3cbcf";
+resource implementation = "git://github.com/gj3447/USL@989276e9a7570e19d8fd286877be11e6ffb3cbcf:src/language/runtime.ts";
+meaning snapshot(file: git_repo, revision: git_repo) = "File bytes at this exact Git commit";
+link version = snapshot(file: implementation, revision: revision);
+```
+
+직전 작업의 `989276e`는 **2026-11-03 05:30:20 UTC**, `3b872fc`는 **05:31:22 UTC**가 커미터 시각이다.
+두 시각은 Git 객체의 기록이다. 실제 작업 시각·서버 수신 시각·서명된 시각 증명은 아니다.
+resolver의 `resolvedAt`은 조회 시각이므로 커밋 시각으로 사용하지 않는다. 일반 resolver 응답에 커밋 metadata가 자동 포함되는 것은 아니다.
+
+### 검증과 다음 결정
+
+관련 TypeScript **66 PASS**, Python 이력 회귀 **14 PASS**, 기존 공학 반례 **25 PASS**.
+타입·빌드 및 실제 빌드 CLI의 커밋/파일 관측을 통과했다.
+전체 TypeScript 회귀 실행은 공유 runner의 선행 대기와 memory-reserve 조건 때문에 시작되지 않았다.
+따라서 이전 전체 회귀나 Lean 결과를 이번 PASS로 옮기지 않는다.
+
+```sh
+node --import tsx --test --test-concurrency=1 \
+  test/resolve.test.ts test/locator.test.ts test/permissions.test.ts \
+  test/observation.test.ts test/observation-validation.test.ts test/adapters.test.ts \
+  test/binding-inspection.test.ts test/native-observation.test.ts
+python3 -B scripts/test_lineage_coverage.py
+npm run typecheck
+npm run build
+npm run engineering:check
+python3 -B scripts/build-development-lineage.py --check-current
+uv run --offline --no-project --with-requirements scripts/requirements-standards.txt \
+  python3 -B scripts/validate-development-lineage.py
+```
+
+다음 구현 우선순위는 실제 CLI 공백 C02/C03, 배포 bin gate C04, 필요한 심볼 adapter와 native 잔여 작업의 범위 확정이다.
+커밋 연결을 쓸 때는 전체 object ID를 기본으로 하고 커밋 날짜·관측 날짜·의미 검증 결과를 분리한다.
+
 ## 2026-11-03 SDK 입력·읽기 수명 적대적 검증
 
 **재현한 결함 3종을 수정했다. USL 전체 기능의 완성·전체 회귀 통과 판정은 아니다.**

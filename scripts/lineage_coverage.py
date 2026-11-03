@@ -37,7 +37,17 @@ def digest(data):
 
 
 def git(*args):
-    return subprocess.check_output(["git", *args], cwd=ROOT)
+    # Historical pins refer to original objects, never mutable refs/replace views.
+    return subprocess.check_output(["git", "--no-replace-objects", *args], cwd=ROOT)
+
+
+def commit_records(revision):
+    records = []
+    for line in git("log", "--reverse", "--topo-order", "--format=%H%x09%T%x09%P%x09%aI%x09%cI%x09%s", revision).decode().splitlines():
+        commit, tree, parents, authored_at, committed_at, subject = line.split("\t", 5)
+        records.append({"commit": commit, "tree": tree, "parents": parents.split(),
+                        "authoredAt": authored_at, "committedAt": committed_at, "subject": subject})
+    return records
 
 
 @lru_cache(maxsize=None)

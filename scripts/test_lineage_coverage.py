@@ -9,6 +9,8 @@ import unittest
 from unittest.mock import patch
 import lineage_coverage as coverage
 
+original_git = coverage.git
+
 
 class CoverageTests(unittest.TestCase):
     def setUp(self):
@@ -93,6 +95,32 @@ class CoverageTests(unittest.TestCase):
         self.commit()
         self.assertEqual(coverage.inventory(self.base), before)
         self.assertEqual(coverage.current_drift(self.base), ["docs/a.md"])
+
+    def test_replacement_objects_do_not_rewrite_pinned_source_bytes(self):
+        self.write("src/a.txt", b"replacement bytes")
+        self.commit()
+        replacement = self.git("rev-parse", "HEAD").decode().strip()
+        self.git("replace", self.base, replacement)
+        self.assertEqual(self.git("show", self.base + ":src/a.txt"), b"replacement bytes")
+        # Exercise the production Git boundary, not the fixture's command helper.
+        with patch.object(coverage, "git", original_git):
+            self.assertEqual(coverage.blob(self.base, "src/a.txt"), b"first\x00bytes")
+
+    def test_commit_dates_and_parents_are_distinct_and_ignore_replacements(self):
+        authored = "2001-02-03T04:05:06+09:00"
+        committed = "2002-03-04T05:06:07-04:00"
+        self.write("src/a.txt", b"dated commit")
+        with patch.dict(os.environ, {"GIT_AUTHOR_DATE": authored, "GIT_COMMITTER_DATE": committed}):
+            self.commit()
+        revision = self.git("rev-parse", "HEAD").decode().strip()
+        self.git("replace", revision, self.base)
+        with patch.object(coverage, "git", original_git):
+            records = coverage.commit_records(revision)
+        selected = next(row for row in records if row["commit"] == revision)
+        self.assertEqual(selected["authoredAt"], authored)
+        self.assertEqual(selected["committedAt"], committed)
+        self.assertEqual(selected["parents"], [self.base])
+        self.assertEqual([row["commit"] for row in records], [self.base, revision])
 
     def test_symlink_bytes_and_target_are_distinct(self):
         (self.root / "alias").symlink_to("src/a.txt")
