@@ -4,6 +4,7 @@ import { formatLocator, parseLocator } from "../locator.js"
 import type { Locator, Resolution } from "../domain.js"
 import { locatorKey, Resolvers, ResolveError } from "../resolve.js"
 import { compileSource } from "./compiler.js"
+import { composePlans } from "./code.js"
 import { digestJson, digestSource, linkContractDigest, planDigest } from "./digest.js"
 import type { SemanticPlan } from "./model.js"
 import { ResolutionSchema, ResolveFailureSchema } from "./observation-schema.js"
@@ -40,6 +41,12 @@ export const observeProgram = (inputPlan: SemanticPlan, options: ObserveOptions 
       if (!inputPlan || typeof inputPlan !== "object" || !Array.isArray(inputPlan.links) || !Array.isArray(inputPlan.resources) || !Array.isArray(inputPlan.meanings)) throw fail("a semantic plan is required")
       if (!options || typeof options !== "object" || Array.isArray(options)) throw fail("observation options must be an object")
       const plan = structuredClone(inputPlan)
+      // SDK callers can supply a code-built or deserialized plan without USL
+      // source. Apply the same structural/compiler checks as the host boundary
+      // before hashing, selecting targets, or invoking any resolver. Keep the
+      // original snapshot: its field order is part of the v1 digest format.
+      const checked = composePlans(plan.namespace, [plan])
+      if (Either.isLeft(checked)) throw fail(`invalid semantic plan: ${checked.left.detail}`)
       // Read known fields, including inherited/getter/non-enumerable properties.
       // Clone each array immediately: a later getter can mutate an earlier value.
       const settings = {

@@ -150,7 +150,12 @@ const observeCaptured = async (c: Captured): Promise<NativeHttpReport> => {
     }
     return base(c, "HOLD", ["REDIRECT_LIMIT"])
   } catch (error) { const reason = (error as Error).message; return base(c, "HOLD", [reason === "BODY_LIMIT" || reason === "CACHE_CONTROL_LIMIT" ? reason : controller.signal.aborted ? "TIMEOUT" : "HTTP_UNAVAILABLE"]) }
-  finally { clearTimeout(timer) }
+  finally {
+    clearTimeout(timer)
+    // Header validation can reject before a body reader is acquired. Abort
+    // the request on every exit so those responses cannot outlive their budget.
+    controller.abort()
+  }
 }
 export const observeNativeHttp = async (input: NativeHttpInput): Promise<NativeHttpReport> => observeCaptured(capture(input))
 /** Creates an opaque, process-local cache/recheck handle. Bodies never leave its private WeakMap entry. */

@@ -16,6 +16,42 @@ type MutableResolution = { -readonly [K in keyof Resolution]: Resolution[K] }
 const resolution = (locator: Locator): MutableResolution => ({ locator, resolvedLocator: formatLocator(locator), contentHash: "before",
   resolvedAt: "2026-09-08T00:00:00.000Z", guaranteeLevel: "pure", matchCount: 1 })
 
+test("invalid semantic plans fail with ObservationError before resolver IO", async (t) => {
+  const valid = plan()
+  const cases: ReadonlyArray<readonly [string, unknown]> = [
+    ["missing resource", { ...valid, resources: [] }],
+    ["missing meaning", { ...valid, meanings: [] }],
+    ["duplicate resource", { ...valid, resources: [...valid.resources, valid.resources[0]] }],
+    ["unknown role", { ...valid, links: [{ ...valid.links[0], participants: [{ role: "unknown", resource: "a" }] }] }],
+    ["missing participant", { ...valid, links: [{ ...valid.links[0], participants: [{ role: "left", resource: "a" }] }] }],
+    ["role kind mismatch", { ...valid, resources: valid.resources.map(r => r.name === "a" ? { ...r, locator: { kind: "filesystem", host: "local", path: "/a" } } : r) }],
+    ["invalid locator", { ...valid, resources: [{ name: "a", locator: { kind: "url", href: "invalid" } }] }],
+    ["unknown schema", { ...valid, schema: "other" }],
+    ["unknown version", { ...valid, languageVersion: "999" }],
+    ["unknown status", { ...valid, declarationStatus: "PROVEN" }],
+    ["null link", { ...valid, links: [null] }],
+    ["non-JSON value", { ...valid, extra: 1n }],
+  ]
+  for (const [name, candidate] of cases) await t.test(name, async () => {
+    const calls: string[] = []
+    const layer = Layer.succeed(Resolvers, { resolve: locator => { calls.push(formatLocator(locator)); return Effect.succeed(resolution(locator)) } })
+    // The untrusted boundary must not escape the typed error channel as a defect.
+    const result = await Effect.runPromise(observeProgram(candidate as never).pipe(Effect.either, Effect.provide(layer)))
+    assert.ok(Either.isLeft(result), "invalid plan was accepted")
+    assert.equal(result.left._tag, "ObservationError")
+    assert.deepEqual(calls, [])
+  })
+})
+
+test("plan validation preserves caller field order and the original plan digest", async () => {
+  const { declarationStatus, ...rest } = plan()
+  const reordered = { declarationStatus, ...rest }
+  const layer = Layer.succeed(Resolvers, { resolve: locator => Effect.succeed(resolution(locator)) })
+  const report = await Effect.runPromise(observeProgram(reordered).pipe(Effect.provide(layer)))
+  assert.equal(report.planDigest, digestJson(reordered))
+  assert.ok(Either.isRight(validateObservation(report)))
+})
+
 test("null selection, permission and budget fail before any resolver invocation", async () => {
   for (const options of [{ links: null }, { allowedLocators: null }, { maxResources: null }, { sourceText: null }, null]) {
     const calls: string[] = []

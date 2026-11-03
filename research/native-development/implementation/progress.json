@@ -4,7 +4,7 @@
     {
       "schema": "usl-native-implementation-check/v1",
       "status": "PASS",
-      "count": 80,
+      "count": 82,
       "command": [
         "env",
         "TSX_DISABLE_CACHE=1",
@@ -12,6 +12,7 @@
         "--import",
         "tsx",
         "--test",
+        "--test-concurrency=1",
         "--test-reporter=tap",
         "test/native-profile.test.ts",
         "test/native-profile-store.test.ts",
@@ -25,8 +26,8 @@
         "test/native-agent.test.ts",
         "test/native-agent-http.test.ts"
       ],
-      "recordedAt": "2026-10-18 00:48:52 UTC",
-      "baseCommit": "a508cd3142b72f87847f9d86ef3ffd7de6b0470d",
+      "recordedAt": "2026-11-03 05:28:33 UTC",
+      "baseCommit": "264f034cc07d6a58164f1c508ef8beb5dc7c860f",
       "revisionKind": "CURRENT_BYTE_SNAPSHOT",
       "pins": {
         "src/addons/native-profile.ts": "sha256:f7050a87b1227f5286c406f8f1c917224de492a2bee4291232d6bcbca26809d2",
@@ -37,8 +38,8 @@
         "test/native-observation.test.ts": "sha256:179abd68939954d741005fa8c766486204b4f48240e15eb6d081861f27437ec0",
         "src/addons/native-profile-runtime.ts": "sha256:0abaa71f279177804205d4181bd52303d6f0a30192043ad1fd5e8808771ffd03",
         "test/native-profile-runtime.test.ts": "sha256:f8fea0ecbf0d688068926b9eaadfb67642d2e07e1fcc0424ebd9bd31877527d0",
-        "src/addons/native-http.ts": "sha256:52387065384fec323c45b5c9a1a1b604327d8667016bef8da13537de19b13dda",
-        "test/native-http.test.ts": "sha256:5d4b11012f25d2a777b00335b651c8b50449db00547025761e58df82574bc242",
+        "src/addons/native-http.ts": "sha256:1460e2f1bb14b9924ca75f5c70138fe9407836f022a48a9de99417f4659c81fe",
+        "test/native-http.test.ts": "sha256:8f985d9fff116e9a3a6800155721370c940921710896453e1ba2c959937fa731",
         "src/addons/native-delivery.ts": "sha256:f119145bad8e697f659fe46bc17eb4c5898afa8bc4e4fdf2cce6327454d399b0",
         "test/native-delivery.test.ts": "sha256:8e335e534f0ecc3e2536c8044cef126747e18f8deac72c6ab56f449b9dfaefe7",
         "src/addons/native-dispatch.ts": "sha256:01b53ea9e49e286e075bcf4b6c005c2183cfaf30f225f66c0213a3e8cd6975b8",
@@ -54,7 +55,7 @@
       },
       "output": {
         "path": "research/native-development/implementation/test-output.tap",
-        "sha256": "sha256:0ed851c452aaa5eb9f989853759d07cf30f76c4c6f369b0889faf6fe6177210d"
+        "sha256": "sha256:ae5544aba5b7a49bb655d6438816cc561791091cd20577e3d1872597a1d486a1"
       }
     }
   ],
@@ -67,8 +68,8 @@
     "test/native-observation.test.ts": "sha256:179abd68939954d741005fa8c766486204b4f48240e15eb6d081861f27437ec0",
     "src/addons/native-profile-runtime.ts": "sha256:0abaa71f279177804205d4181bd52303d6f0a30192043ad1fd5e8808771ffd03",
     "test/native-profile-runtime.test.ts": "sha256:f8fea0ecbf0d688068926b9eaadfb67642d2e07e1fcc0424ebd9bd31877527d0",
-    "src/addons/native-http.ts": "sha256:52387065384fec323c45b5c9a1a1b604327d8667016bef8da13537de19b13dda",
-    "test/native-http.test.ts": "sha256:5d4b11012f25d2a777b00335b651c8b50449db00547025761e58df82574bc242",
+    "src/addons/native-http.ts": "sha256:1460e2f1bb14b9924ca75f5c70138fe9407836f022a48a9de99417f4659c81fe",
+    "test/native-http.test.ts": "sha256:8f985d9fff116e9a3a6800155721370c940921710896453e1ba2c959937fa731",
     "src/addons/native-delivery.ts": "sha256:f119145bad8e697f659fe46bc17eb4c5898afa8bc4e4fdf2cce6327454d399b0",
     "test/native-delivery.test.ts": "sha256:8e335e534f0ecc3e2536c8044cef126747e18f8deac72c6ab56f449b9dfaefe7",
     "src/addons/native-dispatch.ts": "sha256:01b53ea9e49e286e075bcf4b6c005c2183cfaf30f225f66c0213a3e8cd6975b8",

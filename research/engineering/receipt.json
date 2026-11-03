@@ -1,8 +1,8 @@
 {
   "schema": "usl-engineering-receipt/v1",
-  "runId": "urn:uuid:a691ac11-24b3-4175-8fea-b32e52f3fa80",
-  "startedAt": "2026-10-24T07:20:07.031Z",
-  "finishedAt": "2026-10-24T07:20:07.749Z",
+  "runId": "urn:uuid:a9fbe7ee-5ecc-45f9-af7c-39c27bcf3002",
+  "startedAt": "2026-11-03T05:27:19.854Z",
+  "finishedAt": "2026-11-03T05:27:20.588Z",
   "catalogDigest": "sha256:9da6cfe51265097b710b2020fcb3feafe95bfdd71fa5497cab5641a025301ac8",
   "sourceRoot": "file://dev-01/home/lagyeongjun/CD/USL",
   "sourceDigests": {
@@ -15,7 +15,7 @@
     "src/application.ts": "sha256:4983246a8e075f5da66581698b4eef2774937db87dcd8dd2fc4ae68bb304d10f",
     "src/attempt-state.ts": "sha256:15d4bb7f6465d1b39066b0f182953fef24e7eb7e208dc3a0d81f068464935e7e",
     "src/binding-inspection.ts": "sha256:bf3b42d8c32ddfacf04f9dec8104d61e202f10190ec74f9bd377340b550975e8",
-    "src/bounded-read.ts": "sha256:e016f04530b8046daccc274269412cfccee5607ba661fd718730ee15c0a7e7c7",
+    "src/bounded-read.ts": "sha256:0c80a00c84b4bf7db9be2cf1c399c6911628192e7ef94f9de09fec695f081ce2",
     "src/capabilities.ts": "sha256:56947b7411b532f89a1a8af703885b748e5b47f70f1345225bf627301d333018",
     "src/capability-catalog.ts": "sha256:6a8b0ac0696d8afdbca1a3d8d242def7c39c0f4a73c59d53857747dab703ddbc",
     "src/cli-adapter.ts": "sha256:8ecdea5c1e6956ca5a5a85102596ad0de51e853aa0528c588d8d37e3427da233",
@@ -48,7 +48,7 @@
     "src/language/observation-schema.ts": "sha256:0a2fdb929e4ff6709afa54efcbc659434909f2a245efa70d6b5e2e611a4694a5",
     "src/language/parser.ts": "sha256:ee616d50a6ad8027feec0dc49fa7c4b69403efceb66aabcd00a44b46895357ed",
     "src/language/project.ts": "sha256:7954aa7f47c4d306cac0f1aa98e820d7318f0a7062761405de6b17975f866d8c",
-    "src/language/runtime.ts": "sha256:522aea1b923b6437bba5a8c5bef8cdddb2128afe623577426342d9c43e44d4a8",
+    "src/language/runtime.ts": "sha256:42b9c44e46e068695b9c0d81d1f959d2533d724b78bed57e73a9257d26040209",
     "src/locator.ts": "sha256:add295a4fb1db2634a2165753751320c1868f37e1258781a462ec67e87ec7e0c",
     "src/mcp-config.ts": "sha256:6ba80b13da5e3aa691ce7217b98eb3016ed418a30a2d4da4b9f7b82c73dead47",
     "src/mcp.ts": "sha256:a4e9832cbf87934751ff3ac0d849ec32b25a46842c2f662b445f667914d77f2f",
@@ -214,5 +214,5 @@
   ],
   "scope": "LOCAL_USL_COUNTEREXAMPLES",
   "upstreamExecution": "NOT_TESTED",
-  "receiptDigest": "sha256:8cf717ca9e16ce4bf3d0bd4c021733fdb9be403a0882cb34a561d528dcf8e925"
+  "receiptDigest": "sha256:8531bfacea0d98cdd84a7ce05801ce15e186a45a81d88b504e5002459ffe7916"
 }

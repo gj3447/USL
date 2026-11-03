@@ -1,15 +1,20 @@
 import assert from "node:assert/strict"
 import { createServer, type Server } from "node:http"
+import { EventEmitter, once } from "node:events"
 import { test, type TestContext } from "node:test"
 import { observeNativeHttp, prepareNativeHttp, recheckNativeHttp } from "../src/addons/native-http.js"
 import { contractDigest } from "../src/contract-core.js"
 
 const scope = "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-const server = async (t: TestContext): Promise<{ readonly base: string; readonly accepts: readonly (string | undefined)[]; readonly close: () => Promise<void> }> => {
+const server = async (t: TestContext): Promise<{ readonly base: string; readonly accepts: readonly (string | undefined)[]; readonly events: EventEmitter; readonly close: () => Promise<void> }> => {
   const sockets = new Set<import("node:net").Socket>()
+  const events = new EventEmitter()
   const accepts: (string | undefined)[] = []
   const value: Server = createServer((request, response) => {
     const path = new URL(request.url ?? "/", "http://localhost").pathname
+    response.once("close", () => events.emit(`closed:${path}`))
+    if (path === "/large-stream") { response.writeHead(200, { "Content-Length": "1000" }); response.flushHeaders(); return }
+    if (path === "/large-cache-control-stream") { response.writeHead(200, { "Cache-Control": "a".repeat(4097) }); response.flushHeaders(); return }
     if (path === "/ok") { response.writeHead(200, { ETag: '"one"', "Last-Modified": "Wed, 21 Oct 2015 07:28:00 GMT", "Cache-Control": "max-age=60" }); response.end("native body"); return }
     if (path === "/redirect") { response.writeHead(302, { Location: "/ok" }); response.end(); return }
     if (path === "/escape") { response.writeHead(302, { Location: "/outside" }); response.end(); return }
@@ -28,7 +33,7 @@ const server = async (t: TestContext): Promise<{ readonly base: string; readonly
   await new Promise<void>((resolve, reject) => { value.once("error", reject); value.listen({ port: 0, host: "127.0.0.1" }, () => { value.off("error", reject); resolve() }) })
   const address = value.address(); if (address === null || typeof address === "string") throw new Error("missing address")
   const close = async () => { for (const socket of sockets) socket.destroy(); await new Promise<void>(resolve => value.close(() => resolve())) }
-  t.after(close); return { base: `http://127.0.0.1:${address.port}`, accepts, close }
+  t.after(close); return { base: `http://127.0.0.1:${address.port}`, accepts, events, close }
 }
 const input = (base: string, path: string, allowed = [path]) => ({ url: `${base}${path}`, scopeDigest: scope, allowedUrls: allowed.map(value => `${base}${value}`) })
 
@@ -47,6 +52,19 @@ test("P06 shares byte and time bounds across the request", async t => {
   assert.ok((await observeNativeHttp({ ...input(s.base, "/large"), maxBytes: 8 })).reasons.includes("BODY_LIMIT"))
   assert.ok((await observeNativeHttp({ ...input(s.base, "/slow"), timeoutMs: 10 })).reasons.includes("TIMEOUT"))
 })
+for (const [path, reason] of [["/large-stream", "BODY_LIMIT"], ["/large-cache-control-stream", "CACHE_CONTROL_LIMIT"]] as const) {
+  test(`P06 closes the response after early ${reason} rejection`, async t => {
+    const s = await server(t)
+    // Attach before fetching so an immediate abort cannot race the assertion.
+    const closed = once(s.events, `closed:${path}`, { signal: AbortSignal.timeout(2000) })
+    const report = await observeNativeHttp({ ...input(s.base, path), maxBytes: 8, timeoutMs: 500 })
+    assert.equal(report.status, "HOLD")
+    assert.deepEqual(report.reasons, [reason])
+    // The peer deliberately never finishes its body. Returning HOLD alone is
+    // insufficient: the transport must be released without server cleanup.
+    await closed
+  })
+}
 test("P06 conditional 304 only reuses an exact opaque process-local cache handle", async t => {
   const s = await server(t), prepared = await prepareNativeHttp(input(s.base, "/conditional"))
   assert.equal(prepared.report.status, "PASS", JSON.stringify(prepared.report))

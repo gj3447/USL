@@ -1,7 +1,8 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 import { appendFile, open, readFile, writeFile } from "node:fs/promises"
-import { execFile } from "node:child_process"
+import { constants } from "node:fs"
+import { execFile, execFileSync } from "node:child_process"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { readBytesBounded, readUtf8Bounded } from "../src/bounded-read.js"
@@ -100,6 +101,23 @@ test("bounded reader rejects non-files and invalid budgets", async (t) => {
   const dir = await temporary(t)
   await assert.rejects(readUtf8Bounded(dir, 1), /regular file/)
   await assert.rejects(readUtf8Bounded(join(dir, "none"), -1), /nonnegative safe integer/)
+})
+
+test("bounded reader rejects a FIFO without waiting for a writer", { skip: process.platform === "win32" }, async t => {
+  const dir = await temporary(t), fifo = join(dir, "source.fifo")
+  execFileSync("mkfifo", [fifo])
+  const result = readBytesBounded(fifo, 8).then(() => "accepted", error => String(error))
+  let timer: ReturnType<typeof setTimeout> | undefined
+  try {
+    const outcome = await Promise.race([result, new Promise<string>(resolve => { timer = setTimeout(() => resolve("blocked waiting for writer"), 1000) })])
+    assert.match(outcome, /regular file/)
+  } finally {
+    clearTimeout(timer)
+    // Release even the old blocking implementation, so a failed regression
+    // test cannot strand a libuv worker or hang the test process.
+    const rescue = await open(fifo, constants.O_RDWR | constants.O_NONBLOCK)
+    try { await result } finally { await rescue.close() }
+  }
 })
 
 test("bounded reader honors an aborted signal before opening or reading", async (t) => {

@@ -1,4 +1,5 @@
 import { open } from "node:fs/promises"
+import { constants } from "node:fs"
 
 const CHUNK_BYTES = 64 * 1024
 
@@ -17,7 +18,10 @@ export const readBytesBounded = async (path: string, maxBytes: number, options: 
   if (!Number.isSafeInteger(maxBytes) || maxBytes < 0) throw new Error("maxBytes must be a nonnegative safe integer")
   const limitName = options.limitName ?? "maxInputBytes"
   options.signal?.throwIfAborted()
-  const handle = await open(path, "r")
+  // A blocking FIFO open never reaches fstat and cannot observe cancellation.
+  // Nonblocking open lets us reject it using this exact handle; a path-level
+  // stat before open would still permit a file-to-FIFO replacement race.
+  const handle = await open(path, constants.O_RDONLY | constants.O_NONBLOCK)
   try {
     options.signal?.throwIfAborted()
     const info = await handle.stat()
