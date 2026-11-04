@@ -126,6 +126,54 @@
       "path": "test/resolve.test.ts",
       "commit": "a68c46b98b44d79a8e4d4a1e332024862d8fac81",
       "sha256": "sha256:2280873ce8388c88e4836a8776adf543a7ac907f16f56cca9bfacb6dda0a86ad"
+    },
+    {
+      "id": "urn:usl:functional-assurance:source:core-work:package",
+      "path": "package.json",
+      "commit": "440ea9028ef7eb1e2d6cc6d44d95b20985dcac30",
+      "sha256": "sha256:feb920489573b92da6ff865a88bc9d592aed3dad46647f91f494a28288a6c4c9"
+    },
+    {
+      "id": "urn:usl:functional-assurance:source:core-work:pipeline",
+      "path": ".github/workflows/verify.yml",
+      "commit": "440ea9028ef7eb1e2d6cc6d44d95b20985dcac30",
+      "sha256": "sha256:a2fa0e8885a78762867dbb704eb347bbf9e6f610d15b2beaff74c362b333410c"
+    },
+    {
+      "id": "urn:usl:functional-assurance:source:core-work:cli-entry",
+      "path": "src/cli.ts",
+      "commit": "440ea9028ef7eb1e2d6cc6d44d95b20985dcac30",
+      "sha256": "sha256:5843b269a772cabcf62c700448af6fc331d97553c51d365f7b75657bd71abaa7"
+    },
+    {
+      "id": "urn:usl:functional-assurance:source:core-work:cli-adapter",
+      "path": "src/cli-adapter.ts",
+      "commit": "440ea9028ef7eb1e2d6cc6d44d95b20985dcac30",
+      "sha256": "sha256:8ecdea5c1e6956ca5a5a85102596ad0de51e853aa0528c588d8d37e3427da233"
+    },
+    {
+      "id": "urn:usl:functional-assurance:source:core-work:cli-help",
+      "path": "src/cli-help.ts",
+      "commit": "440ea9028ef7eb1e2d6cc6d44d95b20985dcac30",
+      "sha256": "sha256:e115b76e4760f2e4550d6a2544927c9baae001a00af6296111ad43bd7d7df210"
+    },
+    {
+      "id": "urn:usl:functional-assurance:source:core-work:adapter-api",
+      "path": "src/adapters.ts",
+      "commit": "440ea9028ef7eb1e2d6cc6d44d95b20985dcac30",
+      "sha256": "sha256:1144e97842f5b990083da61fe089f5bd3d852a26cc845c7659fb556577bbcb79"
+    },
+    {
+      "id": "urn:usl:functional-assurance:source:core-work:input-reader",
+      "path": "src/bounded-read.ts",
+      "commit": "440ea9028ef7eb1e2d6cc6d44d95b20985dcac30",
+      "sha256": "sha256:0c80a00c84b4bf7db9be2cf1c399c6911628192e7ef94f9de09fec695f081ce2"
+    },
+    {
+      "id": "urn:usl:functional-assurance:source:core-work:cli-manual",
+      "path": "docs/CLI.md",
+      "commit": "440ea9028ef7eb1e2d6cc6d44d95b20985dcac30",
+      "sha256": "sha256:9fae783d1a5e7182afb2e232f8c99cf8c40aa27b3a89dabf59928b82a1a3d755"
     }
   ],
   "workReferences": [
@@ -1177,5 +1225,559 @@
       "question": "사용자 원문·AI 해석·표준 문서·과거 실행 근거가 분리되어 있는가?"
     }
   ],
-  "mappingSemantics": "SCOPED_CONTRIBUTION_NOT_EQUIVALENCE"
+  "mappingSemantics": "SCOPED_CONTRIBUTION_NOT_EQUIVALENCE",
+  "coreExecution": {
+    "schema": "usl-core-work-plan/v1",
+    "id": "urn:usl:functional-assurance:core-execution:v1",
+    "recordedOn": "2026-11-04",
+    "baselineCommit": "440ea9028ef7eb1e2d6cc6d44d95b20985dcac30",
+    "status": "PROPOSED",
+    "execution": "NOT_RUN",
+    "profile": "urn:usl:functional-assurance:profile:core",
+    "request": {
+      "authority": "USER_PRIMARY",
+      "source": "CURRENT_CONVERSATION",
+      "text": "ㅇㅇ 해당 핵심 작업들을 표준그래프엔지니어링으로 작업 계획 구축해줘봐"
+    },
+    "orderingAuthority": "SECONDARY_AI_EXECUTION_ORDER_NOT_NATIVE_DEPENDENCY_REWRITE",
+    "runnerAdmission": "CHECK_AT_EXECUTION",
+    "writerPolicy": "ONE_WRITER_PER_CHECKOUT;C02_AND_C03_MAY_USE_ISOLATED_BRANCHES;REVERIFY_MERGED_CANDIDATE",
+    "evidencePolicy": "Same final candidate commit, source pins, environment and artifact; historical or sibling-branch PASS is insufficient.",
+    "units": [
+      {
+        "id": "urn:usl:functional-assurance:unit:core:baseline",
+        "title": "B0 · 현재 baseline과 지원 계약 고정",
+        "status": "PLANNED",
+        "ownerRole": "USL_CORE_MAINTAINER",
+        "scope": "CORE_ONLY;SCOPED_WORK_CONTRIBUTION",
+        "work": [
+          "package:CP09",
+          "package:CP20"
+        ],
+        "requirements": [
+          "urn:usl:functional-assurance:requirement:semantics",
+          "urn:usl:functional-assurance:requirement:read-boundaries",
+          "urn:usl:functional-assurance:requirement:provenance",
+          "urn:usl:functional-assurance:requirement:release-evidence"
+        ],
+        "dependsOn": [],
+        "inputs": [],
+        "outputs": [
+          "urn:usl:functional-assurance:artifact:core:baseline"
+        ],
+        "sources": [
+          "urn:usl:functional-assurance:source:core-work:package",
+          "urn:usl:functional-assurance:source:core-work:pipeline",
+          "urn:usl:functional-assurance:source:core-work:cli-manual"
+        ],
+        "targets": [
+          {
+            "path": "package.json",
+            "action": "INSPECT",
+            "reason": "실제 script/bin/engine 확인"
+          },
+          {
+            "path": ".github/workflows/verify.yml",
+            "action": "INSPECT",
+            "reason": "현재 검사 순서와 실행 환경 확인"
+          }
+        ],
+        "steps": [
+          "시작 SHA·도구 버전·작업 트리 변경을 기록하고 현재 지원/미지원 범위를 고정한다.",
+          "관리형 실행기의 admission을 확인한 뒤 전체 TS 회귀와 타입·빌드를 실행한다.",
+          "실행한 것과 실행하지 못한 것을 분리하고 기존 감사 반례의 회귀 포함 여부를 확인한다.",
+          "CP09 지원표와 CP20 현재 baseline 부분만 전달하며 CP20 전체 완료를 주장하지 않는다."
+        ],
+        "doneWhen": [
+          "후속 구현의 기준 SHA·환경·검사 목록·실패 원인이 확인 가능하다.",
+          "현재 baseline의 필수 검사가 PASS하거나 재현된 실패의 처리 기준이 명시되어 있다.",
+          "중요한 미실행 검증은 이후 최종 인수를 막는 항목으로 남긴다."
+        ],
+        "negativeCases": [
+          "이전 commit의 PASS를 재사용해 현재 full-suite PASS로 표시",
+          "Node 24 결과를 Node 22 실행으로 표시",
+          "admission 실패를 우회하거나 미실행 항목을 목록에서 삭제"
+        ],
+        "verification": [
+          {
+            "command": "npm run typecheck",
+            "availability": "EXISTING",
+            "purpose": "타입 기준"
+          },
+          {
+            "command": "node --import tsx --test --test-concurrency=2 test/*.test.ts",
+            "availability": "EXISTING",
+            "purpose": "관리형 실행에서 전체 TS baseline"
+          },
+          {
+            "command": "npm run build",
+            "availability": "EXISTING",
+            "purpose": "현재 배포 산출물 생성"
+          }
+        ],
+        "budget": {
+          "kind": "PROPOSED_STOP_LIMITS_NOT_ETA",
+          "timeoutSeconds": 1200,
+          "maxScratchBytes": 1073741824,
+          "maxConcurrentJobs": 1,
+          "onLimit": "HOLD_NO_BYPASS"
+        },
+        "stopWhen": [
+          "필수 입력 또는 source pin이 맞지 않으면 갱신 근거부터 확인한다.",
+          "실행기 admission·환경·예산이 부족하면 NOT_RUN/HOLD로 남기며 성공으로 집계하지 않는다.",
+          "검사 실패 또는 기존 동작의 설명되지 않는 변화가 있으면 후속 단계의 완료 근거로 넘기지 않는다."
+        ]
+      },
+      {
+        "id": "urn:usl:functional-assurance:unit:core:package-bin",
+        "title": "B1 · C04 실제 배포 패키지 실행 gate",
+        "status": "PLANNED",
+        "ownerRole": "USL_CORE_MAINTAINER",
+        "scope": "CORE_ONLY;SCOPED_WORK_CONTRIBUTION",
+        "work": [
+          "task:C04",
+          "package:CP17"
+        ],
+        "requirements": [
+          "urn:usl:functional-assurance:requirement:package-bin"
+        ],
+        "dependsOn": [
+          "urn:usl:functional-assurance:unit:core:baseline"
+        ],
+        "inputs": [
+          "urn:usl:functional-assurance:artifact:core:baseline"
+        ],
+        "outputs": [
+          "urn:usl:functional-assurance:artifact:core:package-bin"
+        ],
+        "sources": [
+          "urn:usl:functional-assurance:source:core-work:package",
+          "urn:usl:functional-assurance:source:core-work:pipeline"
+        ],
+        "targets": [
+          {
+            "path": "test/cli-package-bin.test.ts",
+            "action": "CREATE",
+            "reason": "소스 트리 밖에서 패키지 설치/실행 검사"
+          },
+          {
+            "path": "package.json",
+            "action": "MODIFY",
+            "reason": "별도 post-build 검사 script"
+          },
+          {
+            "path": ".github/workflows/verify.yml",
+            "action": "MODIFY",
+            "reason": "build 뒤 package bin 검사"
+          },
+          {
+            "path": "docs/GETTING_STARTED.md",
+            "action": "MODIFY",
+            "reason": "배포 검사와 실행 방법"
+          }
+        ],
+        "steps": [
+          "build 결과를 pack하고 격리된 consumer 경로에 로컬 설치한다.",
+          "실제 설치 bin으로 help/check/context를 실행하고 stdout·stderr·exit를 검증한다.",
+          "SDK exports와 fixture 설정의 MCP 초기화를 확인한다.",
+          "Node 22/24의 지원 환경에서 실행하고 기존 pre-build npm test 순서는 보존한다."
+        ],
+        "doneWhen": [
+          "원래 checkout/tsx 없이 설치된 bin과 공개 exports가 동작한다.",
+          "package bin 명령이 CI의 build 이후 실행된다.",
+          "fixture·임시 설치·하위 프로세스가 실패 시에도 정리된다."
+        ],
+        "negativeCases": [
+          "dist 파일 누락·잘못된 shebang·깨진 export",
+          "원래 cwd에만 있는 fixture를 우연히 읽어 PASS",
+          "잘못된 옵션에서 exit 0 또는 JSON stdout 오염"
+        ],
+        "verification": [
+          {
+            "command": "npm run build",
+            "availability": "EXISTING",
+            "purpose": "패키지 준비"
+          },
+          {
+            "command": "node --import tsx --test test/cli-package-bin.test.ts",
+            "availability": "PLANNED",
+            "purpose": "계획한 post-build harness; 검사 대상 설치 bin의 하위 프로세스는 tsx나 원래 checkout에 의존하지 않는다."
+          }
+        ],
+        "budget": {
+          "kind": "PROPOSED_STOP_LIMITS_NOT_ETA",
+          "timeoutSeconds": 900,
+          "maxScratchBytes": 1073741824,
+          "maxConcurrentJobs": 1,
+          "onLimit": "HOLD_NO_BYPASS"
+        },
+        "stopWhen": [
+          "필수 입력 또는 source pin이 맞지 않으면 갱신 근거부터 확인한다.",
+          "실행기 admission·환경·예산이 부족하면 NOT_RUN/HOLD로 남기며 성공으로 집계하지 않는다.",
+          "검사 실패 또는 기존 동작의 설명되지 않는 변화가 있으면 후속 단계의 완료 근거로 넘기지 않는다."
+        ]
+      },
+      {
+        "id": "urn:usl:functional-assurance:unit:core:adapt",
+        "title": "B2 · C02 adapt context 옵션과 전달 동등성",
+        "status": "PLANNED",
+        "ownerRole": "USL_CORE_MAINTAINER",
+        "scope": "CORE_ONLY;SCOPED_WORK_CONTRIBUTION",
+        "work": [
+          "task:C02",
+          "package:CP15"
+        ],
+        "requirements": [
+          "urn:usl:functional-assurance:requirement:adapt-parity"
+        ],
+        "dependsOn": [
+          "urn:usl:functional-assurance:unit:core:package-bin"
+        ],
+        "inputs": [
+          "urn:usl:functional-assurance:artifact:core:baseline",
+          "urn:usl:functional-assurance:artifact:core:package-bin"
+        ],
+        "outputs": [
+          "urn:usl:functional-assurance:artifact:core:adapt"
+        ],
+        "sources": [
+          "urn:usl:functional-assurance:source:core-work:cli-adapter",
+          "urn:usl:functional-assurance:source:core-work:cli-help",
+          "urn:usl:functional-assurance:source:core-work:adapter-api",
+          "urn:usl:functional-assurance:source:core-work:cli-manual"
+        ],
+        "targets": [
+          {
+            "path": "src/cli-adapter.ts",
+            "action": "MODIFY",
+            "reason": "옵션 해석과 query/delivery 전달"
+          },
+          {
+            "path": "src/cli-help.ts",
+            "action": "MODIFY",
+            "reason": "지원 옵션·조합 도움말"
+          },
+          {
+            "path": "src/adapters.ts",
+            "action": "INSPECT",
+            "reason": "기존 SDK query/delivery 계약 재사용"
+          },
+          {
+            "path": "test/cli-adapter-parity.test.ts",
+            "action": "CREATE",
+            "reason": "실제 CLI 경계 대조"
+          },
+          {
+            "path": "docs/CLI.md",
+            "action": "MODIFY",
+            "reason": "옵션 및 한계 명시"
+          }
+        ],
+        "steps": [
+          "max-hops/max-links/max-visits/via와 compact max-bytes/known-context/stats를 기존 SDK 계약에 연결한다.",
+          "max-resources의 host policy와 query 한도를 구별하고 기존 상한을 유지한다.",
+          "property/resource/federation 입력에서 native ID·선택 profile·meaning을 보존한다.",
+          "source context와 공통 의미의 fixture를 비교하고 원래 namespace/adapter 차이는 정규화된 비교에서 명시한다."
+        ],
+        "doneWhen": [
+          "모든 선택 옵션이 올바른 SDK 필드에 전달되고 invalid 조합은 I/O 전에 거부된다.",
+          "경로·역할·incomplete 상태·compact budget이 공통 의미에서 source context와 일치한다.",
+          "stats는 stderr에 기록하고 정상 결과 stdout 계약을 유지한다."
+        ],
+        "negativeCases": [
+          "context 옵션이 observe/read scope를 확대",
+          "음수·unsafe integer·중복/잘못된 via 허용",
+          "짧은 bytes 예산에서 조용한 근거 누락 또는 stale context 재사용"
+        ],
+        "verification": [
+          {
+            "command": "node --import tsx --test test/cli-adapter-parity.test.ts test/adapter-boundaries.test.ts",
+            "availability": "PLANNED",
+            "purpose": "새 parity 검사와 기존 SDK 경계 회귀"
+          },
+          {
+            "command": "npm run typecheck",
+            "availability": "EXISTING",
+            "purpose": "옵션 타입/호환성"
+          }
+        ],
+        "budget": {
+          "kind": "PROPOSED_STOP_LIMITS_NOT_ETA",
+          "timeoutSeconds": 900,
+          "maxScratchBytes": 1073741824,
+          "maxConcurrentJobs": 1,
+          "onLimit": "HOLD_NO_BYPASS"
+        },
+        "stopWhen": [
+          "필수 입력 또는 source pin이 맞지 않으면 갱신 근거부터 확인한다.",
+          "실행기 admission·환경·예산이 부족하면 NOT_RUN/HOLD로 남기며 성공으로 집계하지 않는다.",
+          "검사 실패 또는 기존 동작의 설명되지 않는 변화가 있으면 후속 단계의 완료 근거로 넘기지 않는다."
+        ]
+      },
+      {
+        "id": "urn:usl:functional-assurance:unit:core:stdin",
+        "title": "B3 · C03 순수 core의 bounded stdin",
+        "status": "PLANNED",
+        "ownerRole": "USL_CORE_MAINTAINER",
+        "scope": "CORE_ONLY;SCOPED_WORK_CONTRIBUTION",
+        "work": [
+          "task:C03",
+          "package:CP16"
+        ],
+        "requirements": [
+          "urn:usl:functional-assurance:requirement:stdin"
+        ],
+        "dependsOn": [
+          "urn:usl:functional-assurance:unit:core:package-bin"
+        ],
+        "inputs": [
+          "urn:usl:functional-assurance:artifact:core:baseline",
+          "urn:usl:functional-assurance:artifact:core:package-bin"
+        ],
+        "outputs": [
+          "urn:usl:functional-assurance:artifact:core:stdin"
+        ],
+        "sources": [
+          "urn:usl:functional-assurance:source:core-work:cli-entry",
+          "urn:usl:functional-assurance:source:core-work:input-reader",
+          "urn:usl:functional-assurance:source:core-work:cli-help",
+          "urn:usl:functional-assurance:source:core-work:cli-manual"
+        ],
+        "targets": [
+          {
+            "path": "src/cli-io.ts",
+            "action": "CREATE",
+            "reason": "제한된 stdin 읽기와 오류 변환"
+          },
+          {
+            "path": "src/cli.ts",
+            "action": "MODIFY",
+            "reason": "check/compile/context에만 stdin 선택"
+          },
+          {
+            "path": "src/bounded-read.ts",
+            "action": "INSPECT",
+            "reason": "기존 bytes/정리 경계 재사용"
+          },
+          {
+            "path": "src/cli-help.ts",
+            "action": "MODIFY",
+            "reason": "stdin 대상 명령과 예산 명시"
+          },
+          {
+            "path": "test/cli-stdin.test.ts",
+            "action": "CREATE",
+            "reason": "pipe/UTF-8/budget/exit 반례"
+          },
+          {
+            "path": "docs/CLI.md",
+            "action": "MODIFY",
+            "reason": "stdin/file 계약 설명"
+          }
+        ],
+        "steps": [
+          "--source -를 check/compile/context에만 해석하고 나머지 명령은 명확히 거부한다.",
+          "parse 이전에 source byte 한도를 적용하고 잘못된 UTF-8을 replacement 문자로 숨기지 않는다.",
+          "원문 digest와 stdin 진단 label을 유지하고 stdout/--out 경계를 검사한다.",
+          "file/stdin의 공통 허용 입력에서 의미를 비교하며 file 경로 호환성 변경은 별도 명시한다."
+        ],
+        "doneWhen": [
+          "빈 입력·한도 경계·다중 바이트 분할·잘못된 UTF-8·중단을 구별한다.",
+          "끝나지 않는 입력도 정한 시간/byte 계약에 따라 종료되고 자원이 정리된다.",
+          "observe/host 실행 경로로 stdin 권한이 확장되지 않는다."
+        ],
+        "negativeCases": [
+          "byte 한도 검사 전에 전체 stdin을 메모리에 누적",
+          "EOF 없는 pipe로 무기한 대기",
+          "UTF-8 손상을 조용히 보정하거나 stdin을 실제 파일 경로로 오인"
+        ],
+        "verification": [
+          {
+            "command": "node --import tsx --test test/cli-stdin.test.ts test/cli.test.ts test/cli-project-inputs.test.ts",
+            "availability": "PLANNED",
+            "purpose": "새 stdin 검사와 기존 CLI 출력 경계"
+          },
+          {
+            "command": "npm run typecheck",
+            "availability": "EXISTING",
+            "purpose": "입출력 타입/오류 계약"
+          }
+        ],
+        "budget": {
+          "kind": "PROPOSED_STOP_LIMITS_NOT_ETA",
+          "timeoutSeconds": 900,
+          "maxScratchBytes": 1073741824,
+          "maxConcurrentJobs": 1,
+          "onLimit": "HOLD_NO_BYPASS"
+        },
+        "stopWhen": [
+          "필수 입력 또는 source pin이 맞지 않으면 갱신 근거부터 확인한다.",
+          "실행기 admission·환경·예산이 부족하면 NOT_RUN/HOLD로 남기며 성공으로 집계하지 않는다.",
+          "검사 실패 또는 기존 동작의 설명되지 않는 변화가 있으면 후속 단계의 완료 근거로 넘기지 않는다."
+        ]
+      },
+      {
+        "id": "urn:usl:functional-assurance:unit:core:qualification",
+        "title": "B4 · 동일 최종 후보의 코어 통합 인수",
+        "status": "PLANNED",
+        "ownerRole": "USL_CORE_MAINTAINER",
+        "scope": "CORE_ONLY;SCOPED_WORK_CONTRIBUTION",
+        "work": [
+          "package:CP20",
+          "package:CP23"
+        ],
+        "requirements": [
+          "urn:usl:functional-assurance:requirement:semantics",
+          "urn:usl:functional-assurance:requirement:read-boundaries",
+          "urn:usl:functional-assurance:requirement:provenance",
+          "urn:usl:functional-assurance:requirement:adapt-parity",
+          "urn:usl:functional-assurance:requirement:stdin",
+          "urn:usl:functional-assurance:requirement:package-bin",
+          "urn:usl:functional-assurance:requirement:release-evidence"
+        ],
+        "dependsOn": [
+          "urn:usl:functional-assurance:unit:core:adapt",
+          "urn:usl:functional-assurance:unit:core:stdin"
+        ],
+        "inputs": [
+          "urn:usl:functional-assurance:artifact:core:baseline",
+          "urn:usl:functional-assurance:artifact:core:package-bin",
+          "urn:usl:functional-assurance:artifact:core:adapt",
+          "urn:usl:functional-assurance:artifact:core:stdin"
+        ],
+        "outputs": [
+          "urn:usl:functional-assurance:artifact:core:qualification"
+        ],
+        "sources": [
+          "urn:usl:functional-assurance:source:core-work:pipeline",
+          "urn:usl:functional-assurance:source:core-work:package",
+          "urn:usl:functional-assurance:source:core-work:cli-manual"
+        ],
+        "targets": [
+          {
+            "path": ".github/workflows/verify.yml",
+            "action": "MODIFY",
+            "reason": "코어 qualification의 실제 실행·실패 표시"
+          },
+          {
+            "path": "docs/FUNCTIONAL_COMPLETENESS.md",
+            "action": "MODIFY",
+            "reason": "실제 결과가 확보될 때 해당 범위와 근거를 갱신"
+          }
+        ],
+        "steps": [
+          "C02/C03 변경을 합친 최종 candidate SHA와 source/descriptor pins를 고정한다.",
+          "그 판본의 pack/install, SDK/CLI/MCP, 전체 회귀·타입·빌드와 코어에 적용되는 독립 검사를 다시 수행한다.",
+          "코어 14개 인수 명세에 실제 증거를 매핑하고 다른 commit의 결과나 과거 focused PASS를 합산하지 않는다.",
+          "잔여 실패·미실행·자원 비용을 포함해 owner가 검토할 코어 결과를 제출한다."
+        ],
+        "doneWhen": [
+          "모든 필수 코어 명세가 같은 candidate에서 실행되어 근거 위치가 있다.",
+          "Node 22/24 실행·배포 artifact·도구 판본·실패 및 skip 수가 명확하다.",
+          "qualification 판단의 범위는 core이며 product 전체 완료로 승격하지 않는다."
+        ],
+        "negativeCases": [
+          "C02 브랜치 PASS와 C03 브랜치 PASS를 최종 조합의 PASS로 간주",
+          "필수 명세의 skip/timeout/NOT_RUN을 제거",
+          "계획 JSON을 PASS로 바꾸는 것만으로 제품 READY 선언"
+        ],
+        "verification": [
+          {
+            "command": "npm run typecheck",
+            "availability": "EXISTING",
+            "purpose": "최종 후보 타입"
+          },
+          {
+            "command": "node --import tsx --test --test-concurrency=2 test/*.test.ts",
+            "availability": "EXISTING",
+            "purpose": "관리형 실행에서 최종 전체 TS 회귀"
+          },
+          {
+            "command": "npm run build",
+            "availability": "EXISTING",
+            "purpose": "최종 패키지"
+          },
+          {
+            "command": "python3 -B scripts/functional_assurance.py validate",
+            "availability": "EXISTING",
+            "purpose": "계획 구조 검증: 제품 인수 결과를 대신하지 않음"
+          }
+        ],
+        "budget": {
+          "kind": "PROPOSED_STOP_LIMITS_NOT_ETA",
+          "timeoutSeconds": 1200,
+          "maxScratchBytes": 1073741824,
+          "maxConcurrentJobs": 1,
+          "onLimit": "HOLD_NO_BYPASS"
+        },
+        "stopWhen": [
+          "필수 입력 또는 source pin이 맞지 않으면 갱신 근거부터 확인한다.",
+          "실행기 admission·환경·예산이 부족하면 NOT_RUN/HOLD로 남기며 성공으로 집계하지 않는다.",
+          "검사 실패 또는 기존 동작의 설명되지 않는 변화가 있으면 후속 단계의 완료 근거로 넘기지 않는다."
+        ]
+      }
+    ],
+    "artifacts": [
+      {
+        "id": "urn:usl:functional-assurance:artifact:core:baseline",
+        "title": "고정 baseline과 지원/검증 범위",
+        "status": "NOT_PRODUCED",
+        "expectedContents": [
+          "candidate commit 및 clean/dirty 상태",
+          "Linux Node 22/24 실행 가능 여부",
+          "현재 test/typecheck/build 결과와 NOT_RUN/FAIL 목록",
+          "읽기·stdout·exit·budget 계약 및 실행 예산"
+        ],
+        "retention": "Existing Git/CI outputs and referenced artifacts; no new receipt family required."
+      },
+      {
+        "id": "urn:usl:functional-assurance:artifact:core:package-bin",
+        "title": "설치된 패키지 실행 gate",
+        "status": "NOT_PRODUCED",
+        "expectedContents": [
+          "build/pack/local install 재현",
+          "bin symlink/shebang/SDK exports/MCP 초기화 검사",
+          "원래 checkout 없이 동작하는 fixture",
+          "post-build CI 명령"
+        ],
+        "retention": "Existing Git/CI outputs and referenced artifacts; no new receipt family required."
+      },
+      {
+        "id": "urn:usl:functional-assurance:artifact:core:adapt",
+        "title": "adapt context 옵션 동등성 구현",
+        "status": "NOT_PRODUCED",
+        "expectedContents": [
+          "지원 옵션과 native ID 보존",
+          "source context와 공통 입력의 의미·출력 대조",
+          "policy 한도와 query 한도 구분",
+          "잘못된 조합·compact 예산 반례"
+        ],
+        "retention": "Existing Git/CI outputs and referenced artifacts; no new receipt family required."
+      },
+      {
+        "id": "urn:usl:functional-assurance:artifact:core:stdin",
+        "title": "제한된 순수 stdin 구현",
+        "status": "NOT_PRODUCED",
+        "expectedContents": [
+          "check/compile/context의 --source -",
+          "byte 제한과 엄격한 UTF-8 해석",
+          "stdin source label·digest·stdout/exit 계약",
+          "observe/host 경로와 옵션 적용 범위 검사"
+        ],
+        "retention": "Existing Git/CI outputs and referenced artifacts; no new receipt family required."
+      },
+      {
+        "id": "urn:usl:functional-assurance:artifact:core:qualification",
+        "title": "코어 후보의 통합 검증 묶음",
+        "status": "NOT_PRODUCED",
+        "expectedContents": [
+          "같은 최종 candidate SHA와 배포 artifact",
+          "코어 14개 인수 명세에 대한 실행/실패/미실행 상태",
+          "Node 22/24와 SDK/CLI/MCP의 실제 결과",
+          "남은 결함·비용·재현 명령·근거 위치"
+        ],
+        "retention": "Existing Git/CI outputs and referenced artifacts; no new receipt family required."
+      }
+    ]
+  }
 }

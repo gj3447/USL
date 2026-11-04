@@ -2,7 +2,7 @@
 import copy
 import json
 import unittest
-from functional_assurance import INPUT, NS, ROLES, CORE, validate_plan, projections, readiness, encoded, requirements_for
+from functional_assurance import INPUT, NS, ROLES, CORE, validate_plan, projections, readiness, encoded, requirements_for, work_plan, core_view
 
 
 class FunctionalAssuranceTests(unittest.TestCase):
@@ -107,11 +107,70 @@ class FunctionalAssuranceTests(unittest.TestCase):
         changed = copy.deepcopy(self.plan)
         for key in ("profiles", "requirements", "cases", "sources", "workReferences", "findings", "stages", "standards", "competencyQuestions"):
             changed[key].reverse()
+        changed["coreExecution"]["units"].reverse()
+        changed["coreExecution"]["artifacts"].reverse()
         original = projections(self.plan)
         reordered = projections(changed)
         self.assertEqual(encoded(original[0]), encoded(reordered[0]))
         self.assertEqual(encoded(original[1]), encoded(reordered[1]))
         self.assertEqual(encoded(original[2]), encoded(reordered[2]))
+
+    def test_core_execution_has_explicit_parallel_middle_and_final_merge(self):
+        schedule = work_plan(self.plan)
+        prefix = NS + "unit:core:"
+        self.assertEqual(schedule["dependencyLayers"], [[prefix + "baseline"], [prefix + "package-bin"], [prefix + "adapt", prefix + "stdin"], [prefix + "qualification"]])
+        self.assertEqual(schedule["execution"], "NOT_RUN")
+        self.assertEqual(schedule["runnerAdmission"], "CHECK_AT_EXECUTION")
+
+    def test_execution_and_output_contracts_cannot_claim_completed_work(self):
+        self.rejects(lambda p: p["coreExecution"].update(execution="PASS"))
+        self.rejects(lambda p: p["coreExecution"]["units"][0].update(status="DONE"))
+        self.rejects(lambda p: p["coreExecution"]["artifacts"][0].update(status="PRODUCED"))
+        self.rejects(lambda p: p["coreExecution"].update(profile=NS + "profile:product"))
+
+    def test_unit_dependency_cycle_and_unavailable_input_fail(self):
+        self.rejects(lambda p: p["coreExecution"]["units"][0]["dependsOn"].append(NS + "unit:core:qualification"))
+        self.rejects(lambda p: p["coreExecution"]["units"][1]["inputs"].append(NS + "artifact:core:stdin"))
+
+    def test_output_must_have_exactly_one_producer(self):
+        self.rejects(lambda p: p["coreExecution"]["units"][1]["outputs"].append(NS + "artifact:core:baseline"))
+        self.rejects(lambda p: p["coreExecution"]["units"][1].update(outputs=[]))
+
+    def test_final_unit_cannot_omit_stdin_output_or_core_requirements(self):
+        self.rejects(lambda p: p["coreExecution"]["units"][-1]["inputs"].remove(NS + "artifact:core:stdin"))
+        self.rejects(lambda p: p["coreExecution"]["units"][-1]["requirements"].pop())
+
+    def test_unit_has_bounded_recipe_and_safe_implementation_targets(self):
+        self.rejects(lambda p: p["coreExecution"]["units"][0]["budget"].update(timeoutSeconds=True))
+        self.rejects(lambda p: p["coreExecution"]["units"][0]["budget"].update(maxConcurrentJobs=2))
+        self.rejects(lambda p: p["coreExecution"]["units"][0]["targets"][0].update(path="../foreign/project.json"))
+        self.rejects(lambda p: p["coreExecution"]["units"][0].update(negativeCases=[]))
+        self.rejects(lambda p: p["coreExecution"]["units"][0]["verification"][0].update(availability="PASS"))
+
+    def test_unit_context_cannot_mix_execution_baselines(self):
+        self.rejects(lambda p: p["coreExecution"].update(baselineCommit=p["sourceCommit"]))
+
+    def test_unit_graph_connects_input_output_work_and_all_final_cases(self):
+        graph, _, _ = projections(self.plan)
+        tuples = {(x["meaning"], *(p["resource"] for p in x["participants"])) for x in graph["links"]}
+        prefix = NS + "unit:core:"
+        self.assertIn((NS + "unit_work", prefix + "package-bin", "task:C04"), tuples)
+        self.assertIn((NS + "unit_input", prefix + "adapt", NS + "artifact:core:package-bin"), tuples)
+        self.assertIn((NS + "unit_output", prefix + "package-bin", NS + "artifact:core:package-bin"), tuples)
+        self.assertEqual({right for predicate, left, right in tuples if predicate == NS + "unit_case" and left == prefix + "qualification"}, set(readiness(self.plan, NS + "profile:core")["pendingCases"]))
+
+    def test_core_view_preserves_exact_selected_nodes_links_and_provenance(self):
+        graph, _, _ = projections(self.plan)
+        view = core_view(self.plan, graph)
+        original = {r["id"]: r for r in graph["resources"]}
+        selected = {r["id"] for r in view["resources"]}
+        self.assertLess(len(selected), len(original))
+        self.assertEqual(view["provenance"], graph["provenance"])
+        for resource in view["resources"]:
+            self.assertEqual(resource, original[resource["id"]])
+        self.assertEqual(view["links"], [link for link in graph["links"] if all(p["resource"] in selected for p in link["participants"])])
+        self.assertTrue({u["id"] for u in self.plan["coreExecution"]["units"]} <= selected)
+        self.assertTrue(set(readiness(self.plan, NS + "profile:core")["pendingCases"]) <= selected)
 
 
 if __name__ == "__main__":

@@ -46,6 +46,51 @@
 
 단계 사이의 선행 관계는 이번 실행 제안이다. `maps_to`는 해당 요구에 기여하는 작업을, `schedules`는 단계의 exit에서 선택한 작업 부분을 연결한다. 전체 package와의 동치나 전체 완료를 뜻하지 않는다. 예를 들어 CP20 전체는 CP11/CP18/CP19에 의존하므로 단계 1에서 CP20 전체가 끝났다고 처리하면 안 된다. 원래 의존성·조건부 의존성은 WorkReference metadata와 고정 원문에 보존하며 그 전체 dependency closure가 이 뷰에 포함됐다고 주장하지 않는다. 개별 작업의 owner 경계도 원래 계획을 따른다. 이 그래프는 기능을 자동 실행하거나 새 workflow engine을 추가하지 않는다.
 
+## 핵심 작업의 구체적인 실행 계획 — 2026-11-04
+
+입력 계약의 `coreExecution`을 추가했다. 구현 문맥은 `440ea90`의 package·CI·CLI·adapter·입력 reader 원문에 고정했으며, 기존 요구·작업·반례 ID를 재사용한다. 구현 담당은 `USL_CORE_MAINTAINER` 역할이다. 각 단위에 입력, 산출물, 변경 후보 파일, 실행 단계, 정상/적대적 완료 기준, 검사 명령, 중단 조건을 넣었다.
+
+```mermaid
+flowchart LR
+  B0["B0 · baseline/범위"] --> B1["B1 · C04 배포 bin"]
+  B1 --> B2["B2 · C02 adapt"]
+  B1 --> B3["B3 · C03 stdin"]
+  B2 --> B4["B4 · 최종 코어 인수"]
+  B3 --> B4
+```
+
+C02와 C03 사이에는 직접 의존성을 만들지 않았다. 논리상 병행할 수 있지만 실제 쓰기는 checkout별 한 명, 무거운 작업은 기존 관리형 runner의 admission·동시 실행 제한을 따른다. 위 순서는 이번 구현 제안이며 기존 C/CP 작업의 원래 dependency를 대체하지 않는다.
+
+| 단위 | 받는 것 → 내보낼 것 | 주요 변경 후보 | 작업 종료 기준 |
+|---|---|---|---|
+| **B0 baseline** | 현재 SHA·환경·검사 목록 → 지원표와 baseline 결과 | package/CI 설정은 우선 조회 | 현재 결과와 FAIL/NOT_RUN이 구분되고, 뒤 작업이 같은 기준으로 비교할 수 있다. CP09/CP20의 baseline 부분만 수행한다. |
+| **B1 C04** | baseline → 설치된 패키지 gate | 새 `test/cli-package-bin.test.ts`, package script, CI, 시작 문서 | 원래 checkout 밖에서 bin·SDK·MCP가 동작하고 build 이후 CI 검사가 있다. |
+| **B2 C02** | baseline·bin gate → adapt 동등성 구현 | `src/cli-adapter.ts`, 도움말, 새 parity 검사, CLI 문서 | query/delivery 옵션·native ID·역할·불완전 상태·compact budget이 공통 의미에서 source context와 일치한다. |
+| **B3 C03** | baseline·bin gate → bounded stdin 구현 | 새 `src/cli-io.ts`, CLI entry, 도움말, 새 stdin 검사 | pure 명령에만 stdin을 허용하며 byte/UTF-8/중단·출처·출력 계약을 지킨다. |
+| **B4 코어 인수** | B0/B1/B2/B3 결과 → 같은 후보의 통합 검증 묶음 | CI·실제 결과가 연결될 문서 | 최종 조합 SHA에서 코어 14개 인수 명세의 증거가 갖춰진다. 다른 브랜치의 개별 PASS를 합산하지 않는다. |
+
+**B1에서 검사할 것:** build → pack → 격리 consumer에 로컬 설치 → 실제 bin의 help/check/context → 공개 SDK exports → fixture MCP 초기화. 테스트 harness가 tsx를 쓰더라도 검사 대상 설치 bin은 tsx나 원래 source tree에 의존하면 안 된다. 잘못된 shebang, 누락된 dist/export, cwd 의존, stdout 오염, 잘못된 exit를 반례로 둔다. 현재 없는 검사 파일과 script는 계획이며 실행했다고 기록하지 않는다.
+
+**B2에서 구현할 것:** max-hops/max-links/max-visits/via, compact max-bytes/known-context/stats를 기존 SDK로 전달한다. max-resources의 host policy와 query 한도를 구분하고 기존 상한을 넓히지 않는다. property/resource/federation의 native ID와 선택 profile을 보존한다. malformed 옵션은 읽기 전에 거부하고 stats는 stderr로 보낸다.
+
+**B3에서 구현할 것:** check/compile/context의 `--source -`만 지원한다. parser 전에 source byte 한도를 적용하고 UTF-8 손상을 조용히 보정하지 않는다. stdin source label·digest와 stdout/exit를 유지한다. EOF가 오지 않는 입력의 deadline/취소·정리 계약도 명시한다. file/stdin의 공통 허용 입력에서 의미를 비교하되 file 경로 호환성 변경은 별도 검토한다.
+
+**B4에서 확인할 것:** C02/C03를 합친 최종 candidate에서 pack/install과 전체 코어 회귀를 다시 수행한다. Node 22/24의 실제 결과, source/descriptor pin, 도구 판본, 실행 명령, 실패·skip·미실행 상태와 비용을 묶는다. CP20/CP23의 코어 기여 부분이며 해당 package 전체 또는 `product` profile 완료를 뜻하지 않는다.
+
+실행 단위별 제안 중단 한도는 B0/B4 1,200초, B1/B2/B3 900초, scratch 1 GiB, 단위당 동시 job 1개다. **예상 소요 시간이나 성능 측정값이 아니다.** 실행 시 admission과 환경을 다시 확인하고 한도를 넘으면 HOLD/재계획한다. 원천 pin이 바뀌거나 필수 입력·검사가 실패하면 후속 완료 근거로 넘기지 않는다.
+
+### 입력·출력과 계획 상태를 검사하는 방법
+
+5개 `PlannedArtifact`는 내용 계약이며 아직 `NOT_PRODUCED`다. 각각 생산자가 정확히 하나여야 한다. 입력 산출물의 생산자가 선행 단위가 아니거나, 최종 인수가 C03 결과 등을 누락하거나, 단위 의존성이 순환하면 계획 검증이 실패한다. 실행 단위는 `PLANNED`, 전체 실행은 `NOT_RUN`을 유지한다.
+
+새 관계는 `has_execution`(Plan→ExecutionPlan), `execution_request`(ExecutionPlan→UserStatement), `execution_profile`(ExecutionPlan→Profile), `has_unit`(ExecutionPlan→ExecutionUnit), `unit_depends_on`(Unit→Unit), `unit_input/output`(Unit→PlannedArtifact), `unit_source/work/requirement/case`(Unit→Source/WorkReference/Requirement/AcceptanceCase)다. 각 관계는 이름 있는 역할을 하나씩 가지며, 산출물 선언을 실제 생성 사실로 읽지 않는다. 원래 사용자 요청은 보존하고 이번 요청을 별도 원문 노드로 연결했다.
+
+```sh
+python3 -B scripts/functional_assurance.py work-plan
+```
+
+이 명령은 의존성 순서만 출력한다. `EXISTING`/`PLANNED`로 구분한 검사 recipe를 자동 실행하지 않으며, `CHECK_AT_EXECUTION`은 runner 가용성이나 실행 승인을 확인했다는 뜻이 아니다.
+
 ## 그래프가 표현하는 것
 
 ```mermaid
@@ -88,6 +133,7 @@ python3 -B scripts/functional_assurance.py build
 python3 -B scripts/functional_assurance.py check
 python3 -B scripts/functional_assurance.py status --profile core
 python3 -B scripts/functional_assurance.py status --profile product
+python3 -B scripts/functional_assurance.py work-plan
 python3 -B scripts/test_functional_assurance.py
 uv run --offline --no-project --with-requirements scripts/requirements-standards.txt \
   python3 -B scripts/functional_assurance.py validate
@@ -97,11 +143,15 @@ uv run --offline --no-project --with-requirements scripts/requirements-standards
 
 ```sh
 node dist/src/cli.js adapt --format resource-graph \
-  --graph research/completion-plan/functional.graph.json \
+  --graph research/completion-plan/functional.core.graph.json \
   --profile research/completion-plan/functional.profile.json \
   --namespace usl.functional.assurance --operation context \
   --focus urn:usl:functional-assurance:profile:core --target task:C02 --compact
 ```
+
+`functional.core.graph.json`은 현재 CLI 입력 예산에 맞춘 코어 작업 뷰다. 선택한 자원의 원래 metadata·ID와 그 사이의 모든 link를 그대로 보존한다. 전체 표준 검증은 `functional.graph.json`/`functional.jsonld`에 수행하고, 작은 뷰는 코어 계획 조회에 사용한다. 전체 그래프를 읽을 때 SDK의 descriptor 표현과 명시적 예산을 사용한다. 뷰 자체가 전체 profile 집합을 담았다고 해석하지 않는다.
+
+위 명령에서 `--focus urn:usl:functional-assurance:core-execution:v1 --target task:C04`를 사용하면 실행 계획에서 C04까지 조회할 수 있다.
 
 확인할 질문은 “core를 막는 요구는 무엇인가?”, “C02/C03/C04 원래 작업과 완료 조건은 무엇인가?”, “Git 결함 3종의 수정 SHA·날짜·반례는 무엇인가?”, “focused PASS가 전체 완료로 승격되는가?”다. 검증기는 실제 USL adapter/탐색, RDF의 정확한 관계 tuple과 SPARQL 질의, source pin·role reversal·scope 축소·authority 승격·날짜의 출처를 검사한다. CI에도 재생성·원천 일치·부정 검사를 연결했다.
 

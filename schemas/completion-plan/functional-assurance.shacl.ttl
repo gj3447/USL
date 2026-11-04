@@ -80,3 +80,32 @@ fa:StageShape a sh:NodeShape ; sh:targetClass fa:Stage ;
 fa:ActivityShape a sh:NodeShape ; sh:targetClass prov:Activity ;
   sh:property [ sh:path prov:wasAssociatedWith ; sh:class prov:Agent ; sh:minCount 1 ; sh:maxCount 1 ] ;
   sh:property [ sh:path prov:used ; sh:class fa:Source ; sh:minCount 1 ] .
+
+fa:ExecutionPlanShape a sh:NodeShape ; sh:targetClass fa:ExecutionPlan ;
+  sh:property [ sh:path fa:status ; sh:hasValue "PROPOSED" ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path fa:execution ; sh:hasValue "NOT_RUN" ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path fa:has_unit ; sh:class fa:ExecutionUnit ; sh:minCount 5 ; sh:maxCount 5 ] ;
+  sh:property [ sh:path fa:execution_profile ; sh:hasValue <urn:usl:functional-assurance:profile:core> ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path fa:execution_request ; sh:class fa:UserStatement ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path fa:baselineCommit ; sh:pattern "^[a-f0-9]{40}$" ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+fa:ExecutionUnitShape a sh:NodeShape ; sh:targetClass fa:ExecutionUnit ;
+  sh:property [ sh:path fa:status ; sh:hasValue "PLANNED" ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path fa:scope ; sh:hasValue "CORE_ONLY;SCOPED_WORK_CONTRIBUTION" ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path fa:ownerRole ; sh:minLength 1 ; sh:minCount 1 ] ;
+  sh:property [ sh:path fa:unit_depends_on ; sh:class fa:ExecutionUnit ] ;
+  sh:property [ sh:path fa:unit_input ; sh:class fa:PlannedArtifact ] ;
+  sh:property [ sh:path fa:unit_output ; sh:class fa:PlannedArtifact ; sh:minCount 1 ] ;
+  sh:property [ sh:path fa:unit_work ; sh:class fa:WorkReference ; sh:minCount 1 ] ;
+  sh:property [ sh:path fa:unit_requirement ; sh:class fa:Requirement ; sh:minCount 1 ] ;
+  sh:property [ sh:path fa:unit_case ; sh:class fa:AcceptanceCase ; sh:minCount 2 ] ;
+  sh:property [ sh:path fa:unit_source ; sh:class fa:Source ; sh:minCount 1 ] ;
+  sh:property [ sh:path fa:budgetKind ; sh:hasValue "PROPOSED_STOP_LIMITS_NOT_ETA" ; sh:minCount 1 ] ;
+  sh:property [ sh:path fa:timeoutSeconds ; sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path fa:maxScratchBytes ; sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path fa:maxConcurrentJobs ; sh:hasValue 1 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path fa:onLimit ; sh:hasValue "HOLD_NO_BYPASS" ; sh:minCount 1 ] .
+
+fa:PlannedArtifactShape a sh:NodeShape ; sh:targetClass fa:PlannedArtifact ;
+  sh:property [ sh:path fa:status ; sh:hasValue "NOT_PRODUCED" ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path [ sh:inversePath fa:unit_output ] ; sh:class fa:ExecutionUnit ; sh:minCount 1 ; sh:maxCount 1 ] .
