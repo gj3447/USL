@@ -2,8 +2,8 @@
   "schema": "usl-development-lineage-catalog/v1",
   "id": "lineage:usl-development-2026-10-07",
   "authority": "SECONDARY_AI",
-  "recordedOn": "2026-11-03",
-  "sourceCommit": "b7a91cf01321c0cf865e5da86ba898845117ecaa",
+  "recordedOn": "2026-11-04",
+  "sourceCommit": "7a5a544690d075456559ee182c6ff5d1e9085670",
   "userRequest": {
     "id": "user:usl-lineage-request-2026-10-07",
     "authority": "USER_PRIMARY",
@@ -558,6 +558,22 @@
       "classificationAuthority": "SECONDARY_AI",
       "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
       "packageIds": [
+        "package:CP15",
+        "package:CP16",
+        "package:CP17",
+        "package:CP20",
+        "package:CP23"
+      ]
+    },
+    {
+      "id": "milestone:usl:core-work-plan-v1",
+      "commit": "7a5a544690d075456559ee182c6ff5d1e9085670",
+      "title": "핵심 작업 실행 단위·입출력·선행 조건 계획",
+      "sourcePath": "docs/FUNCTIONAL_COMPLETENESS.md",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": [
+        "package:CP09",
         "package:CP15",
         "package:CP16",
         "package:CP17",
