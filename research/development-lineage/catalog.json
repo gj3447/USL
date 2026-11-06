@@ -2,8 +2,8 @@
   "schema": "usl-development-lineage-catalog/v1",
   "id": "lineage:usl-development-2026-10-07",
   "authority": "SECONDARY_AI",
-  "recordedOn": "2026-11-04",
-  "sourceCommit": "7a5a544690d075456559ee182c6ff5d1e9085670",
+  "recordedOn": "2026-11-06",
+  "sourceCommit": "ded1a94c1bfaf8374040ac6b5e37f294b038894d",
   "userRequest": {
     "id": "user:usl-lineage-request-2026-10-07",
     "authority": "USER_PRIMARY",
@@ -574,6 +574,21 @@
       "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
       "packageIds": [
         "package:CP09",
+        "package:CP15",
+        "package:CP16",
+        "package:CP17",
+        "package:CP20",
+        "package:CP23"
+      ]
+    },
+    {
+      "id": "milestone:usl:core-cli-delivery-2026-11-06",
+      "commit": "ded1a94c1bfaf8374040ac6b5e37f294b038894d",
+      "title": "C02/C03/C04 구현·두 Node 버전 회귀·Lean 반복 timeout 보존",
+      "sourcePath": "audit/README.md",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": [
         "package:CP15",
         "package:CP16",
         "package:CP17",

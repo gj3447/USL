@@ -433,7 +433,7 @@ def build():
         "### 최근 작업 상태", "",
         "| 원본 그래프 | native 작업 ID | 선언된 상태 |", "|---|---|---|",
         *[f"| `{d['path']}` | `{w['nativeId']}` | `{w['metadata'].get('status', 'NOT_DECLARED')}` |" for d in coverage['graphs'] if d['path'] in {"research/native-development/implementation/graph.json", "research/ecosystem-completion/plan.graph.json", "research/architecture/syntax-cli.graph.json"} for w in d['work']], "",
-        "Native의 P04/P07/P11/P12와 CLI의 C02/C03/C04는 원문에서 PLANNED다. 생태계 T01–T09의 VERIFIED는 각 원문이 제한한 실행 범위다. CP 잔여 작업과 이들 작업은 서로 다른 범위이며 한쪽의 완료를 다른 쪽에 자동 적용하지 않는다. 과거 native 계획의 DGX 미실행 선언은 이후 DGX 검증 근거를 대체하지 않는다. 최신 근거는 [native 구현](NATIVE_IMPLEMENTATION.md)과 [생태계 통합](ECOSYSTEM_INTEGRATION.md)을 함께 따라간다.", "",
+        "Native의 P04/P07/P11/P12는 원문에서 PLANNED다. CLI C02/C03/C04의 현재 완료 상태와 검증 판본은 위 작업 표와 [Core CLI 기록](CORE_CLI_PLAN.md)을 따른다. 생태계 T01–T09의 VERIFIED는 각 원문이 제한한 실행 범위다. CP 잔여 작업과 이들 작업은 서로 다른 범위이며 한쪽의 완료를 다른 쪽에 자동 적용하지 않는다. 과거 native 계획의 DGX 미실행 선언은 이후 DGX 검증 근거를 대체하지 않는다. 최신 근거는 [native 구현](NATIVE_IMPLEMENTATION.md)과 [생태계 통합](ECOSYSTEM_INTEGRATION.md)을 함께 따라간다.", "",
         "### 갱신과 최신성 검사", "",
         "`--check`는 고정 revision의 재현성만 검사한다. `--check-current`는 HEAD·index·작업 트리·미추적 파일까지 대조해 새 내용이나 변경·삭제가 있으면 STALE로 실패한다. 이 뷰를 만드는 정확한 입력/생성물 경로만 자기 참조 예외다. 입력은 별도 `projectionInputs`에 현재 bytes digest를 보존하고 생성물은 재생성 일치를 검사한다. 커밋 이후 이력 변경만 있어도 파일 내용이 같으면 같은 내용 범위이며, 추가 커밋 수를 출력한다.", "",
         "```sh", "python3 -B scripts/build-development-lineage.py --check-current", "python3 -B scripts/test_lineage_coverage.py", "```", "",
