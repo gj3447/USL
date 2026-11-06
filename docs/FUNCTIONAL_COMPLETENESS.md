@@ -9,6 +9,7 @@
 C02 탐색·compact 옵션, C03 bounded stdin, C04 실제 설치 패키지 gate를 구현했다.
 현재 작업 상태와 source pin은 [Core CLI 계획](CORE_CLI_PLAN.md) 및
 [구현 영수증](../research/architecture/core-cli-c02-c04.receipt.json)에 연결한다.
+최종 구현 `1523f27`에서 Node 22/24 각 657개 회귀와 설치 패키지 검사는 통과했다. Lean은 한 차례 4 PASS 이후 30초 timeout이 다시 재현되어 B4 전체 완료를 선언하지 않는다.
 아래 2026-11-03/04의 계획 입력·NOT_RUN 인수 명세는 당시 계약으로 유지하며,
 현재 구현 결과를 그 원문에 소급해서 덮어쓰지 않는다. CLI 작업 완료와 전체 제품의
 `NOT_READY`는 서로 다른 범위다. 이번 실행의 상세 검증 결과는 [감사 기록](../audit/README.md)을 따른다.

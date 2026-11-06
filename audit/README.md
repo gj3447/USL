@@ -2,9 +2,9 @@
 
 ## 2026-11-06 B0 → C04 → C02/C03 → 통합 검증
 
-코어 구현 판본은 `4d80a74cbbae5831792fab09f484fd55067b0736`이다. 구현·테스트·package 파일
+최종 구현·전체 CLI 회귀 판본은 `1523f27822864e8267ef3cb049f346b644648531`다. 최초 CLI 구현은 `4d80a74`다. 구현·테스트·package 파일
 210개의 bytes를 그 Git revision과 대조했다. 이후 문서·작업 상태·실행 영수증은 별도
-기록 변경이다. 전체 제품의 기능 완전성·모든 OS·성능 qualification을 선언하지 않는다.
+기록 변경이다. 전체 제품의 기능 완전성·모든 OS·성능 qualification을 선언하지 않는다. 특히 마지막 Lean 반복 실패는 미해결이다. 다음 결정은 같은 소스의 Lean 프로세스 대기·자원·환경을 격리 진단하는 것이며, timeout을 늘려 PASS로 바꾸지 않는다.
 
 | 단계 | 결과 |
 |---|---|
@@ -15,7 +15,7 @@
 | 집중 회귀 | 현재 판본에서 관련 CLI·adapter 검사 **27 PASS**, 실패·skip 0. |
 | B4 Node 24 | 전체 **657 PASS**, 실패·skip 0, 타입·빌드·실제 설치 패키지 gate PASS. |
 | B4 Node 22 | Node 22.23.4 전체 **657 PASS**, 실패·skip 0, 실제 설치 패키지 gate PASS. |
-| Lean | 기본 worker 설정은 첫 실행 4 timeout, 재검증 2 timeout/2 PASS였다. `--threads=1` probe 통과 후 관측 worker 수를 제한해 **4 PASS**, 실패·skip 0으로 복구했다. 기존 30초·출력 한도·54개 정리·TS 대조를 유지했다. |
+| Lean / 전체 B4 | 빌드 PASS. `--threads=1`에서 한 차례 **4 PASS**했으나, 최종 후보의 memory/disk scratch 재실행은 모두 **4 timeout**이다. 기존 30초 제한은 유지했다. 반복성이 해결되지 않아 **B4 전체 완료는 미확정**이다. |
 | 구조·기존 계약 | engineering 반례 25 PASS, portable-transfer 계약 12 PASS, 선언 RDF/SHACL 및 타입 IRI 충돌 검사 PASS, engineering RDF/SHACL PASS, PT01 질의 8·부정 사례 11 PASS, 기능 계획 24 tests·9 queries·11 RDF 부정 사례 PASS, 현재 architecture 부정 사례 18 PASS. |
 
 실행 환경 문제도 보존한다. 첫 B0 실행은 NFS의 remapped ownership 때문에 Git fixture가
@@ -27,7 +27,7 @@ lockfile 기반 `npm ci`, update notifier 비활성화, 관리형 memory scratch
 관리형 실행 ID: 초기 B0 `4014d5f0f9de4c58a2a7298f189a8081`(중단), B0 PASS
 `3c235788161147ea9ebae7f57e6570cf`, 초기 package `c356b0e5f47e401e8d251678c2a57a00`와
 `4988e63f3ba547c0b2ae179da4964c7b`(실패), package PASS `a90b18eafd974a2eaa5ec875f2b51aab`,
-초기 통합 실행 `061373b056c4463bb63a5426e04df366`, Lean 재검증 `d6a7365d76f2413a9a8f3194378dd97f`, 단일 worker probe `14a23a7992e14d76ab3c864ef609bd3b`, bounded Lean PASS `00d6a4e305be4f989532b822d00c0565`. 원시 로그는 관리형 artifact store에 둔다.
+초기 통합 실행 `061373b056c4463bb63a5426e04df366`, Lean 재검증 `d6a7365d76f2413a9a8f3194378dd97f`, 단일 worker probe `14a23a7992e14d76ab3c864ef609bd3b`, bounded Lean PASS `00d6a4e305be4f989532b822d00c0565`. 최종 후보 실행 `7386cd2db2a747feafa34a77ff83cf69`와 disk Lean 재검증 `04d7d48b644449b2ac31fc1ba6f1e6b5`의 실패도 보존한다. 대기 취소 `32ceb7769f7241dd9b1fbe9244cbda65` 후 슬롯 반환을 확인하고 최종 후보를 재실행했다. 원시 로그는 관리형 artifact store에 둔다.
 CI가 소비하는 기존 [코어 CLI 영수증 형식](../research/architecture/core-cli-c02-c04.receipt.json)과
 [현재 작업 그래프](../research/architecture/syntax-cli.graph.json)에 완료 근거를 연결했다.
 

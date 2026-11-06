@@ -3,12 +3,13 @@
   "authority": "SECONDARY_AI",
   "status": "PASS",
   "generatedAt": "2026-11-06",
-  "sourceCommit": "4d80a74cbbae5831792fab09f484fd55067b0736",
-  "scope": "C02_C03_C04_LINUX_NODE22_NODE24_IMPLEMENTATION_VERIFICATION",
+  "sourceCommit": "1523f27822864e8267ef3cb049f346b644648531",
+  "scope": "C02_C03_C04_LINUX_NODE22_NODE24_IMPLEMENTATION_VERIFICATION;NOT_GLOBAL_QUALIFICATION",
   "proofStatus": "NO_NEW_LEAN_PROOF",
   "sourcePins": {
     "docs/CLI.md": "sha256:11b2af2c7c61a91186c2b3118f159a493ae6643ce0f185bd7c34867f34907cb9",
     "docs/GETTING_STARTED.md": "sha256:d49aa254e4a7bf217a55789d424b626419d3d2f46305ec78508043e9d01383c3",
+    "docs/LEAN4_INTEGRATION.md": "sha256:a1e09b043b90f4517f2b02f524f1df4fd00ef1dd6bd0f9a890cb9c175e87b1e3",
     "package-lock.json": "sha256:b1e641438d313a659ac432043de33f7283a2b652d764a4b704336c275cd1e1b3",
     "package.json": "sha256:042b0c402e1c1a091a64e1d512a10571e2f0fbbc92652f3011ea1e31eddab883",
     "src/adapters.ts": "sha256:1144e97842f5b990083da61fe089f5bd3d852a26cc845c7659fb556577bbcb79",
@@ -63,7 +64,7 @@
     "src/integrations/federation.ts": "sha256:439cc2e5ad39307a578eb1072862c99c513d50b3e9506febab713f97878cf9fc",
     "src/integrations/graph-engineering.ts": "sha256:5ce9b8cf12909480fcf10dd15c26a843c881b07374c9860f04c2817e96eec3a6",
     "src/integrations/hswm.ts": "sha256:bf119667f13fd458fd87b39b3954f429b1552a248889b7b97845d2d92f28eb30",
-    "src/integrations/lean4.ts": "sha256:a6b3921beb48da0cc764e927f345797be9c8475409a822e1419e43c8e27d8ce7",
+    "src/integrations/lean4.ts": "sha256:d4c193fe71b4b8a0c9d1b51dabd4fa37d22a1b7a3ceb34612a8e8beefa00c457",
     "src/integrations/omc-placement.ts": "sha256:6dbd55c944b642ac4392cbfb04f58af17ba30524fd500dcac1ebb0d543debb1f",
     "src/integrations/omc-workspace.ts": "sha256:a160c4f0bcd376e9a140e71d609c8cc05d2de3ef59b1ce7d18993861ca5deb23",
     "src/integrations/property-graph.ts": "sha256:cd66f7590dfeb790b4ee2254c3e1059abf42ab0eb7a6814bf71f373b52bc24b5",
@@ -99,6 +100,7 @@
     "test/cli-project-inputs.test.ts": "sha256:e2a1163cb037da5e65599d86e4b0ce0d96d00d68fbddd8f842d9bebd016ef6fc",
     "test/cli-stdin.test.ts": "sha256:923bd66a7d43b37105a328936efe902999cefbd85d3fa34f757b682264a5710d",
     "test/cli.test.ts": "sha256:0fa8d1841a065051f755070164bd2c8b6dee35140e4abec377ac5250e432ad6c",
+    "test/lean4.integration.ts": "sha256:82ca6e7c0cbf43de1262be79e3889f5a0a1aae8af6005b084c35cd7500697871",
     "tsconfig.json": "sha256:30ca9a93e51148cb6791dfe5b757267a0b4455d08ce525c20fe24366c9c023c3"
   },
   "tasks": [
@@ -138,45 +140,15 @@
         },
         {
           "kind": "command",
-          "command": "node --import tsx --test --test-concurrency=1 test/cli-adapter-parity.test.ts test/adapter-boundaries.test.ts test/cli-stdin.test.ts test/cli.test.ts test/cli-help.test.ts test/cli-project-inputs.test.ts",
+          "command": "node --import tsx --test --test-concurrency=2 --test-reporter=tap test/adapter-boundaries.test.ts test/adapters.test.ts test/addon-binding-cli.test.ts test/agent-context.test.ts test/application.test.ts test/attempt-state.test.ts test/binding-graph.test.ts test/binding-inspection.test.ts test/bounded-read.test.ts test/capability-catalog.test.ts test/capability-inventory-boundaries.test.ts test/capability-platform.test.ts test/checkout-guard.test.ts test/cli-adapter-parity.test.ts test/cli-graph-fixture.test.ts test/cli-help.test.ts test/cli-host-boundaries.test.ts test/cli-host.test.ts test/cli-operation.test.ts test/cli-platform.test.ts test/cli-process.test.ts test/cli-project-inputs.test.ts test/cli-recovery.test.ts test/cli-stdin.test.ts test/cli.test.ts test/code.test.ts test/compact-counter.test.ts test/compact.test.ts test/contracts.test.ts test/domain-profile-platform.test.ts test/ecosystem-completion.test.ts test/engineering-contracts.test.ts test/engineering-workflow.test.ts test/federation-cli.test.ts test/federation.test.ts test/filesystem-locator.test.ts test/game-workflow.test.ts test/git-fixture-temp.test.ts test/graph-engineering.test.ts test/hswm-integration.test.ts test/language.test.ts test/lean4.test.ts test/locator.test.ts test/mcp-config.test.ts test/mcp.test.ts test/memory-relocation-readonly.test.ts test/memory-relocation.test.ts test/native-agent-http.test.ts test/native-agent.test.ts test/native-delivery.test.ts test/native-development-plan.test.ts test/native-dispatch-fault.test.ts test/native-dispatch.test.ts test/native-http.test.ts test/native-implementation.test.ts test/native-observation.test.ts test/native-profile-runtime.test.ts test/native-profile-store.test.ts test/native-profile.test.ts test/navigation.test.ts test/observation-boundaries.test.ts test/observation-envelope.test.ts test/observation-options-errors.test.ts test/observation-url-aliases.test.ts test/observation-validation.test.ts test/observation.test.ts test/omc-internet.test.ts test/omc-placement.test.ts test/omc-workspace.test.ts test/permissions.test.ts test/pierce.test.ts test/portable-transfer-bindings.test.ts test/portable-transfer-export.test.ts test/portable-transfer-git-adversarial.test.ts test/portable-transfer-git-bindings.test.ts test/portable-transfer-git-cli.test.ts test/portable-transfer-git-import-cli.test.ts test/portable-transfer-git-import.test.ts test/portable-transfer-git-restore-adversarial.test.ts test/portable-transfer-git-state-adversarial.test.ts test/portable-transfer-git-state-integration.test.ts test/portable-transfer-git-state-restore.test.ts test/portable-transfer-git-state.test.ts test/portable-transfer-git.test.ts test/portable-transfer-portability.test.ts test/portable-transfer-restore.test.ts test/portable-transfer.test.ts test/program-store.test.ts test/project.test.ts test/property-graph.test.ts test/record-validation.test.ts test/resolve.test.ts test/resource-bindings.test.ts test/resource-graph-platform.test.ts test/resource-graph.test.ts test/rule-policy.test.ts test/rule-weight-evidence.test.ts test/rule-weight-review-cli.test.ts test/rule-weight-review.test.ts test/semantic-projection-validation.test.ts test/source-closure.test.ts test/storage.test.ts test/worktree-execution.test.ts test/worktree-graph-cli.test.ts test/worktree-lifecycle.test.ts",
           "exitCode": 0,
-          "observed": "Linux Node 24.20.0: 27 focused tests PASS, fail/skip 0 at the pinned source revision."
+          "observed": "Linux Node 24.20.0: 657 full-suite tests PASS (includes all delivered test files); 0 fail/skip."
         },
         {
           "kind": "command",
-          "command": "node --import tsx --test --test-concurrency=2 --test-reporter=tap test/*.test.ts",
+          "command": "npm exec --offline --package=node@22 -- node --import tsx --test --test-concurrency=2 --test-reporter=tap test/adapter-boundaries.test.ts test/adapters.test.ts test/addon-binding-cli.test.ts test/agent-context.test.ts test/application.test.ts test/attempt-state.test.ts test/binding-graph.test.ts test/binding-inspection.test.ts test/bounded-read.test.ts test/capability-catalog.test.ts test/capability-inventory-boundaries.test.ts test/capability-platform.test.ts test/checkout-guard.test.ts test/cli-adapter-parity.test.ts test/cli-graph-fixture.test.ts test/cli-help.test.ts test/cli-host-boundaries.test.ts test/cli-host.test.ts test/cli-operation.test.ts test/cli-platform.test.ts test/cli-process.test.ts test/cli-project-inputs.test.ts test/cli-recovery.test.ts test/cli-stdin.test.ts test/cli.test.ts test/code.test.ts test/compact-counter.test.ts test/compact.test.ts test/contracts.test.ts test/domain-profile-platform.test.ts test/ecosystem-completion.test.ts test/engineering-contracts.test.ts test/engineering-workflow.test.ts test/federation-cli.test.ts test/federation.test.ts test/filesystem-locator.test.ts test/game-workflow.test.ts test/git-fixture-temp.test.ts test/graph-engineering.test.ts test/hswm-integration.test.ts test/language.test.ts test/lean4.test.ts test/locator.test.ts test/mcp-config.test.ts test/mcp.test.ts test/memory-relocation-readonly.test.ts test/memory-relocation.test.ts test/native-agent-http.test.ts test/native-agent.test.ts test/native-delivery.test.ts test/native-development-plan.test.ts test/native-dispatch-fault.test.ts test/native-dispatch.test.ts test/native-http.test.ts test/native-implementation.test.ts test/native-observation.test.ts test/native-profile-runtime.test.ts test/native-profile-store.test.ts test/native-profile.test.ts test/navigation.test.ts test/observation-boundaries.test.ts test/observation-envelope.test.ts test/observation-options-errors.test.ts test/observation-url-aliases.test.ts test/observation-validation.test.ts test/observation.test.ts test/omc-internet.test.ts test/omc-placement.test.ts test/omc-workspace.test.ts test/permissions.test.ts test/pierce.test.ts test/portable-transfer-bindings.test.ts test/portable-transfer-export.test.ts test/portable-transfer-git-adversarial.test.ts test/portable-transfer-git-bindings.test.ts test/portable-transfer-git-cli.test.ts test/portable-transfer-git-import-cli.test.ts test/portable-transfer-git-import.test.ts test/portable-transfer-git-restore-adversarial.test.ts test/portable-transfer-git-state-adversarial.test.ts test/portable-transfer-git-state-integration.test.ts test/portable-transfer-git-state-restore.test.ts test/portable-transfer-git-state.test.ts test/portable-transfer-git.test.ts test/portable-transfer-portability.test.ts test/portable-transfer-restore.test.ts test/portable-transfer.test.ts test/program-store.test.ts test/project.test.ts test/property-graph.test.ts test/record-validation.test.ts test/resolve.test.ts test/resource-bindings.test.ts test/resource-graph-platform.test.ts test/resource-graph.test.ts test/rule-policy.test.ts test/rule-weight-evidence.test.ts test/rule-weight-review-cli.test.ts test/rule-weight-review.test.ts test/semantic-projection-validation.test.ts test/source-closure.test.ts test/storage.test.ts test/worktree-execution.test.ts test/worktree-graph-cli.test.ts test/worktree-lifecycle.test.ts",
           "exitCode": 0,
-          "observed": "Node 24.20.0: 657 PASS, fail/cancel/skip/todo 0"
-        },
-        {
-          "kind": "command",
-          "command": "npm exec --offline --package=node@22 -- node --import tsx --test --test-concurrency=2 --test-reporter=tap test/*.test.ts",
-          "exitCode": 0,
-          "observed": "Node 22.23.4: 657 PASS, fail/cancel/skip/todo 0"
-        },
-        {
-          "kind": "command",
-          "command": "npm run test:package-bin",
-          "exitCode": 0,
-          "observed": "Node 24.20.0: installed package gate PASS"
-        },
-        {
-          "kind": "command",
-          "command": "npm exec --offline --package=node@22 -- node --import tsx --test test/cli-package-bin.integration.ts",
-          "exitCode": 0,
-          "observed": "Node 22.23.4: installed package gate PASS"
-        },
-        {
-          "kind": "command",
-          "command": "npm run typecheck",
-          "exitCode": 0,
-          "observed": "strict TypeScript PASS"
-        },
-        {
-          "kind": "command",
-          "command": "npm run build",
-          "exitCode": 0,
-          "observed": "build PASS"
+          "observed": "Linux Node 22.23.4: 657 full-suite tests PASS; 0 fail/skip."
         }
       ]
     },
@@ -221,45 +193,15 @@
         },
         {
           "kind": "command",
-          "command": "node --import tsx --test --test-concurrency=1 test/cli-adapter-parity.test.ts test/adapter-boundaries.test.ts test/cli-stdin.test.ts test/cli.test.ts test/cli-help.test.ts test/cli-project-inputs.test.ts",
+          "command": "node --import tsx --test --test-concurrency=2 --test-reporter=tap test/adapter-boundaries.test.ts test/adapters.test.ts test/addon-binding-cli.test.ts test/agent-context.test.ts test/application.test.ts test/attempt-state.test.ts test/binding-graph.test.ts test/binding-inspection.test.ts test/bounded-read.test.ts test/capability-catalog.test.ts test/capability-inventory-boundaries.test.ts test/capability-platform.test.ts test/checkout-guard.test.ts test/cli-adapter-parity.test.ts test/cli-graph-fixture.test.ts test/cli-help.test.ts test/cli-host-boundaries.test.ts test/cli-host.test.ts test/cli-operation.test.ts test/cli-platform.test.ts test/cli-process.test.ts test/cli-project-inputs.test.ts test/cli-recovery.test.ts test/cli-stdin.test.ts test/cli.test.ts test/code.test.ts test/compact-counter.test.ts test/compact.test.ts test/contracts.test.ts test/domain-profile-platform.test.ts test/ecosystem-completion.test.ts test/engineering-contracts.test.ts test/engineering-workflow.test.ts test/federation-cli.test.ts test/federation.test.ts test/filesystem-locator.test.ts test/game-workflow.test.ts test/git-fixture-temp.test.ts test/graph-engineering.test.ts test/hswm-integration.test.ts test/language.test.ts test/lean4.test.ts test/locator.test.ts test/mcp-config.test.ts test/mcp.test.ts test/memory-relocation-readonly.test.ts test/memory-relocation.test.ts test/native-agent-http.test.ts test/native-agent.test.ts test/native-delivery.test.ts test/native-development-plan.test.ts test/native-dispatch-fault.test.ts test/native-dispatch.test.ts test/native-http.test.ts test/native-implementation.test.ts test/native-observation.test.ts test/native-profile-runtime.test.ts test/native-profile-store.test.ts test/native-profile.test.ts test/navigation.test.ts test/observation-boundaries.test.ts test/observation-envelope.test.ts test/observation-options-errors.test.ts test/observation-url-aliases.test.ts test/observation-validation.test.ts test/observation.test.ts test/omc-internet.test.ts test/omc-placement.test.ts test/omc-workspace.test.ts test/permissions.test.ts test/pierce.test.ts test/portable-transfer-bindings.test.ts test/portable-transfer-export.test.ts test/portable-transfer-git-adversarial.test.ts test/portable-transfer-git-bindings.test.ts test/portable-transfer-git-cli.test.ts test/portable-transfer-git-import-cli.test.ts test/portable-transfer-git-import.test.ts test/portable-transfer-git-restore-adversarial.test.ts test/portable-transfer-git-state-adversarial.test.ts test/portable-transfer-git-state-integration.test.ts test/portable-transfer-git-state-restore.test.ts test/portable-transfer-git-state.test.ts test/portable-transfer-git.test.ts test/portable-transfer-portability.test.ts test/portable-transfer-restore.test.ts test/portable-transfer.test.ts test/program-store.test.ts test/project.test.ts test/property-graph.test.ts test/record-validation.test.ts test/resolve.test.ts test/resource-bindings.test.ts test/resource-graph-platform.test.ts test/resource-graph.test.ts test/rule-policy.test.ts test/rule-weight-evidence.test.ts test/rule-weight-review-cli.test.ts test/rule-weight-review.test.ts test/semantic-projection-validation.test.ts test/source-closure.test.ts test/storage.test.ts test/worktree-execution.test.ts test/worktree-graph-cli.test.ts test/worktree-lifecycle.test.ts",
           "exitCode": 0,
-          "observed": "Linux Node 24.20.0: 27 focused tests PASS, fail/skip 0 at the pinned source revision."
+          "observed": "Linux Node 24.20.0: 657 full-suite tests PASS (includes all delivered test files); 0 fail/skip."
         },
         {
           "kind": "command",
-          "command": "node --import tsx --test --test-concurrency=2 --test-reporter=tap test/*.test.ts",
+          "command": "npm exec --offline --package=node@22 -- node --import tsx --test --test-concurrency=2 --test-reporter=tap test/adapter-boundaries.test.ts test/adapters.test.ts test/addon-binding-cli.test.ts test/agent-context.test.ts test/application.test.ts test/attempt-state.test.ts test/binding-graph.test.ts test/binding-inspection.test.ts test/bounded-read.test.ts test/capability-catalog.test.ts test/capability-inventory-boundaries.test.ts test/capability-platform.test.ts test/checkout-guard.test.ts test/cli-adapter-parity.test.ts test/cli-graph-fixture.test.ts test/cli-help.test.ts test/cli-host-boundaries.test.ts test/cli-host.test.ts test/cli-operation.test.ts test/cli-platform.test.ts test/cli-process.test.ts test/cli-project-inputs.test.ts test/cli-recovery.test.ts test/cli-stdin.test.ts test/cli.test.ts test/code.test.ts test/compact-counter.test.ts test/compact.test.ts test/contracts.test.ts test/domain-profile-platform.test.ts test/ecosystem-completion.test.ts test/engineering-contracts.test.ts test/engineering-workflow.test.ts test/federation-cli.test.ts test/federation.test.ts test/filesystem-locator.test.ts test/game-workflow.test.ts test/git-fixture-temp.test.ts test/graph-engineering.test.ts test/hswm-integration.test.ts test/language.test.ts test/lean4.test.ts test/locator.test.ts test/mcp-config.test.ts test/mcp.test.ts test/memory-relocation-readonly.test.ts test/memory-relocation.test.ts test/native-agent-http.test.ts test/native-agent.test.ts test/native-delivery.test.ts test/native-development-plan.test.ts test/native-dispatch-fault.test.ts test/native-dispatch.test.ts test/native-http.test.ts test/native-implementation.test.ts test/native-observation.test.ts test/native-profile-runtime.test.ts test/native-profile-store.test.ts test/native-profile.test.ts test/navigation.test.ts test/observation-boundaries.test.ts test/observation-envelope.test.ts test/observation-options-errors.test.ts test/observation-url-aliases.test.ts test/observation-validation.test.ts test/observation.test.ts test/omc-internet.test.ts test/omc-placement.test.ts test/omc-workspace.test.ts test/permissions.test.ts test/pierce.test.ts test/portable-transfer-bindings.test.ts test/portable-transfer-export.test.ts test/portable-transfer-git-adversarial.test.ts test/portable-transfer-git-bindings.test.ts test/portable-transfer-git-cli.test.ts test/portable-transfer-git-import-cli.test.ts test/portable-transfer-git-import.test.ts test/portable-transfer-git-restore-adversarial.test.ts test/portable-transfer-git-state-adversarial.test.ts test/portable-transfer-git-state-integration.test.ts test/portable-transfer-git-state-restore.test.ts test/portable-transfer-git-state.test.ts test/portable-transfer-git.test.ts test/portable-transfer-portability.test.ts test/portable-transfer-restore.test.ts test/portable-transfer.test.ts test/program-store.test.ts test/project.test.ts test/property-graph.test.ts test/record-validation.test.ts test/resolve.test.ts test/resource-bindings.test.ts test/resource-graph-platform.test.ts test/resource-graph.test.ts test/rule-policy.test.ts test/rule-weight-evidence.test.ts test/rule-weight-review-cli.test.ts test/rule-weight-review.test.ts test/semantic-projection-validation.test.ts test/source-closure.test.ts test/storage.test.ts test/worktree-execution.test.ts test/worktree-graph-cli.test.ts test/worktree-lifecycle.test.ts",
           "exitCode": 0,
-          "observed": "Node 24.20.0: 657 PASS, fail/cancel/skip/todo 0"
-        },
-        {
-          "kind": "command",
-          "command": "npm exec --offline --package=node@22 -- node --import tsx --test --test-concurrency=2 --test-reporter=tap test/*.test.ts",
-          "exitCode": 0,
-          "observed": "Node 22.23.4: 657 PASS, fail/cancel/skip/todo 0"
-        },
-        {
-          "kind": "command",
-          "command": "npm run test:package-bin",
-          "exitCode": 0,
-          "observed": "Node 24.20.0: installed package gate PASS"
-        },
-        {
-          "kind": "command",
-          "command": "npm exec --offline --package=node@22 -- node --import tsx --test test/cli-package-bin.integration.ts",
-          "exitCode": 0,
-          "observed": "Node 22.23.4: installed package gate PASS"
-        },
-        {
-          "kind": "command",
-          "command": "npm run typecheck",
-          "exitCode": 0,
-          "observed": "strict TypeScript PASS"
-        },
-        {
-          "kind": "command",
-          "command": "npm run build",
-          "exitCode": 0,
-          "observed": "build PASS"
+          "observed": "Linux Node 22.23.4: 657 full-suite tests PASS; 0 fail/skip."
         }
       ]
     },
@@ -286,118 +228,86 @@
           "kind": "command",
           "command": "node --import tsx --test test/cli-package-bin.integration.ts",
           "exitCode": 0,
-          "observed": "Linux Node 24.20.0: 1 installed-tarball test PASS; actual package bins, all SDK exports and MCP initialize/check verified with locked dependencies in managed memory scratch."
-        },
-        {
-          "kind": "command",
-          "command": "node --import tsx --test --test-concurrency=2 --test-reporter=tap test/*.test.ts",
-          "exitCode": 0,
-          "observed": "Node 24.20.0: 657 PASS, fail/cancel/skip/todo 0"
-        },
-        {
-          "kind": "command",
-          "command": "npm exec --offline --package=node@22 -- node --import tsx --test --test-concurrency=2 --test-reporter=tap test/*.test.ts",
-          "exitCode": 0,
-          "observed": "Node 22.23.4: 657 PASS, fail/cancel/skip/todo 0"
-        },
-        {
-          "kind": "command",
-          "command": "npm run test:package-bin",
-          "exitCode": 0,
-          "observed": "Node 24.20.0: installed package gate PASS"
+          "observed": "Linux Node 24.20.0: Installed-package gate PASS: bins, all SDK exports and MCP."
         },
         {
           "kind": "command",
           "command": "npm exec --offline --package=node@22 -- node --import tsx --test test/cli-package-bin.integration.ts",
           "exitCode": 0,
-          "observed": "Node 22.23.4: installed package gate PASS"
-        },
-        {
-          "kind": "command",
-          "command": "npm run typecheck",
-          "exitCode": 0,
-          "observed": "strict TypeScript PASS"
-        },
-        {
-          "kind": "command",
-          "command": "npm run build",
-          "exitCode": 0,
-          "observed": "build PASS"
+          "observed": "Linux Node 22.23.4: Installed-package gate PASS."
         }
       ]
     }
   ],
   "limitations": [
-    "Linux Node 24.20.0 and Node 22.23.4 only; macOS/Windows and remote services not tested.",
-    "Core functional-assurance performance/operating acceptance remains NOT_READY; these software results do not qualify every profile.",
-    "Initial Lean timeouts are retained. A same-limit unbounded-worker recheck passed 2/4; a single-worker probe then passed. The bounded-worker implementation passed 4/4; the new combined candidate will be verified separately."
+    "C02/C03/C04 are verified on Linux Node 24.20.0 and 22.23.4; macOS/Windows and remote services are not tested.",
+    "Both runtimes passed 657 tests and the installed-package gate at this exact candidate.",
+    "Lean build passes, but latest integration attempts time out at the unchanged 30-second deadlines. A bounded-worker run passed 4/4 once; later memory and disk scratch runs failed 4/4. Root cause and repeatability remain unresolved.",
+    "Global core/product qualification remains NOT_READY; no performance or operating-effectiveness claim."
   ],
   "runs": {
     "baseline": "3c235788161147ea9ebae7f57e6570cf",
     "installedPackage": "a90b18eafd974a2eaa5ec875f2b51aab",
     "final": "061373b056c4463bb63a5426e04df366",
-    "boundedLean": "00d6a4e305be4f989532b822d00c0565"
+    "boundedLean": "00d6a4e305be4f989532b822d00c0565",
+    "finalCandidate": "7386cd2db2a747feafa34a77ff83cf69",
+    "leanDiskRecheck": "04d7d48b644449b2ac31fc1ba6f1e6b5"
   },
   "finalChecks": [
     {
-      "command": "node --import tsx --test --test-concurrency=2 --test-reporter=tap test/*.test.ts",
-      "exitCode": 0,
-      "observed": "Node 24.20.0: 657 PASS, fail/cancel/skip/todo 0",
-      "log": "node24-tests.log",
-      "sha256": "sha256:634c53dd83401eb09307f67217a9df46feaaabfd276be4bbf65bf579ef080ee9"
-    },
-    {
-      "command": "npm exec --offline --package=node@22 -- node --import tsx --test --test-concurrency=2 --test-reporter=tap test/*.test.ts",
-      "exitCode": 0,
-      "observed": "Node 22.23.4: 657 PASS, fail/cancel/skip/todo 0",
-      "log": "node22-tests.log",
-      "sha256": "sha256:c983d4e138bd403fe70386dc66c6b093bb04e3a2d75710576b658436c4c5596e"
-    },
-    {
-      "command": "npm run test:package-bin",
-      "exitCode": 0,
-      "observed": "Node 24.20.0: installed package gate PASS",
-      "log": "node24-package.log",
-      "sha256": "sha256:14508257409fc88f740ab3b98cff11e3cb4020571ec0581c7db57e27e80a0414"
-    },
-    {
-      "command": "npm exec --offline --package=node@22 -- node --import tsx --test test/cli-package-bin.integration.ts",
-      "exitCode": 0,
-      "observed": "Node 22.23.4: installed package gate PASS",
-      "log": "node22-package.log",
-      "sha256": "sha256:c26cc4ab190cb3d6e59d8d6a2c2ce351a3beaabf02925715d6cdfae82af77cd2"
-    },
-    {
       "command": "npm run typecheck",
       "exitCode": 0,
-      "observed": "strict TypeScript PASS",
+      "observed": "PASS",
       "log": "typecheck.log",
       "sha256": "sha256:6201a844b2c39127b1d84c6e3d93c5030edeeb8569a7633e38c3369cab5ad0d4"
     },
     {
       "command": "npm run build",
       "exitCode": 0,
-      "observed": "build PASS",
+      "observed": "PASS",
       "log": "build.log",
       "sha256": "sha256:88aef28abd6ef59f9ceed845792fbe7a0f51397986218ca7d0908e7565f50c8c"
     },
     {
-      "command": "npm run test:lean",
-      "exitCode": 1,
-      "observed": "Lean build PASS; initial integration attempt 0/4 passed: each process reached the existing 30-second deadline. Separate from C02/C03/C04 task verification.",
-      "log": "lean.log",
-      "sha256": "sha256:cddb7e24167b2ef9d1671942a6c56a0ab98f5e8884f75146d85e371dc186ddd2"
+      "command": "node --import tsx --test --test-concurrency=2 --test-reporter=tap test/*.test.ts",
+      "exitCode": 0,
+      "observed": "Node 24.20.0: 657 PASS, fail/skip/cancel/todo 0",
+      "log": "node24-tests.log",
+      "sha256": "sha256:f46d16fd194e6476c9f8c211b1c2cffb670a54b16a6c03fc55f3f752434e3018"
+    },
+    {
+      "command": "npm exec --offline --package=node@22 -- node --import tsx --test --test-concurrency=2 --test-reporter=tap test/*.test.ts",
+      "exitCode": 0,
+      "observed": "Node 22.23.4: 657 PASS, fail/skip/cancel/todo 0",
+      "log": "node22-tests.log",
+      "sha256": "sha256:8cdf6a859a6e091b5994c021aae5f8fcd30f8583c62860ff3f2667f48ae753a3"
+    },
+    {
+      "command": "npm run test:package-bin",
+      "exitCode": 0,
+      "observed": "Node 24.20.0: actual installed tarball gate PASS",
+      "log": "node24-package.log",
+      "sha256": "sha256:b382f4c214e9b29d3448048a995c8cc18279b3434b2e0ecf4ab2da617aaab6f2"
+    },
+    {
+      "command": "npm exec --offline --package=node@22 -- node --import tsx --test test/cli-package-bin.integration.ts",
+      "exitCode": 0,
+      "observed": "Node 22.23.4: actual installed tarball gate PASS",
+      "log": "node22-package.log",
+      "sha256": "sha256:78511e7e9ce6410e9c8190cb9693389be49700352839fd1aeb9a14369d0c3e08"
     },
     {
       "command": "npm run test:lean",
-      "exitCode": 0,
-      "observed": "4 PASS after --threads=1; same 30-second deadlines and unchanged proof/axiom assertions.",
+      "exitCode": 1,
+      "observed": "Lean build PASS; integration 0/4 PASS, four 30-second timeouts",
       "log": "lean.log",
-      "sha256": "sha256:47666592905bdeef0a4bb2ef76aefe3a4ed220ded8112c16656fb3231817f0df",
-      "sourceBytePins": {
-        "src/integrations/lean4.ts": "sha256:d4c193fe71b4b8a0c9d1b51dabd4fa37d22a1b7a3ceb34612a8e8beefa00c457",
-        "test/lean4.integration.ts": "sha256:82ca6e7c0cbf43de1262be79e3889f5a0a1aae8af6005b084c35cd7500697871"
-      }
+      "sha256": "sha256:90f849ee831f04d1bc09107541ca34b7413d6082292447af632e1843f755e9c9"
     }
-  ]
+  ],
+  "previousReceipt": {
+    "gitRevision": "1523f27822864e8267ef3cb049f346b644648531",
+    "path": "research/architecture/core-cli-c02-c04.receipt.json",
+    "priorImplementationCommit": "4d80a74cbbae5831792fab09f484fd55067b0736"
+  },
+  "integrationStatus": "PARTIAL_LEAN_TIMEOUT"
 }
