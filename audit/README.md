@@ -1,5 +1,49 @@
 # 검증 기록
 
+## 2026-11-06 B0 → C04 → C02/C03 → 통합 검증
+
+코어 구현 판본은 `4d80a74cbbae5831792fab09f484fd55067b0736`이다. 구현·테스트·package 파일
+210개의 bytes를 그 Git revision과 대조했다. 이후 문서·작업 상태·실행 영수증은 별도
+기록 변경이다. 전체 제품의 기능 완전성·모든 OS·성능 qualification을 선언하지 않는다.
+
+| 단계 | 결과 |
+|---|---|
+| B0 | 기존 Node 24.20.0 테스트 **649 PASS**, 실패·skip 0, 타입·빌드 PASS. |
+| C04 | tarball을 격리 consumer에 lockfile 판본으로 설치해 실제 bin·모든 SDK export·MCP 초기화/check를 검증했다. 검사 대상은 원래 source tree/tsx를 사용하지 않는다. `npm run test:package-bin`과 CI Node 22/24 matrix에 연결했다. |
+| C02 | adapt의 hop/resource/link/visit/via·compact bytes/cache/stats 옵션을 구현했다. 콜론이 있는 native link ID, property/resource/federation, source context 대조와 입력 전 거부를 검사했다. |
+| C03 | pure check/compile/context의 stdin을 구현했다. 파일/stdin 원문을 1 MiB·유효한 UTF-8로 제한하고 stdin deadline 기본 15초·설정 1..60000ms, 입력 종료/오류/초과 시 정리를 검사했다. |
+| 집중 회귀 | 현재 판본에서 관련 CLI·adapter 검사 **27 PASS**, 실패·skip 0. |
+| B4 Node 24 | 전체 **657 PASS**, 실패·skip 0, 타입·빌드·실제 설치 패키지 gate PASS. |
+| B4 Node 22 | Node 22.23.4 전체 **657 PASS**, 실패·skip 0, 실제 설치 패키지 gate PASS. |
+| Lean | 기본 worker 설정은 첫 실행 4 timeout, 재검증 2 timeout/2 PASS였다. `--threads=1` probe 통과 후 관측 worker 수를 제한해 **4 PASS**, 실패·skip 0으로 복구했다. 기존 30초·출력 한도·54개 정리·TS 대조를 유지했다. |
+| 구조·기존 계약 | engineering 반례 25 PASS, portable-transfer 계약 12 PASS, 선언 RDF/SHACL 및 타입 IRI 충돌 검사 PASS, engineering RDF/SHACL PASS, PT01 질의 8·부정 사례 11 PASS, 기능 계획 24 tests·9 queries·11 RDF 부정 사례 PASS, 현재 architecture 부정 사례 18 PASS. |
+
+실행 환경 문제도 보존한다. 첫 B0 실행은 NFS의 remapped ownership 때문에 Git fixture가
+거부되어 중단했다. 관리형 64 MiB 메모리 scratch에서 같은 기준을 다시 실행해 통과했다.
+C04 첫 시도는 offline registry metadata 부재, 두 번째는 NFS에서 pack 종료 제한에 걸렸다.
+lockfile 기반 `npm ci`, update notifier 비활성화, 관리형 memory scratch를 사용한 실행에서
+통과했다. 검사를 약화하거나 전역 Git safe.directory 예외를 만들지 않았다.
+
+관리형 실행 ID: 초기 B0 `4014d5f0f9de4c58a2a7298f189a8081`(중단), B0 PASS
+`3c235788161147ea9ebae7f57e6570cf`, 초기 package `c356b0e5f47e401e8d251678c2a57a00`와
+`4988e63f3ba547c0b2ae179da4964c7b`(실패), package PASS `a90b18eafd974a2eaa5ec875f2b51aab`,
+초기 통합 실행 `061373b056c4463bb63a5426e04df366`, Lean 재검증 `d6a7365d76f2413a9a8f3194378dd97f`, 단일 worker probe `14a23a7992e14d76ab3c864ef609bd3b`, bounded Lean PASS `00d6a4e305be4f989532b822d00c0565`. 원시 로그는 관리형 artifact store에 둔다.
+CI가 소비하는 기존 [코어 CLI 영수증 형식](../research/architecture/core-cli-c02-c04.receipt.json)과
+[현재 작업 그래프](../research/architecture/syntax-cli.graph.json)에 완료 근거를 연결했다.
+
+```sh
+npm run typecheck
+node --import tsx --test --test-concurrency=2 test/*.test.ts
+npm run build
+npm run test:package-bin
+npm run test:lean
+```
+
+공유 호스트에서는 위 무거운 검사를 기존 managed runner의 admission·RAM·scratch 한도 안에서
+실행한다. 이번 Linux 검증을 macOS/Windows나 원격 서비스 실행으로 집계하지 않는다.
+코어 CLI 작업의 완료와 [기능 완전성 계약](../docs/FUNCTIONAL_COMPLETENESS.md)의 각 profile
+전체 인수는 구분한다. 성능 workload의 p95·운영 효능·모든 조합의 인수는 미측정이다.
+
 ## 2026-11-03 기능 완전성·Git 커밋 연결 후속 검증
 
 **판정: 현재 USL은 기능적으로 완벽하거나 개발 계획 전체가 완료된 상태가 아니다.**

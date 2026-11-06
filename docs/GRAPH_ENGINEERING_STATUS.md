@@ -31,9 +31,9 @@ flowchart LR
   P02["P02 · 완료"]
   P03["P03 · 완료"]
   C01["C01 · 완료"]
-  C02["C02 · 계획"]
-  C03["C03 · 계획"]
-  C04["C04 · 계획"]
+  C02["C02 · 완료"]
+  C03["C03 · 완료"]
+  C04["C04 · 완료"]
   P01 --> P02
   P02 --> P03
   C01 --> C02
@@ -47,11 +47,11 @@ flowchart LR
 | P02 | 선택형 애드온 규칙을 연결하는 방법 정리 | COMPLETED | P01 | 로컬 PASS 기록 / NOT_PROVEN |
 | P03 | CLI 최소 사용 흐름과 호환 예제 검증 | COMPLETED | P02 | 로컬 PASS 기록 / NOT_PROVEN |
 | C01 | Main entry help and command-family contracts | COMPLETED | 없음 | 로컬 PASS 기록 / NOT_PROVEN |
-| C02 | Adapted context traversal and compact-delivery parity | PLANNED | C01 | 구현 전 / NOT_PROVEN |
-| C03 | Bounded pure-core stdin/file pipeline | PLANNED | C01 | 구현 전 / NOT_PROVEN |
-| C04 | Built package-bin compatibility gate | PLANNED | C01 | 구현 전 / NOT_PROVEN |
+| C02 | Adapted context traversal and compact-delivery parity | COMPLETED | C01 | 로컬 PASS 기록 / NOT_PROVEN |
+| C03 | Bounded pure-core stdin/file pipeline | COMPLETED | C01 | 로컬 PASS 기록 / NOT_PROVEN |
+| C04 | Built package-bin compatibility gate | COMPLETED | C01 | 로컬 PASS 기록 / NOT_PROVEN |
 
-**현재 선행 조건이 충족된 미완료 작업: C02, C03, C04.** 이는 작업 순서 판정이며 외부 실행 권한을 부여하지 않는다.
+**현재 선행 조건이 충족된 미완료 작업: 없음.** 이는 작업 순서 판정이며 외부 실행 권한을 부여하지 않는다.
 
 C02·C03·C04 사이의 추가 선행 관계는 선언되어 있지 않다. 실제 작업 시 겹치는 파일의 변경을 조정한다.
 
@@ -75,6 +75,9 @@ C02·C03·C04 사이의 추가 선행 관계는 선언되어 있지 않다. 실�
 
 - P01~P03은 [검증 기록](../research/architecture/binding-delivery.receipt.json)의 2026-10-04 로컬 명령 PASS와 파일 digest로 연결되어 있다. 이 요약의 재생성은 그 테스트 명령을 재실행하지 않는다.
 - C01은 [검증 기록](../research/architecture/core-cli-c01.receipt.json)의 2026-10-04 로컬 명령 PASS, 파일 digest와 source commit `17ad4031ad52b6c5e56352a121a7e3164290a434`으로 연결되어 있다. 이 기록은 Lean 증명이 아니다.
+- C02은 [검증 기록](../research/architecture/core-cli-c02-c04.receipt.json)의 2026-11-06 로컬 명령 PASS, 파일 digest와 source commit `4d80a74cbbae5831792fab09f484fd55067b0736`으로 연결되어 있다. 이 기록은 Lean 증명이 아니다.
+- C03은 [검증 기록](../research/architecture/core-cli-c02-c04.receipt.json)의 2026-11-06 로컬 명령 PASS, 파일 digest와 source commit `4d80a74cbbae5831792fab09f484fd55067b0736`으로 연결되어 있다. 이 기록은 Lean 증명이 아니다.
+- C04은 [검증 기록](../research/architecture/core-cli-c02-c04.receipt.json)의 2026-11-06 로컬 명령 PASS, 파일 digest와 source commit `4d80a74cbbae5831792fab09f484fd55067b0736`으로 연결되어 있다. 이 기록은 Lean 증명이 아니다.
 - JSON-LD/RDF 교환 표현과 PROV-O 출처 관계, SHACL 역할·타입·카디널리티 검사를 사용한다. USL 어휘와 task 상태 규약은 프로젝트 소유다.
 - 별도 검증기가 각 기록이 가리키는 Git commit의 파일 digest, 완료 근거 연결, 작업 상태와 선행 관계의 순환 여부를 확인한다. 명령 기록은 서명된 실행 증명이나 원격 상태 관측이 아니다.
 - 완료된 작업은 해당 수용 기준의 로컬 검증 기록을 뜻한다. graph-cli 제안 전체나 남은 계획 작업의 완료를 뜻하지 않는다.
@@ -98,10 +101,10 @@ python3 scripts/validate-syntax-cli-architecture.py
 
 SHACL 검사는 scripts/requirements-standards.txt를 설치한 Python 환경을 사용한다. 원본 catalog/plan 수정 후 generator를 --check 없이 실행하면 그래프와 이 문서를 함께 갱신한다.
 
-그래프 digest: `sha256:6f4029ac7d2af85eec3285cf8bfb9c48e9e93c0df1e2c6b8ed6bc1e079d08d6e`.
+그래프 digest: `sha256:5416bb7f498aad6ef75c3559ee2b1d078c3e387377f3581ee0acdff398949ce5`.
 
 JSON-LD는 같은 입력에서 재생성되는 산출물이라 Git에 넣지 않는다. generator를 --check 없이 실행하면 생성되며, `--check`는 메모리에서 다시 만든 bytes의 SHA-256을 아래 lock과 비교한다(파일이 있으면 bytes도 비교). 공유 KG 게시 기록이 가리키는 JSON-LD는 그 기록의 source commit에서 해석한다.
 
 | 재생성 산출물 (Git 제외) | SHA-256 | bytes |
 |---|---|---|
-| `research/architecture/syntax-cli.graph.jsonld` | `sha256:d685a1325d4394c850306703ec7a06aa910abfa72fd4c216c69149b1e0b1a652` | 451006 |
+| `research/architecture/syntax-cli.graph.jsonld` | `sha256:87cf047ef08032aac6696dbc31fd1db199a156da63605a27f3d91db192d80a1d` | 468820 |

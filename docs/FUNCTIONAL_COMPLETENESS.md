@@ -4,6 +4,15 @@
 
 2026-11-03 기준 `1cb134b`의 원문을 고정했다. 최근 감사 6종의 수정은 `989276e`, `a68c46b`에 연결한다. 기존 23개 CP 작업과 C02/C03/C04, native P04/P07/P11/P12의 ID·원래 상태를 그대로 참조한다. 소스는 Git revision·경로·SHA-256으로, 개별 작업은 해당 JSON Pointer로 확인한다. 과거 계획을 현재 구현 상태로 덮어쓰지 않는다.
 
+## 2026-11-06 구현 반영
+
+C02 탐색·compact 옵션, C03 bounded stdin, C04 실제 설치 패키지 gate를 구현했다.
+현재 작업 상태와 source pin은 [Core CLI 계획](CORE_CLI_PLAN.md) 및
+[구현 영수증](../research/architecture/core-cli-c02-c04.receipt.json)에 연결한다.
+아래 2026-11-03/04의 계획 입력·NOT_RUN 인수 명세는 당시 계약으로 유지하며,
+현재 구현 결과를 그 원문에 소급해서 덮어쓰지 않는다. CLI 작업 완료와 전체 제품의
+`NOT_READY`는 서로 다른 범위다. 이번 실행의 상세 검증 결과는 [감사 기록](../audit/README.md)을 따른다.
+
 ## 어떤 범위에서 완전해질 것인가
 
 기존 사용자 결정은 USL을 단순 바인딩 문법과 CLI로 두고 도메인 규칙을 애드온에 맡긴다. [원문과 경계](SYNTAX_CLI_GRAPH_ARCHITECTURE.md)를 유지한다. KG `sym:Concept:usl`은 조회 시 UID 충돌 없이 확인했지만, 2026-09-07의 정의와 “개발 예정” 설명이다. 현재 구현은 저장소 판본으로 판단하며 그 옛 설명을 최신 제품 상태로 쓰지 않는다.

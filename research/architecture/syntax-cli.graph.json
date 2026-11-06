@@ -51,9 +51,9 @@
       "locator": "https://github.com/gj3447/USL/blob/master/research/architecture/core-cli.plan.json",
       "metadata": {
         "path": "research/architecture/core-cli.plan.json",
-        "sourceDigest": "sha256:f2e63859905bf13e94201ae3f1fcbcdd68aca2a82702cb6b431244d257cf0f4d",
+        "sourceDigest": "sha256:8a42aaa533093958e6607d089f27c6f758400bb49487dd443c88454e3aa64846",
         "authority": "SECONDARY_AI",
-        "status": "IN_PROGRESS",
+        "status": "COMPLETED",
         "sourceEvidence": [
           {
             "path": "src/cli.ts",
@@ -407,6 +407,342 @@
           "test/rule-weight-review.test.ts": "sha256:0987adac389bb171e34304e53e90959806c64ba8a4d70efa9a77964ebca021fd",
           "test/semantic-projection-validation.test.ts": "sha256:e9ec995d425513b9844699a5410ac5dd1186f86373ef80b47363fa492476e2c8",
           "test/storage.test.ts": "sha256:22df92e8a30ec11d3afd41cbcff312ffe9afe8e92f1775d761caa7f0e0c6cc53",
+          "tsconfig.json": "sha256:30ca9a93e51148cb6791dfe5b757267a0b4455d08ce525c20fe24366c9c023c3"
+        },
+        "locationStatus": "DECLARED_PUBLIC_LOCATION",
+        "remoteObservation": "NOT_PERFORMED"
+      }
+    },
+    {
+      "id": "source:core-cli-receipt:C02",
+      "types": [
+        "urn:usl:syntax-cli:VerificationReceipt"
+      ],
+      "locator": "https://github.com/gj3447/USL/blob/master/research/architecture/core-cli-c02-c04.receipt.json",
+      "metadata": {
+        "path": "research/architecture/core-cli-c02-c04.receipt.json",
+        "sourceDigest": "sha256:d3fccd0d7a1500d13588ad715e55617ca000fe045dfdb6077cad478cfb890b7b",
+        "authority": "SECONDARY_AI",
+        "status": "PASS",
+        "generatedAt": "2026-11-06",
+        "sourceCommit": "4d80a74cbbae5831792fab09f484fd55067b0736",
+        "sourcePins": {
+          "docs/CLI.md": "sha256:11b2af2c7c61a91186c2b3118f159a493ae6643ce0f185bd7c34867f34907cb9",
+          "docs/GETTING_STARTED.md": "sha256:d49aa254e4a7bf217a55789d424b626419d3d2f46305ec78508043e9d01383c3",
+          "package-lock.json": "sha256:b1e641438d313a659ac432043de33f7283a2b652d764a4b704336c275cd1e1b3",
+          "package.json": "sha256:042b0c402e1c1a091a64e1d512a10571e2f0fbbc92652f3011ea1e31eddab883",
+          "src/adapters.ts": "sha256:1144e97842f5b990083da61fe089f5bd3d852a26cc845c7659fb556577bbcb79",
+          "src/addons/agent-context.ts": "sha256:a7f2297020441c66c1ffa1cd3c94c9bd379cb522eff7b55e9c6a4048bb141f2a",
+          "src/addons/checkout-guard.ts": "sha256:088063d573a2866c3bdf3aa2765b98f0eb14f980c627270f2dfbc4e1f4c464ea",
+          "src/addons/memory-relocation.ts": "sha256:4289b5df5d75b67cbe2e9acd581cda810867c299185fab8bfb2aa613335b7f6c",
+          "src/addons/native-agent-http.ts": "sha256:1b79bc61ed6d8501ed50d2591e0118da1a5a112e09ba820e704f8af83d724beb",
+          "src/addons/native-agent.ts": "sha256:8f5c539cb4130242e1c2836c093faab9fbad4ede9d71d9a14677f545770e1f1e",
+          "src/addons/native-delivery.ts": "sha256:f119145bad8e697f659fe46bc17eb4c5898afa8bc4e4fdf2cce6327454d399b0",
+          "src/addons/native-dispatch.ts": "sha256:01b53ea9e49e286e075bcf4b6c005c2183cfaf30f225f66c0213a3e8cd6975b8",
+          "src/addons/native-http.ts": "sha256:1460e2f1bb14b9924ca75f5c70138fe9407836f022a48a9de99417f4659c81fe",
+          "src/addons/native-observation.ts": "sha256:4c6a10e4dfabdb0037393f48a19da95b0603448ec9f83c05a2011c914855ec9e",
+          "src/addons/native-profile-runtime.ts": "sha256:0abaa71f279177804205d4181bd52303d6f0a30192043ad1fd5e8808771ffd03",
+          "src/addons/native-profile-store.ts": "sha256:c10e006c29c6855fe8e0916688eeb35b9df40c1df93ba25e1b48afe9674e72c4",
+          "src/addons/native-profile.ts": "sha256:f7050a87b1227f5286c406f8f1c917224de492a2bee4291232d6bcbca26809d2",
+          "src/addons/portable-transfer-bindings.ts": "sha256:af82f9b1faef0e5495835c8b13bad046a6bd23bd55b3a472fe7b6b3586018e05",
+          "src/addons/portable-transfer-export.ts": "sha256:72551a351c82cb13945cdc16d2ae82509f86d4af1adfce937c355abb8ca24d8a",
+          "src/addons/portable-transfer-git-bindings.ts": "sha256:de33ca248de6ace2c47e3b02292cec74534e0e75b1af376d01e4ef39f506528d",
+          "src/addons/portable-transfer-git-state-bindings.ts": "sha256:6ff2d35b71129d5bc7b64887691a5c7e9e0e91d08e6589c325089af79d7a4ffa",
+          "src/addons/portable-transfer-git-state-restore.ts": "sha256:0d9095fcbee76dd3c13d5d09e5040261766b42818d02414396a2a2cdd0571dc6",
+          "src/addons/portable-transfer-git-state.ts": "sha256:241f447b1201788f32ae6fdd1bbbfb18391ba339d886040a88efda4c0ca6031b",
+          "src/addons/portable-transfer-git.ts": "sha256:738f9e50ff484376bfa3e6fb2c3aba67da46664f9643658949031aca4c30a999",
+          "src/addons/portable-transfer-import.ts": "sha256:e1f6a36c6bc8a16160a3c0b432b165ce91520f84cb1f77a8c728a93d2c314180",
+          "src/addons/portable-transfer.ts": "sha256:31b67734a93affdad0918e11de59b67c49fb9ace525495c46f5490a58aee17ad",
+          "src/addons/rule-policy.ts": "sha256:02eb7d43a4d2b2b167efe818af55b8aeae750d466f93dcea9bc9449ac776b86c",
+          "src/addons/rule-weight-evidence.ts": "sha256:bf82271dd4f14bba14f28670fdb67e49f4844eec6173cd323fcb4b875707d463",
+          "src/addons/rule-weight-review.ts": "sha256:ce584603fd6d7cd9ecbc871fc059c28ddb402f3344f6a4ff84093512df6abd8d",
+          "src/application.ts": "sha256:4983246a8e075f5da66581698b4eef2774937db87dcd8dd2fc4ae68bb304d10f",
+          "src/attempt-state.ts": "sha256:15d4bb7f6465d1b39066b0f182953fef24e7eb7e208dc3a0d81f068464935e7e",
+          "src/binding-inspection.ts": "sha256:bf3b42d8c32ddfacf04f9dec8104d61e202f10190ec74f9bd377340b550975e8",
+          "src/bounded-read.ts": "sha256:0c80a00c84b4bf7db9be2cf1c399c6911628192e7ef94f9de09fec695f081ce2",
+          "src/capabilities.ts": "sha256:56947b7411b532f89a1a8af703885b748e5b47f70f1345225bf627301d333018",
+          "src/capability-catalog.ts": "sha256:6a8b0ac0696d8afdbca1a3d8d242def7c39c0f4a73c59d53857747dab703ddbc",
+          "src/cli-adapter.ts": "sha256:c09d4b391ba770e27def1d47849bb63b062344a9b3019838cd3adac04ec94c9e",
+          "src/cli-capabilities.ts": "sha256:48cee118eeccaaea3e2a0aefa3bdd292382a91a51e33a6895e4d7bd810ee1c70",
+          "src/cli-context.ts": "sha256:fb57f15b140f26e7e9a3b67345b1776330fa789389e1c967d3d5e44dd94090f9",
+          "src/cli-help.ts": "sha256:42dd4fe11ac6101884ecc7746cb0aa8f44f20bea63aae4063a17cfa4845b7fb2",
+          "src/cli-host-command.ts": "sha256:f328f49fdd91046d1216f307e23e91cc06481e08af0f180609b8b3f07fd95f77",
+          "src/cli-host.ts": "sha256:21ab5ce0021e01bf6e92c6ceeadc081bbe8069992935e081ac81612bfe15e6fa",
+          "src/cli-io.ts": "sha256:bb7eeefb99c4983b9f88b90a4d0862d296f9a9056c5ee6cc5923c1a20b2cd308",
+          "src/cli-operation.ts": "sha256:ac45d633e9eafddd995db8346e22fd1676690cb86e39a4eea2dddd5af226474b",
+          "src/cli-platform.ts": "sha256:289c4a3a8bcd6c26811924bb703a0038894c7b64207964142ce25ae588c0771a",
+          "src/cli-process.ts": "sha256:c9d20c5af3b9a8aeb81c42a5ded7b4706d59dee08ac2d15d101de34b11d3fa29",
+          "src/cli-recovery.ts": "sha256:8dfd31cb753d765e9f5d68d3d603c815fba73f7238dda95c2270add562230ce9",
+          "src/cli.ts": "sha256:fb4c18f96f077ff4808f5ada4d660ce68ac9a66a791624027356e6331f0e1f85",
+          "src/contract-core.ts": "sha256:dfa9a3d5387dc9f77afa90c4247b1b0afe2decf824b3f70cca328b5e4891e322",
+          "src/domain-profile.ts": "sha256:625283ea49fea72688970c38ecce1f0681fd474b74931b2e43d883a13b89c7b6",
+          "src/domain.ts": "sha256:3075ba320e6e59dfaa6d6bb634c743feb4594778db17b244ea0aaa2315d61b1d",
+          "src/engineering-review.ts": "sha256:9c5eed58e088fcec45350f2516d41dad5b5add3bb5fb3e004ca94e8db0daf577",
+          "src/index.ts": "sha256:da492e4fa890b58aa4027479abf05748ba4c9ff0ae57dfc0b532fe9f6c2fafa4",
+          "src/integrations/capability-inventory.ts": "sha256:7a229072098f4aa1d656a538d7deba056653becbcfdbcca0d09e5e3f35c24e7c",
+          "src/integrations/federation.ts": "sha256:439cc2e5ad39307a578eb1072862c99c513d50b3e9506febab713f97878cf9fc",
+          "src/integrations/graph-engineering.ts": "sha256:5ce9b8cf12909480fcf10dd15c26a843c881b07374c9860f04c2817e96eec3a6",
+          "src/integrations/hswm.ts": "sha256:bf119667f13fd458fd87b39b3954f429b1552a248889b7b97845d2d92f28eb30",
+          "src/integrations/lean4.ts": "sha256:a6b3921beb48da0cc764e927f345797be9c8475409a822e1419e43c8e27d8ce7",
+          "src/integrations/omc-placement.ts": "sha256:6dbd55c944b642ac4392cbfb04f58af17ba30524fd500dcac1ebb0d543debb1f",
+          "src/integrations/omc-workspace.ts": "sha256:a160c4f0bcd376e9a140e71d609c8cc05d2de3ef59b1ce7d18993861ca5deb23",
+          "src/integrations/property-graph.ts": "sha256:cd66f7590dfeb790b4ee2254c3e1059abf42ab0eb7a6814bf71f373b52bc24b5",
+          "src/integrations/resource-bindings.ts": "sha256:4d7588cb734b3d4c3cb22b77216e44e32c6801a11aba184227ecd121d4d42902",
+          "src/integrations/resource-graph.ts": "sha256:99883e5a2c40ae86a25c46638e655b6d149b1f6ad002c87d7f492d51e27f0ed6",
+          "src/json-data.ts": "sha256:bfd430f5dde0b1d1917acda4d54a80f833989e765e4329ecffe48a5072a2ad8a",
+          "src/language/code.ts": "sha256:76b97d1dc700cc58bc82d5b9ff66fe8809f642c191c90297acd8d4662bd99a27",
+          "src/language/compact.ts": "sha256:8b423bfdb950114c50546e0c947e25b6748cf154e331b896b0ec77630293b416",
+          "src/language/comparison.ts": "sha256:a88ed19541f31e6558e144c4ee6fe324ccda7381dac017d060aeb0640f748862",
+          "src/language/compiler.ts": "sha256:3e5d59316e4da844506e5ff685b089618085166264a2eba1f4a04775b53ca86f",
+          "src/language/digest.ts": "sha256:381eb5c94c6af000a52d26888054ada6f8850007cae4cf71e76a80cee6419da1",
+          "src/language/index.ts": "sha256:d86e7908c37388c8cf7a1538d7674033ab604f238bcb3c2f4c80a1dbf4c2f369",
+          "src/language/model.ts": "sha256:6707b3efb96f5aefca14b120994914fda9841d03f2f6719c871f437792884493",
+          "src/language/navigation.ts": "sha256:fc8c188f8eba9d3dc4086033490e12c77a8f9c5bc64c36b8f0235f7f8a67dfd0",
+          "src/language/observation-schema.ts": "sha256:0a2fdb929e4ff6709afa54efcbc659434909f2a245efa70d6b5e2e611a4694a5",
+          "src/language/parser.ts": "sha256:ee616d50a6ad8027feec0dc49fa7c4b69403efceb66aabcd00a44b46895357ed",
+          "src/language/project.ts": "sha256:7954aa7f47c4d306cac0f1aa98e820d7318f0a7062761405de6b17975f866d8c",
+          "src/language/runtime.ts": "sha256:42b9c44e46e068695b9c0d81d1f959d2533d724b78bed57e73a9257d26040209",
+          "src/locator.ts": "sha256:add295a4fb1db2634a2165753751320c1868f37e1258781a462ec67e87ec7e0c",
+          "src/mcp-config.ts": "sha256:6ba80b13da5e3aa691ce7217b98eb3016ed418a30a2d4da4b9f7b82c73dead47",
+          "src/mcp.ts": "sha256:a4e9832cbf87934751ff3ac0d849ec32b25a46842c2f662b445f667914d77f2f",
+          "src/pierce.ts": "sha256:6d8ed1a5faf0b5cf0108f8723a90b8d7bbc23159683a09c11728d7f168b6761e",
+          "src/program-store.ts": "sha256:58563c47114387ace1811460fc9dda8cf502abe0a0b532071b1ba520fffd44ca",
+          "src/project.ts": "sha256:c8d144076de7cbdeac4b1dcfe4c294563addd991be495779a751d4ed20e438de",
+          "src/resolve.ts": "sha256:414daeff88f3c0211c52af69b591d769c3ee2824fa8943c8bf900fdb1eab01ab",
+          "src/resource-bindings.ts": "sha256:9802b399208b5eeb7e35e066eee062bd1fdf14de62103327cca6f155ec6630ce",
+          "src/storage.ts": "sha256:9fb37a04d83101c6b22b66d3e44c4bb9276971b0d12818ed1598e286d837fad1",
+          "src/validation.ts": "sha256:a9d049fb5c02563c0bd51c1c0c32dddede4963a9b72dff388d209a0bdf80ad30",
+          "test/adapter-boundaries.test.ts": "sha256:56d6f42e37f8cee2dfcdc1fdc8f011ea7ddb01355f543b0a6b56d44e1e6a0d29",
+          "test/cli-adapter-parity.test.ts": "sha256:d245a8c2dd1e2ae583de488159d25bcfb6b18f6901f8d2301b86d41b82236cc0",
+          "test/cli-help.test.ts": "sha256:e41656fcaf71135a375f7fd8f82dbeda0e921a2d7117647767656aca40a4347c",
+          "test/cli-package-bin.integration.ts": "sha256:82d49a0e9b38aaa51a4d100c2a07be8ede895b751016180d5b444cca8874cac6",
+          "test/cli-project-inputs.test.ts": "sha256:e2a1163cb037da5e65599d86e4b0ce0d96d00d68fbddd8f842d9bebd016ef6fc",
+          "test/cli-stdin.test.ts": "sha256:923bd66a7d43b37105a328936efe902999cefbd85d3fa34f757b682264a5710d",
+          "test/cli.test.ts": "sha256:0fa8d1841a065051f755070164bd2c8b6dee35140e4abec377ac5250e432ad6c",
+          "tsconfig.json": "sha256:30ca9a93e51148cb6791dfe5b757267a0b4455d08ce525c20fe24366c9c023c3"
+        },
+        "locationStatus": "DECLARED_PUBLIC_LOCATION",
+        "remoteObservation": "NOT_PERFORMED"
+      }
+    },
+    {
+      "id": "source:core-cli-receipt:C03",
+      "types": [
+        "urn:usl:syntax-cli:VerificationReceipt"
+      ],
+      "locator": "https://github.com/gj3447/USL/blob/master/research/architecture/core-cli-c02-c04.receipt.json",
+      "metadata": {
+        "path": "research/architecture/core-cli-c02-c04.receipt.json",
+        "sourceDigest": "sha256:d3fccd0d7a1500d13588ad715e55617ca000fe045dfdb6077cad478cfb890b7b",
+        "authority": "SECONDARY_AI",
+        "status": "PASS",
+        "generatedAt": "2026-11-06",
+        "sourceCommit": "4d80a74cbbae5831792fab09f484fd55067b0736",
+        "sourcePins": {
+          "docs/CLI.md": "sha256:11b2af2c7c61a91186c2b3118f159a493ae6643ce0f185bd7c34867f34907cb9",
+          "docs/GETTING_STARTED.md": "sha256:d49aa254e4a7bf217a55789d424b626419d3d2f46305ec78508043e9d01383c3",
+          "package-lock.json": "sha256:b1e641438d313a659ac432043de33f7283a2b652d764a4b704336c275cd1e1b3",
+          "package.json": "sha256:042b0c402e1c1a091a64e1d512a10571e2f0fbbc92652f3011ea1e31eddab883",
+          "src/adapters.ts": "sha256:1144e97842f5b990083da61fe089f5bd3d852a26cc845c7659fb556577bbcb79",
+          "src/addons/agent-context.ts": "sha256:a7f2297020441c66c1ffa1cd3c94c9bd379cb522eff7b55e9c6a4048bb141f2a",
+          "src/addons/checkout-guard.ts": "sha256:088063d573a2866c3bdf3aa2765b98f0eb14f980c627270f2dfbc4e1f4c464ea",
+          "src/addons/memory-relocation.ts": "sha256:4289b5df5d75b67cbe2e9acd581cda810867c299185fab8bfb2aa613335b7f6c",
+          "src/addons/native-agent-http.ts": "sha256:1b79bc61ed6d8501ed50d2591e0118da1a5a112e09ba820e704f8af83d724beb",
+          "src/addons/native-agent.ts": "sha256:8f5c539cb4130242e1c2836c093faab9fbad4ede9d71d9a14677f545770e1f1e",
+          "src/addons/native-delivery.ts": "sha256:f119145bad8e697f659fe46bc17eb4c5898afa8bc4e4fdf2cce6327454d399b0",
+          "src/addons/native-dispatch.ts": "sha256:01b53ea9e49e286e075bcf4b6c005c2183cfaf30f225f66c0213a3e8cd6975b8",
+          "src/addons/native-http.ts": "sha256:1460e2f1bb14b9924ca75f5c70138fe9407836f022a48a9de99417f4659c81fe",
+          "src/addons/native-observation.ts": "sha256:4c6a10e4dfabdb0037393f48a19da95b0603448ec9f83c05a2011c914855ec9e",
+          "src/addons/native-profile-runtime.ts": "sha256:0abaa71f279177804205d4181bd52303d6f0a30192043ad1fd5e8808771ffd03",
+          "src/addons/native-profile-store.ts": "sha256:c10e006c29c6855fe8e0916688eeb35b9df40c1df93ba25e1b48afe9674e72c4",
+          "src/addons/native-profile.ts": "sha256:f7050a87b1227f5286c406f8f1c917224de492a2bee4291232d6bcbca26809d2",
+          "src/addons/portable-transfer-bindings.ts": "sha256:af82f9b1faef0e5495835c8b13bad046a6bd23bd55b3a472fe7b6b3586018e05",
+          "src/addons/portable-transfer-export.ts": "sha256:72551a351c82cb13945cdc16d2ae82509f86d4af1adfce937c355abb8ca24d8a",
+          "src/addons/portable-transfer-git-bindings.ts": "sha256:de33ca248de6ace2c47e3b02292cec74534e0e75b1af376d01e4ef39f506528d",
+          "src/addons/portable-transfer-git-state-bindings.ts": "sha256:6ff2d35b71129d5bc7b64887691a5c7e9e0e91d08e6589c325089af79d7a4ffa",
+          "src/addons/portable-transfer-git-state-restore.ts": "sha256:0d9095fcbee76dd3c13d5d09e5040261766b42818d02414396a2a2cdd0571dc6",
+          "src/addons/portable-transfer-git-state.ts": "sha256:241f447b1201788f32ae6fdd1bbbfb18391ba339d886040a88efda4c0ca6031b",
+          "src/addons/portable-transfer-git.ts": "sha256:738f9e50ff484376bfa3e6fb2c3aba67da46664f9643658949031aca4c30a999",
+          "src/addons/portable-transfer-import.ts": "sha256:e1f6a36c6bc8a16160a3c0b432b165ce91520f84cb1f77a8c728a93d2c314180",
+          "src/addons/portable-transfer.ts": "sha256:31b67734a93affdad0918e11de59b67c49fb9ace525495c46f5490a58aee17ad",
+          "src/addons/rule-policy.ts": "sha256:02eb7d43a4d2b2b167efe818af55b8aeae750d466f93dcea9bc9449ac776b86c",
+          "src/addons/rule-weight-evidence.ts": "sha256:bf82271dd4f14bba14f28670fdb67e49f4844eec6173cd323fcb4b875707d463",
+          "src/addons/rule-weight-review.ts": "sha256:ce584603fd6d7cd9ecbc871fc059c28ddb402f3344f6a4ff84093512df6abd8d",
+          "src/application.ts": "sha256:4983246a8e075f5da66581698b4eef2774937db87dcd8dd2fc4ae68bb304d10f",
+          "src/attempt-state.ts": "sha256:15d4bb7f6465d1b39066b0f182953fef24e7eb7e208dc3a0d81f068464935e7e",
+          "src/binding-inspection.ts": "sha256:bf3b42d8c32ddfacf04f9dec8104d61e202f10190ec74f9bd377340b550975e8",
+          "src/bounded-read.ts": "sha256:0c80a00c84b4bf7db9be2cf1c399c6911628192e7ef94f9de09fec695f081ce2",
+          "src/capabilities.ts": "sha256:56947b7411b532f89a1a8af703885b748e5b47f70f1345225bf627301d333018",
+          "src/capability-catalog.ts": "sha256:6a8b0ac0696d8afdbca1a3d8d242def7c39c0f4a73c59d53857747dab703ddbc",
+          "src/cli-adapter.ts": "sha256:c09d4b391ba770e27def1d47849bb63b062344a9b3019838cd3adac04ec94c9e",
+          "src/cli-capabilities.ts": "sha256:48cee118eeccaaea3e2a0aefa3bdd292382a91a51e33a6895e4d7bd810ee1c70",
+          "src/cli-context.ts": "sha256:fb57f15b140f26e7e9a3b67345b1776330fa789389e1c967d3d5e44dd94090f9",
+          "src/cli-help.ts": "sha256:42dd4fe11ac6101884ecc7746cb0aa8f44f20bea63aae4063a17cfa4845b7fb2",
+          "src/cli-host-command.ts": "sha256:f328f49fdd91046d1216f307e23e91cc06481e08af0f180609b8b3f07fd95f77",
+          "src/cli-host.ts": "sha256:21ab5ce0021e01bf6e92c6ceeadc081bbe8069992935e081ac81612bfe15e6fa",
+          "src/cli-io.ts": "sha256:bb7eeefb99c4983b9f88b90a4d0862d296f9a9056c5ee6cc5923c1a20b2cd308",
+          "src/cli-operation.ts": "sha256:ac45d633e9eafddd995db8346e22fd1676690cb86e39a4eea2dddd5af226474b",
+          "src/cli-platform.ts": "sha256:289c4a3a8bcd6c26811924bb703a0038894c7b64207964142ce25ae588c0771a",
+          "src/cli-process.ts": "sha256:c9d20c5af3b9a8aeb81c42a5ded7b4706d59dee08ac2d15d101de34b11d3fa29",
+          "src/cli-recovery.ts": "sha256:8dfd31cb753d765e9f5d68d3d603c815fba73f7238dda95c2270add562230ce9",
+          "src/cli.ts": "sha256:fb4c18f96f077ff4808f5ada4d660ce68ac9a66a791624027356e6331f0e1f85",
+          "src/contract-core.ts": "sha256:dfa9a3d5387dc9f77afa90c4247b1b0afe2decf824b3f70cca328b5e4891e322",
+          "src/domain-profile.ts": "sha256:625283ea49fea72688970c38ecce1f0681fd474b74931b2e43d883a13b89c7b6",
+          "src/domain.ts": "sha256:3075ba320e6e59dfaa6d6bb634c743feb4594778db17b244ea0aaa2315d61b1d",
+          "src/engineering-review.ts": "sha256:9c5eed58e088fcec45350f2516d41dad5b5add3bb5fb3e004ca94e8db0daf577",
+          "src/index.ts": "sha256:da492e4fa890b58aa4027479abf05748ba4c9ff0ae57dfc0b532fe9f6c2fafa4",
+          "src/integrations/capability-inventory.ts": "sha256:7a229072098f4aa1d656a538d7deba056653becbcfdbcca0d09e5e3f35c24e7c",
+          "src/integrations/federation.ts": "sha256:439cc2e5ad39307a578eb1072862c99c513d50b3e9506febab713f97878cf9fc",
+          "src/integrations/graph-engineering.ts": "sha256:5ce9b8cf12909480fcf10dd15c26a843c881b07374c9860f04c2817e96eec3a6",
+          "src/integrations/hswm.ts": "sha256:bf119667f13fd458fd87b39b3954f429b1552a248889b7b97845d2d92f28eb30",
+          "src/integrations/lean4.ts": "sha256:a6b3921beb48da0cc764e927f345797be9c8475409a822e1419e43c8e27d8ce7",
+          "src/integrations/omc-placement.ts": "sha256:6dbd55c944b642ac4392cbfb04f58af17ba30524fd500dcac1ebb0d543debb1f",
+          "src/integrations/omc-workspace.ts": "sha256:a160c4f0bcd376e9a140e71d609c8cc05d2de3ef59b1ce7d18993861ca5deb23",
+          "src/integrations/property-graph.ts": "sha256:cd66f7590dfeb790b4ee2254c3e1059abf42ab0eb7a6814bf71f373b52bc24b5",
+          "src/integrations/resource-bindings.ts": "sha256:4d7588cb734b3d4c3cb22b77216e44e32c6801a11aba184227ecd121d4d42902",
+          "src/integrations/resource-graph.ts": "sha256:99883e5a2c40ae86a25c46638e655b6d149b1f6ad002c87d7f492d51e27f0ed6",
+          "src/json-data.ts": "sha256:bfd430f5dde0b1d1917acda4d54a80f833989e765e4329ecffe48a5072a2ad8a",
+          "src/language/code.ts": "sha256:76b97d1dc700cc58bc82d5b9ff66fe8809f642c191c90297acd8d4662bd99a27",
+          "src/language/compact.ts": "sha256:8b423bfdb950114c50546e0c947e25b6748cf154e331b896b0ec77630293b416",
+          "src/language/comparison.ts": "sha256:a88ed19541f31e6558e144c4ee6fe324ccda7381dac017d060aeb0640f748862",
+          "src/language/compiler.ts": "sha256:3e5d59316e4da844506e5ff685b089618085166264a2eba1f4a04775b53ca86f",
+          "src/language/digest.ts": "sha256:381eb5c94c6af000a52d26888054ada6f8850007cae4cf71e76a80cee6419da1",
+          "src/language/index.ts": "sha256:d86e7908c37388c8cf7a1538d7674033ab604f238bcb3c2f4c80a1dbf4c2f369",
+          "src/language/model.ts": "sha256:6707b3efb96f5aefca14b120994914fda9841d03f2f6719c871f437792884493",
+          "src/language/navigation.ts": "sha256:fc8c188f8eba9d3dc4086033490e12c77a8f9c5bc64c36b8f0235f7f8a67dfd0",
+          "src/language/observation-schema.ts": "sha256:0a2fdb929e4ff6709afa54efcbc659434909f2a245efa70d6b5e2e611a4694a5",
+          "src/language/parser.ts": "sha256:ee616d50a6ad8027feec0dc49fa7c4b69403efceb66aabcd00a44b46895357ed",
+          "src/language/project.ts": "sha256:7954aa7f47c4d306cac0f1aa98e820d7318f0a7062761405de6b17975f866d8c",
+          "src/language/runtime.ts": "sha256:42b9c44e46e068695b9c0d81d1f959d2533d724b78bed57e73a9257d26040209",
+          "src/locator.ts": "sha256:add295a4fb1db2634a2165753751320c1868f37e1258781a462ec67e87ec7e0c",
+          "src/mcp-config.ts": "sha256:6ba80b13da5e3aa691ce7217b98eb3016ed418a30a2d4da4b9f7b82c73dead47",
+          "src/mcp.ts": "sha256:a4e9832cbf87934751ff3ac0d849ec32b25a46842c2f662b445f667914d77f2f",
+          "src/pierce.ts": "sha256:6d8ed1a5faf0b5cf0108f8723a90b8d7bbc23159683a09c11728d7f168b6761e",
+          "src/program-store.ts": "sha256:58563c47114387ace1811460fc9dda8cf502abe0a0b532071b1ba520fffd44ca",
+          "src/project.ts": "sha256:c8d144076de7cbdeac4b1dcfe4c294563addd991be495779a751d4ed20e438de",
+          "src/resolve.ts": "sha256:414daeff88f3c0211c52af69b591d769c3ee2824fa8943c8bf900fdb1eab01ab",
+          "src/resource-bindings.ts": "sha256:9802b399208b5eeb7e35e066eee062bd1fdf14de62103327cca6f155ec6630ce",
+          "src/storage.ts": "sha256:9fb37a04d83101c6b22b66d3e44c4bb9276971b0d12818ed1598e286d837fad1",
+          "src/validation.ts": "sha256:a9d049fb5c02563c0bd51c1c0c32dddede4963a9b72dff388d209a0bdf80ad30",
+          "test/adapter-boundaries.test.ts": "sha256:56d6f42e37f8cee2dfcdc1fdc8f011ea7ddb01355f543b0a6b56d44e1e6a0d29",
+          "test/cli-adapter-parity.test.ts": "sha256:d245a8c2dd1e2ae583de488159d25bcfb6b18f6901f8d2301b86d41b82236cc0",
+          "test/cli-help.test.ts": "sha256:e41656fcaf71135a375f7fd8f82dbeda0e921a2d7117647767656aca40a4347c",
+          "test/cli-package-bin.integration.ts": "sha256:82d49a0e9b38aaa51a4d100c2a07be8ede895b751016180d5b444cca8874cac6",
+          "test/cli-project-inputs.test.ts": "sha256:e2a1163cb037da5e65599d86e4b0ce0d96d00d68fbddd8f842d9bebd016ef6fc",
+          "test/cli-stdin.test.ts": "sha256:923bd66a7d43b37105a328936efe902999cefbd85d3fa34f757b682264a5710d",
+          "test/cli.test.ts": "sha256:0fa8d1841a065051f755070164bd2c8b6dee35140e4abec377ac5250e432ad6c",
+          "tsconfig.json": "sha256:30ca9a93e51148cb6791dfe5b757267a0b4455d08ce525c20fe24366c9c023c3"
+        },
+        "locationStatus": "DECLARED_PUBLIC_LOCATION",
+        "remoteObservation": "NOT_PERFORMED"
+      }
+    },
+    {
+      "id": "source:core-cli-receipt:C04",
+      "types": [
+        "urn:usl:syntax-cli:VerificationReceipt"
+      ],
+      "locator": "https://github.com/gj3447/USL/blob/master/research/architecture/core-cli-c02-c04.receipt.json",
+      "metadata": {
+        "path": "research/architecture/core-cli-c02-c04.receipt.json",
+        "sourceDigest": "sha256:d3fccd0d7a1500d13588ad715e55617ca000fe045dfdb6077cad478cfb890b7b",
+        "authority": "SECONDARY_AI",
+        "status": "PASS",
+        "generatedAt": "2026-11-06",
+        "sourceCommit": "4d80a74cbbae5831792fab09f484fd55067b0736",
+        "sourcePins": {
+          "docs/CLI.md": "sha256:11b2af2c7c61a91186c2b3118f159a493ae6643ce0f185bd7c34867f34907cb9",
+          "docs/GETTING_STARTED.md": "sha256:d49aa254e4a7bf217a55789d424b626419d3d2f46305ec78508043e9d01383c3",
+          "package-lock.json": "sha256:b1e641438d313a659ac432043de33f7283a2b652d764a4b704336c275cd1e1b3",
+          "package.json": "sha256:042b0c402e1c1a091a64e1d512a10571e2f0fbbc92652f3011ea1e31eddab883",
+          "src/adapters.ts": "sha256:1144e97842f5b990083da61fe089f5bd3d852a26cc845c7659fb556577bbcb79",
+          "src/addons/agent-context.ts": "sha256:a7f2297020441c66c1ffa1cd3c94c9bd379cb522eff7b55e9c6a4048bb141f2a",
+          "src/addons/checkout-guard.ts": "sha256:088063d573a2866c3bdf3aa2765b98f0eb14f980c627270f2dfbc4e1f4c464ea",
+          "src/addons/memory-relocation.ts": "sha256:4289b5df5d75b67cbe2e9acd581cda810867c299185fab8bfb2aa613335b7f6c",
+          "src/addons/native-agent-http.ts": "sha256:1b79bc61ed6d8501ed50d2591e0118da1a5a112e09ba820e704f8af83d724beb",
+          "src/addons/native-agent.ts": "sha256:8f5c539cb4130242e1c2836c093faab9fbad4ede9d71d9a14677f545770e1f1e",
+          "src/addons/native-delivery.ts": "sha256:f119145bad8e697f659fe46bc17eb4c5898afa8bc4e4fdf2cce6327454d399b0",
+          "src/addons/native-dispatch.ts": "sha256:01b53ea9e49e286e075bcf4b6c005c2183cfaf30f225f66c0213a3e8cd6975b8",
+          "src/addons/native-http.ts": "sha256:1460e2f1bb14b9924ca75f5c70138fe9407836f022a48a9de99417f4659c81fe",
+          "src/addons/native-observation.ts": "sha256:4c6a10e4dfabdb0037393f48a19da95b0603448ec9f83c05a2011c914855ec9e",
+          "src/addons/native-profile-runtime.ts": "sha256:0abaa71f279177804205d4181bd52303d6f0a30192043ad1fd5e8808771ffd03",
+          "src/addons/native-profile-store.ts": "sha256:c10e006c29c6855fe8e0916688eeb35b9df40c1df93ba25e1b48afe9674e72c4",
+          "src/addons/native-profile.ts": "sha256:f7050a87b1227f5286c406f8f1c917224de492a2bee4291232d6bcbca26809d2",
+          "src/addons/portable-transfer-bindings.ts": "sha256:af82f9b1faef0e5495835c8b13bad046a6bd23bd55b3a472fe7b6b3586018e05",
+          "src/addons/portable-transfer-export.ts": "sha256:72551a351c82cb13945cdc16d2ae82509f86d4af1adfce937c355abb8ca24d8a",
+          "src/addons/portable-transfer-git-bindings.ts": "sha256:de33ca248de6ace2c47e3b02292cec74534e0e75b1af376d01e4ef39f506528d",
+          "src/addons/portable-transfer-git-state-bindings.ts": "sha256:6ff2d35b71129d5bc7b64887691a5c7e9e0e91d08e6589c325089af79d7a4ffa",
+          "src/addons/portable-transfer-git-state-restore.ts": "sha256:0d9095fcbee76dd3c13d5d09e5040261766b42818d02414396a2a2cdd0571dc6",
+          "src/addons/portable-transfer-git-state.ts": "sha256:241f447b1201788f32ae6fdd1bbbfb18391ba339d886040a88efda4c0ca6031b",
+          "src/addons/portable-transfer-git.ts": "sha256:738f9e50ff484376bfa3e6fb2c3aba67da46664f9643658949031aca4c30a999",
+          "src/addons/portable-transfer-import.ts": "sha256:e1f6a36c6bc8a16160a3c0b432b165ce91520f84cb1f77a8c728a93d2c314180",
+          "src/addons/portable-transfer.ts": "sha256:31b67734a93affdad0918e11de59b67c49fb9ace525495c46f5490a58aee17ad",
+          "src/addons/rule-policy.ts": "sha256:02eb7d43a4d2b2b167efe818af55b8aeae750d466f93dcea9bc9449ac776b86c",
+          "src/addons/rule-weight-evidence.ts": "sha256:bf82271dd4f14bba14f28670fdb67e49f4844eec6173cd323fcb4b875707d463",
+          "src/addons/rule-weight-review.ts": "sha256:ce584603fd6d7cd9ecbc871fc059c28ddb402f3344f6a4ff84093512df6abd8d",
+          "src/application.ts": "sha256:4983246a8e075f5da66581698b4eef2774937db87dcd8dd2fc4ae68bb304d10f",
+          "src/attempt-state.ts": "sha256:15d4bb7f6465d1b39066b0f182953fef24e7eb7e208dc3a0d81f068464935e7e",
+          "src/binding-inspection.ts": "sha256:bf3b42d8c32ddfacf04f9dec8104d61e202f10190ec74f9bd377340b550975e8",
+          "src/bounded-read.ts": "sha256:0c80a00c84b4bf7db9be2cf1c399c6911628192e7ef94f9de09fec695f081ce2",
+          "src/capabilities.ts": "sha256:56947b7411b532f89a1a8af703885b748e5b47f70f1345225bf627301d333018",
+          "src/capability-catalog.ts": "sha256:6a8b0ac0696d8afdbca1a3d8d242def7c39c0f4a73c59d53857747dab703ddbc",
+          "src/cli-adapter.ts": "sha256:c09d4b391ba770e27def1d47849bb63b062344a9b3019838cd3adac04ec94c9e",
+          "src/cli-capabilities.ts": "sha256:48cee118eeccaaea3e2a0aefa3bdd292382a91a51e33a6895e4d7bd810ee1c70",
+          "src/cli-context.ts": "sha256:fb57f15b140f26e7e9a3b67345b1776330fa789389e1c967d3d5e44dd94090f9",
+          "src/cli-help.ts": "sha256:42dd4fe11ac6101884ecc7746cb0aa8f44f20bea63aae4063a17cfa4845b7fb2",
+          "src/cli-host-command.ts": "sha256:f328f49fdd91046d1216f307e23e91cc06481e08af0f180609b8b3f07fd95f77",
+          "src/cli-host.ts": "sha256:21ab5ce0021e01bf6e92c6ceeadc081bbe8069992935e081ac81612bfe15e6fa",
+          "src/cli-io.ts": "sha256:bb7eeefb99c4983b9f88b90a4d0862d296f9a9056c5ee6cc5923c1a20b2cd308",
+          "src/cli-operation.ts": "sha256:ac45d633e9eafddd995db8346e22fd1676690cb86e39a4eea2dddd5af226474b",
+          "src/cli-platform.ts": "sha256:289c4a3a8bcd6c26811924bb703a0038894c7b64207964142ce25ae588c0771a",
+          "src/cli-process.ts": "sha256:c9d20c5af3b9a8aeb81c42a5ded7b4706d59dee08ac2d15d101de34b11d3fa29",
+          "src/cli-recovery.ts": "sha256:8dfd31cb753d765e9f5d68d3d603c815fba73f7238dda95c2270add562230ce9",
+          "src/cli.ts": "sha256:fb4c18f96f077ff4808f5ada4d660ce68ac9a66a791624027356e6331f0e1f85",
+          "src/contract-core.ts": "sha256:dfa9a3d5387dc9f77afa90c4247b1b0afe2decf824b3f70cca328b5e4891e322",
+          "src/domain-profile.ts": "sha256:625283ea49fea72688970c38ecce1f0681fd474b74931b2e43d883a13b89c7b6",
+          "src/domain.ts": "sha256:3075ba320e6e59dfaa6d6bb634c743feb4594778db17b244ea0aaa2315d61b1d",
+          "src/engineering-review.ts": "sha256:9c5eed58e088fcec45350f2516d41dad5b5add3bb5fb3e004ca94e8db0daf577",
+          "src/index.ts": "sha256:da492e4fa890b58aa4027479abf05748ba4c9ff0ae57dfc0b532fe9f6c2fafa4",
+          "src/integrations/capability-inventory.ts": "sha256:7a229072098f4aa1d656a538d7deba056653becbcfdbcca0d09e5e3f35c24e7c",
+          "src/integrations/federation.ts": "sha256:439cc2e5ad39307a578eb1072862c99c513d50b3e9506febab713f97878cf9fc",
+          "src/integrations/graph-engineering.ts": "sha256:5ce9b8cf12909480fcf10dd15c26a843c881b07374c9860f04c2817e96eec3a6",
+          "src/integrations/hswm.ts": "sha256:bf119667f13fd458fd87b39b3954f429b1552a248889b7b97845d2d92f28eb30",
+          "src/integrations/lean4.ts": "sha256:a6b3921beb48da0cc764e927f345797be9c8475409a822e1419e43c8e27d8ce7",
+          "src/integrations/omc-placement.ts": "sha256:6dbd55c944b642ac4392cbfb04f58af17ba30524fd500dcac1ebb0d543debb1f",
+          "src/integrations/omc-workspace.ts": "sha256:a160c4f0bcd376e9a140e71d609c8cc05d2de3ef59b1ce7d18993861ca5deb23",
+          "src/integrations/property-graph.ts": "sha256:cd66f7590dfeb790b4ee2254c3e1059abf42ab0eb7a6814bf71f373b52bc24b5",
+          "src/integrations/resource-bindings.ts": "sha256:4d7588cb734b3d4c3cb22b77216e44e32c6801a11aba184227ecd121d4d42902",
+          "src/integrations/resource-graph.ts": "sha256:99883e5a2c40ae86a25c46638e655b6d149b1f6ad002c87d7f492d51e27f0ed6",
+          "src/json-data.ts": "sha256:bfd430f5dde0b1d1917acda4d54a80f833989e765e4329ecffe48a5072a2ad8a",
+          "src/language/code.ts": "sha256:76b97d1dc700cc58bc82d5b9ff66fe8809f642c191c90297acd8d4662bd99a27",
+          "src/language/compact.ts": "sha256:8b423bfdb950114c50546e0c947e25b6748cf154e331b896b0ec77630293b416",
+          "src/language/comparison.ts": "sha256:a88ed19541f31e6558e144c4ee6fe324ccda7381dac017d060aeb0640f748862",
+          "src/language/compiler.ts": "sha256:3e5d59316e4da844506e5ff685b089618085166264a2eba1f4a04775b53ca86f",
+          "src/language/digest.ts": "sha256:381eb5c94c6af000a52d26888054ada6f8850007cae4cf71e76a80cee6419da1",
+          "src/language/index.ts": "sha256:d86e7908c37388c8cf7a1538d7674033ab604f238bcb3c2f4c80a1dbf4c2f369",
+          "src/language/model.ts": "sha256:6707b3efb96f5aefca14b120994914fda9841d03f2f6719c871f437792884493",
+          "src/language/navigation.ts": "sha256:fc8c188f8eba9d3dc4086033490e12c77a8f9c5bc64c36b8f0235f7f8a67dfd0",
+          "src/language/observation-schema.ts": "sha256:0a2fdb929e4ff6709afa54efcbc659434909f2a245efa70d6b5e2e611a4694a5",
+          "src/language/parser.ts": "sha256:ee616d50a6ad8027feec0dc49fa7c4b69403efceb66aabcd00a44b46895357ed",
+          "src/language/project.ts": "sha256:7954aa7f47c4d306cac0f1aa98e820d7318f0a7062761405de6b17975f866d8c",
+          "src/language/runtime.ts": "sha256:42b9c44e46e068695b9c0d81d1f959d2533d724b78bed57e73a9257d26040209",
+          "src/locator.ts": "sha256:add295a4fb1db2634a2165753751320c1868f37e1258781a462ec67e87ec7e0c",
+          "src/mcp-config.ts": "sha256:6ba80b13da5e3aa691ce7217b98eb3016ed418a30a2d4da4b9f7b82c73dead47",
+          "src/mcp.ts": "sha256:a4e9832cbf87934751ff3ac0d849ec32b25a46842c2f662b445f667914d77f2f",
+          "src/pierce.ts": "sha256:6d8ed1a5faf0b5cf0108f8723a90b8d7bbc23159683a09c11728d7f168b6761e",
+          "src/program-store.ts": "sha256:58563c47114387ace1811460fc9dda8cf502abe0a0b532071b1ba520fffd44ca",
+          "src/project.ts": "sha256:c8d144076de7cbdeac4b1dcfe4c294563addd991be495779a751d4ed20e438de",
+          "src/resolve.ts": "sha256:414daeff88f3c0211c52af69b591d769c3ee2824fa8943c8bf900fdb1eab01ab",
+          "src/resource-bindings.ts": "sha256:9802b399208b5eeb7e35e066eee062bd1fdf14de62103327cca6f155ec6630ce",
+          "src/storage.ts": "sha256:9fb37a04d83101c6b22b66d3e44c4bb9276971b0d12818ed1598e286d837fad1",
+          "src/validation.ts": "sha256:a9d049fb5c02563c0bd51c1c0c32dddede4963a9b72dff388d209a0bdf80ad30",
+          "test/adapter-boundaries.test.ts": "sha256:56d6f42e37f8cee2dfcdc1fdc8f011ea7ddb01355f543b0a6b56d44e1e6a0d29",
+          "test/cli-adapter-parity.test.ts": "sha256:d245a8c2dd1e2ae583de488159d25bcfb6b18f6901f8d2301b86d41b82236cc0",
+          "test/cli-help.test.ts": "sha256:e41656fcaf71135a375f7fd8f82dbeda0e921a2d7117647767656aca40a4347c",
+          "test/cli-package-bin.integration.ts": "sha256:82d49a0e9b38aaa51a4d100c2a07be8ede895b751016180d5b444cca8874cac6",
+          "test/cli-project-inputs.test.ts": "sha256:e2a1163cb037da5e65599d86e4b0ce0d96d00d68fbddd8f842d9bebd016ef6fc",
+          "test/cli-stdin.test.ts": "sha256:923bd66a7d43b37105a328936efe902999cefbd85d3fa34f757b682264a5710d",
+          "test/cli.test.ts": "sha256:0fa8d1841a065051f755070164bd2c8b6dee35140e4abec377ac5250e432ad6c",
           "tsconfig.json": "sha256:30ca9a93e51148cb6791dfe5b757267a0b4455d08ce525c20fe24366c9c023c3"
         },
         "locationStatus": "DECLARED_PUBLIC_LOCATION",
@@ -1699,10 +2035,11 @@
         "currentGap": "src/cli-adapter.ts accepts focus, target and compact for context, but not max-hops/max-links/max-visits/via/max-bytes/known-context/stats despite those being supported by src/cli.ts context.",
         "deliverables": [
           "src/cli-adapter.ts",
-          "src/adapters.ts",
+          "src/cli-context.ts",
+          "src/cli-help.ts",
           "docs/CLI.md",
-          "test/adapter-boundaries.test.ts",
-          "test/cli.test.ts"
+          "test/cli-adapter-parity.test.ts",
+          "test/adapter-boundaries.test.ts"
         ],
         "acceptance": [
           "Support max-hops, max-resources, max-links, max-visits, repeated via, max-bytes, known-context and stats for adapt --operation context.",
@@ -1715,11 +2052,13 @@
           "Do not equate a resource link with access permission.",
           "Do not add automatic tokenizer dependencies."
         ],
-        "status": "PLANNED",
-        "implementation": "NOT_STARTED",
+        "status": "COMPLETED",
+        "implementation": "COMPLETE",
         "proofStatus": "NOT_PROVEN",
+        "verificationReceipt": "research/architecture/core-cli-c02-c04.receipt.json",
+        "gapStatus": "RESOLVED_AT_RECORDED_REVISION",
         "authority": "SECONDARY_AI",
-        "sourceStatus": "PLANNED_CORE_CLI_WORK"
+        "sourceStatus": "COMPLETED_CORE_CLI_WORK"
       }
     },
     {
@@ -1736,7 +2075,7 @@
           "Preserve native IDs and explicitly selected resource-graph profiles.",
           "Preserve the existing max-resources policy cap when adding the missing query and delivery options."
         ],
-        "status": "PLANNED_NOT_EXECUTED"
+        "status": "PASS_RECORDED"
       }
     },
     {
@@ -1756,7 +2095,9 @@
         "deliverables": [
           "src/cli.ts",
           "src/cli-io.ts",
+          "src/cli-help.ts",
           "docs/CLI.md",
+          "test/cli-stdin.test.ts",
           "test/cli.test.ts",
           "test/cli-project-inputs.test.ts"
         ],
@@ -1769,11 +2110,13 @@
           "Preserve JSON stdout and --out collision protection.",
           "Do not change registered child-process stdin behavior."
         ],
-        "status": "PLANNED",
-        "implementation": "NOT_STARTED",
+        "status": "COMPLETED",
+        "implementation": "COMPLETE",
         "proofStatus": "NOT_PROVEN",
+        "verificationReceipt": "research/architecture/core-cli-c02-c04.receipt.json",
+        "gapStatus": "RESOLVED_AT_RECORDED_REVISION",
         "authority": "SECONDARY_AI",
-        "sourceStatus": "PLANNED_CORE_CLI_WORK"
+        "sourceStatus": "COMPLETED_CORE_CLI_WORK"
       }
     },
     {
@@ -1789,7 +2132,7 @@
           "Bound bytes before parsing and give stdin a stable source label in errors/provenance.",
           "Keep observe, file-changing operations and registered-host execution file/config based."
         ],
-        "status": "PLANNED_NOT_EXECUTED"
+        "status": "PASS_RECORDED"
       }
     },
     {
@@ -1808,8 +2151,8 @@
         "currentGap": "package.json maps the usl bin to dist/src/cli.js, but current CLI tests invoke TypeScript through tsx rather than a built package bin.",
         "deliverables": [
           "package.json",
-          "test/cli-package-bin.test.ts",
-          "docs/GETTING_STARTED.md"
+          "docs/GETTING_STARTED.md",
+          "test/cli-package-bin.integration.ts"
         ],
         "acceptance": [
           "After npm run build, invoke the package bin symlink for --help and one pure check fixture.",
@@ -1821,11 +2164,13 @@
           "Do not add tokenizer dependencies or API cost estimates.",
           "Do not change host registration or external execution authority."
         ],
-        "status": "PLANNED",
-        "implementation": "NOT_STARTED",
+        "status": "COMPLETED",
+        "implementation": "COMPLETE",
         "proofStatus": "NOT_PROVEN",
+        "verificationReceipt": "research/architecture/core-cli-c02-c04.receipt.json",
+        "gapStatus": "RESOLVED_AT_RECORDED_REVISION",
         "authority": "SECONDARY_AI",
-        "sourceStatus": "PLANNED_CORE_CLI_WORK"
+        "sourceStatus": "COMPLETED_CORE_CLI_WORK"
       }
     },
     {
@@ -1842,7 +2187,7 @@
           "Retain moved-workspace and cli-list to cli-inspect tests as compatibility gates rather than new host development.",
           "Provide the built-bin check as an explicit post-build command, preserving the current pre-build npm test workflow."
         ],
-        "status": "PLANNED_NOT_EXECUTED"
+        "status": "PASS_RECORDED"
       }
     }
   ],
@@ -3356,7 +3701,7 @@
       ],
       "metadata": {
         "authority": "SECONDARY_AI",
-        "status": "PLANNED_WORKTRACE"
+        "status": "COMPLETED_WORKTRACE"
       }
     },
     {
@@ -3374,133 +3719,30 @@
       ],
       "metadata": {
         "authority": "SECONDARY_AI",
-        "status": "PLANNED_DEPENDENCY"
+        "status": "COMPLETED_DEPENDENCY"
       }
     },
     {
-      "id": "planned_evidence:task:C02:artifact:core-cli:src/cli.ts",
-      "meaning": "urn:usl:syntax-cli:planned_evidence",
+      "id": "completed_by:task:C02:criterion:C02:source:core-cli-receipt:C02",
+      "meaning": "urn:usl:syntax-cli:completed_by",
       "participants": [
         {
           "role": "task",
           "resource": "task:C02"
         },
         {
-          "role": "artifact",
-          "resource": "artifact:core-cli:src/cli.ts"
-        }
-      ],
-      "metadata": {
-        "authority": "SECONDARY_AI",
-        "status": "LOCAL_SNAPSHOT_EVIDENCE"
-      }
-    },
-    {
-      "id": "planned_evidence:task:C02:artifact:core-cli:src/cli-help.ts",
-      "meaning": "urn:usl:syntax-cli:planned_evidence",
-      "participants": [
-        {
-          "role": "task",
-          "resource": "task:C02"
+          "role": "criterion",
+          "resource": "criterion:C02"
         },
         {
-          "role": "artifact",
-          "resource": "artifact:core-cli:src/cli-help.ts"
+          "role": "evidence",
+          "resource": "source:core-cli-receipt:C02"
         }
       ],
       "metadata": {
         "authority": "SECONDARY_AI",
-        "status": "LOCAL_SNAPSHOT_EVIDENCE"
-      }
-    },
-    {
-      "id": "planned_evidence:task:C02:artifact:core-cli:src/cli-platform.ts",
-      "meaning": "urn:usl:syntax-cli:planned_evidence",
-      "participants": [
-        {
-          "role": "task",
-          "resource": "task:C02"
-        },
-        {
-          "role": "artifact",
-          "resource": "artifact:core-cli:src/cli-platform.ts"
-        }
-      ],
-      "metadata": {
-        "authority": "SECONDARY_AI",
-        "status": "LOCAL_SNAPSHOT_EVIDENCE"
-      }
-    },
-    {
-      "id": "planned_evidence:task:C02:artifact:core-cli:src/cli-adapter.ts",
-      "meaning": "urn:usl:syntax-cli:planned_evidence",
-      "participants": [
-        {
-          "role": "task",
-          "resource": "task:C02"
-        },
-        {
-          "role": "artifact",
-          "resource": "artifact:core-cli:src/cli-adapter.ts"
-        }
-      ],
-      "metadata": {
-        "authority": "SECONDARY_AI",
-        "status": "LOCAL_SNAPSHOT_EVIDENCE"
-      }
-    },
-    {
-      "id": "planned_evidence:task:C02:artifact:core-cli:src/cli-capabilities.ts",
-      "meaning": "urn:usl:syntax-cli:planned_evidence",
-      "participants": [
-        {
-          "role": "task",
-          "resource": "task:C02"
-        },
-        {
-          "role": "artifact",
-          "resource": "artifact:core-cli:src/cli-capabilities.ts"
-        }
-      ],
-      "metadata": {
-        "authority": "SECONDARY_AI",
-        "status": "LOCAL_SNAPSHOT_EVIDENCE"
-      }
-    },
-    {
-      "id": "planned_evidence:task:C02:artifact:core-cli:src/cli-host-command.ts",
-      "meaning": "urn:usl:syntax-cli:planned_evidence",
-      "participants": [
-        {
-          "role": "task",
-          "resource": "task:C02"
-        },
-        {
-          "role": "artifact",
-          "resource": "artifact:core-cli:src/cli-host-command.ts"
-        }
-      ],
-      "metadata": {
-        "authority": "SECONDARY_AI",
-        "status": "LOCAL_SNAPSHOT_EVIDENCE"
-      }
-    },
-    {
-      "id": "planned_evidence:task:C02:artifact:core-cli:src/cli-host.ts",
-      "meaning": "urn:usl:syntax-cli:planned_evidence",
-      "participants": [
-        {
-          "role": "task",
-          "resource": "task:C02"
-        },
-        {
-          "role": "artifact",
-          "resource": "artifact:core-cli:src/cli-host.ts"
-        }
-      ],
-      "metadata": {
-        "authority": "SECONDARY_AI",
-        "status": "LOCAL_SNAPSHOT_EVIDENCE"
+        "status": "PASS_RECORDED",
+        "proofStatus": "NOT_PROVEN"
       }
     },
     {
@@ -3522,7 +3764,7 @@
       ],
       "metadata": {
         "authority": "SECONDARY_AI",
-        "status": "PLANNED_WORKTRACE"
+        "status": "COMPLETED_WORKTRACE"
       }
     },
     {
@@ -3540,133 +3782,30 @@
       ],
       "metadata": {
         "authority": "SECONDARY_AI",
-        "status": "PLANNED_DEPENDENCY"
+        "status": "COMPLETED_DEPENDENCY"
       }
     },
     {
-      "id": "planned_evidence:task:C03:artifact:core-cli:src/cli.ts",
-      "meaning": "urn:usl:syntax-cli:planned_evidence",
+      "id": "completed_by:task:C03:criterion:C03:source:core-cli-receipt:C03",
+      "meaning": "urn:usl:syntax-cli:completed_by",
       "participants": [
         {
           "role": "task",
           "resource": "task:C03"
         },
         {
-          "role": "artifact",
-          "resource": "artifact:core-cli:src/cli.ts"
-        }
-      ],
-      "metadata": {
-        "authority": "SECONDARY_AI",
-        "status": "LOCAL_SNAPSHOT_EVIDENCE"
-      }
-    },
-    {
-      "id": "planned_evidence:task:C03:artifact:core-cli:src/cli-help.ts",
-      "meaning": "urn:usl:syntax-cli:planned_evidence",
-      "participants": [
-        {
-          "role": "task",
-          "resource": "task:C03"
+          "role": "criterion",
+          "resource": "criterion:C03"
         },
         {
-          "role": "artifact",
-          "resource": "artifact:core-cli:src/cli-help.ts"
+          "role": "evidence",
+          "resource": "source:core-cli-receipt:C03"
         }
       ],
       "metadata": {
         "authority": "SECONDARY_AI",
-        "status": "LOCAL_SNAPSHOT_EVIDENCE"
-      }
-    },
-    {
-      "id": "planned_evidence:task:C03:artifact:core-cli:src/cli-platform.ts",
-      "meaning": "urn:usl:syntax-cli:planned_evidence",
-      "participants": [
-        {
-          "role": "task",
-          "resource": "task:C03"
-        },
-        {
-          "role": "artifact",
-          "resource": "artifact:core-cli:src/cli-platform.ts"
-        }
-      ],
-      "metadata": {
-        "authority": "SECONDARY_AI",
-        "status": "LOCAL_SNAPSHOT_EVIDENCE"
-      }
-    },
-    {
-      "id": "planned_evidence:task:C03:artifact:core-cli:src/cli-adapter.ts",
-      "meaning": "urn:usl:syntax-cli:planned_evidence",
-      "participants": [
-        {
-          "role": "task",
-          "resource": "task:C03"
-        },
-        {
-          "role": "artifact",
-          "resource": "artifact:core-cli:src/cli-adapter.ts"
-        }
-      ],
-      "metadata": {
-        "authority": "SECONDARY_AI",
-        "status": "LOCAL_SNAPSHOT_EVIDENCE"
-      }
-    },
-    {
-      "id": "planned_evidence:task:C03:artifact:core-cli:src/cli-capabilities.ts",
-      "meaning": "urn:usl:syntax-cli:planned_evidence",
-      "participants": [
-        {
-          "role": "task",
-          "resource": "task:C03"
-        },
-        {
-          "role": "artifact",
-          "resource": "artifact:core-cli:src/cli-capabilities.ts"
-        }
-      ],
-      "metadata": {
-        "authority": "SECONDARY_AI",
-        "status": "LOCAL_SNAPSHOT_EVIDENCE"
-      }
-    },
-    {
-      "id": "planned_evidence:task:C03:artifact:core-cli:src/cli-host-command.ts",
-      "meaning": "urn:usl:syntax-cli:planned_evidence",
-      "participants": [
-        {
-          "role": "task",
-          "resource": "task:C03"
-        },
-        {
-          "role": "artifact",
-          "resource": "artifact:core-cli:src/cli-host-command.ts"
-        }
-      ],
-      "metadata": {
-        "authority": "SECONDARY_AI",
-        "status": "LOCAL_SNAPSHOT_EVIDENCE"
-      }
-    },
-    {
-      "id": "planned_evidence:task:C03:artifact:core-cli:src/cli-host.ts",
-      "meaning": "urn:usl:syntax-cli:planned_evidence",
-      "participants": [
-        {
-          "role": "task",
-          "resource": "task:C03"
-        },
-        {
-          "role": "artifact",
-          "resource": "artifact:core-cli:src/cli-host.ts"
-        }
-      ],
-      "metadata": {
-        "authority": "SECONDARY_AI",
-        "status": "LOCAL_SNAPSHOT_EVIDENCE"
+        "status": "PASS_RECORDED",
+        "proofStatus": "NOT_PROVEN"
       }
     },
     {
@@ -3688,7 +3827,7 @@
       ],
       "metadata": {
         "authority": "SECONDARY_AI",
-        "status": "PLANNED_WORKTRACE"
+        "status": "COMPLETED_WORKTRACE"
       }
     },
     {
@@ -3706,133 +3845,30 @@
       ],
       "metadata": {
         "authority": "SECONDARY_AI",
-        "status": "PLANNED_DEPENDENCY"
+        "status": "COMPLETED_DEPENDENCY"
       }
     },
     {
-      "id": "planned_evidence:task:C04:artifact:core-cli:src/cli.ts",
-      "meaning": "urn:usl:syntax-cli:planned_evidence",
+      "id": "completed_by:task:C04:criterion:C04:source:core-cli-receipt:C04",
+      "meaning": "urn:usl:syntax-cli:completed_by",
       "participants": [
         {
           "role": "task",
           "resource": "task:C04"
         },
         {
-          "role": "artifact",
-          "resource": "artifact:core-cli:src/cli.ts"
-        }
-      ],
-      "metadata": {
-        "authority": "SECONDARY_AI",
-        "status": "LOCAL_SNAPSHOT_EVIDENCE"
-      }
-    },
-    {
-      "id": "planned_evidence:task:C04:artifact:core-cli:src/cli-help.ts",
-      "meaning": "urn:usl:syntax-cli:planned_evidence",
-      "participants": [
-        {
-          "role": "task",
-          "resource": "task:C04"
+          "role": "criterion",
+          "resource": "criterion:C04"
         },
         {
-          "role": "artifact",
-          "resource": "artifact:core-cli:src/cli-help.ts"
+          "role": "evidence",
+          "resource": "source:core-cli-receipt:C04"
         }
       ],
       "metadata": {
         "authority": "SECONDARY_AI",
-        "status": "LOCAL_SNAPSHOT_EVIDENCE"
-      }
-    },
-    {
-      "id": "planned_evidence:task:C04:artifact:core-cli:src/cli-platform.ts",
-      "meaning": "urn:usl:syntax-cli:planned_evidence",
-      "participants": [
-        {
-          "role": "task",
-          "resource": "task:C04"
-        },
-        {
-          "role": "artifact",
-          "resource": "artifact:core-cli:src/cli-platform.ts"
-        }
-      ],
-      "metadata": {
-        "authority": "SECONDARY_AI",
-        "status": "LOCAL_SNAPSHOT_EVIDENCE"
-      }
-    },
-    {
-      "id": "planned_evidence:task:C04:artifact:core-cli:src/cli-adapter.ts",
-      "meaning": "urn:usl:syntax-cli:planned_evidence",
-      "participants": [
-        {
-          "role": "task",
-          "resource": "task:C04"
-        },
-        {
-          "role": "artifact",
-          "resource": "artifact:core-cli:src/cli-adapter.ts"
-        }
-      ],
-      "metadata": {
-        "authority": "SECONDARY_AI",
-        "status": "LOCAL_SNAPSHOT_EVIDENCE"
-      }
-    },
-    {
-      "id": "planned_evidence:task:C04:artifact:core-cli:src/cli-capabilities.ts",
-      "meaning": "urn:usl:syntax-cli:planned_evidence",
-      "participants": [
-        {
-          "role": "task",
-          "resource": "task:C04"
-        },
-        {
-          "role": "artifact",
-          "resource": "artifact:core-cli:src/cli-capabilities.ts"
-        }
-      ],
-      "metadata": {
-        "authority": "SECONDARY_AI",
-        "status": "LOCAL_SNAPSHOT_EVIDENCE"
-      }
-    },
-    {
-      "id": "planned_evidence:task:C04:artifact:core-cli:src/cli-host-command.ts",
-      "meaning": "urn:usl:syntax-cli:planned_evidence",
-      "participants": [
-        {
-          "role": "task",
-          "resource": "task:C04"
-        },
-        {
-          "role": "artifact",
-          "resource": "artifact:core-cli:src/cli-host-command.ts"
-        }
-      ],
-      "metadata": {
-        "authority": "SECONDARY_AI",
-        "status": "LOCAL_SNAPSHOT_EVIDENCE"
-      }
-    },
-    {
-      "id": "planned_evidence:task:C04:artifact:core-cli:src/cli-host.ts",
-      "meaning": "urn:usl:syntax-cli:planned_evidence",
-      "participants": [
-        {
-          "role": "task",
-          "resource": "task:C04"
-        },
-        {
-          "role": "artifact",
-          "resource": "artifact:core-cli:src/cli-host.ts"
-        }
-      ],
-      "metadata": {
-        "authority": "SECONDARY_AI",
-        "status": "LOCAL_SNAPSHOT_EVIDENCE"
+        "status": "PASS_RECORDED",
+        "proofStatus": "NOT_PROVEN"
       }
     },
     {
@@ -4008,6 +4044,9 @@
       "source:core-cli-plan",
       "source:binding-delivery-receipt",
       "source:core-cli-receipt:C01",
+      "source:core-cli-receipt:C02",
+      "source:core-cli-receipt:C03",
+      "source:core-cli-receipt:C04",
       "source:compression-sources",
       "artifact:compression-benchmark",
       "source:kg-bridge",

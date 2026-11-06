@@ -2,16 +2,16 @@
 
 2026-11-03 후속: [기능 완전성 계약](FUNCTIONAL_COMPLETENESS.md)은 C02/C03/C04를
 기존 ID로 재사용하고, 최근 결함 수정·반례·코어 출시 조건과 연결한다.
-아래의 과거 계획 상태를 구현 완료로 변경한 것은 아니다.
+완료한 C02/C03/C04는 아래 현재 상태와 구현 영수증에서 확인한다. 기능 완전성 계약의 과거 계획 snapshot과 제품 전체 NOT_READY 판정은 별도다.
 
-## 현재 개발 공백
+## 현재 구현 상태
 
-USL의 바인딩 CLI와 등록 CLI host는 구현되어 있고 각각의 단위 테스트도 있다. C01은 메인 `usl` 명령의 도움말과 명령군 계약을 정리했다. 다음 코어 개발은 탐색 옵션, 입출력과 빌드된 실행 파일을 정리한다.
+USL의 바인딩 CLI와 등록 CLI host는 구현되어 있고 각각의 단위 테스트도 있다. C01은 메인 `usl` 명령의 도움말과 명령군 계약을 정리했다. 2026-11-06 C02/C03/C04를 구현하고 Linux Node 22.23.4/24.20.0에서 전체 회귀 각각 657개와 실제 설치 패키지 gate를 통과했다. [현재 구현 근거](../research/architecture/core-cli-c02-c04.receipt.json)는 제품 전체 qualification과 구별한다.
 
 - 최상위·명령군·개별 명령 도움말은 하나의 명령 계약에서 만든다. `help core|platform|adapter|capability|host|legacy`와 기존 `COMMAND --help`는 실행 없이 stdout으로 도움말을 낸다.
-- `context`는 hop/link/visit/route 제한과 compact byte/digest 옵션을 제공한다. `adapt --operation context`는 focus/target/compact와 기존 `--max-resources` 정책 한도를 받지만, hop/link/visit/route와 `--max-bytes`, `--known-context`, `--stats`를 전달하지 못한다.
-- core CLI의 입력은 파일뿐이다. 작은 순수 `check`/`compile`/`context` 파이프라인용 bounded stdin 계약이 없고, stdin을 받는 child-process host의 invocation 경로와 구분되어 있지 않다.
-- package의 `bin`은 build 결과물 `dist/src/cli.js`를 가리키지만, `usl` package bin 자체를 build 뒤 실제로 실행하는 smoke test는 없다.
+- `context`는 hop/link/visit/route 제한과 compact byte/digest 옵션을 제공한다. `adapt --operation context`는 focus/target/compact와 기존 `--max-resources` 정책 한도에 더해 hop/link/visit/route와 `--max-bytes`, `--known-context`, `--stats`를 전달한다.
+- 순수 `check`/`compile`/`context`는 `--source -`를 지원한다. 파일과 stdin 원문은 1 MiB·엄격한 UTF-8로 제한하며 stdin EOF는 기본 15초, `--stdin-timeout-ms`로 1..60000ms를 지정한다.
+- `npm run test:package-bin`은 build 뒤 tarball을 격리 설치해 실제 bin·SDK exports·MCP를 검사한다. pre-build `npm test`와 분리한 `.integration.ts` 검사이며 CI Node 22/24 matrix에 연결했다.
 
 USL 문법은 Resource·Meaning·이름 있는 Participant role·Link의 단순 바인딩을 유지한다. 가중치, 계층 알고리즘, M-map, 학습 규칙은 선택 애드온 또는 등록 프로그램이 소유한다.
 
@@ -19,7 +19,7 @@ USL 문법은 Resource·Meaning·이름 있는 Participant role·Link의 단순 
 
 | 흐름 | 입력 | stdout | stderr / 종료 상태 |
 | --- | --- | --- | --- |
-| `check`, `compile`, `context`, `observe` | `.usl` 파일 | JSON 결과 또는 plan/context | 사용 오류 64, 일반 실패 1, 관측 미해결·변화 2 |
+| `check`, `compile`, `context`, `observe` | `.usl` 파일; 순수 세 명령은 stdin 지원 | JSON 결과 또는 plan/context | 사용 오류 64, 일반 실패 1, 관측 미해결·변화 2 |
 | `context --compact` | `.usl`, focus, 선택 target/route | `usl-agent-context-compact/v1` JSON | `--stats`만 JSON stderr; `--max-bytes`, `--known-context` 지원 |
 | `adapt` | property/resource graph JSON, namespace | 검사·context·observe·JSON-LD JSON | profile은 resource graph에서만 명시적으로 선택; observe 미해결은 2 |
 | 등록 host | host config, stable resource/action ID, JSON invocation | list/locate/plan/run/inspect JSON | `REJECTED`·`INDETERMINATE`는 2, 사용 오류 64 |
@@ -31,9 +31,9 @@ USL 문법은 Resource·Meaning·이름 있는 Participant role·Link의 단순 
 | ID | 의존 | 변경 파일 | 현재 공백과 완료 조건 | 상태 |
 | --- | --- | --- | --- | --- |
 | C01 | 없음 | `src/cli.ts`, `src/cli-help.ts`, `src/cli-platform.ts`, `src/cli-adapter.ts`, `src/cli-capabilities.ts`, `src/cli-host-command.ts`, `docs/CLI.md`, `test/cli.test.ts`, `test/cli-help.test.ts` | 명령 이름을 바꾸지 않고 `usl help core\|platform\|adapter\|host`와 capability·legacy 명령군 및 각 명령의 `--help`를 같은 usage source에서 만든다. 각 명령군의 JSON stdout, 오류 stderr, 0/1/2/64를 contract test로 고정했다. | `COMPLETED` / `COMPLETE` / `NOT_PROVEN` |
-| C02 | C01 | `src/cli-adapter.ts`, `src/adapters.ts`, `docs/CLI.md`, `test/adapter-boundaries.test.ts`, `test/cli.test.ts` | `adapt --operation context`에 `--max-hops`, `--max-resources`, `--max-links`, `--max-visits`, 반복 `--via`, `--max-bytes`, `--known-context`, `--stats`를 core context와 같은 검증·출력 규칙으로 추가한다. profile 선택과 native ID는 보존한다. | `PLANNED` / `NOT_STARTED` / `NOT_PROVEN` |
-| C03 | C01 | `src/cli.ts`, 새 `src/cli-io.ts`, `docs/CLI.md`, `test/cli.test.ts`, `test/cli-project-inputs.test.ts` | 순수 core `check`/`compile`/`context`에만 명시적 `--source -` bounded UTF-8 stdin을 추가한다. byte 한도, source label, `--out` 충돌, JSON stdout envelope를 검증한다. `observe`, 파일 변경 명령, 등록 host 실행은 stdin 대상이 아니다. | `PLANNED` / `NOT_STARTED` / `NOT_PROVEN` |
-| C04 | C01 | `package.json`, `test/cli-package-bin.test.ts`, `docs/GETTING_STARTED.md` | `npm run build` 뒤 package bin symlink로 `usl --help`와 순수 `check` fixture를 실행해 dist import·shebang·exit status를 확인한다. 별도 tokenizer 의존성이나 API 비용 추정은 넣지 않는다. | `PLANNED` / `NOT_STARTED` / `NOT_PROVEN` |
+| C02 | C01 | `src/cli-adapter.ts`, `src/adapters.ts`, `docs/CLI.md`, `test/adapter-boundaries.test.ts`, `test/cli.test.ts` | `adapt --operation context`에 `--max-hops`, `--max-resources`, `--max-links`, `--max-visits`, 반복 `--via`, `--max-bytes`, `--known-context`, `--stats`를 core context와 같은 검증·출력 규칙으로 추가한다. profile 선택과 native ID는 보존한다. | `COMPLETED` / `COMPLETE` / `NOT_PROVEN` |
+| C03 | C01 | `src/cli.ts`, 새 `src/cli-io.ts`, `docs/CLI.md`, `test/cli.test.ts`, `test/cli-project-inputs.test.ts` | 순수 core `check`/`compile`/`context`에만 명시적 `--source -` bounded UTF-8 stdin을 추가한다. byte 한도, source label, `--out` 충돌, JSON stdout envelope를 검증한다. `observe`, 파일 변경 명령, 등록 host 실행은 stdin 대상이 아니다. | `COMPLETED` / `COMPLETE` / `NOT_PROVEN` |
+| C04 | C01 | `package.json`, `test/cli-package-bin.integration.ts`, `docs/GETTING_STARTED.md` | `npm run build` 뒤 package bin symlink로 `usl --help`와 순수 `check` fixture를 실행해 dist import·shebang·exit status를 확인한다. 별도 tokenizer 의존성이나 API 비용 추정은 넣지 않는다. | `COMPLETED` / `COMPLETE` / `NOT_PROVEN` |
 
 기존 `adapt --max-resources`의 정책 한도는 C02에서도 유지한다. 이동 workspace/복수
 representation 및 `cli-list → cli-plan → cli-run → cli-inspect` 검증도 C02/C04의

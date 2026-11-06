@@ -69,7 +69,8 @@ export const readLean4Export = (input: Lean4ReadConfig): Effect.Effect<string, L
     const timeout = limit(config.timeoutMs, 30000), maxBuffer = limit(config.maxOutputBytes, 1024 * 1024)
     const maxSource = limit(config.maxSourceBytes, 1024 * 1024)
     const source = await readUtf8Bounded(file, maxSource)
-    const { stdout } = await runFile(config.lake ?? "lake", ["env", "lean", "--json", file], {
+    // Bound the elaborator worker count independently of the host CPU count.
+    const { stdout } = await runFile(config.lake ?? "lake", ["env", "lean", "--threads=1", "--json", file], {
       cwd, timeout, maxBuffer, encoding: "utf8", killSignal: "SIGKILL", signal,
     })
     if (await readUtf8Bounded(file, maxSource) !== source) fail("Lean export source changed during execution")

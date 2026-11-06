@@ -1,8 +1,8 @@
 {
   "schema": "usl-core-cli-work-plan/v1",
   "authority": "SECONDARY_AI",
-  "status": "IN_PROGRESS",
-  "observedAt": "2026-09-30",
+  "status": "COMPLETED",
+  "observedAt": "2026-11-06",
   "userRequest": {
     "id": "user:core-cli-next",
     "text": "다음 쭉쭉 구현해주고 메인 core cli 개발도 계획해줘봐 ㅇㅇ",
@@ -51,6 +51,7 @@
     "formats": {
       "coreInput": [
         "USL source file",
+        "Bounded UTF-8 stdin for check/compile/context only",
         "JSON graph/profile/baseline files"
       ],
       "coreOutput": "command-specific JSON on stdout",
@@ -74,12 +75,7 @@
     },
     "representations": "Canonical resource IDs remain stable; selected local/Git/URL representations are resolved from host bindings and workspace mappings.",
     "optionalProfile": "adapt --format resource-graph --profile validates an explicitly selected domain profile.",
-    "knownGaps": [
-      "Top-level help mixes command families in one long usage string.",
-      "adapt context lacks the source-context traversal and compact byte/digest option parity.",
-      "Pure core commands have no bounded explicit stdin pipeline.",
-      "No build-and-package-bin smoke test runs the usl executable from dist."
-    ],
+    "knownGaps": [],
     "compact": {
       "supported": [
         "context --compact",
@@ -173,10 +169,11 @@
       "currentGap": "src/cli-adapter.ts accepts focus, target and compact for context, but not max-hops/max-links/max-visits/via/max-bytes/known-context/stats despite those being supported by src/cli.ts context.",
       "deliverables": [
         "src/cli-adapter.ts",
-        "src/adapters.ts",
+        "src/cli-context.ts",
+        "src/cli-help.ts",
         "docs/CLI.md",
-        "test/adapter-boundaries.test.ts",
-        "test/cli.test.ts"
+        "test/cli-adapter-parity.test.ts",
+        "test/adapter-boundaries.test.ts"
       ],
       "acceptance": [
         "Support max-hops, max-resources, max-links, max-visits, repeated via, max-bytes, known-context and stats for adapt --operation context.",
@@ -189,9 +186,11 @@
         "Do not equate a resource link with access permission.",
         "Do not add automatic tokenizer dependencies."
       ],
-      "status": "PLANNED",
-      "implementation": "NOT_STARTED",
-      "proofStatus": "NOT_PROVEN"
+      "status": "COMPLETED",
+      "implementation": "COMPLETE",
+      "proofStatus": "NOT_PROVEN",
+      "verificationReceipt": "research/architecture/core-cli-c02-c04.receipt.json",
+      "gapStatus": "RESOLVED_AT_RECORDED_REVISION"
     },
     {
       "id": "task:C03",
@@ -204,7 +203,9 @@
       "deliverables": [
         "src/cli.ts",
         "src/cli-io.ts",
+        "src/cli-help.ts",
         "docs/CLI.md",
+        "test/cli-stdin.test.ts",
         "test/cli.test.ts",
         "test/cli-project-inputs.test.ts"
       ],
@@ -217,9 +218,11 @@
         "Preserve JSON stdout and --out collision protection.",
         "Do not change registered child-process stdin behavior."
       ],
-      "status": "PLANNED",
-      "implementation": "NOT_STARTED",
-      "proofStatus": "NOT_PROVEN"
+      "status": "COMPLETED",
+      "implementation": "COMPLETE",
+      "proofStatus": "NOT_PROVEN",
+      "verificationReceipt": "research/architecture/core-cli-c02-c04.receipt.json",
+      "gapStatus": "RESOLVED_AT_RECORDED_REVISION"
     },
     {
       "id": "task:C04",
@@ -231,8 +234,8 @@
       "currentGap": "package.json maps the usl bin to dist/src/cli.js, but current CLI tests invoke TypeScript through tsx rather than a built package bin.",
       "deliverables": [
         "package.json",
-        "test/cli-package-bin.test.ts",
-        "docs/GETTING_STARTED.md"
+        "docs/GETTING_STARTED.md",
+        "test/cli-package-bin.integration.ts"
       ],
       "acceptance": [
         "After npm run build, invoke the package bin symlink for --help and one pure check fixture.",
@@ -244,9 +247,11 @@
         "Do not add tokenizer dependencies or API cost estimates.",
         "Do not change host registration or external execution authority."
       ],
-      "status": "PLANNED",
-      "implementation": "NOT_STARTED",
-      "proofStatus": "NOT_PROVEN"
+      "status": "COMPLETED",
+      "implementation": "COMPLETE",
+      "proofStatus": "NOT_PROVEN",
+      "verificationReceipt": "research/architecture/core-cli-c02-c04.receipt.json",
+      "gapStatus": "RESOLVED_AT_RECORDED_REVISION"
     }
   ]
 }

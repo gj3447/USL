@@ -1,13 +1,13 @@
 {
   "schema": "usl-engineering-receipt/v1",
-  "runId": "urn:uuid:7312cda7-8b94-4765-91d7-b4fa1cd003da",
-  "startedAt": "2026-11-03T06:23:06.344Z",
-  "finishedAt": "2026-11-03T06:23:07.063Z",
+  "runId": "urn:uuid:b452d3f7-4e8f-48f4-b122-5e05b883e1ed",
+  "startedAt": "2026-11-06T01:12:55.767Z",
+  "finishedAt": "2026-11-06T01:12:56.548Z",
   "catalogDigest": "sha256:9da6cfe51265097b710b2020fcb3feafe95bfdd71fa5497cab5641a025301ac8",
   "sourceRoot": "file://dev-01/home/lagyeongjun/CD/USL",
   "sourceDigests": {
     "package-lock.json": "sha256:b1e641438d313a659ac432043de33f7283a2b652d764a4b704336c275cd1e1b3",
-    "package.json": "sha256:feb920489573b92da6ff865a88bc9d592aed3dad46647f91f494a28288a6c4c9",
+    "package.json": "sha256:042b0c402e1c1a091a64e1d512a10571e2f0fbbc92652f3011ea1e31eddab883",
     "schemas/resource-graph.shacl.ttl": "sha256:f2cce68816c09ed74e574244e009616034c4507c624f78a5cb22b4db6190364a",
     "scripts/build-engineering-review.ts": "sha256:37640eb4135463a7c8f7e53c8309fc95aaefa78ffcba7503001e8028385bfaf6",
     "scripts/source-closure.ts": "sha256:a7dd24e4caaa347d25a93ca973c7c3413fb27097a62b46d352a4db7d09c933d0",
@@ -18,9 +18,10 @@
     "src/bounded-read.ts": "sha256:0c80a00c84b4bf7db9be2cf1c399c6911628192e7ef94f9de09fec695f081ce2",
     "src/capabilities.ts": "sha256:56947b7411b532f89a1a8af703885b748e5b47f70f1345225bf627301d333018",
     "src/capability-catalog.ts": "sha256:6a8b0ac0696d8afdbca1a3d8d242def7c39c0f4a73c59d53857747dab703ddbc",
-    "src/cli-adapter.ts": "sha256:8ecdea5c1e6956ca5a5a85102596ad0de51e853aa0528c588d8d37e3427da233",
+    "src/cli-adapter.ts": "sha256:c09d4b391ba770e27def1d47849bb63b062344a9b3019838cd3adac04ec94c9e",
     "src/cli-capabilities.ts": "sha256:48cee118eeccaaea3e2a0aefa3bdd292382a91a51e33a6895e4d7bd810ee1c70",
-    "src/cli-help.ts": "sha256:e115b76e4760f2e4550d6a2544927c9baae001a00af6296111ad43bd7d7df210",
+    "src/cli-context.ts": "sha256:fb57f15b140f26e7e9a3b67345b1776330fa789389e1c967d3d5e44dd94090f9",
+    "src/cli-help.ts": "sha256:42dd4fe11ac6101884ecc7746cb0aa8f44f20bea63aae4063a17cfa4845b7fb2",
     "src/cli-host.ts": "sha256:21ab5ce0021e01bf6e92c6ceeadc081bbe8069992935e081ac81612bfe15e6fa",
     "src/cli-operation.ts": "sha256:ac45d633e9eafddd995db8346e22fd1676690cb86e39a4eea2dddd5af226474b",
     "src/cli-platform.ts": "sha256:289c4a3a8bcd6c26811924bb703a0038894c7b64207964142ce25ae588c0771a",
@@ -214,5 +215,5 @@
   ],
   "scope": "LOCAL_USL_COUNTEREXAMPLES",
   "upstreamExecution": "NOT_TESTED",
-  "receiptDigest": "sha256:545ea2297f94bfce950b2ecabb280fe7d7da62ed4a83ce588e32a8dc478d5699"
+  "receiptDigest": "sha256:abfce619161877333a1e197c14f7351cbdbfec45dc2d17e50bdc423def170cc1"
 }

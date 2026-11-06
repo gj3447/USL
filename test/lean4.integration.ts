@@ -62,7 +62,7 @@ test("transitive sorry is retained; failed compilation and duplicate exports nev
 })
 
 test("100 paths, 80 role routes, 192 read budgets, 11 graph cases, attempt and binding cases agree with TypeScript", async t => {
-  const { stdout } = await run("lake", ["env", "lean", "Examples/Conformance.lean"], { cwd, timeout: 30000, maxBuffer: 1024 * 1024 })
+  const { stdout } = await run("lake", ["env", "lean", "--threads=1", "Examples/Conformance.lean"], { cwd, timeout: 30000, maxBuffer: 1024 * 1024 })
   const expected = JSON.parse(stdout)
   const input: ResourceGraph = {
     schema: "usl-resource-graph/v1",
