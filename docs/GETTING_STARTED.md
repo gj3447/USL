@@ -47,6 +47,26 @@ npm run usl -- init --out game.usl
 npm run usl -- context --source game.usl --focus spec --compact
 ```
 
+순수 `check`/`compile`/`context`는 stdin도 받는다. 원문은 파일과 stdin 모두
+1 MiB 이내의 유효한 UTF-8이어야 하며 stdin EOF 마감시간은 기본 15초다.
+
+```sh
+cat game.usl | npm run --silent usl -- check --source -
+```
+
+## Verify the installed package
+
+```sh
+npm run build
+npm run test:package-bin
+```
+
+이 post-build 검사는 실제 npm tarball을 별도 consumer 폴더에 설치해 bin symlink,
+help/check/context, 모든 SDK export와 MCP 초기화를 검사한다. dependency 판본은
+저장소 lockfile을 사용하며 cache가 없으면 npm이 고정된 패키지를 내려받는다.
+검사 대상은 원래 checkout/tsx 없이 동작한다. 테스트 harness만 개발 도구를 사용한다.
+CI는 Linux Node 22/24에서 실행한다. 기존 `npm test`는 build 이전에도 사용할 수 있다.
+
 An observation requires an explicit scope. This deny-all invocation produces a
 valid historical report with zero resolver calls and denied resources. It exits
 with status 2 because the selected link is unresolved, so scripts that expect

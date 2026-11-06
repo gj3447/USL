@@ -223,7 +223,8 @@
     "portable-transfer:check": "node --import tsx scripts/build-portable-transfer.ts --check",
     "portable-transfer:standards": "python3 scripts/validate-portable-transfer.py",
     "portable-transfer:export": "node --import tsx scripts/usl-transfer-export.ts",
-    "portable-transfer:import": "node --import tsx scripts/usl-transfer-import.ts"
+    "portable-transfer:import": "node --import tsx scripts/usl-transfer-import.ts",
+    "test:package-bin": "node --import tsx --test test/cli-package-bin.integration.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "2.0.0",
@@ -236,5 +237,12 @@
     "@types/node": "^22.0.0",
     "tsx": "^4.19.0",
     "typescript": "^5.6.0"
-  }
+  },
+  "files": [
+    "dist/src",
+    "LICENSE",
+    "LICENSE-NOTICE.md",
+    "LICENSING.md",
+    "licenses"
+  ]
 }

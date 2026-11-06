@@ -1,0 +1,74 @@
+/** Post-build gate: intentionally excluded from the pre-build *.test.ts suite. */
+import assert from "node:assert/strict"
+import { test } from "node:test"
+import { execFile } from "node:child_process"
+import { mkdir, mkdtemp, readFile, realpath, rm, writeFile } from "node:fs/promises"
+import { dirname, join, delimiter } from "node:path"
+import { tmpdir } from "node:os"
+import { fileURLToPath } from "node:url"
+import { promisify } from "node:util"
+import { Client } from "@modelcontextprotocol/client"
+import { StdioClientTransport } from "@modelcontextprotocol/client/stdio"
+
+const run = promisify(execFile)
+const root = fileURLToPath(new URL("..", import.meta.url))
+const source = 'usl "0.1"; namespace "installed"; resource a = "https://example.test/a"; resource b = "https://example.test/b"; meaning pair(left: url, right: url) = "pair"; link ab = pair(left: a, right: b);'
+
+test("packed package runs installed CLI, every SDK export and MCP outside its source checkout", { timeout: 180_000 }, async t => {
+  const scratch = await mkdtemp(join(tmpdir(), "usl-package-"))
+  t.after(() => rm(scratch, { recursive: true, force: true }))
+  const consumer = join(scratch, "consumer"), elsewhere = join(scratch, "unrelated-cwd")
+  await mkdir(consumer); await mkdir(elsewhere)
+  const manifest = JSON.parse(await readFile(join(root, "package.json"), "utf8")) as {
+    name: string; version: string; dependencies: Record<string, string>; bin: Record<string, string>; engines: Record<string, string>; exports: Record<string, { import: string; types: string }>
+  }
+  // Fail visibly if build was omitted; never compile silently inside this gate.
+  assert.match(await readFile(join(root, "dist/src/cli.js"), "utf8"), /^#!\/usr\/bin\/env node/)
+  const env = { ...process.env, PATH: `${dirname(process.execPath)}${delimiter}${process.env.PATH ?? ""}`, NODE_OPTIONS: "", NODE_PATH: "", USL_MCP_POLICY: "", USL_GIT_REPOS: "{}", USL_KG_SOURCES: "{}", npm_config_update_notifier: "false" }
+  const npm = process.platform === "win32" ? "npm.cmd" : "npm"
+  const packed = await run(npm, ["pack", "--json", "--ignore-scripts", "--pack-destination", scratch], { cwd: root, env, timeout: 60_000, maxBuffer: 4 * 1024 * 1024 })
+  const [archive] = JSON.parse(packed.stdout) as Array<{ filename: string; integrity: string; files: Array<{ path: string }> }>
+  assert.ok(archive)
+  for (const item of Object.values(manifest.exports)) {
+    assert.ok(archive.files.some(f => f.path === item.import.replace(/^\.\//, "")), `missing export ${item.import}`)
+    assert.ok(archive.files.some(f => f.path === item.types.replace(/^\.\//, "")), `missing declarations ${item.types}`)
+  }
+  // Keep the exact tested dependency versions. A semver install can silently
+  // test different runtime libraries and also requires registry metadata.
+  const tarball = `file:${join(scratch, archive.filename)}`
+  const consumerManifest = { name: "usl-package-consumer", version: "1.0.0", private: true, type: "module", dependencies: { usl: tarball } }
+  const lock = JSON.parse(await readFile(join(root, "package-lock.json"), "utf8")) as { name: string; version: string; packages: Record<string, unknown> }
+  lock.name = consumerManifest.name; lock.version = consumerManifest.version
+  lock.packages[""] = consumerManifest
+  lock.packages["node_modules/usl"] = { version: manifest.version, resolved: tarball, integrity: archive.integrity, dependencies: manifest.dependencies, bin: manifest.bin, engines: manifest.engines }
+  await writeFile(join(consumer, "package.json"), JSON.stringify(consumerManifest))
+  await writeFile(join(consumer, "package-lock.json"), JSON.stringify(lock))
+  await run(npm, ["ci", "--ignore-scripts", "--no-audit", "--no-fund", "--omit=dev"], { cwd: consumer, env, timeout: 90_000, maxBuffer: 4 * 1024 * 1024 })
+  const installed = join(consumer, "node_modules/usl")
+  assert.ok((await realpath(installed)).startsWith(consumer), "package must be installed, not linked to the checkout")
+  const bin = join(consumer, "node_modules/.bin/usl")
+  const mcpBin = join(consumer, "node_modules/.bin/usl-mcp")
+  const fixture = join(elsewhere, "input.usl")
+  await writeFile(fixture, source)
+  const invoke = (args: string[]) => run(bin, args, { cwd: elsewhere, env, timeout: 15_000, maxBuffer: 1024 * 1024 })
+  assert.match((await invoke(["--help"])).stdout, /USL/)
+  const check = await invoke(["check", "--source", fixture])
+  assert.equal(check.stderr, ""); assert.equal(JSON.parse(check.stdout).valid, true)
+  const context = await invoke(["context", "--source", fixture, "--focus", "a", "--target", "b"])
+  assert.equal(JSON.parse(context.stdout).target.status, "FOUND")
+  await assert.rejects(invoke(["unknown-command"]), (error: unknown) => {
+    const e = error as { code?: number; stdout?: string }; return e.code === 64 && e.stdout === ""
+  })
+  const sdkProbe = join(consumer, "exports.mjs")
+  await writeFile(sdkProbe, `import assert from 'node:assert/strict';\nfor (const name of ${JSON.stringify(Object.keys(manifest.exports).map(k => k === "." ? "usl" : "usl/" + k.slice(2)))}) { const exported = await import(name); assert(Object.keys(exported).length > 0, name); }\n`)
+  await run(process.execPath, [sdkProbe], { cwd: elsewhere, env, timeout: 20_000 })
+  const config = join(elsewhere, "mcp.json")
+  await writeFile(config, JSON.stringify({ programs: {}, allowedLocators: [], maxResources: 64, maxInputBytes: 1048576, maxOutputBytes: 1048576 }))
+  const client = new Client({ name: "installed-package-gate", version: "1" })
+  try {
+    await client.connect(new StdioClientTransport({ command: mcpBin, args: ["--config", config], cwd: elsewhere, env, stderr: "pipe" }))
+    assert.equal((await client.listTools()).tools.length, 9)
+    const result = await client.callTool({ name: "check", arguments: { source } })
+    assert.notEqual(result.isError, true)
+  } finally { await client.close() }
+})

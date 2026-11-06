@@ -19,15 +19,16 @@ export interface CliCommandContract {
 }
 
 const projectOptions = "    [--anchors FILE] [--title TEXT] [--date YYYY-MM-DD] [--evidence TEXT] [--target-kg-source SOURCE]"
+const sourceNotes = "Use --source - for stdin (strict UTF-8, 1 MiB maximum). --stdin-timeout-ms applies only to stdin: default 15000, range 1..60000. Pure file input also has the 1 MiB/UTF-8 limit."
 export const CLI_COMMANDS: readonly CliCommandContract[] = [
-  { name: "check", families: ["core"], summary: "Validate a binding declaration.", usages: ["usl check --source FILE.usl"] },
-  { name: "compile", families: ["core"], summary: "Compile a declaration to its binding plan.", usages: ["usl compile --source FILE.usl [--out PLAN.json]"] },
+  { name: "check", families: ["core"], summary: "Validate a binding declaration.", usages: ["usl check --source FILE.usl|- [--stdin-timeout-ms N]"], notes: [sourceNotes] },
+  { name: "compile", families: ["core"], summary: "Compile a declaration to its binding plan.", usages: ["usl compile --source FILE.usl|- [--stdin-timeout-ms N] [--out PLAN.json]"], notes: [sourceNotes] },
   { name: "context", families: ["core"], summary: "Select bounded graph context from a declaration.", usages: [
-    "usl context --source FILE.usl --focus NAME [--target NAME]",
+    "usl context --source FILE.usl|- --focus NAME [--target NAME] [--stdin-timeout-ms N]",
     "    [--max-hops N] [--max-resources N] [--max-links N] [--max-visits N]",
     "    [--via MEANING:ENTER:EXIT] [--out CONTEXT.json]",
     "    [--compact] [--max-bytes N] [--known-context SHA256] [--stats]",
-  ], notes: ["--max-bytes, --known-context and --stats require --compact. --stats writes JSON to stderr.", "--via may be repeated."] },
+  ], notes: [sourceNotes, "--max-bytes, --known-context and --stats require --compact. --stats writes JSON to stderr.", "--via may be repeated."] },
   { name: "observe", families: ["core"], summary: "Observe selected resources within the permitted read scope.", usages: [
     "usl observe --source FILE.usl [--link NAME] [--allow-locator LOC | --deny-all]",
     "    [--max-resources N] [--baseline REPORT.json] [--out REPORT.json]",
@@ -50,7 +51,9 @@ export const CLI_COMMANDS: readonly CliCommandContract[] = [
     "    [--profile PROFILE.json] [--kg-source SOURCE] [--operation check|context|observe|jsonld]",
     "    [--focus UID] [--target UID] [--compact] [--link REL_UID]",
     "    [--allow-locator LOC | --deny-all] [--max-resources N] [--out FILE]",
-  ], notes: ["--focus, --target and --compact require context; --focus is required for context.", "--profile and jsonld require resource-graph; --kg-source is only for property-graph. Federation namespace must exactly match --namespace.", "--link, --allow-locator and --deny-all require observe. --link and --allow-locator may be repeated."] },
+    "    [--max-hops N] [--max-links N] [--max-visits N] [--via RELATION_ID:ENTER:EXIT]",
+    "    [--max-bytes N] [--known-context SHA256] [--stats]",
+  ], notes: ["Traversal and compact options require context; --focus is required for context.", "--max-bytes, --known-context and --stats require --compact. Stats are also written to stderr; the result envelope is preserved.", "--via may be repeated; native relation IDs may contain colons (the final two fields are roles).", "--profile and jsonld require resource-graph; --kg-source is only for property-graph. Federation namespace must exactly match --namespace.", "--link, --allow-locator and --deny-all require observe. --link and --allow-locator may be repeated."] },
   { name: "capability-discover", families: ["capability"], summary: "Search host-registered capability catalogs.", usages: ["usl capability-discover --config FILE --input REQUEST.json [--out FILE]"] },
   { name: "capability-preflight", families: ["capability"], summary: "Check capability invocation conditions without executing it.", usages: ["usl capability-preflight --config FILE --input REQUEST.json [--out FILE]"] },
   { name: "cli-list", families: ["host"], summary: "List host-registered CLI actions.", usages: ["usl cli-list --config FILE"] },

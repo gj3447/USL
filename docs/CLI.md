@@ -68,6 +68,33 @@ profile 선택은 원래 resource/link ID를 유지하고 검사한 profile의 d
 
 메인 CLI의 다음 개발 단계는 [Core CLI 계획](CORE_CLI_PLAN.md)에 정리했다.
 
+## 2026-11-06 core 입력과 adapt context
+
+`check`, `compile`, `context`는 `--source -`로 stdin을 받는다. 이 세 명령의
+파일/stdin 원문은 parse 전에 **1 MiB**로 제한하고 잘못된 UTF-8을 거부한다.
+stdin은 기본 15초 이내에 EOF가 필요하다. `--stdin-timeout-ms 1..60000`으로
+그 제한을 지정할 수 있으며 stdin을 사용하는 세 명령에서만 허용된다.
+stdin 진단은 `<stdin>`으로 표시하고 원문 바이트의 내용은 계획 해석에 보존한다.
+`observe`, `project`, host 실행은 `--source -`를 받지 않는다.
+
+```sh
+cat examples/agent-navigation.usl | npm run --silent usl -- check --source -
+cat examples/agent-navigation.usl | npm run --silent usl -- context --source - --focus checkout --compact
+```
+
+`adapt --operation context`는 `--max-hops`, `--max-resources`, `--max-links`,
+`--max-visits`, 반복 `--via RELATION_ID:ENTER:EXIT`, `--compact`, `--max-bytes`,
+`--known-context`, `--stats`를 지원한다. `via`의 relation ID는 원래 native link ID이며
+콜론이 포함되어도 마지막 두 필드만 역할로 해석한다. 정수와 옵션 조합은 입력을 읽기
+전에 검사한다. `--max-resources`는 기존 adapter 정책 한도도 설정하며 SDK의
+navigation 상한을 넘지 못한다. 관측용 allowlist는 context 옵션으로 넓어지지 않는다.
+
+`--max-bytes`, `--known-context`, `--stats`는 `--compact`가 필요하다. stats는 stderr로
+출력하고 기존 adapter envelope의 `result.stats`도 유지한다. source context는 기존
+8 KiB 기본 compact 한도를, adapt는 기존 정책의 기본 출력 한도를 유지하므로 정확한
+예산 대조에는 `--max-bytes`를 명시한다. 이 값은 compact context의 예산이며 adapter
+전체 envelope에는 별도의 `maxOutputBytes` 제한이 적용된다.
+
 ## 호스트 등록 프로그램과 확장 명령
 
 2026-09-28: 이동 가능한 자원 선택과 호스트 등록 CLI 실행을 추가했다. [전체 설정과 실행 범위](CLI_GRAPH_ARCHITECTURE.md).

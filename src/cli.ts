@@ -12,7 +12,9 @@ import { runAdapterCommand } from "./cli-adapter.js"
 import { runCapabilityCommand } from "./cli-capabilities.js"
 import { runCliHostCommand } from "./cli-host-command.js"
 import { readRecords, writeRecords, writeTextAtomic } from "./storage.js"
-import { agentContext, compactAgentContext, compareObservations, compileSource, observeProgram, toSemanticBundle, validateObservation, type NavigationQuery } from "./language/index.js"
+import { agentContext, compactAgentContext, compareObservations, compileSource, observeProgram, toSemanticBundle, validateObservation } from "./language/index.js"
+import { parseContextOptions, nonnegativeInteger } from "./cli-context.js"
+import { readCoreSource, DEFAULT_STDIN_TIMEOUT_MS, MAX_STDIN_TIMEOUT_MS } from "./cli-io.js"
 
 import { renderCommandHelp, renderHelpTopic, renderRootHelp } from "./cli-help.js"
 
@@ -47,6 +49,15 @@ const main = async () => {
   let parsed: ReturnType<typeof parseCli>
   try { parsed = parseCli(rest) } catch (e) { throw new UsageError(String(e)) }
   const { values } = parsed
+  const contextOptions = cmd === "context" ? parseContextOptions(values) : undefined
+  const pureSource = ["check", "compile", "context"].includes(cmd)
+  if (values.source === "-" && !pureSource) throw new UsageError("--source - is supported only by check, compile and context")
+  let stdinTimeoutMs = DEFAULT_STDIN_TIMEOUT_MS
+  if (values["stdin-timeout-ms"] !== undefined) {
+    if (!pureSource || values.source !== "-") throw new UsageError("--stdin-timeout-ms requires --source - on a pure core command")
+    stdinTimeoutMs = nonnegativeInteger(values["stdin-timeout-ms"], "stdin-timeout-ms")
+    if (stdinTimeoutMs < 1 || stdinTimeoutMs > MAX_STDIN_TIMEOUT_MS) throw new UsageError(`--stdin-timeout-ms must be between 1 and ${MAX_STDIN_TIMEOUT_MS}`)
+  }
   if (cmd !== "observe" && [values.link, values["allow-locator"], values["deny-all"], values.baseline].some((v) => v !== undefined)) throw new UsageError("--link, --allow-locator, --deny-all and --baseline are observe options")
   if (cmd !== "context" && [values.compact, values["max-bytes"], values["known-context"], values.stats].some((v) => v !== undefined)) throw new UsageError("--compact, --max-bytes, --known-context and --stats are context options")
   if (!values.compact && [values["max-bytes"], values["known-context"], values.stats].some((v) => v !== undefined)) throw new UsageError("--max-bytes, --known-context and --stats require --compact")
@@ -61,9 +72,9 @@ const main = async () => {
   if (["check", "compile", "context", "observe"].includes(cmd) || cmd === "project" && values.source !== undefined) {
     if (values.records !== undefined) throw new UsageError("--source and --records are separate inputs; choose one")
     const sourcePath = required("source")
-    const sourceText = await fs.readFile(sourcePath, "utf8")
+    const sourceText = pureSource ? await readCoreSource(sourcePath, stdinTimeoutMs) : await fs.readFile(sourcePath, "utf8")
     const compiled = compileSource(sourceText)
-    if (Either.isLeft(compiled)) throw compiled.left
+    if (Either.isLeft(compiled)) throw sourcePath === "-" ? new Error(`<stdin>: ${compiled.left.message}`) : compiled.left
     const plan = compiled.right
     if (cmd === "check") console.log(JSON.stringify({ valid: true, namespace: plan.namespace, resources: plan.resources.length, meanings: plan.meanings.length, links: plan.links.length }))
     else if (cmd === "observe") {
@@ -90,30 +101,10 @@ const main = async () => {
     } else {
       let output: unknown = plan
       let compactText: string | undefined
-      if (cmd === "context") {
-        const numeric = (flag: "max-hops" | "max-resources" | "max-links" | "max-visits"): number | undefined => {
-          const value = values[flag]
-          if (value === undefined) return undefined
-          if (!/^\d+$/.test(value)) throw new UsageError(`--${flag} must be a nonnegative integer`)
-          return Number(value)
-        }
-        const routes = values.via?.map((value) => {
-          const parts = value.split(":")
-          if (parts.length !== 3 || parts.some((p) => !p)) throw new UsageError("--via must be MEANING:ENTER:EXIT")
-          return { meaning: parts[0]!, enter: parts[1]!, exit: parts[2]! }
-        })
-        const limits: Record<string, number> = {}
-        for (const [flag, field] of [["max-hops", "maxHops"], ["max-resources", "maxResources"], ["max-links", "maxLinks"], ["max-visits", "maxVisits"]] as const) {
-          const value = numeric(flag)
-          if (value !== undefined) limits[field] = value
-        }
-        const query: NavigationQuery = { focus: required("focus"), ...limits, ...(values.target !== undefined ? { target: values.target } : {}), ...(routes !== undefined ? { routes } : {}) }
+      if (contextOptions) {
+        const { query, delivery } = contextOptions
         if (values.compact) {
-          if (values["max-bytes"] !== undefined && !/^\d+$/.test(values["max-bytes"])) throw new UsageError("--max-bytes must be a nonnegative integer")
-          const context = compactAgentContext(plan, query, {
-            ...(values["max-bytes"] !== undefined ? { maxBytes: Number(values["max-bytes"]) } : {}),
-            ...(values["known-context"] !== undefined ? { knownContextDigest: values["known-context"] } : {}),
-          })
+          const context = compactAgentContext(plan, query, delivery)
           if (Either.isLeft(context)) throw new UsageError(context.left.message)
           compactText = context.right.text
           if (values.stats) console.error(JSON.stringify(context.right.stats))
@@ -135,7 +126,7 @@ const main = async () => {
       }
       const json = compactText ?? JSON.stringify(output, null, 2) + "\n"
       if (values.out) {
-        await requireDistinctOutput(values.out, [sourcePath, ...(cmd === "project" ? [values["utterance-file"], values.anchors].filter((v): v is string => v !== undefined) : [])], "--out must differ from --source and other input files")
+        await requireDistinctOutput(values.out, [...(sourcePath === "-" ? [] : [sourcePath]), ...(cmd === "project" ? [values["utterance-file"], values.anchors].filter((v): v is string => v !== undefined) : [])], "--out must differ from --source and other input files")
         await writeTextAtomic(values.out, json)
         console.log(JSON.stringify({ out: values.out, namespace: plan.namespace }))
       } else process.stdout.write(json)
@@ -189,5 +180,6 @@ const parseCli = (args: string[]) => parseArgs({ args, options: {
   focus: { type: "string" }, target: { type: "string" }, "max-hops": { type: "string" }, "max-resources": { type: "string" }, "max-links": { type: "string" }, "max-visits": { type: "string" }, via: { type: "string", multiple: true },
   link: { type: "string", multiple: true }, "allow-locator": { type: "string", multiple: true }, "deny-all": { type: "boolean" }, baseline: { type: "string" },
   compact: { type: "boolean" }, "max-bytes": { type: "string" }, "known-context": { type: "string" }, stats: { type: "boolean" },
+  "stdin-timeout-ms": { type: "string" },
 }, allowPositionals: false })
 main().catch((e: unknown) => { console.error(e instanceof Error ? e.message : String(e)); process.exitCode = e instanceof UsageError || e instanceof PlatformUsageError ? 64 : 1 })

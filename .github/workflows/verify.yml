@@ -12,6 +12,10 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
 
     steps:
       - uses: actions/checkout@v5
@@ -21,7 +25,7 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: ${{ matrix.node }}
           cache: npm
 
       - uses: actions/setup-python@v5
@@ -44,6 +48,7 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      - run: npm run test:package-bin
       # Research JSON-LD outputs are gitignored and locked by digest; regenerate
       # them with their owners' builders so the --check steps compare bytes and
       # the RDF validators have input. The build must not change tracked files.
