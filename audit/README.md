@@ -22,9 +22,9 @@ scratch 1 GiB 이내의 관리형 runner를 사용한다. 같은 가설에서 �
 | CP12 revision DAG | resource/revision/representation 분리, actor incarnation/operation 충돌 보존, 명시적 선택·typed set merge 구현. Node 22/24 각각 21 PASS, 타입·declaration PASS. in-memory 계약이며 실제 장치·durable CAS·peer 인증은 별도다. |
 | CP13 retention | Ed25519 peer ack·monotonic 보존 기간·archive read-back·payload GC·epoch 재가입·restore-as-new 구현. CP12/CP13 합계 Node 22/24 각각 47 PASS, 타입·declaration PASS. 실제 장치/production archive/durable owner CAS와 구별한다. |
 | CP14 owner reconciliation | 불변 history·versioned owner profile·exact operation/state 대조·query 예약·dry conditional plan과 기존 recovery bridge 구현. Node 22/24 각각 계약 31개, 실제 receipt IO 2개, 실제 managed-run owner 조회 2개 PASS. 실제 business owner 적용·분산 exactly-once는 주장하지 않는다. |
-| 전체 회귀 기준선 | `a1a76d927ed4345aafc41b7d7c9f582956bc0368`에서 Node 22/24 각각 **851 PASS**. 아래 CP04 workspace를 추가하기 전 후보의 근거이며 이후 변경의 전체 회귀로 재사용하지 않는다. |
+| 최신 전체 회귀 | `f816db88519d9372a3bda44223446547011d05cc`에서 Node 22/24 각각 **882 PASS**, 전체 타입 검사 PASS. 실제 설치 gate에서 검사한 14개 source hash도 동일하다. 이전 851/837개 기준선은 아래에 보존했다. |
 | 새 addon SDK | 기존 9개 subpath에 `usl/git-workspace`를 추가했다. Node 22/24 실제 설치 후 공개 경로와 예상 symbol을 import하고 새 CLI schema로 원본 삭제 후 복원했다. |
-| 다음 단계 | CP04 변경을 소비하는 현재 pin과 전체 회귀를 갱신한 뒤 fragment 재탐색(CP08), 실제 domain data 교환(CP10), 나머지 native/owner 연결을 이어간다. OS/장치·owner 운영 자료 인수는 해당 외부 조건을 확인해야 한다. |
+| 다음 단계 | fragment 재탐색(CP08), 실제 domain data 교환(CP10), 나머지 native/owner 연결을 이어간다. OS/장치·owner 운영 자료 인수는 해당 외부 조건을 확인해야 한다. |
 
 현재 집중 실행은 Node 24.20.0이다. 초기 관련 **13 PASS**, 후속 변경·CLI 경계 **9 PASS**,
 타입·빌드·설치 package gate PASS. 13과 9에는 겹치는 검사가 있으므로 합산하지 않는다.
@@ -574,6 +574,25 @@ private tmpfs 64 MiB, 실행별 90–500초로 유지했고 실패·재실행 �
 engineering 반례 25개, portable 계약 12개, worktree 51개, development progress 83개를 실제
 재실행해 기존 receipt를 갱신했다. engineering/portable RDF와 binding-progress pin 검사도
 PASS다. 이들 묶음은 기존 전체/집중 검사와 겹치므로 합산하지 않는다.
+
+고정 후보 `f816db88519d9372a3bda44223446547011d05cc`에서 관리형 실행
+`be6b2d0e0b694f3ba3ec2e9f76593d48`의 전체 회귀가 Node 24.20.0/22.23.4 각각
+**882 PASS**, fail/skip/cancel/todo 0이었다. test file 동시 수 2개, 각각 234.99/242.94초다.
+시작·종료의 HEAD/tracked bytes가 같았고 `7ea2a2d` 이후 코드·package·타입 설정·설치 gate
+소스 차이도 없었다. 집중/설치 실행 `65ccc590...`이 기록한 14개 source hash 역시 모두
+현재와 일치했다. 마지막 전체 타입 검사는
+`.usl/local/checks/workspace-types-02ff1971cbc841e3ba5f19cf8dbc092a`에 PASS로 보존했다.
+
+같은 전체 실행에서 lineage current pin과 RDF/SHACL(185 commits·792 artifacts·1,573
+resources·2,920 links·38,759 triples·부정 29개), worktree/development/engineering/portable
+현재 pin 검사, 문서 link 검사까지 PASS했다. 90 active documents·23 archive hashes,
+broken/absolute filesystem links 0이다. supervisor 한도 750초, RAM 4 GiB·disk 1 GiB·
+private tmpfs 64 MiB로 약 524초에 종료했다.
+
+CP04의 위 8회 관리형 실험/검증 wall time 합계는 **899.465초**다. 실패·반례 실행을 빼거나
+새 검증으로 누계를 초기화하지 않았다. 초기 실패는 첫 구현 commit 전 working-tree 실행
+로그이며, 뒤의 `7ea2a2d`가 실패한 판본이라고 주장하지 않는다. 모든 후속 검증/문서 commit은
+해당 실행 후보와 구별한다. 전체 CI·모든 OS·실기기·owner 운영 수용 완료를 뜻하지 않는다.
 
 ## 2026-11-09 Lean 안정화·B4 Linux 코어 인수 완료
 
