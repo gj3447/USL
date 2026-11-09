@@ -21,7 +21,8 @@ scratch 1 GiB 이내의 관리형 runner를 사용한다. 같은 가설에서 �
 | CP12 revision DAG | resource/revision/representation 분리, actor incarnation/operation 충돌 보존, 명시적 선택·typed set merge 구현. Node 22/24 각각 21 PASS, 타입·declaration PASS. in-memory 계약이며 실제 장치·durable CAS·peer 인증은 별도다. |
 | CP13 retention | Ed25519 peer ack·monotonic 보존 기간·archive read-back·payload GC·epoch 재가입·restore-as-new 구현. CP12/CP13 합계 Node 22/24 각각 47 PASS, 타입·declaration PASS. 실제 장치/production archive/durable owner CAS와 구별한다. |
 | CP14 owner reconciliation | 불변 history·versioned owner profile·exact operation/state 대조·query 예약·dry conditional plan과 기존 recovery bridge 구현. Node 22/24 각각 계약 31개, 실제 receipt IO 2개, 실제 managed-run owner 조회 2개 PASS. 실제 business owner 적용·분산 exactly-once는 주장하지 않는다. |
-| 다음 단계 | 최신 전체 회귀·패키지/통합 검증과 Git 작업환경 dirty/sparse 통합을 이어간다. 실제 domain data 교환(CP10), 나머지 native 작업도 남아 있다. OS/장치·owner 운영 자료 인수는 해당 외부 조건을 확인해야 한다. |
+| 최신 통합 후보 | `65e348a538f33e5cd399c0b75d5406e8e4121065`에서 Node 22/24 전체 테스트 각각 837 PASS, 타입·빌드·두 버전 실제 설치 package gate PASS. 새 addon의 public SDK export 등록은 아직 별도다. |
+| 다음 단계 | 새 addon SDK 등록/설치와 native 통합 projection, Git 작업환경 dirty/sparse 통합을 이어간다. fragment 재탐색(CP08), 실제 domain data 교환(CP10), 나머지 native 작업도 남아 있다. OS/장치·owner 운영 자료 인수는 해당 외부 조건을 확인해야 한다. |
 
 현재 집중 실행은 Node 24.20.0이다. 초기 관련 **13 PASS**, 후속 변경·CLI 경계 **9 PASS**,
 타입·빌드·설치 package gate PASS. 13과 9에는 겹치는 검사가 있으므로 합산하지 않는다.
@@ -417,6 +418,48 @@ aggregate 예산·기존 목적지 보존을 확인했다. 과거 admission 실�
 Git fixture의 NOT_RUN을 해소한다. dirty/sparse 통합, 최신 전체 suite·설치 package는 별도다.
 두 관리형 실행은 RAM 2 GiB, disk 1 GiB, private tmpfs 64 MiB, 각 180/300초로 제한했다.
 원시 node22/node24 로그와 source hash는 해당 run의 artifact store에 남아 있다.
+
+### CP14 포함 최신 후보 — 전체 837개와 설치 패키지 검사
+
+고정 후보는 `65e348a538f33e5cd399c0b75d5406e8e4121065`다. 최초 관리형 실행
+`3999e1963e68499dbb62cf6d6f22ec18`에서 전체 타입 검사와 build는 각각 7.76/6.22초에 PASS했다.
+test file 동시 수 1개인 Node 24 전체 검사는 **300초 timeout(exit 124)**이었다. 종료 전
+410개 PASS line을 확인했지만 전체 PASS로 집계하지 않았다. 보고된 개별 검사 시간 합계는
+241.61초이고 가장 긴 CLI 계약 검사는 11.68초였다. 같은 직렬 실행을 시작한 Node 22는
+이 결과에 따라 해당 소유 job scope를 중단했고, 그 시도의 package 검사는 NOT_RUN이다.
+원시 로그·부분 summary·별도 cancellation 기록과 관리형 종료 `-15`를 그대로 보존한다.
+
+test file 동시 수를 **2개**로 바꾼 실행 `e6bb5046cbc24776b8c1558b3184009b`에서는 아래 결과를
+얻었다. RAM 4 GiB·disk 1 GiB·private tmpfs 64 MiB를 유지했고, 재시도의 supervisor 한도는
+780초로 줄였다. 앞 실행의 약 408.5초를 누계에 포함했으며 두 실행의 실제 wall 합계는 약
+887초로 1,200초 예산 이내다. 실패 후 새 시도로 이전 비용을 지우지 않았다.
+
+| 검사 | 결과 |
+|---|---|
+| Node 24.20.0 전체 `test/*.test.ts` | **837 PASS**, fail/skip/cancel/todo 0; 221.03초 |
+| Node 22.23.4 전체 `test/*.test.ts` | **837 PASS**, fail/skip/cancel/todo 0; 233.46초 |
+| Node 24 실제 tarball 설치·CLI bin·현재 등록된 모든 SDK export·MCP | **PASS**, 10.86초 |
+| Node 22 같은 설치 package gate | **PASS**, 10.95초 |
+| 실행 전후 HEAD/tracked bytes | **동일 후보 유지** |
+
+837개에는 CP04 재귀/LFS, CP12/13과 CP14 계약·filesystem recovery bridge가 포함된다.
+실제 managed-run owner 조회 2개와 공개 GitHub 조회, Lean integration은 별도 범위다.
+이번 package gate는 현재 manifest에 등록된 export를 검사했다. 새 CP04 dependency/P07/
+CP09/CP12/CP13/CP14 addon의 source 모듈을 public subpath에 등록했다는 뜻은 아니다.
+전체 CI의 모든 generator/외부 서비스/다른 OS 완료로 확대하지 않는다.
+
+```sh
+node --import tsx --test --test-concurrency=2 test/*.test.ts
+npm exec --offline --package=node@22 -- node --import tsx --test --test-concurrency=2 test/*.test.ts
+node --import tsx --test test/cli-package-bin.integration.ts
+npm exec --offline --package=node@22 -- node --import tsx --test test/cli-package-bin.integration.ts
+```
+
+같은 후보의 development-lineage `--check-current`와 독립 RDFLib/pySHACL도 PASS했다.
+175 commits·780 artifacts·1,551 resources·2,886 links·38,265 triples 및 부정 변조 29개다.
+근거는 `.usl/local/checks/owner-reconciliation-lineage-f277c30a8b0048ff966ff45aa3ebccc2`에
+보존했다. 문서 link 검사 역시 89 active documents·23 archive hashes, broken/absolute links 0이다.
+후속 검증 기록·lineage commit은 이 실행 후보와 구별한다.
 
 ## 2026-11-09 Lean 안정화·B4 Linux 코어 인수 완료
 
