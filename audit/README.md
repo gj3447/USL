@@ -107,6 +107,42 @@ artifact 환경변수 이름으로 종료한 `dd6a1bbf7bbe4d0d9d66414cd1fdf27e`�
 PASS다. 해당 trace는 여전히 합성 proposal/보관된 offline learner review이며 live W가 아니다.
 이 시점의 전체 CI 성공은 아직 주장하지 않으며 나머지 gate는 이어서 확인한다.
 
+후속 고정 후보 `12aa1e102aeb46895924cbd3bd4f189f17c328be`의
+`9afbfb930b8c490bbd68c821c8d0fcac`에서는 남은 gate 38개를 모두 실행해 **37 PASS,
+1 FAIL**을 보존했다. Node 22 실제 Lean 통합도 4/4 PASS이며, 이전 Node 24 실행 역시
+4/4 PASS다. 새 런타임 코드를 바꾸지 않은 문서/trace pin 갱신 이후의 결과다.
+이 묶음의 유일한 실패는 `binding-progress:check`: producer가 사용하는 `file://usl-root`
+별칭을 consumer의 옛 실제 host 경로 정규식이 거부했다. consumer를 명시적 workspace
+별칭 계약에 맞추고, 실제 host 경로를 포함하지 않는지도 RDF validator에 추가했다.
+기존 source 정의·PARTIAL/NOT_CLAIMED 상태는 유지한다.
+
+별칭 수정의 재검증 요청 `4d30fa2cfeb74df1b5fbf577a4fdf80d`는 호스트 memory-reserve
+한도 때문에 admission 대기 후 **명령을 시작하지 않고 종료**했다. 따라서 이 수정의
+실행 PASS나 전체 CI PASS를 아직 기록하지 않는다. 앞서 통과한 gate는 해당 고정 후보의
+근거로 보존하며 소스 변경이 없는 전체 701개 TS 검사를 반복하지 않는다.
+
+### CP04 객체 의존성 하위 구현 — 검증 대기
+
+[객체 의존성 복원](../docs/PORTABLE_TRANSFER_GIT_DEPENDENCIES.md)의
+`exportGitObjectClosure`/`importGitObjectClosure`와 반례 포함 검사 13개를 작성했다.
+명시한 store의 불활성 object/pack/index만 사유 reader에 복사하고, shallow/partial
+원본에서 빠진 부모·blob은 별도로 명시한 store에 있어야 한다. source의 alternates URL,
+config/filter/credential helper는 추종하지 않는다. 빈 저장소로 독립 unbundle·Git fsck·
+원시 object digest와 전체 inventory를 대조하며, 선택하지 않은 pack 객체를 거부한다.
+submodule gitlink/LFS pointer는 실제 외부 payload와 구별해 `NOT_CAPTURED`로 기록한다.
+이것은 CP04 전체·recursive submodule·LFS payload·dirty/sparse workspace 지원 완료가 아니다.
+
+집중 실행 요청 `fce90ef08e484c4e9fa995455432dfe8`도 동일 호스트 예비 메모리 조건으로
+admission 180초 대기 후 명령 없이 종료했다. 당시 `MemAvailable`은 약 12.6 GB로
+요구값 12,884,901,888 bytes보다 작았다. 실행 슬롯이 남아도 이 조건은 유지하며,
+직접 실행·다른 wrapper로 우회하거나 메모리 예비 한도를 바꾸지 않았다.
+뒤이은 정적 검토에서 게시 목적지 예약, locale 독립 의존성 정렬, 추가 pack 객체와
+legacy/확장 LFS pointer 반례까지 보완했다. **이 신규 코드의 타입·런타임 검증은 아직
+NOT_RUN**이다. 새 실제 headroom 근거가 생기면 수정한 binding gate와 이 집중 검사를
+먼저 실행한 뒤 다음 CP04 통합 작업으로 진행한다. 이전 701 PASS를 이 새 코드의 PASS로
+재사용하지 않는다. 미완료 0개는 아직 아니며, macOS/Windows runner·별도 실기기·live owner
+운영/적용 조건도 계속 별도로 남는다.
+
 ## 2026-11-09 Lean 안정화·B4 Linux 코어 인수 완료
 
 **판정: B4의 Linux Node 22/24 코어 인수 범위를 완료했다.** 검증한 구현 후보는
