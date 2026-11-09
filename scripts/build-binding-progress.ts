@@ -15,10 +15,10 @@ const check = process.argv.includes("--check")
 if (process.argv.slice(2).some(arg => arg !== "--check")) throw new Error("usage: build-binding-progress.ts [--check]")
 const read = (path: string) => readFile(resolve(root, path), "utf8")
 const receipt = JSON.parse(await read("research/engineering/receipt.json")) as { sourceRoot?: unknown }
-if (typeof receipt.sourceRoot !== "string" || !/^file:\/\/[^/]+\/.+/.test(receipt.sourceRoot)) throw new Error("engineering receipt lacks a recorded file sourceRoot")
-const sourceRoot = receipt.sourceRoot.replace(/\/+$/, "")
-// This is a recorded host locator, never an inference from this process cwd.
-// A moved checkout must use the normal explicit representation binding flow.
+if (receipt.sourceRoot !== "file://usl-root") throw new Error("engineering receipt lacks the portable usl-root source alias")
+const sourceRoot = receipt.sourceRoot
+// This is a workspace alias, never an actual host path or an access grant.
+// Resolving it requires the normal explicit representation binding flow.
 const location = (path: string) => `${sourceRoot}/${path}`
 const prefix = "urn:usl:status:"
 const profile = parseDomainProfile(JSON.parse(await read("research/engineering/current-state.profile.json"))) as DomainProfile
@@ -42,7 +42,7 @@ await source("progress:generator", "Source", "scripts/build-binding-progress.ts"
 add("progress:activity", "ReviewActivity", "research/engineering/binding-progress.graph.json", {
   scope: "CURRENT_INCREMENT_SOURCE_DEFINITIONS", testExecution: "NOT_CLAIMED", runtimeRefinement: "NOT_ESTABLISHED",
   remoteIdentityVerification: "NOT_ESTABLISHED", exactlyOnceExecution: "NOT_ESTABLISHED", sourceRoot,
-  sourceRootStatus: "RECORDED_HOST_LOCATOR_REBIND_ON_RELOCATION",
+  sourceRootStatus: "WORKSPACE_ALIAS_REQUIRES_EXPLICIT_BINDING",
 })
 add("progress:agent", "Agent", "research/engineering/binding-progress.graph.json", { authority: "SECONDARY_AI", ratification: "NOT_CLAIMED" })
 

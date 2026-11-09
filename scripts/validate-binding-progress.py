@@ -15,6 +15,10 @@ status = Namespace("urn:usl:status:")
 assert len(list(data.subjects(RDF.type, status.Feature))) == 4
 raw = json.loads((root / "research/engineering/binding-progress.graph.json").read_text())
 resources = raw["resources"]
+assert all(r["locator"].startswith("file://usl-root/") for r in resources)
+activity = next(r for r in resources if r["id"] == "progress:activity")
+assert activity["metadata"]["sourceRoot"] == "file://usl-root"
+assert activity["metadata"]["sourceRootStatus"] == "WORKSPACE_ALIAS_REQUIRES_EXPLICIT_BINDING"
 tests = [r for r in resources if str(status.TestEvidence) in r["types"]]
 assert len(tests) == 5
 assert all(r["metadata"] == {

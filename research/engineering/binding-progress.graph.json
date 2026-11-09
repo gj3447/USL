@@ -6,10 +6,10 @@
       "types": [
         "urn:usl:status:Source"
       ],
-      "locator": "file://dev-01/home/lagyeongjun/CD/USL/scripts/build-binding-progress.ts",
+      "locator": "file://usl-root/scripts/build-binding-progress.ts",
       "metadata": {
         "path": "scripts/build-binding-progress.ts",
-        "sourceDigest": "sha256:ec471a3216361f5f0830aec98ce1292a3993a4e6297677036d002aba4fc0c78a",
+        "sourceDigest": "sha256:b8bfde98c9121abc44be99c50f1cb6e2824d127a5633aaf10dc2af8f3c6a2217",
         "scope": "DETERMINISTIC_SOURCE_TRACEABILITY_ONLY"
       }
     },
@@ -18,15 +18,15 @@
       "types": [
         "urn:usl:status:ReviewActivity"
       ],
-      "locator": "file://dev-01/home/lagyeongjun/CD/USL/research/engineering/binding-progress.graph.json",
+      "locator": "file://usl-root/research/engineering/binding-progress.graph.json",
       "metadata": {
         "scope": "CURRENT_INCREMENT_SOURCE_DEFINITIONS",
         "testExecution": "NOT_CLAIMED",
         "runtimeRefinement": "NOT_ESTABLISHED",
         "remoteIdentityVerification": "NOT_ESTABLISHED",
         "exactlyOnceExecution": "NOT_ESTABLISHED",
-        "sourceRoot": "file://dev-01/home/lagyeongjun/CD/USL",
-        "sourceRootStatus": "RECORDED_HOST_LOCATOR_REBIND_ON_RELOCATION"
+        "sourceRoot": "file://usl-root",
+        "sourceRootStatus": "WORKSPACE_ALIAS_REQUIRES_EXPLICIT_BINDING"
       }
     },
     {
@@ -34,7 +34,7 @@
       "types": [
         "urn:usl:status:Agent"
       ],
-      "locator": "file://dev-01/home/lagyeongjun/CD/USL/research/engineering/binding-progress.graph.json",
+      "locator": "file://usl-root/research/engineering/binding-progress.graph.json",
       "metadata": {
         "authority": "SECONDARY_AI",
         "ratification": "NOT_CLAIMED"
@@ -45,7 +45,7 @@
       "types": [
         "urn:usl:status:Artifact"
       ],
-      "locator": "file://dev-01/home/lagyeongjun/CD/USL/src/resource-bindings.ts",
+      "locator": "file://usl-root/src/resource-bindings.ts",
       "metadata": {
         "path": "src/resource-bindings.ts",
         "sourceDigest": "sha256:9802b399208b5eeb7e35e066eee062bd1fdf14de62103327cca6f155ec6630ce"
@@ -56,7 +56,7 @@
       "types": [
         "urn:usl:status:Artifact"
       ],
-      "locator": "file://dev-01/home/lagyeongjun/CD/USL/src/integrations/resource-bindings.ts",
+      "locator": "file://usl-root/src/integrations/resource-bindings.ts",
       "metadata": {
         "path": "src/integrations/resource-bindings.ts",
         "sourceDigest": "sha256:4d7588cb734b3d4c3cb22b77216e44e32c6801a11aba184227ecd121d4d42902"
@@ -67,7 +67,7 @@
       "types": [
         "urn:usl:status:Artifact"
       ],
-      "locator": "file://dev-01/home/lagyeongjun/CD/USL/src/binding-inspection.ts",
+      "locator": "file://usl-root/src/binding-inspection.ts",
       "metadata": {
         "path": "src/binding-inspection.ts",
         "sourceDigest": "sha256:bf3b42d8c32ddfacf04f9dec8104d61e202f10190ec74f9bd377340b550975e8"
@@ -78,7 +78,7 @@
       "types": [
         "urn:usl:status:Artifact"
       ],
-      "locator": "file://dev-01/home/lagyeongjun/CD/USL/src/attempt-state.ts",
+      "locator": "file://usl-root/src/attempt-state.ts",
       "metadata": {
         "path": "src/attempt-state.ts",
         "sourceDigest": "sha256:15d4bb7f6465d1b39066b0f182953fef24e7eb7e208dc3a0d81f068464935e7e"
@@ -89,7 +89,7 @@
       "types": [
         "urn:usl:status:Artifact"
       ],
-      "locator": "file://dev-01/home/lagyeongjun/CD/USL/src/cli-operation.ts",
+      "locator": "file://usl-root/src/cli-operation.ts",
       "metadata": {
         "path": "src/cli-operation.ts",
         "sourceDigest": "sha256:ac45d633e9eafddd995db8346e22fd1676690cb86e39a4eea2dddd5af226474b"
@@ -100,7 +100,7 @@
       "types": [
         "urn:usl:status:Artifact"
       ],
-      "locator": "file://dev-01/home/lagyeongjun/CD/USL/src/cli-recovery.ts",
+      "locator": "file://usl-root/src/cli-recovery.ts",
       "metadata": {
         "path": "src/cli-recovery.ts",
         "sourceDigest": "sha256:8dfd31cb753d765e9f5d68d3d603c815fba73f7238dda95c2270add562230ce9"
@@ -111,7 +111,7 @@
       "types": [
         "urn:usl:status:Artifact"
       ],
-      "locator": "file://dev-01/home/lagyeongjun/CD/USL/src/cli-host.ts",
+      "locator": "file://usl-root/src/cli-host.ts",
       "metadata": {
         "path": "src/cli-host.ts",
         "sourceDigest": "sha256:21ab5ce0021e01bf6e92c6ceeadc081bbe8069992935e081ac81612bfe15e6fa"
@@ -122,7 +122,7 @@
       "types": [
         "urn:usl:status:TestEvidence"
       ],
-      "locator": "file://dev-01/home/lagyeongjun/CD/USL/test/binding-inspection.test.ts",
+      "locator": "file://usl-root/test/binding-inspection.test.ts",
       "metadata": {
         "path": "test/binding-inspection.test.ts",
         "sourceDigest": "sha256:445ba88e38fae43ab6ed2bac460c4bd8da6bc09efa54393056cf491d57e0d7f3",
@@ -136,7 +136,7 @@
       "types": [
         "urn:usl:status:TestEvidence"
       ],
-      "locator": "file://dev-01/home/lagyeongjun/CD/USL/test/attempt-state.test.ts",
+      "locator": "file://usl-root/test/attempt-state.test.ts",
       "metadata": {
         "path": "test/attempt-state.test.ts",
         "sourceDigest": "sha256:5d7de5365f5000e0647001f7e48cf7d4250702e0a04dbc2e0670265f0d9dd648",
@@ -150,7 +150,7 @@
       "types": [
         "urn:usl:status:TestEvidence"
       ],
-      "locator": "file://dev-01/home/lagyeongjun/CD/USL/test/cli-operation.test.ts",
+      "locator": "file://usl-root/test/cli-operation.test.ts",
       "metadata": {
         "path": "test/cli-operation.test.ts",
         "sourceDigest": "sha256:3ad6ba12db67f3449ee44e53b9eedcd0a9eaadc8ce2e76179ff3bacf1027a736",
@@ -164,7 +164,7 @@
       "types": [
         "urn:usl:status:TestEvidence"
       ],
-      "locator": "file://dev-01/home/lagyeongjun/CD/USL/test/cli-recovery.test.ts",
+      "locator": "file://usl-root/test/cli-recovery.test.ts",
       "metadata": {
         "path": "test/cli-recovery.test.ts",
         "sourceDigest": "sha256:c8f869a178c735d68c0a50634f871599bbcf521597c9cd6f6a76f5260e5e44a5",
@@ -178,7 +178,7 @@
       "types": [
         "urn:usl:status:TestEvidence"
       ],
-      "locator": "file://dev-01/home/lagyeongjun/CD/USL/test/cli-host.test.ts",
+      "locator": "file://usl-root/test/cli-host.test.ts",
       "metadata": {
         "path": "test/cli-host.test.ts",
         "sourceDigest": "sha256:6aaf2b30401b4ec0d056283cb181d49e03227a4f18c45ef8a6102de966686844",
@@ -192,7 +192,7 @@
       "types": [
         "urn:usl:status:FormalModel"
       ],
-      "locator": "file://dev-01/home/lagyeongjun/CD/USL/lean/Usl/Attempt.lean",
+      "locator": "file://usl-root/lean/Usl/Attempt.lean",
       "metadata": {
         "path": "lean/Usl/Attempt.lean",
         "sourceDigest": "sha256:ed668c89b6dfafc1867caf12fddb5c1dd9c4dcd96944be5e0123747af3beeaf6",
@@ -206,7 +206,7 @@
       "types": [
         "urn:usl:status:FormalModel"
       ],
-      "locator": "file://dev-01/home/lagyeongjun/CD/USL/lean/Usl/Bindings.lean",
+      "locator": "file://usl-root/lean/Usl/Bindings.lean",
       "metadata": {
         "path": "lean/Usl/Bindings.lean",
         "sourceDigest": "sha256:3270c827f959c4391d70727b685dee7df980b09271e694f1ab003a6cdf87fb96",
@@ -220,7 +220,7 @@
       "types": [
         "urn:usl:status:Artifact"
       ],
-      "locator": "file://dev-01/home/lagyeongjun/CD/USL/lean/Usl/Attempt.lean",
+      "locator": "file://usl-root/lean/Usl/Attempt.lean",
       "metadata": {
         "path": "lean/Usl/Attempt.lean",
         "sourceDigest": "sha256:ed668c89b6dfafc1867caf12fddb5c1dd9c4dcd96944be5e0123747af3beeaf6",
@@ -233,7 +233,7 @@
       "types": [
         "urn:usl:status:Artifact"
       ],
-      "locator": "file://dev-01/home/lagyeongjun/CD/USL/lean/Usl/Bindings.lean",
+      "locator": "file://usl-root/lean/Usl/Bindings.lean",
       "metadata": {
         "path": "lean/Usl/Bindings.lean",
         "sourceDigest": "sha256:3270c827f959c4391d70727b685dee7df980b09271e694f1ab003a6cdf87fb96",
@@ -246,7 +246,7 @@
       "types": [
         "urn:usl:status:Feature"
       ],
-      "locator": "file://dev-01/home/lagyeongjun/CD/USL/research/engineering/binding-progress.graph.json",
+      "locator": "file://usl-root/research/engineering/binding-progress.graph.json",
       "metadata": {
         "title": "명시적 표현의 경계 있는 로컬 binding 관찰",
         "implementationStatus": "CURRENT_INCREMENT_IMPLEMENTED",
@@ -260,7 +260,7 @@
       "types": [
         "urn:usl:status:Limitation"
       ],
-      "locator": "file://dev-01/home/lagyeongjun/CD/USL/research/engineering/binding-progress.graph.json",
+      "locator": "file://usl-root/research/engineering/binding-progress.graph.json",
       "metadata": {
         "detail": "원격 origin 후보는 비밀값을 제거한 관찰일 뿐이며 GitHub·fork·mirror의 동일성이나 원격 commit 신뢰를 검증하지 않는다."
       }
@@ -270,7 +270,7 @@
       "types": [
         "urn:usl:status:Task"
       ],
-      "locator": "file://dev-01/home/lagyeongjun/CD/USL/docs/CURRENT_STATE_AND_NEXT_STEPS.md",
+      "locator": "file://usl-root/docs/CURRENT_STATE_AND_NEXT_STEPS.md",
       "metadata": {
         "id": "T3",
         "status": "PARTIALLY_ADDRESSED_BY_CURRENT_INCREMENT",
@@ -284,7 +284,7 @@
       "types": [
         "urn:usl:status:Feature"
       ],
-      "locator": "file://dev-01/home/lagyeongjun/CD/USL/research/engineering/binding-progress.graph.json",
+      "locator": "file://usl-root/research/engineering/binding-progress.graph.json",
       "metadata": {
         "title": "intent 저장 뒤 실행 허용과 시작 전 거부 상태 계약",
         "implementationStatus": "CURRENT_INCREMENT_IMPLEMENTED",
@@ -298,7 +298,7 @@
       "types": [
         "urn:usl:status:Limitation"
       ],
-      "locator": "file://dev-01/home/lagyeongjun/CD/USL/research/engineering/binding-progress.graph.json",
+      "locator": "file://usl-root/research/engineering/binding-progress.graph.json",
       "metadata": {
         "detail": "Lean은 순수 상태 전이만 모델링하며 TypeScript, 파일 시스템, subprocess와의 refinement 증명은 없다."
       }
@@ -308,7 +308,7 @@
       "types": [
         "urn:usl:status:Task"
       ],
-      "locator": "file://dev-01/home/lagyeongjun/CD/USL/docs/CURRENT_STATE_AND_NEXT_STEPS.md",
+      "locator": "file://usl-root/docs/CURRENT_STATE_AND_NEXT_STEPS.md",
       "metadata": {
         "id": "T1",
         "status": "PARTIALLY_ADDRESSED_BY_CURRENT_INCREMENT",
@@ -322,7 +322,7 @@
       "types": [
         "urn:usl:status:Feature"
       ],
-      "locator": "file://dev-01/home/lagyeongjun/CD/USL/research/engineering/binding-progress.graph.json",
+      "locator": "file://usl-root/research/engineering/binding-progress.graph.json",
       "metadata": {
         "title": "logical operation 예약과 중복 실행 거절",
         "implementationStatus": "CURRENT_INCREMENT_IMPLEMENTED",
@@ -336,7 +336,7 @@
       "types": [
         "urn:usl:status:Limitation"
       ],
-      "locator": "file://dev-01/home/lagyeongjun/CD/USL/research/engineering/binding-progress.graph.json",
+      "locator": "file://usl-root/research/engineering/binding-progress.graph.json",
       "metadata": {
         "detail": "예약은 현재 host 저장소 범위다. 외부 효과의 exactly-once 보장이나 분산 owner 간 동일 operation 합의는 제공하지 않는다."
       }
@@ -346,7 +346,7 @@
       "types": [
         "urn:usl:status:Task"
       ],
-      "locator": "file://dev-01/home/lagyeongjun/CD/USL/docs/CURRENT_STATE_AND_NEXT_STEPS.md",
+      "locator": "file://usl-root/docs/CURRENT_STATE_AND_NEXT_STEPS.md",
       "metadata": {
         "id": "T2",
         "status": "PARTIALLY_ADDRESSED_BY_CURRENT_INCREMENT",
@@ -360,7 +360,7 @@
       "types": [
         "urn:usl:status:Feature"
       ],
-      "locator": "file://dev-01/home/lagyeongjun/CD/USL/research/engineering/binding-progress.graph.json",
+      "locator": "file://usl-root/research/engineering/binding-progress.graph.json",
       "metadata": {
         "title": "불명확 attempt의 명시적 owner reconciliation",
         "implementationStatus": "CURRENT_INCREMENT_IMPLEMENTED",
@@ -374,7 +374,7 @@
       "types": [
         "urn:usl:status:Limitation"
       ],
-      "locator": "file://dev-01/home/lagyeongjun/CD/USL/research/engineering/binding-progress.graph.json",
+      "locator": "file://usl-root/research/engineering/binding-progress.graph.json",
       "metadata": {
         "detail": "reconciler의 외부 관찰은 owner가 제공하는 best effort evidence이며 원격 효과·네트워크·crash recovery 전체를 형식 증명하지 않는다."
       }
