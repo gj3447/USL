@@ -38,6 +38,16 @@ export type GitWorktreeState = Readonly<z.infer<typeof stateSchema>>
 export interface GitWorktreeStateExport {
   readonly artifactPath: string; readonly statePath: string; readonly receiptDigest: string; readonly stateDigest: string; readonly state: GitWorktreeState
 }
+const captures = new WeakMap<GitWorktreeStateExport, { request: z.infer<typeof exportSchema>; root: string; destination: string; fingerprint: string }>()
+
+/** Recheck a capture made in this process across a longer coordinated export. */
+export async function recheckGitWorktreeSource(result: GitWorktreeStateExport, maxDurationMs = 60_000): Promise<void> {
+  if (!Number.isSafeInteger(maxDurationMs) || maxDurationMs < 1 || maxDurationMs > MAX_DURATION) hold("invalid recheck duration")
+  const saved = captures.get(result)
+  if (!saved) hold("unknown source capture handle")
+  const current = await observe(saved!.root, saved!.request, saved!.destination, Date.now() + maxDurationMs)
+  if (current.fingerprint !== saved!.fingerprint) hold("source changed during coordinated capture")
+}
 const receiptSchema = z.object({ schema: z.literal("usl-git-state-receipt/v1"), stateDigest: digest, stateByteDigest: digest,
   bytes: z.number().int().min(1).max(MAX_BYTES * 2 + METADATA), execution: z.literal("LOCAL_CAPTURE_ONLY") }).strict()
 const hold = (reason: string): never => { throw new Error(`HOLD_GIT_STATE: ${reason}`) }
@@ -250,7 +260,9 @@ export async function exportGitWorktreeState(input: unknown): Promise<GitWorktre
     await assertEntries(stage, end)
     await safeDirectory(stage, end); await safeDirectory(destination, end); await absent(artifactPath, "existing state artifact")
     deadline(end); await rename(stage, artifactPath)
-    return freezeContract({ artifactPath, statePath: join(artifactPath, "state.json"), receiptDigest: sha(receiptBytes), stateDigest: capturedDigest, state: before.state })
+    const result = freezeContract({ artifactPath, statePath: join(artifactPath, "state.json"), receiptDigest: sha(receiptBytes), stateDigest: capturedDigest, state: before.state })
+    captures.set(result, { request, root, destination, fingerprint: before.fingerprint })
+    return result
   } catch (error) { await rm(stage, { recursive: true, force: true }); throw error }
 }
 async function assertEntries(root: string, end: number) {

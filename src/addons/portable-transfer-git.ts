@@ -572,6 +572,7 @@ export const exportCleanGitTransfer = async (input: unknown): Promise<CleanGitTr
 
 /** @internal Shared bounded primitives; these helpers confer no verification or access authority. */
 export const gitTransferInternals = Object.freeze({ runGit, git, safeDirectory, regularBytes, absent, checkObjectStore, safeRestorePath, sha, within, deadline,
+  inspectClosure: closure,
   importWithOverlay: (input: unknown, overlay: GitRestoreOverlay) => importGitTransfer(input, overlay),
   recheckOverlayIntegrity: (result: unknown) => recheckRestore(result, "OVERLAY"),
 })

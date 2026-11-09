@@ -5,6 +5,44 @@ capture·verification profile이다. 이를 독립 Git bundle과 결합해 새 �
 복원하고 선택 USL binding의 로컬 재연결 제안을 만들 수 있다. registry 등록과
 복원한 코드 실행은 수행하지 않는다.
 
+## 통합 package와 설치 CLI
+
+`usl/git-state`의 `exportGitStatePackage`는 dirty 원본을 읽기만 하면서 pinned Git
+history와 선택한 raw state를 함께 게시한다. 별도 clean checkout을 준비할 필요가 없다.
+내부의 제한된 임시 HEAD checkout에서 기존 clean exporter를 재사용하며, 수집 전체에
+걸쳐 HEAD·선택 refs·index·working bytes를 재검사한다. 원본 변경·한도 초과는 실패하고
+정상 예외 처리에서는 자신의 staging만 제거한다. 강제 종료의 crash recovery는 별도 작업이다.
+
+최종 디렉터리는 `package.json`, `history/`, `state/`다. `packageDigest`를 payload와
+독립적으로 보관한다. `verifyGitStatePackage`는 package/receipt/payload의 byte pin과
+owner·repository·worktree·HEAD·branch의 일치를 확인하고 `BYTES_AND_IDENTITY_ONLY`를
+반환한다. `importGitStatePackage`는 기존 importer의 독립 Git fsck·HEAD tree·index·
+working byte 검사를 수행하고 새 목적지에만 복원한다. 기존 목적지는 덮어쓰지 않는다.
+`NON_ATOMIC_RECHECKED`이며 원자 snapshot이나 실행 권한을 주장하지 않는다.
+
+설치 후 다음 명령을 사용한다. JSON spec의 schema는 각각
+`usl-git-state-package-export/v1`, `usl-git-state-package-verify/v1`,
+`usl-git-state-package-import/v1`이다. destination은 spec에 넣지 않고 호출 인자로 선택한다.
+
+```sh
+usl-git-state export --spec export.json --destination-parent /owner/backup
+usl-git-state verify --spec verify.json
+usl-git-state import --spec import.json --destination-parent /owner/restores --destination-name restored
+```
+
+export에는 아래 sidecar 입력과 `expectedRefs`가 필요하다. verify에는 `artifactPath`,
+`expectedPackageDigest`, `allowedOwnerNamespace`, `expectedRepositoryId`, `expectedWorktreeId`를
+명시한다. import는 같은 pin에 `worktreePath`와 선택 파일의 `nativeId`, `representationId`,
+`path`, `expectedByteDigest`, `expectedByteLength`를 더한다. 파일의 revision은 검증된
+state receipt URN으로 결속한다. [정확한 입력 스키마](../src/addons/portable-transfer-git-package.ts)와
+[실제 설치 왕복 검사](../test/cli-package-bin.integration.ts)를 참고한다.
+
+spec은 non-symlink regular UTF-8 JSON, 최대 2 MiB다. 기본 누계 시간은 60초이며
+`maxDurationMs`는 1..300000ms다. bundle·uncompressed history·임시 checkout은 각각 기본
+64 MiB/최대 512 MiB, state blob은 기본 16 MiB/최대 64 MiB다. 이들은 서로 다른 byte
+예산이며 전체 디스크 quota가 아니다. 기본 object 100000개·state entry 10000개 상한도
+유지한다. CLI verify는 captured content를 stdout에 복제하지 않는다.
+
 exportGitWorktreeState는 owner가 pin한 HEAD와 object format을 확인하고,
 HEAD tree, index의 path/stage 0–3/mode/blob OID, index path별 working raw bytes
 또는 ABSENT, 그리고 명시 allowlist의 untracked regular file bytes를 분리해
@@ -50,8 +88,8 @@ stat cache, resolve-undo, split-index, intent-to-add 등은 재생 가능한 상
 
 ## API
 
-현재 저장소 내부의 `src/addons/portable-transfer-git-state.ts` API다. CLI와 npm
-package export에는 아직 연결하지 않았다. 다음 예시의 실제 경로와 반환 경로는
+아래 개별 sidecar API도 `usl/git-state`에서 제공한다. 설치 CLI는 위 통합 package
+흐름을 제공한다. 다음 예시의 실제 경로와 반환 경로는
 로컬 값이며 공유 저장소에 커밋하지 않는다.
 
 ```ts

@@ -9,9 +9,14 @@
   "types": "./dist/src/index.d.ts",
   "bin": {
     "usl": "./dist/src/cli.js",
-    "usl-mcp": "./dist/src/mcp.js"
+    "usl-mcp": "./dist/src/mcp.js",
+    "usl-git-state": "./dist/src/git-state-cli.js"
   },
   "exports": {
+    "./git-state": {
+      "types": "./dist/src/addons/portable-transfer-git-package.d.ts",
+      "import": "./dist/src/addons/portable-transfer-git-package.js"
+    },
     "./agent-context": {
       "types": "./dist/src/addons/agent-context.d.ts",
       "import": "./dist/src/addons/agent-context.js"

@@ -1,5 +1,28 @@
 # 검증 기록
 
+## 2026-11-09 미완료 작업 루프 — 진행 기록
+
+사용자 요청에 따라 현행 작업 ID의 수용조건을 유지하며 **구현 → 집중 검증 → 수정 →
+커밋 → 다음 의존 작업**으로 진행한다. 단위별 무거운 검증은 최대 1,200초·동시 job 1개,
+scratch 1 GiB 이내의 관리형 runner를 사용한다. 같은 가설에서 새 근거 없는 실패가
+3회 누적되면 방법을 바꾸거나 해당 의존성을 차단으로 남긴다. 재시도·새 하위 작업으로
+누계 비용을 초기화하지 않는다. 전체 미완료 0개나 학습 효능은 아직 주장하지 않는다.
+
+| 작업 | 현재 관측 |
+|---|---|
+| CP03 coordinated-export | 구현·집중 검사 PASS. dirty 원본의 변경 없이 history+state package를 생성하고 SHA-1/SHA-256 원본 삭제 후 staged/working/선택 untracked를 복원했다. HEAD·ref·index·working 변경 및 한도 초과는 게시 전에 거부한다. |
+| CP03 state-cli | `usl/git-state` SDK와 `usl-git-state export/verify/import` bin 구현. 실제 tarball 설치 후 원래 checkout 밖에서 export→원본 삭제→verify→import와 기존 목적지 거부까지 PASS. |
+| 다음 단계 | owner local binding 등록과 P04의 복원→profile CAS 연결. 이 뒤 crash recovery·지원표·OS/장치·owner 운영 자료의 인수는 별도다. |
+
+현재 집중 실행은 Node 24.20.0이다. 초기 관련 **13 PASS**, 후속 변경·CLI 경계 **9 PASS**,
+타입·빌드·설치 package gate PASS. 13과 9에는 겹치는 검사가 있으므로 합산하지 않는다.
+이전 B4의 661 PASS를 새 변경의 전체 회귀로 재사용하지 않는다. 전체 회귀와 변경된
+package/코드 pin을 소비하는 기존 산출물 갱신은 다음 통합 검증에 포함한다.
+명령은 `node --import tsx --test --test-concurrency=1 test/portable-transfer-git-package.test.ts test/git-state-cli.test.ts`,
+`npm run typecheck`, `npm run build`, `npm run test:package-bin`이다.
+관리형 실행 ID는 `987667ebfd4e4b3bb4b716c034282e41`, `4d0d5e4df59d4eb785983740694eb1dc`이며
+원시 logs는 그 artifact store에 보존했다. 이번 루프는 자동 원격 접근·공유 등록·owner 적용을 허가하지 않는다.
+
 ## 2026-11-09 Lean 안정화·B4 Linux 코어 인수 완료
 
 **판정: B4의 Linux Node 22/24 코어 인수 범위를 완료했다.** 검증한 구현 후보는

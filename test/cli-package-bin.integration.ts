@@ -7,6 +7,7 @@ import { dirname, join, delimiter } from "node:path"
 import { tmpdir } from "node:os"
 import { fileURLToPath } from "node:url"
 import { promisify } from "node:util"
+import { createHash } from "node:crypto"
 import { Client } from "@modelcontextprotocol/client"
 import { StdioClientTransport } from "@modelcontextprotocol/client/stdio"
 
@@ -48,6 +49,7 @@ test("packed package runs installed CLI, every SDK export and MCP outside its so
   assert.ok((await realpath(installed)).startsWith(consumer), "package must be installed, not linked to the checkout")
   const bin = join(consumer, "node_modules/.bin/usl")
   const mcpBin = join(consumer, "node_modules/.bin/usl-mcp")
+  const stateBin = join(consumer, "node_modules/.bin/usl-git-state")
   const fixture = join(elsewhere, "input.usl")
   await writeFile(fixture, source)
   const invoke = (args: string[]) => run(bin, args, { cwd: elsewhere, env, timeout: 15_000, maxBuffer: 1024 * 1024 })
@@ -62,6 +64,36 @@ test("packed package runs installed CLI, every SDK export and MCP outside its so
   const sdkProbe = join(consumer, "exports.mjs")
   await writeFile(sdkProbe, `import assert from 'node:assert/strict';\nfor (const name of ${JSON.stringify(Object.keys(manifest.exports).map(k => k === "." ? "usl" : "usl/" + k.slice(2)))}) { const exported = await import(name); assert(Object.keys(exported).length > 0, name); }\n`)
   await run(process.execPath, [sdkProbe], { cwd: elsewhere, env, timeout: 20_000 })
+  // Exercise the optional addon through the installed bin, including source
+  // removal before verify/import. No source-tree or tsx fallback is available.
+  const gitSource = join(elsewhere, "git-source"), backup = join(elsewhere, "backup"), output = join(elsewhere, "output")
+  await mkdir(gitSource); await mkdir(backup); await mkdir(output)
+  const git = (cwd: string, args: string[]) => run("git", ["-C", cwd, "-c", "core.hooksPath=/dev/null", ...args], {
+    env: { ...env, GIT_CONFIG_NOSYSTEM: "1", GIT_CONFIG_GLOBAL: process.platform === "win32" ? "NUL" : "/dev/null" }, timeout: 15_000 })
+  await git(gitSource, ["init", "--template=", "--initial-branch=main"])
+  await writeFile(join(gitSource, "note.txt"), "base\n"); await git(gitSource, ["add", "note.txt"])
+  await git(gitSource, ["-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "-c", "commit.gpgsign=false", "commit", "-m", "base"])
+  const head = (await git(gitSource, ["rev-parse", "HEAD"])).stdout.trim()
+  await writeFile(join(gitSource, "note.txt"), "staged\n"); await git(gitSource, ["add", "note.txt"])
+  await writeFile(join(gitSource, "note.txt"), "working\n")
+  const exportSpec = join(elsewhere, "export.json"), verifySpec = join(elsewhere, "verify.json"), importSpec = join(elsewhere, "import.json")
+  await writeFile(exportSpec, JSON.stringify({ schema: "usl-git-state-package-export/v1", sourceRoot: gitSource,
+    ownerNamespace: "urn:installed:owner", repositoryId: "repo", worktreeId: "main", issuer: "urn:installed:issuer", observedAt: "2026-11-09T08:00:00Z",
+    expectedHead: head, expectedRefs: { "refs/heads/main": head }, expectedObjectFormat: "sha1", selectedUntracked: [] }))
+  const stateCli = (args: string[]) => run(stateBin, args, { cwd: elsewhere, env, timeout: 30_000, maxBuffer: 1024 * 1024 })
+  const exported = JSON.parse((await stateCli(["export", "--spec", exportSpec, "--destination-parent", backup])).stdout)
+  await rm(gitSource, { recursive: true })
+  const pins = { artifactPath: exported.artifactPath, expectedPackageDigest: exported.packageDigest,
+    allowedOwnerNamespace: "urn:installed:owner", expectedRepositoryId: "repo", expectedWorktreeId: "main" }
+  await writeFile(verifySpec, JSON.stringify({ schema: "usl-git-state-package-verify/v1", ...pins }))
+  assert.equal(JSON.parse((await stateCli(["verify", "--spec", verifySpec])).stdout).verification, "BYTES_AND_IDENTITY_ONLY")
+  await writeFile(importSpec, JSON.stringify({ schema: "usl-git-state-package-import/v1", ...pins, worktreePath: "main",
+    files: [{ nativeId: "note", representationId: "note-restored", path: "note.txt", expectedByteLength: 8,
+      expectedByteDigest: "sha256:" + createHash("sha256").update("working\n").digest("hex") }] }))
+  const restored = JSON.parse((await stateCli(["import", "--spec", importSpec, "--destination-parent", output, "--destination-name", "restored"])).stdout)
+  assert.equal(await readFile(join(restored.destinationPath, "worktrees/main/note.txt"), "utf8"), "working\n")
+  assert.equal((await git(join(restored.destinationPath, "worktrees/main"), ["show", ":note.txt"])).stdout, "staged\n")
+  await assert.rejects(stateCli(["import", "--spec", importSpec, "--destination-parent", output, "--destination-name", "restored"]))
   const config = join(elsewhere, "mcp.json")
   await writeFile(config, JSON.stringify({ programs: {}, allowedLocators: [], maxResources: 64, maxInputBytes: 1048576, maxOutputBytes: 1048576 }))
   const client = new Client({ name: "installed-package-gate", version: "1" })
