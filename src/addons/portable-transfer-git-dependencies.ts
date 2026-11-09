@@ -51,6 +51,11 @@ const checkPins = (p: Pins) => {
   const width = p.objectFormat === "sha1" ? 40 : 64
   if ([p.expectedHead, ...Object.values(p.expectedRefs)].some(x => x.length !== width)) throw new Error("object format and pinned OID width differ")
 }
+/** Structure and OID-width validation only; not a payload, identity or authority check. */
+export function parseGitObjectClosureManifest(input: unknown): GitObjectClosureManifest {
+  const value = manifestSchema.parse(contractSnapshot(input, META)); checkPins(value)
+  return freezeContract(value)
+}
 const json = (bytes: Buffer): unknown => JSON.parse(decode(bytes))
 const entries = async (root: string, expected: string[]) => {
   if ((await readdir(root)).sort().join("\n") !== [...expected].sort().join("\n")) throw new Error("unexpected object closure artifact entry")

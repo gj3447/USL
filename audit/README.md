@@ -15,7 +15,8 @@ scratch 1 GiB 이내의 관리형 runner를 사용한다. 같은 가설에서 �
 | binding-registration / P04 | 로컬 owner registry의 기존 profile CAS에 복원·정확한 binding 선택·전체 restore 재검사를 연결했다. stale owner/state/handle·선택하지 않은 mapping 변경·정책 제거·늦은 활성화는 HOLD/CONFLICT다. 불명 CAS는 재시도하지 않고 복원 파일을 보존한다. |
 | snapshot-crash / CP05의 로컬 범위 | 실제 Linux 협력 file-lock owner와 Git capture journal 구현. 중단 전후의 부분 결과·자식 생존·게시 응답 유실을 구분하며, retry 예산을 유지하고 미확인 게시를 자동 재실행하지 않는다. 실제 DB/FS snapshot owner 및 전원 차단 인수는 아직 별도다. |
 | CP04 객체 이력 하위 범위 | 명시한 object store로 alternates·shallow/partial prerequisites를 수집하고 원본 삭제 후 독립 bare 복원을 구현했다. Node 22/24 각각 집중 13 PASS. LFS 실제 payload·재귀 submodule·dirty/sparse 통합은 아직 별도다. |
-| 다음 단계 | 새 객체 모듈의 빌드·갱신된 계보 RDF 검증을 마친 뒤 실제 LFS payload·재귀 submodule 복원, P07/P11/P12를 진행한다. OS/장치·owner 운영 자료 인수는 해당 외부 조건을 확인해야 한다. |
+| CP04 재귀·LFS 패키지 | 명시적 repository binding으로 재귀 이력과 실제 LFS bytes를 묶는 구현·추가 반례 13개를 작성했다. 타입·빌드·실행은 admission 대기로 NOT_RUN이다. 앞 행의 객체 검사와 합쳐 PASS로 표시하지 않는다. |
+| 다음 단계 | 새 패키지 집중 검사·빌드·계보 RDF를 먼저 완료하고, Git 작업환경의 dirty/sparse 통합과 P07/P11/P12를 진행한다. OS/장치·owner 운영 자료 인수는 해당 외부 조건을 확인해야 한다. |
 
 현재 집중 실행은 Node 24.20.0이다. 초기 관련 **13 PASS**, 후속 변경·CLI 경계 **9 PASS**,
 타입·빌드·설치 package gate PASS. 13과 9에는 겹치는 검사가 있으므로 합산하지 않는다.
@@ -158,6 +159,39 @@ credential helper marker도 실행되지 않았다. 이 근거는 객체 이력 
 따라서 새 모듈의 declaration build나 갱신된 계보 RDF까지 PASS라고 합치지 않는다.
 직전 후보의 37개 gate 성공과 수정한 binding gate 성공은 모두 개별 판본/실행 ID로
 보존한다. 이 CI 확인은 로컬 Linux replay이며 새 GitHub Actions run 완료가 아니다.
+
+### CP04 재귀 저장소·LFS 패키지 — 구현 작성, 실행 NOT_RUN
+
+`src/addons/portable-transfer-git-dependency-package.ts`에 export/verify/import를 추가했다.
+root의 전체 선택 이력에 있는 각 gitlink를 부모 repository ID·tree OID·entry name·commit과
+owner가 지정한 자식 repository ID로 연결한다. 대상 commit은 자식의 선택 이력 안에 있어야
+하며, root 밖의 추가 저장소·남는/빠진 binding·repository ID 기준 순환·깊이/총량 초과를
+거부하도록 구현했다. URL이나 같은 commit 값으로 별도 저장소의 권한을 추정하지 않는다.
+
+기본 LFS pointer가 요구하는 실제 SHA-256·size를 호출자가 명시한 로컬 파일에서 검사하고,
+각 복원 bare 저장소의 `lfs/objects`에 실제 payload를 둔다. 공유 파일도 저장소별 복원 비용을
+합산한다. 빠진 Git link binding/LFS source는 `EXTERNAL_REQUIRED`이며 자동 원격 보충은 없다.
+export는 사유 공간의 독립 import를 거쳐 게시하고, import는 Git fsck·객체 digest·고정 자식
+commit과 LFS payload를 대조한다. `verify`의 bytes/선언 검사와 Git import 검증은 구별한다.
+이 구현은 아직 실행으로 입증되지 않았으며 전체 workspace 상태를 `NOT_CAPTURED`로 유지한다.
+
+새 검사 정의 13개는 SHA-1/SHA-256의 root→child→grand 이력, 모든 원본 삭제, 실제 LFS
+bytes·공유 copy 예산, 누락 commit·binding·payload, 순환·깊이·총량, repin한 손상 bundle,
+기존 목적지·symlink 반례를 다룬다. 객체 하위 검사와 합쳐 26개를 실행할 예정이었지만,
+`7bbe3a72d0744be0a16f64e88c7ae826`는 admission 180초 후 **아무 명령도 시작하지 않고
+종료**했다. 당시 가용 메모리는 약 12.4 GB로 12,884,901,888 bytes 예비 한도보다 작았다.
+같은 차단 조건에서 새 근거 없는 재실행을 반복하지 않았다. 무거운 검증과 별개인 가벼운
+문서 경로 검사는 통과했다. 새 코드의 타입·declaration build·실제 26개 검사는 NOT_RUN이다.
+
+```sh
+npm run typecheck
+npm run build
+node --import tsx --test --test-concurrency=1 test/portable-transfer-git-dependencies.test.ts test/portable-transfer-git-dependency-package.test.ts
+npm exec --offline --package=node@22 -- node --import tsx --test --test-concurrency=1 test/portable-transfer-git-dependencies.test.ts test/portable-transfer-git-dependency-package.test.ts
+```
+
+위 명령은 관리형 admission이 허용될 때 재개한다. CP04 전체의 dirty/index/sparse 상태
+연결과 실제 OS/장치 인수, 나머지 native/운영 항목은 계속 미완료로 유지한다.
 
 ## 2026-11-09 Lean 안정화·B4 Linux 코어 인수 완료
 
