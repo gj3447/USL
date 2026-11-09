@@ -90,16 +90,18 @@ merge revision에는 policy/version/digest, selector, 모든 입력 parent의 ID
 수입한 merge 기록도 parent bytes에 대해 재계산하므로 metadata digest만 다시 붙인 잘못된
 결과는 HOLD다. 같은 set 결과에 수렴해도 별도 actor의 revision/결정 이력을 합쳐 없애지 않는다.
 
-## 삭제 경계와 남은 CP13
+## 삭제 경계와 CP13
 
 withdrawal은 writer의 명시적 `allowWithdraw`와 전체 known frontier를 요구한다.
 tombstone은 기존 ID를 withdrawn으로 유지한다. 삭제 전 backup의 재수입, 동시 update,
 tombstone 뒤의 외부 CONTENT 기록을 자동 활성화하지 않는다. 상태는 `WITHDRAWN`,
 `DELETE_CONFLICT`, `REVIVAL_BLOCKED`로 구별하며 원문 bytes는 보존한다.
 
-이 단계에는 GC, peer acknowledgement 검증, epoch 재가입, restore-as-new 실행이 없다.
-서로 다른 history epoch는 `EPOCH_REJOIN_REQUIRED`다. CP13에서 retention·peer 계약과
-안전한 archive/compaction·명시적 새 identity/lineage 복원 경로를 추가해야 한다.
+서로 다른 history epoch는 `EPOCH_REJOIN_REQUIRED`다. 후속
+[CP13 retention consumer](REVISION_RETENTION.md)는 서명된 peer ack, monotonic retention,
+archive-backed payload GC와 epoch 재가입을 다룬다. `restoreAsNew`는 독립 source pin과
+새 native ID/새 revision/`derivedFrom` lineage를 요구하며 원래 ID를 활성화하지 않는다.
+peer 인증·실제 durable 저장·owner CAS는 이 core의 선언만으로 얻어지지 않는다.
 
 ## 한도와 검증
 

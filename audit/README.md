@@ -19,7 +19,8 @@ scratch 1 GiB 이내의 관리형 runner를 사용한다. 같은 가설에서 �
 | P07 GitHub adapter | Node 22/24 각각 mock 경계 18개와 실제 공개 API 검사 2개 PASS. 타입·declaration 생성 PASS. SDK package 등록/설치와 native 통합 projection 갱신은 별도다. |
 | CP09 표준 profile registry | 기존 74개 ID/원문 기록을 보존하는 versioned registry와 선택·migration 계약 구현. Node 22/24 각각 순수 계약 검사 12개, 타입·declaration 생성과 baseline 보존 검사 PASS. 74개 표준/제품 구현 완료가 아니다. |
 | CP12 revision DAG | resource/revision/representation 분리, actor incarnation/operation 충돌 보존, 명시적 선택·typed set merge 구현. Node 22/24 각각 21 PASS, 타입·declaration PASS. in-memory 계약이며 실제 장치·durable CAS·peer 인증은 별도다. |
-| 다음 단계 | 관리형 CP04 Git fixture·패키지/통합 검증과 Git 작업환경 dirty/sparse 통합을 이어간다. 실제 domain data 교환(CP10), peer ack/GC/재가입(CP13), 나머지 native 작업도 남아 있다. OS/장치·owner 운영 자료 인수는 해당 외부 조건을 확인해야 한다. |
+| CP13 retention | Ed25519 peer ack·monotonic 보존 기간·archive read-back·payload GC·epoch 재가입·restore-as-new 구현. CP12/CP13 합계 Node 22/24 각각 47 PASS, 타입·declaration PASS. 실제 장치/production archive/durable owner CAS와 구별한다. |
+| 다음 단계 | 관리형 CP04 Git fixture·패키지/통합 검증과 Git 작업환경 dirty/sparse 통합을 이어간다. 실제 domain data 교환(CP10), owner 현재 상태 대조(CP14), 나머지 native 작업도 남아 있다. OS/장치·owner 운영 자료 인수는 해당 외부 조건을 확인해야 한다. |
 
 현재 집중 실행은 Node 24.20.0이다. 초기 관련 **13 PASS**, 후속 변경·CLI 경계 **9 PASS**,
 타입·빌드·설치 package gate PASS. 13과 9에는 겹치는 검사가 있으므로 합산하지 않는다.
@@ -334,6 +335,46 @@ CONTENT를 자동 활성화하지 않는다. 하지만 peer acknowledgement, ret
 epoch 재가입 및 restore-as-new는 **CP13 미완료**다. 실제 다기기 왕복/owner 운영 또는
 전체 CI 완료로 이 21개 결과를 확대하지 않는다. 17:00 UTC 관리형 runner는 사용 가능
 메모리 11,894,300,672 bytes로 기존 12,884,901,888 bytes 예비 한도에 계속 미달했다.
+
+### CP13 peer ack·retention·archive compaction
+
+[retention consumer](../src/addons/revision-retention.ts)와 [사용 계약](../docs/REVISION_RETENTION.md)을
+추가했다. closed membership의 owner/peer Ed25519 key를 구별하고, 현재 policy·epoch·anchor·
+history·private channel 문맥에 묶인 challenge/ack를 검증한다. 같은 ack replay는 만료 시간을
+갱신하지 않는다. 인증 전 replacement는 기존 live peer를 퇴출시키지 않으며, 과거 handle의
+revoke가 새 peer의 ack를 없애지 않는다.
+
+retention은 owner monotonic 관측으로 계산하며 source mtime/declaredAt/wall clock을
+사용하지 않는다. 누락/만료 peer·open membership·경쟁 update·잘못된 archive/signature는
+원본을 유지한다. 실제 archive bytes의 read-back과 owner signature 후 active payload를
+checkpoint/별도 archive로 분리한다. 모든 header·tombstone·operation identity를 보존하고,
+hydrate에서 원래 history digest와 다음 epoch digest를 각각 확인한다. 실제 파일 삭제와
+durable owner current-pointer CAS는 수행하지 않는다.
+
+새 epoch는 새 peer 문맥/서명을 요구한다. old backup과 old-epoch update를 새 envelope로
+감싼 경우도 자동 활성화하지 않는다. `restoreAsNew`는 사용하지 않은 새 native ID·새
+revision·정확한 source pin/selector·`derivedFrom` lineage를 요구하고 source archive를
+반환한다. 원래 withdrawn ID는 그대로 남는다. 이력의 actor incarnation을 다른 epoch에
+재사용하거나 미래 epoch를 parent로 삼는 입력도 거부/HOLD한다.
+
+초기 타입 검사에서 restore-as-new의 공통 검사 인자 누락으로 TS2554가 발생해 수정했다.
+첫 보존 로그 `.usl/local/checks/retention-86d113113f44453ebd3776febafe8695`에는 반례 코드의
+array index 두 곳에 대한 TS2532가 남아 있다. byte 존재가 확실한 테스트 입력에 명시적
+non-null 확인을 넣은 뒤 `.usl/local/checks/retention-b8e39b89cf264661a0732d72bc2e9c20`에서
+양쪽 Node의 41개 검사가 통과했다. 이어 정적 검토에서 인증 전 peer replacement가 기존
+문맥을 철회할 수 있던 경계를 고치고, 다중 GC·재시작·늦은 signer·전체 read budget·archive
+손실 반례를 보강했다. 첫 41개와 최종 결과는 겹치므로 합산하지 않는다.
+
+최종 `.usl/local/checks/retention-final-e1a6411dc0494dd3b8d5825e58a940f9`에서
+**Node 24.20.0/22.23.4 각각 47 PASS**, fail/skip/cancel 0이며, 엄격한 타입 검사와 declaration
+생성도 PASS다. 47개는 CP12 기존 21개와 CP13 26개다. 실제 Ed25519 sign/verify와 가짜 owner
+archive를 사용했고, private key를 JSON이나 로그에 기록하지 않았다. Node heap 96/256 MiB,
+명령 45초·log/file 1 MiB·core dump 금지를 유지한 작은 메모리 내 검사다.
+
+이 결과는 scoped protocol/데이터 변환의 근거다. 실제 peer 장치의 durable 수신, production
+archive의 영속성, owner 권한의 현재 유효성 또는 전체 CI 성공으로 승격하지 않는다.
+18:12 UTC 관리형 runner의 사용 가능 메모리는 11,738,691,584 bytes로 예비 한도
+12,884,901,888 bytes보다 작았으며, 임시 Git/설치 작업의 admission 차단은 그대로다.
 
 ## 2026-11-09 Lean 안정화·B4 Linux 코어 인수 완료
 

@@ -199,7 +199,7 @@ function analyze(history: RevisionHistory, limits: Limits, tick = budget(limits)
     const members = incarnations.get(r.actor.incarnation) ?? []; members.push(r); incarnations.set(r.actor.incarnation, members)
     for (const p of r.representations) { const rows = representations.get(p.id) ?? []; rows.push(r); representations.set(p.id, rows) }
   }
-  for (const rows of incarnations.values()) if (new Set(rows.map(r => JSON.stringify([r.actor.id, r.actor.writerId]))).size > 1) issue("ACTOR_INCARNATION_REBOUND", rows)
+  for (const rows of incarnations.values()) if (new Set(rows.map(r => JSON.stringify([r.actor.id, r.actor.writerId, r.epoch]))).size > 1) issue("ACTOR_INCARNATION_REBOUND", rows)
   for (const rows of representations.values()) if (rows.length > 1) issue("REPRESENTATION_ID_REUSE", rows)
   let edges = 0
   for (const r of history.revisions) for (const parentId of r.parents) {
@@ -208,6 +208,7 @@ function analyze(history: RevisionHistory, limits: Limits, tick = budget(limits)
     if (!parents) issue("MISSING_PARENT", [r])
     else if (parents.length !== 1) issue("AMBIGUOUS_PARENT", [r, ...parents])
     else if (resourceKey(parents[0]!.resource) !== resourceKey(r.resource)) issue("CROSS_RESOURCE_PARENT", [r, parents[0]!])
+    else if (parents[0]!.epoch > r.epoch) issue("EPOCH_CAUSAL_REGRESSION", [parents[0]!, r])
   }
   const nodes = new Map([...groups].filter(([, rows]) => rows.length === 1).map(([id, rows]) => [id, rows[0]!]))
   const indegree = new Map<string, number>(), children = new Map<string, string[]>(), depths = new Map<string, number>()
@@ -288,6 +289,9 @@ const authorSchema = z.strictObject({ schema: z.literal("usl-revision-author/v1"
 const mergeRequestSchema = z.strictObject({ schema: z.literal("usl-revision-merge/v1"), operationId: id, expectedHistoryDigest: hash,
   nativeId: resourceSchema.shape.nativeId, expectedFrontier: z.array(referenceSchema).min(1).max(64),
   policy: z.strictObject({ id, version: integer, digest: hash }), chosenRevision: id.nullable(), sources: z.array(id).max(64), declaredAt: z.iso.datetime({ offset: false }).nullable() })
+const restoreSchema = z.strictObject({ schema: z.literal("usl-revision-restore-as-new/v1"), operationId: id, expectedHistoryDigest: hash,
+  newNativeId: resourceSchema.shape.nativeId, sourceHistory: z.unknown(), expectedSourceHistoryDigest: hash, sourceRevision: referenceSchema,
+  selector: selectorSchema, sources: z.array(id).max(64), declaredAt: z.iso.datetime({ offset: false }).nullable() })
 export interface RevisionWriter { readonly actorId: string; readonly writerId: string; readonly incarnation: string; readonly epoch: number; readonly limitation: "PROCESS_LOCAL_WRITER_NOT_PORTABLE_AUTHORITY" }
 /** The trusted host owns this optional in-memory consumer. Persistence/CAS and peer authentication remain outside it. */
 export function createRevisionConsumer(config: unknown) {
@@ -330,14 +334,14 @@ export function createRevisionConsumer(config: unknown) {
   }
   const publish = (lease: Lease, operationId: string, commandDigest: string, nativeId: string, parents: readonly RevisionRecord[],
     content: readonly z.infer<typeof contentInput>[], kind: "CONTENT" | "TOMBSTONE", sources: readonly string[], declaredAt: string | null,
-    merge: z.infer<typeof mergeSchema> | null, tick: () => void, sets: Map<string, string[]>) => {
+    merge: z.infer<typeof mergeSchema> | null, tick: () => void, sets: Map<string, string[]>, derivedFrom: z.infer<typeof revisionBody>["derivedFrom"] = []) => {
     const counter = lease.counter + 1; if (!Number.isSafeInteger(counter) || counter >= Number.MAX_SAFE_INTEGER) fail("ACTOR_COUNTER_EXHAUSTED")
     const revisionId = "urn:usl:revision:" + contractDigest({ ownerNamespace: c.ownerNamespace, incarnation: lease.handle.incarnation, counter, operationId }).slice(7)
     const representationInputs = content.map(x => ({ ...x, payload: parsePayload(x.payload) }))
     const revision = sealRevision({ schema: "usl-revision-record/v1", id: revisionId, resource: { ownerNamespace: c.ownerNamespace, nativeId }, epoch: history.epoch,
       actor: { id: lease.handle.actorId, incarnation: lease.handle.incarnation, writerId: lease.handle.writerId, counter }, operationId,
       parents: parents.map(p => p.id), kind, representations: representationInputs.map(x => ({ id: "urn:usl:representation:" + contractDigest({ revisionId, role: x.role, mediaType: x.mediaType, payload: x.payload.digest }).slice(7),
-        role: x.role, mediaType: x.mediaType, byteDigest: x.payload.digest, bytes: x.payload.bytes })), sources: [...sources], declaredAt, merge, derivedFrom: [] })
+        role: x.role, mediaType: x.mediaType, byteDigest: x.payload.digest, bytes: x.payload.bytes })), sources: [...sources], declaredAt, merge, derivedFrom })
     const next = makeHistory(c.ownerNamespace, history.epoch, [...history.revisions, revision], [...history.payloads, ...representationInputs.map(x => x.payload)], c.limits)
     const analysis = analyze(next, c.limits, tick, sets)
     if (analysis.integrity !== "READY") fail("AUTHORED_REVISION_INTEGRITY_HOLD")
@@ -390,7 +394,25 @@ export function createRevisionConsumer(config: unknown) {
     for (const lease of live) if (added.some(r => r.actor.incarnation === lease.handle.incarnation)) { lease.revoked = true; live.delete(lease); revokedWriterIncarnations.push(lease.handle.incarnation) }
     history = merged.history; return freezeContract({ ...merged, revokedWriterIncarnations: revokedWriterIncarnations.sort(compare) })
   }
-  return Object.freeze({ snapshot: () => history, inspect: () => analyze(history, c.limits), issueWriter, author, merge, importHistory,
+  const restoreAsNew = (handle: RevisionWriter, input: unknown) => {
+    const r = restoreSchema.parse(contractSnapshot(input, META)), tick = budget(c.limits), sets = new Map<string, string[]>()
+    const source = parseRevisionHistory(r.sourceHistory, c.limits)
+    if (source.ownerNamespace !== c.ownerNamespace || source.digest !== r.expectedSourceHistoryDigest) fail("RESTORE_SOURCE_PIN_MISMATCH")
+    r.sourceHistory = source; r.sources.sort(compare); unique(r.sources, "DUPLICATE_SOURCE")
+    const { lease, analysis } = checkLease(handle, r.newNativeId, tick, sets), commandDigest = contractDigest(r), duplicate = replay(lease, r.operationId, commandDigest, analysis)
+    if (duplicate) return freezeContract({ ...duplicate, sourceArchiveRequired: true as const, sourceArchive: source })
+    if (history.digest !== r.expectedHistoryDigest) fail("STALE_HISTORY")
+    if (history.revisions.some(p => p.resource.nativeId === r.newNativeId)) fail("RESTORE_AS_NEW_REQUIRES_UNUSED_ID")
+    if (analyze(source, c.limits, tick, sets).integrity !== "READY") fail("RESTORE_SOURCE_INTEGRITY_HOLD")
+    const revision = source.revisions.find(p => p.id === r.sourceRevision.id && p.digest === r.sourceRevision.digest)
+    if (!revision) fail("RESTORE_SOURCE_REVISION_NOT_FOUND")
+    const selected = selectedRepresentation(revision, r.selector), payload = source.payloads.find(p => p.digest === selected.byteDigest)!
+    const sources = [...new Set([...revision.sources, ...r.sources])].sort(compare)
+    const recorded = publish(lease, r.operationId, commandDigest, r.newNativeId, [], [{ ...r.selector, payload }], "CONTENT", sources, r.declaredAt, null, tick, sets,
+      [{ resource: revision.resource, revision: ref(revision) }])
+    return freezeContract({ ...recorded, sourceArchiveRequired: true as const, sourceArchive: source })
+  }
+  return Object.freeze({ snapshot: () => history, inspect: () => analyze(history, c.limits), issueWriter, author, merge, importHistory, restoreAsNew,
     revokeWriter: (handle: RevisionWriter) => { const lease = leases.get(handle); if (!lease) fail("UNKNOWN_WRITER"); lease.revoked = true; live.delete(lease) },
     close: () => { closed = true; for (const lease of live) lease.revoked = true; live.clear() } })
 }
