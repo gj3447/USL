@@ -635,6 +635,17 @@ match 예산 중단 시 앞서 제외한 grapheme hit 수가 0으로 사라지�
 운영 수용으로 확대하지 않는다. CP09 v1을 보존하는 v2 선언/migration과 package 변경을
 소비하는 current-source 기록·전체 회귀를 이어서 연결한다.
 
+CP09의 annotation/S37 v2는 source commit `473aa7b7a4eb519b057e9cac332a01ca61702e00`에
+고정했다. `ce60b755ceba4d63966a23e599b76adf`에서 타입과 Node 22/24 각각 registry 관련
+15개 검사가 통과했고, 원래 74개 v1 정의를 그대로 보존했다. 이 선언은 processor 실행이나
+적합성 인증을 수행하지 않는다.
+
+그 뒤 `3a2fe48c8109478c9191e1bdd663d67a`에서 custom clock이 정지한 CPU 검색에 대한
+deadline 반례 **1 FAIL**을 재현했다. 1ms 한도에서 약 326ms 뒤 MATCHED를 반환했다.
+앞의 33/15개 통과를 이 추가 조건의 성공으로 재사용하지 않는다. 실패 소스·테스트·로그를
+보존하고 v2 선언도 유지한다. 실제 monotonic 시간 상한을 추가한 구현은 별도 source commit과
+v3 선언으로 이어서 검증한다. 현재 이 경계의 수정/전체 회귀는 아직 진행 중이다.
+
 ## 2026-11-09 Lean 안정화·B4 Linux 코어 인수 완료
 
 **판정: B4의 Linux Node 22/24 코어 인수 범위를 완료했다.** 검증한 구현 후보는

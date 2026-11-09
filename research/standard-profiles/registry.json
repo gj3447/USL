@@ -1,7 +1,7 @@
 {
   "schema": "usl-standard-profile-registry/v1",
   "id": "urn:usl:standard-profiles:baseline-74",
-  "revision": 1,
+  "revision": 2,
   "authority": "SECONDARY_AI",
   "overallVerdict": "NOT_A_STANDARDS_SUPERSET",
   "inputs": [
@@ -16,6 +16,18 @@
     {
       "path": "research/standard-profiles/source-lock.json",
       "digest": "sha256:7b3476eda2913ea7df0c6d76f7ae9d14ba239925f4cbaaeb5af8155feeabc17e"
+    },
+    {
+      "path": "docs/FRAGMENT_BINDINGS.md",
+      "digest": "sha256:9e5c5231f8d03a05aabde15db64c6e036d2e57a9335e934999fe6cd37d362cf9"
+    },
+    {
+      "path": "test/fragment-bindings.test.ts",
+      "digest": "sha256:13fc2f548957295775bea21b8de4f907f5112294afa512d1f8c89e21913fa223"
+    },
+    {
+      "path": "test/fragment-local.test.ts",
+      "digest": "sha256:553b90323965a814b6b021d012727776999cd4fcab03bea39667ee363c1b0f3d"
     }
   ],
   "implementationBaseline": "62fb18613ef32136117314aabb36604705413859",
@@ -10848,6 +10860,456 @@
       },
       "fullRequirementCompletion": "NOT_ESTABLISHED",
       "digest": "sha256:6bc42dda3693180cc250ebd542e274b3d8ac75bc2bab468fe0aaa4a88f48884b"
+    },
+    {
+      "id": "urn:usl:standard-profile:assessment%3Aannotation",
+      "version": 2,
+      "coverageId": "assessment:annotation",
+      "kind": "ASSESSMENT",
+      "title": "Web Annotation selectors / state",
+      "origin": {
+        "sourcePath": "research/standards-coverage/coverage.json",
+        "sourceDigest": "sha256:ae16473f590aaf4c70402fba2c21ef23d67aa66734247b2cfeac6e8c569a7f19",
+        "record": {
+          "id": "assessment:annotation",
+          "title": "Web Annotation selectors / state",
+          "sourceIds": [
+            "source:annotation"
+          ],
+          "localSourceIds": [
+            "local:src/addons/portable-transfer.ts",
+            "local:src/integrations/resource-graph.ts"
+          ],
+          "observationIds": [],
+          "checkIds": [
+            "check:annotation"
+          ],
+          "stepId": "step:S3",
+          "coverage": "NOT_IMPLEMENTED",
+          "scope": "portable-transfer는 selected identity/revision/representation의 계약을 선언한다.",
+          "limitation": "표준 selector/state의 일반 processor나 이동 후 annotation anchor 재해결 기능은 아직 없다.",
+          "authority": "SECONDARY_AI"
+        },
+        "recordDigest": "sha256:f4a441d427d2ece8ad0eac43e8519a33900a21b2382e8ad5bbad10b66adf97de",
+        "status": "HISTORICAL_RECORD_PRESERVED"
+      },
+      "disposition": "IMPLEMENTED_BOUNDED",
+      "scope": "Pinned UTF-8 plain/Markdown source-text quote capture, exhaustive owner-scoped re-anchoring and explicitly selected fragment reads. Source paths and callbacks are separately registered; origin bytes are required.",
+      "limitation": "No HTML/XML rendering, DOM/CSS/XPath/SVG/media selector processor, JSON-LD context loader, Unicode normalization, semantic identity inference or automatic binding mutation. Grapheme behavior records the host Node/ICU/Unicode/locale runtime.",
+      "editions": [
+        {
+          "sourceId": "source:annotation",
+          "sourceRecord": {
+            "id": "source:annotation",
+            "title": "Web Annotation Data Model",
+            "url": "https://www.w3.org/TR/annotation-model/",
+            "publicationStatus": "W3C_RECOMMENDATION_2017-02-23",
+            "checkedOn": "2026-10-03",
+            "fact": "annotation의 body·target·selector·state를 모델링한다.",
+            "limit": "selector 모델 지원과 이동 후 anchor 재해결 성공은 별도 검사해야 한다.",
+            "access": "PUBLIC_SPEC_SECTIONS"
+          },
+          "sourceDigest": "sha256:4b798f732aa34c7460c020e059012d1eb0703e7baa658366ff7f8f572a148a0e",
+          "publicationClass": "RECOMMENDATION",
+          "normativeAccess": "PUBLIC_SECTIONS",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:annotation:2017-text-selectors",
+          "sourceRecord": {
+            "id": "source:annotation:2017-text-selectors",
+            "title": "Web Annotation Data Model — text quote and position selectors",
+            "url": "https://www.w3.org/TR/2017/REC-annotation-model-20170223/#text-quote-selector",
+            "publicationStatus": "W3C_RECOMMENDATION_2017-02-23",
+            "checkedOn": "2026-11-09",
+            "access": "PUBLIC_SPEC_SECTIONS",
+            "fact": "Exact text and surrounding context locate text ranges; text positions use Unicode code points.",
+            "limit": "This implementation handles pinned UTF-8 source text only, with host Intl grapheme boundaries; not full Annotation/JSON-LD/DOM/media conformance."
+          },
+          "sourceDigest": "sha256:59b5bcfea4fa9496859203bb101da1633cb264f498b683849072eb94f409a8bc",
+          "publicationClass": "RECOMMENDATION",
+          "normativeAccess": "PUBLIC_SECTIONS",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        }
+      ],
+      "relatedControls": [],
+      "support": {
+        "terms": [
+          "http://www.w3.org/ns/oa#TextQuoteSelector",
+          "http://www.w3.org/ns/oa#TextPositionSelector",
+          "http://www.w3.org/ns/oa#exact",
+          "http://www.w3.org/ns/oa#prefix",
+          "http://www.w3.org/ns/oa#suffix",
+          "http://www.w3.org/ns/oa#start",
+          "http://www.w3.org/ns/oa#end"
+        ],
+        "termSemantics": "EXPLICIT_PROCESSOR_PROFILE",
+        "syntaxes": [
+          "PROCESS_LOCAL_FRAGMENT_OBSERVATION_AND_CANDIDATE_V1",
+          "usl-fragment-anchor-input/v1+utf8-bytes",
+          "usl-fragment-anchor/v1",
+          "usl-fragment-observation/v1",
+          "usl-fragment-read/v1",
+          "usl-fragment-search/v1+usl-fragment-anchor/v1"
+        ],
+        "operations": [
+          "createFragmentAnchor",
+          "createFragmentResolver.search",
+          "createFragmentResolver.readMatch"
+        ],
+        "entailments": [
+          "NONE"
+        ],
+        "routes": [
+          {
+            "operation": "createFragmentAnchor",
+            "inputSyntax": "usl-fragment-anchor-input/v1+utf8-bytes",
+            "outputSyntax": "usl-fragment-anchor/v1"
+          },
+          {
+            "operation": "createFragmentResolver.search",
+            "inputSyntax": "usl-fragment-search/v1+usl-fragment-anchor/v1",
+            "outputSyntax": "usl-fragment-observation/v1"
+          },
+          {
+            "operation": "createFragmentResolver.readMatch",
+            "inputSyntax": "PROCESS_LOCAL_FRAGMENT_OBSERVATION_AND_CANDIDATE_V1",
+            "outputSyntax": "usl-fragment-read/v1"
+          }
+        ],
+        "context": {
+          "mode": "NO_CONTEXT_PROCESSOR",
+          "remoteLoading": "FORBIDDEN",
+          "imports": "NO_AUTO_IMPORTS"
+        }
+      },
+      "engine": {
+        "kind": "USL_NATIVE",
+        "id": "urn:usl:engine:fragment-bindings/v1",
+        "versionPin": "git:473aa7b7a4eb519b057e9cac332a01ca61702e00",
+        "sourceCommit": "473aa7b7a4eb519b057e9cac332a01ca61702e00",
+        "codePins": [
+          {
+            "path": "package-lock.json",
+            "digest": "sha256:e50f616e1749051edfde0a1e5ea2ae8c8dbfaedfc8d8f25f7f6e0f59af53c64a"
+          },
+          {
+            "path": "package.json",
+            "digest": "sha256:8379a7b036ba97296b6ca792fac808ad7a4362211415a7daea963b3ccd259cdb"
+          },
+          {
+            "path": "src/addons/fragment-bindings.ts",
+            "digest": "sha256:fb045748c64649480d48ad7b6890f126f640ca9695f53bc98c3d753df95a3183"
+          },
+          {
+            "path": "src/addons/fragment-local.ts",
+            "digest": "sha256:f71c76d80cdb4a901674087148010b80d4ec2f9235914f9d348cc51ef9ef29c8"
+          },
+          {
+            "path": "src/contract-core.ts",
+            "digest": "sha256:dfa9a3d5387dc9f77afa90c4247b1b0afe2decf824b3f70cca328b5e4891e322"
+          },
+          {
+            "path": "src/json-data.ts",
+            "digest": "sha256:bfd430f5dde0b1d1917acda4d54a80f833989e765e4329ecffe48a5072a2ad8a"
+          },
+          {
+            "path": "tsconfig.json",
+            "digest": "sha256:30ca9a93e51148cb6791dfe5b757267a0b4455d08ce525c20fe24366c9c023c3"
+          }
+        ]
+      },
+      "suite": {
+        "scope": "REPOSITORY_FIXTURE_ONLY",
+        "definitions": [
+          "test/fragment-bindings.test.ts",
+          "test/fragment-local.test.ts"
+        ],
+        "executionForRegistryVersion": "NOT_RUN",
+        "conformance": "NOT_ESTABLISHED_BY_REGISTRY"
+      },
+      "lossReport": {
+        "mode": "NO_TRANSFORM",
+        "preserved": [
+          "Original fragment ID, source/revision/representation byte pins and provenance",
+          "Every exact scoped candidate on complete searches; incomplete search remains HOLD",
+          "Selected UTF-8 bytes; input source data is not rewritten"
+        ],
+        "lost": [],
+        "unproven": [
+          "Semantic entity identity, owner authorization and full Web Annotation conformance",
+          "Rendered markup and general standard selector/state processing"
+        ],
+        "evidencePins": [
+          {
+            "path": "docs/FRAGMENT_BINDINGS.md",
+            "digest": "sha256:9e5c5231f8d03a05aabde15db64c6e036d2e57a9335e934999fe6cd37d362cf9"
+          },
+          {
+            "path": "test/fragment-bindings.test.ts",
+            "digest": "sha256:13fc2f548957295775bea21b8de4f907f5112294afa512d1f8c89e21913fa223"
+          },
+          {
+            "path": "test/fragment-local.test.ts",
+            "digest": "sha256:553b90323965a814b6b021d012727776999cd4fcab03bea39667ee363c1b0f3d"
+          }
+        ]
+      },
+      "budgets": {
+        "maxInputBytes": 67108864,
+        "maxOutputBytes": 262144,
+        "maxItems": 128,
+        "maxDurationMs": 15000,
+        "basis": "REQUEST_ALLOWANCE_NOT_RUNTIME_MEASUREMENT"
+      },
+      "migration": {
+        "mode": "EXPLICIT_VERSIONED_PLAN_REQUIRED",
+        "sourcePreservation": "REQUIRED",
+        "unknownVersion": "HOLD"
+      },
+      "followup": {
+        "owner": "USL_PROFILE_OWNER",
+        "packageIds": [
+          "package:CP19",
+          "package:CP20",
+          "package:CP23"
+        ],
+        "required": "General selector/state/rendering profiles and independent conformance remain separate; this declaration does not execute a processor or grant access."
+      },
+      "fullRequirementCompletion": "NOT_ESTABLISHED",
+      "digest": "sha256:88105d1b6c97b467188b17cb1eabd51b2f92e95298b0708f980beb0c6910c7d4"
+    },
+    {
+      "id": "urn:usl:standard-profile:technology%3AS37",
+      "version": 2,
+      "coverageId": "technology:S37",
+      "kind": "TECHNOLOGY",
+      "title": "Web Annotation Data Model",
+      "origin": {
+        "sourcePath": "research/standards-coverage/coverage.json",
+        "sourceDigest": "sha256:ae16473f590aaf4c70402fba2c21ef23d67aa66734247b2cfeac6e8c569a7f19",
+        "record": {
+          "id": "technology:S37",
+          "title": "Web Annotation Data Model",
+          "sources": [
+            "https://www.w3.org/TR/annotation-model/"
+          ],
+          "upstreamCapability": "target/body, 특정 자원·selector·state",
+          "classification": "SCOPE_BOUNDARY",
+          "limitation": "문서 부분 selector는 원본이 바뀌면 다른 내용을 가리킬 수 있다.",
+          "requirement": "선택한 표현의 revision/source pin을 함께 요구한다.",
+          "attack": "오래된 selector를 새 문서의 검증 근거로 재사용한다.",
+          "expected": "snapshot pin 불일치와 revision 조건을 검사한다.",
+          "controls": [
+            "C02",
+            "C05"
+          ],
+          "residual": "텍스트 재앵커링·이미지/영상 selector 해석은 미구현이다.",
+          "nativeId": "S37",
+          "controlIds": [
+            "control:C02",
+            "control:C05"
+          ],
+          "sourceCatalog": "research/engineering/catalog.json",
+          "upstreamExecution": "NOT_TESTED",
+          "freshness": "INHERITED_NOT_RECHECKED",
+          "reviewedAt": "2026-09-22"
+        },
+        "recordDigest": "sha256:3bf9d6d0001e8aa32dd3c8e0223a882181e74e511fad69e4feb42e667af199a0",
+        "status": "HISTORICAL_RECORD_PRESERVED"
+      },
+      "disposition": "IMPLEMENTED_BOUNDED",
+      "scope": "Pinned UTF-8 plain/Markdown source-text quote capture, exhaustive owner-scoped re-anchoring and explicitly selected fragment reads. Source paths and callbacks are separately registered; origin bytes are required.",
+      "limitation": "No HTML/XML rendering, DOM/CSS/XPath/SVG/media selector processor, JSON-LD context loader, Unicode normalization, semantic identity inference or automatic binding mutation. Grapheme behavior records the host Node/ICU/Unicode/locale runtime.",
+      "editions": [
+        {
+          "sourceId": "source:annotation",
+          "sourceRecord": {
+            "id": "source:annotation",
+            "title": "Web Annotation Data Model",
+            "url": "https://www.w3.org/TR/annotation-model/",
+            "publicationStatus": "W3C_RECOMMENDATION_2017-02-23",
+            "checkedOn": "2026-10-03",
+            "fact": "annotation의 body·target·selector·state를 모델링한다.",
+            "limit": "selector 모델 지원과 이동 후 anchor 재해결 성공은 별도 검사해야 한다.",
+            "access": "PUBLIC_SPEC_SECTIONS"
+          },
+          "sourceDigest": "sha256:4b798f732aa34c7460c020e059012d1eb0703e7baa658366ff7f8f572a148a0e",
+          "publicationClass": "RECOMMENDATION",
+          "normativeAccess": "PUBLIC_SECTIONS",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:annotation:2017-text-selectors",
+          "sourceRecord": {
+            "id": "source:annotation:2017-text-selectors",
+            "title": "Web Annotation Data Model — text quote and position selectors",
+            "url": "https://www.w3.org/TR/2017/REC-annotation-model-20170223/#text-quote-selector",
+            "publicationStatus": "W3C_RECOMMENDATION_2017-02-23",
+            "checkedOn": "2026-11-09",
+            "access": "PUBLIC_SPEC_SECTIONS",
+            "fact": "Exact text and surrounding context locate text ranges; text positions use Unicode code points.",
+            "limit": "This implementation handles pinned UTF-8 source text only, with host Intl grapheme boundaries; not full Annotation/JSON-LD/DOM/media conformance."
+          },
+          "sourceDigest": "sha256:59b5bcfea4fa9496859203bb101da1633cb264f498b683849072eb94f409a8bc",
+          "publicationClass": "RECOMMENDATION",
+          "normativeAccess": "PUBLIC_SECTIONS",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        }
+      ],
+      "relatedControls": [
+        "control:C02",
+        "control:C05"
+      ],
+      "support": {
+        "terms": [
+          "http://www.w3.org/ns/oa#TextQuoteSelector",
+          "http://www.w3.org/ns/oa#TextPositionSelector",
+          "http://www.w3.org/ns/oa#exact",
+          "http://www.w3.org/ns/oa#prefix",
+          "http://www.w3.org/ns/oa#suffix",
+          "http://www.w3.org/ns/oa#start",
+          "http://www.w3.org/ns/oa#end"
+        ],
+        "termSemantics": "EXPLICIT_PROCESSOR_PROFILE",
+        "syntaxes": [
+          "PROCESS_LOCAL_FRAGMENT_OBSERVATION_AND_CANDIDATE_V1",
+          "usl-fragment-anchor-input/v1+utf8-bytes",
+          "usl-fragment-anchor/v1",
+          "usl-fragment-observation/v1",
+          "usl-fragment-read/v1",
+          "usl-fragment-search/v1+usl-fragment-anchor/v1"
+        ],
+        "operations": [
+          "createFragmentAnchor",
+          "createFragmentResolver.search",
+          "createFragmentResolver.readMatch"
+        ],
+        "entailments": [
+          "NONE"
+        ],
+        "routes": [
+          {
+            "operation": "createFragmentAnchor",
+            "inputSyntax": "usl-fragment-anchor-input/v1+utf8-bytes",
+            "outputSyntax": "usl-fragment-anchor/v1"
+          },
+          {
+            "operation": "createFragmentResolver.search",
+            "inputSyntax": "usl-fragment-search/v1+usl-fragment-anchor/v1",
+            "outputSyntax": "usl-fragment-observation/v1"
+          },
+          {
+            "operation": "createFragmentResolver.readMatch",
+            "inputSyntax": "PROCESS_LOCAL_FRAGMENT_OBSERVATION_AND_CANDIDATE_V1",
+            "outputSyntax": "usl-fragment-read/v1"
+          }
+        ],
+        "context": {
+          "mode": "NO_CONTEXT_PROCESSOR",
+          "remoteLoading": "FORBIDDEN",
+          "imports": "NO_AUTO_IMPORTS"
+        }
+      },
+      "engine": {
+        "kind": "USL_NATIVE",
+        "id": "urn:usl:engine:fragment-bindings/v1",
+        "versionPin": "git:473aa7b7a4eb519b057e9cac332a01ca61702e00",
+        "sourceCommit": "473aa7b7a4eb519b057e9cac332a01ca61702e00",
+        "codePins": [
+          {
+            "path": "package-lock.json",
+            "digest": "sha256:e50f616e1749051edfde0a1e5ea2ae8c8dbfaedfc8d8f25f7f6e0f59af53c64a"
+          },
+          {
+            "path": "package.json",
+            "digest": "sha256:8379a7b036ba97296b6ca792fac808ad7a4362211415a7daea963b3ccd259cdb"
+          },
+          {
+            "path": "src/addons/fragment-bindings.ts",
+            "digest": "sha256:fb045748c64649480d48ad7b6890f126f640ca9695f53bc98c3d753df95a3183"
+          },
+          {
+            "path": "src/addons/fragment-local.ts",
+            "digest": "sha256:f71c76d80cdb4a901674087148010b80d4ec2f9235914f9d348cc51ef9ef29c8"
+          },
+          {
+            "path": "src/contract-core.ts",
+            "digest": "sha256:dfa9a3d5387dc9f77afa90c4247b1b0afe2decf824b3f70cca328b5e4891e322"
+          },
+          {
+            "path": "src/json-data.ts",
+            "digest": "sha256:bfd430f5dde0b1d1917acda4d54a80f833989e765e4329ecffe48a5072a2ad8a"
+          },
+          {
+            "path": "tsconfig.json",
+            "digest": "sha256:30ca9a93e51148cb6791dfe5b757267a0b4455d08ce525c20fe24366c9c023c3"
+          }
+        ]
+      },
+      "suite": {
+        "scope": "REPOSITORY_FIXTURE_ONLY",
+        "definitions": [
+          "test/fragment-bindings.test.ts",
+          "test/fragment-local.test.ts"
+        ],
+        "executionForRegistryVersion": "NOT_RUN",
+        "conformance": "NOT_ESTABLISHED_BY_REGISTRY"
+      },
+      "lossReport": {
+        "mode": "NO_TRANSFORM",
+        "preserved": [
+          "Original fragment ID, source/revision/representation byte pins and provenance",
+          "Every exact scoped candidate on complete searches; incomplete search remains HOLD",
+          "Selected UTF-8 bytes; input source data is not rewritten"
+        ],
+        "lost": [],
+        "unproven": [
+          "Semantic entity identity, owner authorization and full Web Annotation conformance",
+          "Rendered markup and general standard selector/state processing"
+        ],
+        "evidencePins": [
+          {
+            "path": "docs/FRAGMENT_BINDINGS.md",
+            "digest": "sha256:9e5c5231f8d03a05aabde15db64c6e036d2e57a9335e934999fe6cd37d362cf9"
+          },
+          {
+            "path": "test/fragment-bindings.test.ts",
+            "digest": "sha256:13fc2f548957295775bea21b8de4f907f5112294afa512d1f8c89e21913fa223"
+          },
+          {
+            "path": "test/fragment-local.test.ts",
+            "digest": "sha256:553b90323965a814b6b021d012727776999cd4fcab03bea39667ee363c1b0f3d"
+          }
+        ]
+      },
+      "budgets": {
+        "maxInputBytes": 67108864,
+        "maxOutputBytes": 262144,
+        "maxItems": 128,
+        "maxDurationMs": 15000,
+        "basis": "REQUEST_ALLOWANCE_NOT_RUNTIME_MEASUREMENT"
+      },
+      "migration": {
+        "mode": "EXPLICIT_VERSIONED_PLAN_REQUIRED",
+        "sourcePreservation": "REQUIRED",
+        "unknownVersion": "HOLD"
+      },
+      "followup": {
+        "owner": "USL_PROFILE_OWNER",
+        "packageIds": [
+          "package:CP19",
+          "package:CP20",
+          "package:CP23"
+        ],
+        "required": "General selector/state/rendering profiles and independent conformance remain separate; this declaration does not execute a processor or grant access."
+      },
+      "fullRequirementCompletion": "NOT_ESTABLISHED",
+      "digest": "sha256:b5fd0dcb692821175a268f53ff09747d9538aefd7c7aaaeb52e39a242e161054"
     }
   ],
   "active": [
@@ -10956,8 +11418,8 @@
     {
       "coverageId": "assessment:annotation",
       "profileId": "urn:usl:standard-profile:assessment%3Aannotation",
-      "version": 1,
-      "profileDigest": "sha256:955cbd29b1dd6f49bbb937202148a1dd1b4e99ce64e8199632f2deac3ddcc5fe"
+      "version": 2,
+      "profileDigest": "sha256:88105d1b6c97b467188b17cb1eabd51b2f92e95298b0708f980beb0c6910c7d4"
     },
     {
       "coverageId": "assessment:ldp",
@@ -11202,8 +11664,8 @@
     {
       "coverageId": "technology:S37",
       "profileId": "urn:usl:standard-profile:technology%3AS37",
-      "version": 1,
-      "profileDigest": "sha256:7045c70e374bb95298d3fc1db0d64afe3bbcfcc802b43df892f7c22c01a7d5ab"
+      "version": 2,
+      "profileDigest": "sha256:b5fd0dcb692821175a268f53ff09747d9538aefd7c7aaaeb52e39a242e161054"
     },
     {
       "coverageId": "technology:S38",

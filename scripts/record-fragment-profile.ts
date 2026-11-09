@@ -16,7 +16,11 @@ const existing = JSON.parse(await readFile(resolve(root, registryPath), "utf8"))
 const commit = values["source-commit"] ?? recorded?.sourceCommit
 if (typeof commit !== "string" || !/^[a-f0-9]{40}$/u.test(commit) || execFileSync("git", ["rev-parse", commit + "^{commit}"], { cwd: root, encoding: "utf8" }).trim() !== commit) throw new Error("source commit must be an exact existing commit")
 const blob = (path: string) => execFileSync("git", ["show", `${commit}:${path}`], { cwd: root, maxBuffer: 8 * 1024 * 1024 })
-const pin = (path: string) => ({ path, digest: fragmentByteDigest(blob(path)) })
+const pin = (path: string) => {
+  const entry = execFileSync("git", ["ls-tree", "-z", commit, "--", path], { cwd: root, encoding: "utf8" })
+  if (!/^(?:100644|100755) blob /u.test(entry) || !entry.endsWith("\t" + path + "\0")) throw new Error("profile source must be a pinned regular Git blob")
+  return { path, digest: fragmentByteDigest(blob(path)) }
+}
 const beforeBytes = blob(registryPath), before = parseStandardProfileRegistry(JSON.parse(beforeBytes.toString("utf8")))
 const runtimePaths: string[] = values.check ? recorded.runtimePaths : [...new Set([...sourceClosure(root, ["src/addons/fragment-bindings.ts", "src/addons/fragment-local.ts"]), "package.json", "package-lock.json", "tsconfig.json"])].sort()
 if (!Array.isArray(runtimePaths) || runtimePaths.length > 64 || !["src/addons/fragment-bindings.ts", "src/addons/fragment-local.ts", "package.json", "package-lock.json", "tsconfig.json"].every(p => runtimePaths.includes(p)) ||
