@@ -3,7 +3,7 @@
   "id": "lineage:usl-development-2026-10-07",
   "authority": "SECONDARY_AI",
   "recordedOn": "2026-11-09",
-  "sourceCommit": "248ee304cd6fdd8a45ec4d11dfaf5afa044a8675",
+  "sourceCommit": "981a9413e468813a834caa10d71a4785071625a5",
   "userRequest": {
     "id": "user:usl-lineage-request-2026-10-07",
     "authority": "USER_PRIMARY",
@@ -1048,7 +1048,7 @@
     },
     "implementationBoundary": "평가 관점과 비교 계약의 로컬 그래프다. 새 점수 계산기·학습기·HSWM 실행이나 측정된 순위를 구현했다고 주장하지 않는다."
   },
-  "previousSourceCommit": "e27501c9189c8499888c05ef97266a28d0f72ffb",
+  "previousSourceCommit": "248ee304cd6fdd8a45ec4d11dfaf5afa044a8675",
   "refreshRequest": {
     "id": "user:usl-lineage-refresh-2026-10-22",
     "authority": "USER_PRIMARY",
