@@ -282,8 +282,19 @@ suite의 실행 결과로 승격하지 않는다.
 Developer connector도 재확인했다. capability 응답의 worker는 같은 dev-01이며 현재 노출된
 도구에는 `exec_start`가 없다. 따라서 별도 장치나 실행 가능한 대체 runner가 확인됐다고
 기록하지 않는다. 앞선 소유 관리형 run 9개의 systemd scope는 모두 inactive/빈 cgroup으로
-확인했다. 새 CP04 재귀 Git fixture와 새 SDK package 설치·전체 CI·갱신 계보 RDF는 계속
-미완료다. 문서 검사는 active 86개, archive hash 23개, 깨진 링크/절대 파일 링크 0개로 통과했다.
+확인했다. 이 시점에는 새 CP04 재귀 Git fixture와 새 SDK package 설치·전체 CI·갱신 계보
+RDF가 미완료였다. 문서 검사는 active 86개, archive hash 23개, 깨진 링크/절대 파일 링크
+0개로 통과했다. 이후 계보 RDF의 결과는 다음 기록과 같다.
+
+읽기 전용 Python 계보 검사는 Node workspace-copy 검사와 별도로 실행했다. 고정 후보
+`fac906f`에서 `--check-current`와 RDF/SHACL·변조 반례 **29개가 PASS**다.
+대상은 167 commits·768 artifacts·1,531 resources·2,854 links·37,805 triples다.
+원시 기록은 `.usl/local/checks/lineage-readonly-45eefdcdc03948dc9c3ed1da7358d2ee`에 있고,
+현재 내용 검사는 4.475초, RDF 검사는 32.121초였다. 시스템 Python에는 RDFLib가 없어
+기존 offline uv 환경의 Python 3.12.13·RDFLib 7.6.0·pySHACL 0.40.1을 사용했다.
+주소 공간 768 MiB·명령 90초·log/file 1 MiB 한도와 bytecode/core dump 금지를 적용했다.
+실제 workspace copy를 만드는 TypeScript relocation 검사와 CP04/설치/전체 회귀는
+이 읽기 전용 결과에 합치지 않는다.
 
 ## 2026-11-09 Lean 안정화·B4 Linux 코어 인수 완료
 
