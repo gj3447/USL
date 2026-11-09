@@ -23,9 +23,9 @@ scratch 1 GiB 이내의 관리형 runner를 사용한다. 같은 가설에서 �
 | CP12 revision DAG | resource/revision/representation 분리, actor incarnation/operation 충돌 보존, 명시적 선택·typed set merge 구현. Node 22/24 각각 21 PASS, 타입·declaration PASS. in-memory 계약이며 실제 장치·durable CAS·peer 인증은 별도다. |
 | CP13 retention | Ed25519 peer ack·monotonic 보존 기간·archive read-back·payload GC·epoch 재가입·restore-as-new 구현. CP12/CP13 합계 Node 22/24 각각 47 PASS, 타입·declaration PASS. 실제 장치/production archive/durable owner CAS와 구별한다. |
 | CP14 owner reconciliation | 불변 history·versioned owner profile·exact operation/state 대조·query 예약·dry conditional plan과 기존 recovery bridge 구현. Node 22/24 각각 계약 31개, 실제 receipt IO 2개, 실제 managed-run owner 조회 2개 PASS. 실제 business owner 적용·분산 exactly-once는 주장하지 않는다. |
-| 전체 회귀 기준선 | `f816db88519d9372a3bda44223446547011d05cc`에서 Node 22/24 각각 **882 PASS**. CP08 추가 전의 근거이며 이후 변경의 전체 회귀로 재사용하지 않는다. |
+| 최신 전체 회귀 | `3382153507a5beb44e9fb9fca88853dea56a2c89`에서 Node 22/24 각각 **921 PASS**. CP08 v3의 고정 후보이며 이전 882개 기준선은 아래에 보존했다. |
 | 새 addon SDK | 기존 9개 subpath에 `usl/git-workspace`를 추가했다. Node 22/24 실제 설치 후 공개 경로와 예상 symbol을 import하고 새 CLI schema로 원본 삭제 후 복원했다. |
-| 다음 단계 | CP08의 versioned 지원 선언·현재 pin·전체 회귀를 갱신한 뒤 실제 domain data 교환(CP10), 나머지 native/owner 연결을 이어간다. OS/장치·owner 운영 자료 인수는 해당 외부 조건을 확인해야 한다. |
+| 다음 단계 | 실제 domain data 교환(CP10), 나머지 native/owner 연결을 이어간다. 일반 Annotation·HTML/media selector와 OS/장치·owner 운영 자료 인수는 해당 별도 조건을 확인해야 한다. |
 
 현재 집중 실행은 Node 24.20.0이다. 초기 관련 **13 PASS**, 후속 변경·CLI 경계 **9 PASS**,
 타입·빌드·설치 package gate PASS. 13과 9에는 겹치는 검사가 있으므로 합산하지 않는다.
@@ -669,6 +669,20 @@ native RDF/SHACL 부정 10개, engineering 25개, portable 계약 12개, worktre
 development progress 83개를 실제 재실행하고 해당 current-source 기록을 갱신했다.
 engineering/portable RDF와 binding-progress pin 검사도 PASS다. 이전 단위 검사와의
 겹침은 합산하지 않으며 각 원래 partial/NOT_RUN 범위는 유지한다.
+
+최종 고정 후보 `3382153507a5beb44e9fb9fca88853dea56a2c89`는 실행
+`08ee844ab23a4e5f9ad09740bb1687d7`에서 Node 24.20.0/22.23.4 전체 테스트가 각각
+**921 PASS**, fail/skip/cancel/todo 0이었다. test file 동시 수 2개, 각각 236.93/246.83초다.
+HEAD와 tracked bytes는 실행 전후 동일했다. 제품 코드·package·타입 설정·설치 gate 소스는
+`2da3456` 이후 바뀌지 않았으며, 최종 집중/설치 실행이 남긴 10개 source hash도 현재와 같다.
+새 검사 39개(fragment 35 + version 연결 4)를 기존 882개에 더한 전체 범위다.
+
+같은 실행에서 lineage current pin과 RDF/SHACL(193 commits·801 artifacts·1,590 resources·
+2,946 links·39,138 triples·부정 29개), worktree/development/engineering/portable current pin,
+문서 91개와 archive hash 23개 검사가 PASS했다. broken/absolute filesystem links는 0이다.
+이 전체 job은 750초·RAM 4 GiB·disk 1 GiB·private tmpfs 64 MiB 한도로 약 530초에 끝났다.
+실패·초안·source snapshots·v2/v3 및 각 실행 비용을 남기며, 전체 표준/모든 OS/운영 owner의
+완료로 확대하지 않는다.
 
 ## 2026-11-09 Lean 안정화·B4 Linux 코어 인수 완료
 
