@@ -6,6 +6,7 @@ import { deliverNativeRequiredSources, revokeNativeDelivery, type NativeDelivery
 import { executeNativeDispatch, prepareNativeDispatch, type NativeDispatchHost, type NativeDispatchResult } from "./native-dispatch.js"
 import { compileNativeProfileGraph } from "./native-profile-runtime.js"
 import type { NativeProfileSnapshot } from "./native-profile.js"
+import { captureNativeGithubProfileHosts } from "./native-github-profile.js"
 type JSONType = z.infer<ReturnType<typeof z.json>>
 
 export interface NativeAgentCompletionRequest {
@@ -86,6 +87,7 @@ const captureHost = (host: NativeAgentHost) => {
   const instructionOrder = freezeContract(z.array(contractIri).max(256).parse(contractSnapshot(host.instructionOrder)))
   uniqueContractIds(instructionOrder, "instruction source")
   const dispatch: NativeDispatchHost = Object.freeze({ ...d, registration,
+    githubHosts: captureNativeGithubProfileHosts(d.githubHosts),
     store: Object.freeze({ read: d.store.read.bind(d.store), activate: d.store.activate.bind(d.store), issue: d.store.issue.bind(d.store), consume: d.store.consume.bind(d.store), withdraw: d.store.withdraw.bind(d.store), beginEffect: d.store.beginEffect.bind(d.store), finalizeEffect: d.store.finalizeEffect.bind(d.store), reconcileEffect: d.store.reconcileEffect.bind(d.store) }),
     readContext: d.readContext.bind(d), evaluators: Object.freeze(d.evaluators.map(e => Object.freeze({ id: e.id, digest: e.digest, evaluate: e.evaluate.bind(e) }))),
     ...(d.clock === undefined ? {} : { clock: d.clock.bind(d) }),

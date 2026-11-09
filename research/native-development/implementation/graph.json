@@ -179,7 +179,7 @@
       "metadata": {
         "role": "CODE",
         "path": "src/addons/native-profile-runtime.ts",
-        "sha256": "sha256:0abaa71f279177804205d4181bd52303d6f0a30192043ad1fd5e8808771ffd03",
+        "sha256": "sha256:1a709e212ca4c756cd3b87732f1251501f248d923a993255f7f63a0fd3c000a7",
         "authorityClass": "SECONDARY_AI"
       }
     },
@@ -314,7 +314,7 @@
       "metadata": {
         "role": "CODE",
         "path": "src/addons/native-dispatch.ts",
-        "sha256": "sha256:01b53ea9e49e286e075bcf4b6c005c2183cfaf30f225f66c0213a3e8cd6975b8",
+        "sha256": "sha256:307cede26e41d8356e98f611b4899de51aaa1319c6823b39cd6f34c58e52d395",
         "authorityClass": "SECONDARY_AI"
       }
     },
@@ -411,7 +411,7 @@
       "metadata": {
         "role": "CODE",
         "path": "src/addons/native-agent.ts",
-        "sha256": "sha256:8f5c539cb4130242e1c2836c093faab9fbad4ede9d71d9a14677f545770e1f1e",
+        "sha256": "sha256:38d370efdc60164a633ee06b4f1d3cf7d7cfc79027afa8bb5c045b721e0c086a",
         "authorityClass": "SECONDARY_AI"
       }
     },
@@ -599,7 +599,7 @@
       "metadata": {
         "role": "CODE",
         "path": "package.json",
-        "sha256": "sha256:062e2ff7a2b2729c28bbab5d98fa4c8e2c402059ca53efe3f8d6ecd2ce3a36f4",
+        "sha256": "sha256:9cd4b5f03df538523d0d1f4504de55dc41411ff47aa4549c9446d12d34f29baa",
         "authorityClass": "SECONDARY_AI"
       }
     },
@@ -675,11 +675,108 @@
       ],
       "metadata": {
         "workItem": "P07",
-        "status": "PLANNED",
+        "status": "IMPLEMENTED_BOUNDED",
         "plannedStatus": "PLANNED",
+        "scope": "REGISTERED_GITHUB_FACTS_PROFILE_CAS_DISPATCH_GATE_NO_GIT_TRANSPORT_OR_RAW_SOURCE_DELIVERY",
+        "limitations": [
+          "NO_GENERAL_ACCEPTANCE_CLAIM",
+          "NO_AUTHORITY_GRANT",
+          "READ_ONLY_PROGRESS_PROJECTION"
+        ],
         "authorityClass": "SECONDARY_AI"
       },
       "locator": "file://usl-root/research/native-development/implementation/graph.json"
+    },
+    {
+      "id": "urn:usl:native-implementation:artifact:P07:code-1",
+      "types": [
+        "urn:usl:native-implementation:Artifact"
+      ],
+      "locator": "file://usl-root/src/addons/native-github.ts",
+      "metadata": {
+        "role": "CODE",
+        "path": "src/addons/native-github.ts",
+        "sha256": "sha256:9b8cea5724b4de6e9eaf3c9e5f649b57e6807434f5c5b7ec4a6a727b924a31bd",
+        "authorityClass": "SECONDARY_AI"
+      }
+    },
+    {
+      "id": "urn:usl:native-implementation:artifact:P07:code-2",
+      "types": [
+        "urn:usl:native-implementation:Artifact"
+      ],
+      "locator": "file://usl-root/src/addons/native-github-profile.ts",
+      "metadata": {
+        "role": "CODE",
+        "path": "src/addons/native-github-profile.ts",
+        "sha256": "sha256:8b7c65ccd88f573774bfed176d9eb26894be62a7d9fef9f0a5848c38e25019bd",
+        "authorityClass": "SECONDARY_AI"
+      }
+    },
+    {
+      "id": "urn:usl:native-implementation:artifact:P07:code-3",
+      "types": [
+        "urn:usl:native-implementation:Artifact"
+      ],
+      "locator": "file://usl-root/src/addons/native-profile-runtime.ts",
+      "metadata": {
+        "role": "CODE",
+        "path": "src/addons/native-profile-runtime.ts",
+        "sha256": "sha256:1a709e212ca4c756cd3b87732f1251501f248d923a993255f7f63a0fd3c000a7",
+        "authorityClass": "SECONDARY_AI"
+      }
+    },
+    {
+      "id": "urn:usl:native-implementation:artifact:P07:test-4",
+      "types": [
+        "urn:usl:native-implementation:Artifact"
+      ],
+      "locator": "file://usl-root/test/native-github.test.ts",
+      "metadata": {
+        "role": "TEST",
+        "path": "test/native-github.test.ts",
+        "sha256": "sha256:8c52658c16a0c7ac4750e93de0dd9c21a3933db4f47b478c956003091c1be193",
+        "authorityClass": "SECONDARY_AI"
+      }
+    },
+    {
+      "id": "urn:usl:native-implementation:artifact:P07:test-5",
+      "types": [
+        "urn:usl:native-implementation:Artifact"
+      ],
+      "locator": "file://usl-root/test/native-github-profile.test.ts",
+      "metadata": {
+        "role": "TEST",
+        "path": "test/native-github-profile.test.ts",
+        "sha256": "sha256:4c743b28f0e639ba59de51601eb42fd095589d951e831dcfad3f5219ebc7b7a8",
+        "authorityClass": "SECONDARY_AI"
+      }
+    },
+    {
+      "id": "urn:usl:native-implementation:artifact:P07:test-6",
+      "types": [
+        "urn:usl:native-implementation:Artifact"
+      ],
+      "locator": "file://usl-root/test/native-github-dispatch.test.ts",
+      "metadata": {
+        "role": "TEST",
+        "path": "test/native-github-dispatch.test.ts",
+        "sha256": "sha256:1c811d3b7b6f3878c8ed2597332fe796a007b40bef3c3d74c91e198e6587cb15",
+        "authorityClass": "SECONDARY_AI"
+      }
+    },
+    {
+      "id": "urn:usl:native-implementation:artifact:P07:test-7",
+      "types": [
+        "urn:usl:native-implementation:Artifact"
+      ],
+      "locator": "file://usl-root/test/native-github-profile-fixture.ts",
+      "metadata": {
+        "role": "TEST",
+        "path": "test/native-github-profile-fixture.ts",
+        "sha256": "sha256:09e81528aae3346f0c6cb2d9726535dca6a29fa6472c090ed3ac1f51c4cdf553",
+        "authorityClass": "SECONDARY_AI"
+      }
     },
     {
       "id": "urn:usl:native-implementation:work:P11",
@@ -708,7 +805,7 @@
       "locator": "file://usl-root/research/native-development/implementation/graph.json"
     },
     {
-      "id": "urn:usl:native-implementation:check:0483001ab7dfbeb77e52a2c0ffa5d58c4512b0b8d5b9eebd275f5b6f21f3c60c",
+      "id": "urn:usl:native-implementation:check:fc1adc22e8f1de25deb3b4dd581fab53033c21636a9003878ead07d4d9f9bf93",
       "types": [
         "urn:usl:native-implementation:ObservedCheck"
       ],
@@ -718,10 +815,11 @@
         "status": "PASS",
         "command": [
           "node",
+          "--max-old-space-size=512",
           "--import",
           "tsx",
           "--test",
-          "--test-concurrency=1",
+          "--test-concurrency=2",
           "--test-reporter=tap",
           "test/cli-host.test.ts",
           "test/git-state-cli.test.ts",
@@ -730,6 +828,9 @@
           "test/native-delivery.test.ts",
           "test/native-dispatch-fault.test.ts",
           "test/native-dispatch.test.ts",
+          "test/native-github-dispatch.test.ts",
+          "test/native-github-profile.test.ts",
+          "test/native-github.test.ts",
           "test/native-http.test.ts",
           "test/native-observation.test.ts",
           "test/native-profile-restore.test.ts",
@@ -738,22 +839,24 @@
           "test/native-profile.test.ts",
           "test/portable-transfer-git-package.test.ts"
         ],
-        "count": 99,
+        "count": 131,
         "pins": {
           "package-lock.json": "sha256:e50f616e1749051edfde0a1e5ea2ae8c8dbfaedfc8d8f25f7f6e0f59af53c64a",
-          "package.json": "sha256:062e2ff7a2b2729c28bbab5d98fa4c8e2c402059ca53efe3f8d6ecd2ce3a36f4",
-          "scripts/build-native-implementation.py": "sha256:902fa57329b511ee61e5cc1b381da721c0f88be4f22b1be3b52bae6cf53a6e48",
+          "package.json": "sha256:9cd4b5f03df538523d0d1f4504de55dc41411ff47aa4549c9446d12d34f29baa",
+          "scripts/build-native-implementation.py": "sha256:aac4273a3c09243828a15efd691c62dd1215707bfdc555464c48bb949d81c1de",
           "scripts/source-closure.ts": "sha256:590824e41e69026e4671be256731d9d8888d75d358308f80a4d43a66491a45a6",
           "src/adapters.ts": "sha256:1144e97842f5b990083da61fe089f5bd3d852a26cc845c7659fb556577bbcb79",
           "src/addons/checkout-guard.ts": "sha256:031c685714c457439690fa8cb21edf52f11a486cbf1233c8737ec8e2b17c3f28",
           "src/addons/native-agent-http.ts": "sha256:1b79bc61ed6d8501ed50d2591e0118da1a5a112e09ba820e704f8af83d724beb",
-          "src/addons/native-agent.ts": "sha256:8f5c539cb4130242e1c2836c093faab9fbad4ede9d71d9a14677f545770e1f1e",
+          "src/addons/native-agent.ts": "sha256:38d370efdc60164a633ee06b4f1d3cf7d7cfc79027afa8bb5c045b721e0c086a",
           "src/addons/native-delivery.ts": "sha256:f119145bad8e697f659fe46bc17eb4c5898afa8bc4e4fdf2cce6327454d399b0",
-          "src/addons/native-dispatch.ts": "sha256:01b53ea9e49e286e075bcf4b6c005c2183cfaf30f225f66c0213a3e8cd6975b8",
+          "src/addons/native-dispatch.ts": "sha256:307cede26e41d8356e98f611b4899de51aaa1319c6823b39cd6f34c58e52d395",
+          "src/addons/native-github-profile.ts": "sha256:8b7c65ccd88f573774bfed176d9eb26894be62a7d9fef9f0a5848c38e25019bd",
+          "src/addons/native-github.ts": "sha256:9b8cea5724b4de6e9eaf3c9e5f649b57e6807434f5c5b7ec4a6a727b924a31bd",
           "src/addons/native-http.ts": "sha256:1460e2f1bb14b9924ca75f5c70138fe9407836f022a48a9de99417f4659c81fe",
           "src/addons/native-observation.ts": "sha256:4c6a10e4dfabdb0037393f48a19da95b0603448ec9f83c05a2011c914855ec9e",
           "src/addons/native-profile-restore.ts": "sha256:d2686663e620ed1d076f2c5fbc467592cb815e0c98627cc69b4a1d844d0579ee",
-          "src/addons/native-profile-runtime.ts": "sha256:0abaa71f279177804205d4181bd52303d6f0a30192043ad1fd5e8808771ffd03",
+          "src/addons/native-profile-runtime.ts": "sha256:1a709e212ca4c756cd3b87732f1251501f248d923a993255f7f63a0fd3c000a7",
           "src/addons/native-profile-store.ts": "sha256:c10e006c29c6855fe8e0916688eeb35b9df40c1df93ba25e1b48afe9674e72c4",
           "src/addons/native-profile.ts": "sha256:f7050a87b1227f5286c406f8f1c917224de492a2bee4291232d6bcbca26809d2",
           "src/addons/portable-snapshot-owner.ts": "sha256:441bada94163d225b0160e891e1b8f7bc3b0c130936390f90c3c1eb33025e923",
@@ -828,6 +931,10 @@
           "test/native-dispatch-fault.test.ts": "sha256:266e2ac0f8bc30e657c6421c240230e425b446210e175447d0e340935a619437",
           "test/native-dispatch-fixture.ts": "sha256:8e8bc7298122086e41de1949e7a808b97dfe50ff5e7434d945af6d35a1eb1063",
           "test/native-dispatch.test.ts": "sha256:abd8e6e7cca6af499e3922ce85fa1010f4500ee69c4b81dd0582f51ffb60e25e",
+          "test/native-github-dispatch.test.ts": "sha256:1c811d3b7b6f3878c8ed2597332fe796a007b40bef3c3d74c91e198e6587cb15",
+          "test/native-github-profile-fixture.ts": "sha256:09e81528aae3346f0c6cb2d9726535dca6a29fa6472c090ed3ac1f51c4cdf553",
+          "test/native-github-profile.test.ts": "sha256:4c743b28f0e639ba59de51601eb42fd095589d951e831dcfad3f5219ebc7b7a8",
+          "test/native-github.test.ts": "sha256:8c52658c16a0c7ac4750e93de0dd9c21a3933db4f47b478c956003091c1be193",
           "test/native-http.test.ts": "sha256:8f985d9fff116e9a3a6800155721370c940921710896453e1ba2c959937fa731",
           "test/native-observation.test.ts": "sha256:179abd68939954d741005fa8c766486204b4f48240e15eb6d081861f27437ec0",
           "test/native-profile-restore.test.ts": "sha256:609b6689272de67cdf8dc808243b86d012df9f7eb4a2e53825cd24c8a2b36b0b",
@@ -837,13 +944,11 @@
           "test/portable-transfer-git-package.test.ts": "sha256:b52720548bd5c38a94296d06652e97b35b38e584262f97cb6f804c88d8f8aed9",
           "tsconfig.json": "sha256:30ca9a93e51148cb6791dfe5b757267a0b4455d08ce525c20fe24366c9c023c3"
         },
+        "recordedAt": "2026-11-09T19:38:00.374020+00:00",
         "output": {
           "path": "research/native-development/implementation/test-output.tap",
-          "sha256": "sha256:0d8d2d5ddfd9a920421235245199fee561666c7ac37b254542912894525db1c0"
+          "sha256": "sha256:64b9a4abc951104eb9dc24adad365e7e5a8d9a98e39f662a9a7c1ed32f29dbfd"
         },
-        "recordedAt": "2026-11-09 11:08:15 UTC",
-        "baseCommit": "efaeda107a91e1cb7ad320e3762d842e6457d9a1",
-        "revisionKind": "CURRENT_BYTE_SNAPSHOT",
         "evidenceRole": "RECORDED_LOCAL_RUN_NOT_SIGNED_ATTESTATION",
         "authorityClass": "SECONDARY_AI"
       }
@@ -2013,6 +2118,118 @@
       ]
     },
     {
+      "id": "urn:usl:native-implementation:link:30e44977ddc2dcfafddb7b530b135d2f43d6f3d188ac05a8582ad2707ef59ef3",
+      "meaning": "derivedFrom",
+      "participants": [
+        {
+          "role": "implementation",
+          "resource": "urn:usl:native-implementation:work:P07"
+        },
+        {
+          "role": "baseline",
+          "resource": "urn:usl:native-implementation:baseline:plan"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:native-implementation:link:69995da663b7f6a8a1326297218c9109979f6d67f9f9285ea9646bfaca7b65a3",
+      "meaning": "implementedBy",
+      "participants": [
+        {
+          "role": "implementation",
+          "resource": "urn:usl:native-implementation:work:P07"
+        },
+        {
+          "role": "code",
+          "resource": "urn:usl:native-implementation:artifact:P07:code-1"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:native-implementation:link:c9dbf0dab609e27b0e52fa76588ec6158e14e0ab94d82a50c0076a13e5dd4966",
+      "meaning": "implementedBy",
+      "participants": [
+        {
+          "role": "implementation",
+          "resource": "urn:usl:native-implementation:work:P07"
+        },
+        {
+          "role": "code",
+          "resource": "urn:usl:native-implementation:artifact:P07:code-2"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:native-implementation:link:a252ac49ee7ac4e78a2349312a2052a89355a28746a408d66d6a3b78c34f3bb6",
+      "meaning": "implementedBy",
+      "participants": [
+        {
+          "role": "implementation",
+          "resource": "urn:usl:native-implementation:work:P07"
+        },
+        {
+          "role": "code",
+          "resource": "urn:usl:native-implementation:artifact:P07:code-3"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:native-implementation:link:6fcf4d761f827b20efe75eb518bbe48c60b298284fd00fe4a34175c983752e1c",
+      "meaning": "checkedBy",
+      "participants": [
+        {
+          "role": "implementation",
+          "resource": "urn:usl:native-implementation:work:P07"
+        },
+        {
+          "role": "test",
+          "resource": "urn:usl:native-implementation:artifact:P07:test-4"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:native-implementation:link:61c524a5151ee8ccd6013b987256d6b7e52fd913b590d33c5f138bcd4830f202",
+      "meaning": "checkedBy",
+      "participants": [
+        {
+          "role": "implementation",
+          "resource": "urn:usl:native-implementation:work:P07"
+        },
+        {
+          "role": "test",
+          "resource": "urn:usl:native-implementation:artifact:P07:test-5"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:native-implementation:link:d18f8335e7ae4f565f248a7e2a2e35f84163f841ea69a77610617e49593cc9f9",
+      "meaning": "checkedBy",
+      "participants": [
+        {
+          "role": "implementation",
+          "resource": "urn:usl:native-implementation:work:P07"
+        },
+        {
+          "role": "test",
+          "resource": "urn:usl:native-implementation:artifact:P07:test-6"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:native-implementation:link:481c8e6fabe88d6196d1a34d9a41ca630dcab556e317a6063b0e035fd26ad4f4",
+      "meaning": "checkedBy",
+      "participants": [
+        {
+          "role": "implementation",
+          "resource": "urn:usl:native-implementation:work:P07"
+        },
+        {
+          "role": "test",
+          "resource": "urn:usl:native-implementation:artifact:P07:test-7"
+        }
+      ]
+    },
+    {
       "id": "urn:usl:native-implementation:link:50db7d1104ebc9ad126315d784ba8a2806229c3d07a33898a836eab397686e45",
       "meaning": "snapshotOf",
       "participants": [
@@ -2041,7 +2258,7 @@
       ]
     },
     {
-      "id": "urn:usl:native-implementation:link:d0cacbd207a0a47d1bf511a4194cc5f6736dd003197fee89ac5a343e4aa508c2",
+      "id": "urn:usl:native-implementation:link:8286ec6de391f8ef5f8b9af96dea95e276a0e37a562b100977e3f42ce8831912",
       "meaning": "observedBy",
       "participants": [
         {
@@ -2050,12 +2267,12 @@
         },
         {
           "role": "check",
-          "resource": "urn:usl:native-implementation:check:0483001ab7dfbeb77e52a2c0ffa5d58c4512b0b8d5b9eebd275f5b6f21f3c60c"
+          "resource": "urn:usl:native-implementation:check:fc1adc22e8f1de25deb3b4dd581fab53033c21636a9003878ead07d4d9f9bf93"
         }
       ]
     },
     {
-      "id": "urn:usl:native-implementation:link:4574f7f79033415d8bceefab6f754497ba8418f81793af1b3949888fb10d843d",
+      "id": "urn:usl:native-implementation:link:aee21e16cc997a6974df769696c2f7db758ed6032a3b03581432054fb9daecef",
       "meaning": "observedBy",
       "participants": [
         {
@@ -2064,12 +2281,12 @@
         },
         {
           "role": "check",
-          "resource": "urn:usl:native-implementation:check:0483001ab7dfbeb77e52a2c0ffa5d58c4512b0b8d5b9eebd275f5b6f21f3c60c"
+          "resource": "urn:usl:native-implementation:check:fc1adc22e8f1de25deb3b4dd581fab53033c21636a9003878ead07d4d9f9bf93"
         }
       ]
     },
     {
-      "id": "urn:usl:native-implementation:link:1061d32594f28dd3b537c57775f11dc45f144971471742304a6f01c5bf542815",
+      "id": "urn:usl:native-implementation:link:372f1921eddfa6e7d4dc4fe889dd7856a72af5a873b8ffefd7d4396fc757de73",
       "meaning": "observedBy",
       "participants": [
         {
@@ -2078,12 +2295,12 @@
         },
         {
           "role": "check",
-          "resource": "urn:usl:native-implementation:check:0483001ab7dfbeb77e52a2c0ffa5d58c4512b0b8d5b9eebd275f5b6f21f3c60c"
+          "resource": "urn:usl:native-implementation:check:fc1adc22e8f1de25deb3b4dd581fab53033c21636a9003878ead07d4d9f9bf93"
         }
       ]
     },
     {
-      "id": "urn:usl:native-implementation:link:d6fc5ed2123dee41d63020f4ce22c7eaa79ed713fdce2c469095e28eb09bc9e1",
+      "id": "urn:usl:native-implementation:link:dc537c1b34dd402d91a93139b1f09a96451ce30e6deb7a9bd6c01cef689c7294",
       "meaning": "observedBy",
       "participants": [
         {
@@ -2092,12 +2309,12 @@
         },
         {
           "role": "check",
-          "resource": "urn:usl:native-implementation:check:0483001ab7dfbeb77e52a2c0ffa5d58c4512b0b8d5b9eebd275f5b6f21f3c60c"
+          "resource": "urn:usl:native-implementation:check:fc1adc22e8f1de25deb3b4dd581fab53033c21636a9003878ead07d4d9f9bf93"
         }
       ]
     },
     {
-      "id": "urn:usl:native-implementation:link:67f33821c4ce0390f363b53cb3a92d1655ffe180986f8ca62aed4fbfe07897df",
+      "id": "urn:usl:native-implementation:link:171a04ac4b8415225d91d2e8defc583ff0a76eb0982e4493b76a939ece5c0fcf",
       "meaning": "observedBy",
       "participants": [
         {
@@ -2106,12 +2323,12 @@
         },
         {
           "role": "check",
-          "resource": "urn:usl:native-implementation:check:0483001ab7dfbeb77e52a2c0ffa5d58c4512b0b8d5b9eebd275f5b6f21f3c60c"
+          "resource": "urn:usl:native-implementation:check:fc1adc22e8f1de25deb3b4dd581fab53033c21636a9003878ead07d4d9f9bf93"
         }
       ]
     },
     {
-      "id": "urn:usl:native-implementation:link:435b2d84355ae44a10f44d922bdcf92a2bbb310b43219aba61d161ea4f707fc9",
+      "id": "urn:usl:native-implementation:link:0f09293bed77293127ee6ff1358132b48d28186761a58d5a76fce2a6409131f6",
       "meaning": "observedBy",
       "participants": [
         {
@@ -2120,12 +2337,12 @@
         },
         {
           "role": "check",
-          "resource": "urn:usl:native-implementation:check:0483001ab7dfbeb77e52a2c0ffa5d58c4512b0b8d5b9eebd275f5b6f21f3c60c"
+          "resource": "urn:usl:native-implementation:check:fc1adc22e8f1de25deb3b4dd581fab53033c21636a9003878ead07d4d9f9bf93"
         }
       ]
     },
     {
-      "id": "urn:usl:native-implementation:link:07e4d3442a8a8c81f9a3143655f25af392b1923b99515bb9f13dacab7622ef95",
+      "id": "urn:usl:native-implementation:link:1ace2b52dab486bba303d64e9ad1f7db82d819230e739e2959ea1206c061e58f",
       "meaning": "observedBy",
       "participants": [
         {
@@ -2134,12 +2351,12 @@
         },
         {
           "role": "check",
-          "resource": "urn:usl:native-implementation:check:0483001ab7dfbeb77e52a2c0ffa5d58c4512b0b8d5b9eebd275f5b6f21f3c60c"
+          "resource": "urn:usl:native-implementation:check:fc1adc22e8f1de25deb3b4dd581fab53033c21636a9003878ead07d4d9f9bf93"
         }
       ]
     },
     {
-      "id": "urn:usl:native-implementation:link:c9b1c5a59dfcc2250ce3361269510e46918382e037f391e5231cc013ede9f8cc",
+      "id": "urn:usl:native-implementation:link:d268aea4fdc69ff848d7f5653bd7202006ce5fbd1b16ed3b346cd56617ce6be6",
       "meaning": "observedBy",
       "participants": [
         {
@@ -2148,12 +2365,12 @@
         },
         {
           "role": "check",
-          "resource": "urn:usl:native-implementation:check:0483001ab7dfbeb77e52a2c0ffa5d58c4512b0b8d5b9eebd275f5b6f21f3c60c"
+          "resource": "urn:usl:native-implementation:check:fc1adc22e8f1de25deb3b4dd581fab53033c21636a9003878ead07d4d9f9bf93"
         }
       ]
     },
     {
-      "id": "urn:usl:native-implementation:link:c89f8809f52b32a315a0446a2fe39d593880c813ba38788dd75cefce0cccee19",
+      "id": "urn:usl:native-implementation:link:1953e959c6f77d8740d2ce3509860e8b9211fa398962f03853e764664fe336e5",
       "meaning": "observedBy",
       "participants": [
         {
@@ -2162,7 +2379,21 @@
         },
         {
           "role": "check",
-          "resource": "urn:usl:native-implementation:check:0483001ab7dfbeb77e52a2c0ffa5d58c4512b0b8d5b9eebd275f5b6f21f3c60c"
+          "resource": "urn:usl:native-implementation:check:fc1adc22e8f1de25deb3b4dd581fab53033c21636a9003878ead07d4d9f9bf93"
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:native-implementation:link:aa2347d5de380e60f12f7f6458c5a632682e1175ebf10e7ca155225bacc1b568",
+      "meaning": "observedBy",
+      "participants": [
+        {
+          "role": "implementation",
+          "resource": "urn:usl:native-implementation:work:P07"
+        },
+        {
+          "role": "check",
+          "resource": "urn:usl:native-implementation:check:fc1adc22e8f1de25deb3b4dd581fab53033c21636a9003878ead07d4d9f9bf93"
         }
       ]
     },

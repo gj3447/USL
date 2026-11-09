@@ -22,7 +22,11 @@ test("native implementation projection pins existing bounded code/test evidence 
   const expectedStatus = progress.checks.length ? "IMPLEMENTED_BOUNDED" : "CODE_PRESENT_NOT_VERIFIED"
   assert.ok(graph.resources.some((v: { metadata?: { workItem?:string; status?:string } }) => v.metadata?.workItem === "P06" && v.metadata.status === expectedStatus))
   assert.ok(graph.links.some((v: { meaning:string; participants: { resource:string }[] }) => v.meaning === "snapshotOf" && v.participants.some(p => p.resource === "urn:usl:dev:work:P06")))
-  assert.equal(graph.resources.filter((v: { metadata?: { status?:string } }) => v.metadata?.status === "PLANNED").length, 3)
+  assert.deepEqual(graph.resources.filter((v: { metadata?: { status?:string } }) => v.metadata?.status === "PLANNED").map((v: { metadata: { workItem: string } }) => v.metadata.workItem).sort(), ["P11", "P12"])
+  assert.ok(graph.resources.some((v: { metadata?: { workItem?:string; status?:string } }) => v.metadata?.workItem === "P07" && v.metadata.status === expectedStatus))
+  assert.match(progress.pins["src/addons/native-github-profile.ts"], /^sha256:[a-f0-9]{64}$/)
+  assert.match(progress.pins["test/native-github-dispatch.test.ts"], /^sha256:[a-f0-9]{64}$/)
+  assert.deepEqual(graph.links.filter((v: { meaning:string; participants: { resource:string }[] }) => v.meaning === "addresses" && v.participants[0]?.resource.endsWith("work:P07")).map((v: { participants: { resource:string }[] }) => v.participants[1]?.resource), ["urn:usl:dev:req:R05"])
   assert.ok(graph.resources.some((v: { metadata?: { workItem?:string; status?:string } }) => v.metadata?.workItem === "P04" && v.metadata.status === expectedStatus))
   assert.ok(graph.links.some((v: { meaning:string; participants: { resource:string }[] }) => v.meaning === "addresses" && v.participants[0]?.resource.endsWith("work:P04") && v.participants[1]?.resource === "urn:usl:dev:req:R04"))
   assert.ok(graph.links.some((v: { meaning:string; participants: { resource:string }[] }) => v.meaning === "addresses" && v.participants[0]?.resource.endsWith("work:P08") && v.participants[1]?.resource === "urn:usl:dev:req:R06"))

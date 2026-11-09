@@ -16,13 +16,14 @@ scratch 1 GiB 이내의 관리형 runner를 사용한다. 같은 가설에서 �
 | snapshot-crash / CP05의 로컬 범위 | 실제 Linux 협력 file-lock owner와 Git capture journal 구현. 중단 전후의 부분 결과·자식 생존·게시 응답 유실을 구분하며, retry 예산을 유지하고 미확인 게시를 자동 재실행하지 않는다. 실제 DB/FS snapshot owner 및 전원 차단 인수는 아직 별도다. |
 | CP04 객체 이력 하위 범위 | 명시한 object store로 alternates·shallow/partial prerequisites를 수집하고 원본 삭제 후 독립 bare 복원을 구현했다. Node 22/24 각각 집중 13 PASS. LFS 실제 payload·재귀 submodule·dirty/sparse 통합은 아직 별도다. |
 | CP04 재귀·LFS 패키지 | 명시적 repository binding으로 재귀 이력과 실제 LFS bytes를 묶었다. 관리형 admission이 열린 뒤 Git fixture 13개가 Node 22/24 각각 PASS했다. 타입·declaration도 PASS. dirty/sparse 통합은 별도다. |
-| P07 GitHub adapter | Node 22/24 각각 mock 경계 18개와 실제 공개 API 검사 2개 PASS. 타입·declaration 생성 PASS. SDK package 등록/설치와 native 통합 projection 갱신은 별도다. |
+| P07 GitHub adapter | 독립 adapter의 mock 경계 18개에 profile/dispatch/agent 연결 14개를 추가했다. Node 22/24 각각 native 묶음 131개와 실제 공개 API/profile 검사 3개 PASS. SDK 설치와 현재 native projection 연결도 PASS. private/Enterprise·운영 owner 인수는 별도다. |
 | CP09 표준 profile registry | 기존 74개 ID/원문 기록을 보존하는 versioned registry와 선택·migration 계약 구현. Node 22/24 각각 순수 계약 검사 12개, 타입·declaration 생성과 baseline 보존 검사 PASS. 74개 표준/제품 구현 완료가 아니다. |
 | CP12 revision DAG | resource/revision/representation 분리, actor incarnation/operation 충돌 보존, 명시적 선택·typed set merge 구현. Node 22/24 각각 21 PASS, 타입·declaration PASS. in-memory 계약이며 실제 장치·durable CAS·peer 인증은 별도다. |
 | CP13 retention | Ed25519 peer ack·monotonic 보존 기간·archive read-back·payload GC·epoch 재가입·restore-as-new 구현. CP12/CP13 합계 Node 22/24 각각 47 PASS, 타입·declaration PASS. 실제 장치/production archive/durable owner CAS와 구별한다. |
 | CP14 owner reconciliation | 불변 history·versioned owner profile·exact operation/state 대조·query 예약·dry conditional plan과 기존 recovery bridge 구현. Node 22/24 각각 계약 31개, 실제 receipt IO 2개, 실제 managed-run owner 조회 2개 PASS. 실제 business owner 적용·분산 exactly-once는 주장하지 않는다. |
-| 최신 통합 후보 | `65e348a538f33e5cd399c0b75d5406e8e4121065`에서 Node 22/24 전체 테스트 각각 837 PASS, 타입·빌드·두 버전 실제 설치 package gate PASS. 새 addon의 public SDK export 등록은 아직 별도다. |
-| 다음 단계 | 새 addon SDK 등록/설치와 native 통합 projection, Git 작업환경 dirty/sparse 통합을 이어간다. fragment 재탐색(CP08), 실제 domain data 교환(CP10), 나머지 native 작업도 남아 있다. OS/장치·owner 운영 자료 인수는 해당 외부 조건을 확인해야 한다. |
+| 전체 회귀 기준선 | `65e348a538f33e5cd399c0b75d5406e8e4121065`에서 Node 22/24 각각 837 PASS, 타입·빌드·두 버전 실제 설치 package gate PASS. 아래 SDK/P07 연결을 추가하기 전 후보의 근거다. |
+| 새 addon SDK | dependency 2개·GitHub 2개·표준 registry·revision/retention·owner reconciliation 2개, 총 9개 subpath를 등록했다. Node 22/24 실제 설치 후 공개 경로와 예상 symbol을 import했다. |
+| 다음 단계 | 변경된 package/source pin을 소비하는 기존 progress 기록과 전체 회귀를 갱신한 뒤 Git dirty/sparse 통합, fragment 재탐색(CP08), 실제 domain data 교환(CP10), 나머지 native 작업을 이어간다. OS/장치·owner 운영 자료 인수는 해당 외부 조건을 확인해야 한다. |
 
 현재 집중 실행은 Node 24.20.0이다. 초기 관련 **13 PASS**, 후속 변경·CLI 경계 **9 PASS**,
 타입·빌드·설치 package gate PASS. 13과 9에는 겹치는 검사가 있으므로 합산하지 않는다.
@@ -460,6 +461,41 @@ npm exec --offline --package=node@22 -- node --import tsx --test test/cli-packag
 근거는 `.usl/local/checks/owner-reconciliation-lineage-f277c30a8b0048ff966ff45aa3ebccc2`에
 보존했다. 문서 link 검사 역시 89 active documents·23 archive hashes, broken/absolute links 0이다.
 후속 검증 기록·lineage commit은 이 실행 후보와 구별한다.
+
+### SDK 9개 subpath와 P07 profile·dispatcher·agent 연결
+
+새 addon을 package manifest에 등록하고 실제 설치 gate가 각 public subpath와 예상 API
+symbol을 검사하도록 했다. 등록 경로는 `usl/git-dependencies`, `usl/git-dependency-package`,
+`usl/native-github`, `usl/native-github-profile`, `usl/standard-profiles`, `usl/revision-merge`,
+`usl/revision-retention`, `usl/owner-reconciliation`, `usl/storage-guard-reconciliation`이다.
+모듈 import로 실제 owner를 등록·조회하거나 credential을 읽지 않는다.
+
+P07의 opaque host registry를 기존 native profile runtime, dispatcher, agent session에 연결했다.
+owner/scope/policy/resource/representation/locator를 대조한 뒤 등록된 API reader만 호출한다.
+GitHub facts digest는 raw content digest·필수 원문 bytes와 구분한다. PR drift·철회·복사한
+host·누락 registration은 실제 fixture CLI 효과 전에 HOLD하고 기존 operation dedup/CAS를
+유지한다. GitHub가 없는 기존 environment의 digest vector도 유지했다.
+
+첫 타입 검사에서 Zod optional 필드의 `undefined`와 exactOptionalPropertyTypes 간 TS2375가
+발생해, 없는 필드를 반환값에서 생략하도록 수정했다. 첫 관리형 집중 실행
+`6f0b124ddbfd4b6885ea91e0d29fc383`은 타입 PASS, **19 PASS/1 FAIL**이었다. 실패는 새 동시
+CAS 테스트가 기존 store의 필수 initial snapshot을 빠뜨린 fixture 오류였고, 이를 넣어 수정했다.
+실패 로그는 보존했다.
+
+후속 `0d2a519e885f42c9b85edc7c108c7695`에서는 전체 타입·build, Node 24.20.0/22.23.4 각각
+native 묶음 **131 PASS**, native projection 반례 **3 PASS**, 두 버전 실제 설치 package
+gate가 통과했다. 131은 기존 99 + P07 adapter 18 + profile/store 10 + dispatcher/agent 4다.
+실제 공개 GitHub 검사는 각 Node에서 **3 PASS**(기존 repository/commit·PR 2 + profile
+prepare/recheck 1)로 별도 기록했다. private credential이나 운영 agent/model을 호출하지 않았다.
+profile/dispatch/agent 테스트의 GitHub와 model은 mock이고 marker를 쓰는 로컬 fixture CLI는
+실제 실행이다. 공개 API 검사에서는 읽기 전용 GET만 사용한다.
+
+현재 native progress는 P01–P10의 `IMPLEMENTED_BOUNDED`와 P11/P12의 `PLANNED`를 구분한다.
+역사적 계획과 미실행 수용 명세의 원문은 유지한다. source closure·131개 원시 TAP·출력 hash를
+기존 checks/graph/trace에 연결했으며, 영수증을 서명된 외부 증명으로 승격하지 않았다.
+package pin 변경에 따라 engineering 반례 25개와 portable 계약 12개도 실제 재실행해 해당
+기존 receipt를 갱신했다. worktree/development progress 및 최신 전체 회귀는 이어서 수행한다.
+위 관리형 실행은 RAM 4 GiB·disk 1 GiB·private tmpfs 64 MiB, 최초 400초/후속 600초 한도다.
 
 ## 2026-11-09 Lean 안정화·B4 Linux 코어 인수 완료
 

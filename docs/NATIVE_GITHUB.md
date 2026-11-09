@@ -5,8 +5,9 @@
 검증한 host 정책과 private transport/credential callback으로 관측기를 만든다.
 소스 모듈은 Linux Node 22.23.4/24.20.0 각각 mock 경계 18개와 실제 공개 API 검사 2개를
 통과했다. 새 모듈 범위의 엄격한 타입 검사와 declaration 생성도 통과했다.
-실행 pin과 로그는 [검증 기록](../audit/README.md)에 남긴다. SDK package 등록·설치 검사,
-native 통합 projection 갱신과 private/Enterprise/profile 종단 인수는 별도로 남아 있다.
+실행 pin과 로그는 [검증 기록](../audit/README.md)에 남긴다. 설치한 SDK에서는
+`usl/native-github`, profile 연결은 `usl/native-github-profile`을 사용한다.
+private repository의 실제 credential 및 GitHub Enterprise 인수는 별도다.
 
 ## Host와 요청의 경계
 
@@ -89,6 +90,51 @@ owner는 `adapter.revoke()`로 진행 중 관측을 중단하고 이후 호출�
 교체할 때 기존 adapter를 철회하는 책임은 host에 있다. 이 모듈은 native profile의 CAS나
 다른 실행 도구의 권한을 자동 변경하지 않는다.
 
+## Native profile·dispatcher·agent 연결
+
+`createNativeGithubProfileHost(ownerPolicy, ownerPorts)`로 만든 live host를 metadata와 따로
+등록한다. `NativeProfileEnvironment.githubPolicies`는 resource/representation/locator와
+정확한 GitHub request를 연결하며 선택적으로 `expectedObservationDigest`를 고정한다.
+이 배열이 없는 기존 environment의 digest는 유지한다. HTTP/checkout/GitHub 정책이 같은
+resource를 동시에 소유하는 경우는 거부한다.
+
+```ts
+import { createNativeGithubProfileHost } from "usl/native-github-profile"
+import { switchNativeProfile } from "usl/native-profile-runtime"
+
+const github = createNativeGithubProfileHost(registeredPolicy, privateOwnerPorts)
+const environment = { ...localEnvironment, githubPolicies: [{
+  resource: selectedResourceId, representation: selectedRepresentationId,
+  url: registeredDisplayLocator, request: exactRegisteredGithubRequest,
+}] }
+await switchNativeProfile(ownerStore, {
+  expectedStateDigest, graph, manifest, environment,
+}, [github])
+```
+
+JSON profile에는 credentials와 실행 callback을 넣지 않는다. host descriptor를 복사하거나
+request URL만 전달해서는 reader를 얻을 수 없다. native profile의 owner namespace,
+host policy/scope digest, 정확한 representation과 locator를 비교한 뒤 등록 adapter만 호출한다.
+locator는 표시·binding용이며 이 문자열을 fetch endpoint로 사용하지 않는다.
+
+profile prepare와 recheck는 GitHub의 선택된 service/commit/PR facts digest를 비교한다.
+이 digest는 raw source bytes가 아니므로 같은 자원에 representation의 content digest나
+`requiredSources`를 지정하면 `GITHUB_SOURCE_BYTES_NOT_AVAILABLE`로 HOLD한다. 필수 원문
+전달에는 실제 bytes를 읽는 별도의 representation을 사용해야 한다. 원격 상태 재확인 뒤
+기존 owner store CAS를 호출하며, 이 두 동작의 원자성을 주장하지 않는다.
+
+`NativeDispatchHost.githubHosts`에 같은 live host를 전달하면 기존 dispatcher의 준비 및
+실행 전 재확인에 참여한다. agent session은 이 registry를 생성 시 캡처한다. 사용자나 모델의
+JSON 제안으로 registry를 바꿀 수 없다. PR 상태 변경·host 철회·owner 불일치는 CLI 효과 전에
+HOLD하며, 기존 receipt/operation dedup와 한 번의 dispatch 규칙을 유지한다. API metadata를
+모델에게 필수 원문을 전달했다는 증거로 쓰지 않는다. `github.revoke()`는 이후 관측과 진행 중
+API 요청을 취소하지만 이미 owner가 완료한 별도 효과를 rollback하지 않는다.
+
+`test/native-github-profile.test.ts`는 opaque registry·원문 pin 구분·현재 facts 재확인·실제
+로컬 store CAS를 검사한다. `test/native-github-dispatch.test.ts`는 mock GitHub/model과 실제
+로컬 fixture CLI를 연결해 효과와 차단을 확인한다. 공개 API와 profile 연결은 별도의
+`test/native-github-profile.integration.ts`에 있으며 명시적으로 실행한다.
+
 ## 검증 정의
 
 - `test/native-github.test.ts`: host-owned mock transport를 사용하는 18개 경계 검사. 두 Node 버전에서 PASS.
@@ -103,7 +149,7 @@ node --import tsx --test test/native-github.integration.ts
 
 일반 `test/*.test.ts`에는 공개 API integration이 포함되지 않는다. 실제 서비스의 변경·rate
 limit·통신 실패는 그대로 실패로 기록하며 fixture PASS로 바꾸지 않는다. private repository,
-실제 private credential, GitHub Enterprise와 native profile 종단 연결은 별도 인수 범위다.
+실제 private credential, GitHub Enterprise, 운영 owner의 profile/업무 효과는 별도 인수 범위다.
 
 API 근거: [repository](https://docs.github.com/en/rest/repos/repos#get-a-repository),
 [Git commit](https://docs.github.com/en/rest/git/commits#get-a-commit),

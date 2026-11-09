@@ -1,6 +1,6 @@
 # Native profile SDK
 
-이 선택적 SDK는 [native 개발 계획](NATIVE_DEVELOPMENT_PLAN.md)의 P01/P02/P03/P05/P06/P08/P09/P10에 해당하는 기반 구현이다. 프로필의 리소스 정체성, 현재 환경의 위치, 관측한 내용, 실제 전달한 원문을 서로 구분한다. [진행 그래프](NATIVE_IMPLEMENTATION.md)는 이 구현과 검증 근거를 기존 작업 ID에 연결한다. 계획의 전체 수용 기준을 완료했다는 뜻은 아니다.
+이 선택적 SDK는 [native 개발 계획](NATIVE_DEVELOPMENT_PLAN.md)의 P01–P10에 해당하는 기반 구현이다. 프로필의 리소스 정체성, 현재 환경의 위치, 관측한 내용, 실제 전달한 원문을 서로 구분한다. [진행 그래프](NATIVE_IMPLEMENTATION.md)는 이 구현과 검증 근거를 기존 작업 ID에 연결한다. 계획의 전체 수용 기준을 완료했다는 뜻은 아니다.
 
 ## 제공하는 모듈
 
@@ -135,16 +135,19 @@ admission을 무효화한다. 파일 관측과 registry commit은 하나의 원�
 실행 가능한 예시는 [환경 전환 테스트](../test/native-profile-runtime.test.ts)와 [필수 전달 테스트](../test/native-delivery.test.ts), [실행 테스트](../test/native-dispatch.test.ts)에 있다. 테스트는 임시 로컬 Git 저장소·파일과 loopback HTTP 서버를 사용한다. 외부 서비스에 쓰거나 실제 HSWM 작업을 실행하지 않는다.
 
 ```sh
-TSX_DISABLE_CACHE=1 TMPDIR=/dev/shm node --import tsx --test \
+TSX_DISABLE_CACHE=1 node --import tsx --test \
   test/native-profile.test.ts test/native-profile-store.test.ts \
   test/native-observation.test.ts test/native-profile-runtime.test.ts \
   test/native-http.test.ts test/native-delivery.test.ts \
   test/native-dispatch.test.ts test/native-dispatch-fault.test.ts test/cli-host.test.ts \
-  test/native-agent.test.ts test/native-agent-http.test.ts
+  test/native-agent.test.ts test/native-agent-http.test.ts \
+  test/native-github.test.ts test/native-github-profile.test.ts test/native-github-dispatch.test.ts
 npm run typecheck
 npm run build
 ```
 
-P04의 raw regular dirty 복원→로컬 profile 전환은 위 범위에서 구현·검증했다. 다음 연결은
-P07 GitHub 서비스 adapter, P11 조합 확률/W review, P12 입운구 종단 pilot이다.
+임시 파일/Git 검사는 관리형 scratch의 TMPDIR에서 실행한다.
+P04의 raw regular dirty 복원→로컬 profile 전환과 P07의 등록 GitHub facts→profile CAS→
+dispatcher/agent 재확인은 위 범위에서 구현·검증했다. 등록 방법과 raw source 전달의 구분은
+[GitHub 연결](NATIVE_GITHUB.md)을 따른다. 다음 연결은 P11 조합 확률/W review와 P12 입운구 종단 pilot이다.
 고급 Git 의존성·교차 OS·실기기 인수는 별도다. 필수 규칙과 권한을 W나 샘플링 확률로 완화하지 않는다.

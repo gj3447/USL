@@ -4,6 +4,7 @@
 하위 계약이다. `exportGitObjectClosure`와 `importGitObjectClosure`는 호출자가 지정한
 로컬 object store들로부터 고정 HEAD·branch refs의 부모 commit·tree·blob을 수집하고
 독립 bare 저장소로 복원한다. 전체 작업환경이나 CP04 전체 완료를 뜻하지 않는다.
+설치한 패키지의 import 경로는 `usl/git-dependencies`다.
 
 ## 입력과 결과
 
@@ -82,6 +83,7 @@ repository API다. `exportGitDependencyPackage`, `verifyGitDependencyPackage`,
 `importGitDependencyPackage`를 제공한다. 이 새 패키지 구현의 실제 검사 상태는
 [검증 기록](../audit/README.md)을 따른다. 앞 절의 13개 객체 검사만으로 이 패키지의
 완료를 주장하지 않는다.
+설치한 패키지에서는 `usl/git-dependency-package`를 사용한다.
 
 ```ts
 const captured = await exportGitDependencyPackage({

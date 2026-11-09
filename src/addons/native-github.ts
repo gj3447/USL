@@ -27,6 +27,7 @@ const requestSchema = z.discriminatedUnion("operation", [
   z.strictObject({ ...selection, operation: z.literal("pull-request"), number: serviceId }),
 ])
 export type NativeGithubRequest = Readonly<z.infer<typeof requestSchema>>
+export const parseNativeGithubRequest = (input: unknown): NativeGithubRequest => freezeContract(requestSchema.parse(contractSnapshot(input)))
 const remoteRepository = z.object({ id: serviceId, node_id: text, full_name: text })
 const remoteCommit = z.object({ sha: oid })
 const remotePull = z.object({ id: serviceId, node_id: text, number: serviceId, state: z.enum(["open", "closed"]), draft: z.boolean().optional(),
@@ -130,7 +131,7 @@ export function createNativeGithubAdapter(input: unknown, ports: NativeGithubPor
   }
   const observe = async (input: unknown): Promise<NativeGithubReport> => {
     let request: NativeGithubRequest
-    try { request = freezeContract(requestSchema.parse(contractSnapshot(input))) } catch { return report("HOLD", null, null, ["INVALID_REQUEST"]) }
+    try { request = parseNativeGithubRequest(input) } catch { return report("HOLD", null, null, ["INVALID_REQUEST"]) }
     if (revoked) return report("HOLD", request, null, ["HOST_REVOKED"])
     if (request.hostId !== host.id || request.scopeDigest !== host.scopeDigest || request.hostPolicyDigest !== policyDigest) return report("HOLD", request, null, ["HOST_SCOPE_MISMATCH"])
     const repo = host.repositories.find(repo => repo.serviceId === request.repositoryId)
@@ -209,7 +210,7 @@ export function createNativeGithubAdapter(input: unknown, ports: NativeGithubPor
     finally { clearTimeout(timeout); controller.abort(new Stop("OBSERVATION_FINISHED")); controllers.delete(controller) }
   }
   const prepare = async (input: unknown): Promise<PreparedNativeGithub> => {
-    const request = freezeContract(requestSchema.parse(contractSnapshot(input))), observed = await observe(request)
+    const request = parseNativeGithubRequest(input), observed = await observe(request)
     const result = freezeContract({ schema: "usl-prepared-native-github/v1" as const, report: observed, limitation: "PROCESS_LOCAL_HANDLE;READ_ONLY_NON_ATOMIC" as const })
     handles.set(result, { request, report: observed }); return result
   }

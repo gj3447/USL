@@ -6,10 +6,11 @@
       "status": "PASS",
       "command": [
         "node",
+        "--max-old-space-size=512",
         "--import",
         "tsx",
         "--test",
-        "--test-concurrency=1",
+        "--test-concurrency=2",
         "--test-reporter=tap",
         "test/cli-host.test.ts",
         "test/git-state-cli.test.ts",
@@ -18,6 +19,9 @@
         "test/native-delivery.test.ts",
         "test/native-dispatch-fault.test.ts",
         "test/native-dispatch.test.ts",
+        "test/native-github-dispatch.test.ts",
+        "test/native-github-profile.test.ts",
+        "test/native-github.test.ts",
         "test/native-http.test.ts",
         "test/native-observation.test.ts",
         "test/native-profile-restore.test.ts",
@@ -26,22 +30,24 @@
         "test/native-profile.test.ts",
         "test/portable-transfer-git-package.test.ts"
       ],
-      "count": 99,
+      "count": 131,
       "pins": {
         "package-lock.json": "sha256:e50f616e1749051edfde0a1e5ea2ae8c8dbfaedfc8d8f25f7f6e0f59af53c64a",
-        "package.json": "sha256:062e2ff7a2b2729c28bbab5d98fa4c8e2c402059ca53efe3f8d6ecd2ce3a36f4",
-        "scripts/build-native-implementation.py": "sha256:902fa57329b511ee61e5cc1b381da721c0f88be4f22b1be3b52bae6cf53a6e48",
+        "package.json": "sha256:9cd4b5f03df538523d0d1f4504de55dc41411ff47aa4549c9446d12d34f29baa",
+        "scripts/build-native-implementation.py": "sha256:aac4273a3c09243828a15efd691c62dd1215707bfdc555464c48bb949d81c1de",
         "scripts/source-closure.ts": "sha256:590824e41e69026e4671be256731d9d8888d75d358308f80a4d43a66491a45a6",
         "src/adapters.ts": "sha256:1144e97842f5b990083da61fe089f5bd3d852a26cc845c7659fb556577bbcb79",
         "src/addons/checkout-guard.ts": "sha256:031c685714c457439690fa8cb21edf52f11a486cbf1233c8737ec8e2b17c3f28",
         "src/addons/native-agent-http.ts": "sha256:1b79bc61ed6d8501ed50d2591e0118da1a5a112e09ba820e704f8af83d724beb",
-        "src/addons/native-agent.ts": "sha256:8f5c539cb4130242e1c2836c093faab9fbad4ede9d71d9a14677f545770e1f1e",
+        "src/addons/native-agent.ts": "sha256:38d370efdc60164a633ee06b4f1d3cf7d7cfc79027afa8bb5c045b721e0c086a",
         "src/addons/native-delivery.ts": "sha256:f119145bad8e697f659fe46bc17eb4c5898afa8bc4e4fdf2cce6327454d399b0",
-        "src/addons/native-dispatch.ts": "sha256:01b53ea9e49e286e075bcf4b6c005c2183cfaf30f225f66c0213a3e8cd6975b8",
+        "src/addons/native-dispatch.ts": "sha256:307cede26e41d8356e98f611b4899de51aaa1319c6823b39cd6f34c58e52d395",
+        "src/addons/native-github-profile.ts": "sha256:8b7c65ccd88f573774bfed176d9eb26894be62a7d9fef9f0a5848c38e25019bd",
+        "src/addons/native-github.ts": "sha256:9b8cea5724b4de6e9eaf3c9e5f649b57e6807434f5c5b7ec4a6a727b924a31bd",
         "src/addons/native-http.ts": "sha256:1460e2f1bb14b9924ca75f5c70138fe9407836f022a48a9de99417f4659c81fe",
         "src/addons/native-observation.ts": "sha256:4c6a10e4dfabdb0037393f48a19da95b0603448ec9f83c05a2011c914855ec9e",
         "src/addons/native-profile-restore.ts": "sha256:d2686663e620ed1d076f2c5fbc467592cb815e0c98627cc69b4a1d844d0579ee",
-        "src/addons/native-profile-runtime.ts": "sha256:0abaa71f279177804205d4181bd52303d6f0a30192043ad1fd5e8808771ffd03",
+        "src/addons/native-profile-runtime.ts": "sha256:1a709e212ca4c756cd3b87732f1251501f248d923a993255f7f63a0fd3c000a7",
         "src/addons/native-profile-store.ts": "sha256:c10e006c29c6855fe8e0916688eeb35b9df40c1df93ba25e1b48afe9674e72c4",
         "src/addons/native-profile.ts": "sha256:f7050a87b1227f5286c406f8f1c917224de492a2bee4291232d6bcbca26809d2",
         "src/addons/portable-snapshot-owner.ts": "sha256:441bada94163d225b0160e891e1b8f7bc3b0c130936390f90c3c1eb33025e923",
@@ -116,6 +122,10 @@
         "test/native-dispatch-fault.test.ts": "sha256:266e2ac0f8bc30e657c6421c240230e425b446210e175447d0e340935a619437",
         "test/native-dispatch-fixture.ts": "sha256:8e8bc7298122086e41de1949e7a808b97dfe50ff5e7434d945af6d35a1eb1063",
         "test/native-dispatch.test.ts": "sha256:abd8e6e7cca6af499e3922ce85fa1010f4500ee69c4b81dd0582f51ffb60e25e",
+        "test/native-github-dispatch.test.ts": "sha256:1c811d3b7b6f3878c8ed2597332fe796a007b40bef3c3d74c91e198e6587cb15",
+        "test/native-github-profile-fixture.ts": "sha256:09e81528aae3346f0c6cb2d9726535dca6a29fa6472c090ed3ac1f51c4cdf553",
+        "test/native-github-profile.test.ts": "sha256:4c743b28f0e639ba59de51601eb42fd095589d951e831dcfad3f5219ebc7b7a8",
+        "test/native-github.test.ts": "sha256:8c52658c16a0c7ac4750e93de0dd9c21a3933db4f47b478c956003091c1be193",
         "test/native-http.test.ts": "sha256:8f985d9fff116e9a3a6800155721370c940921710896453e1ba2c959937fa731",
         "test/native-observation.test.ts": "sha256:179abd68939954d741005fa8c766486204b4f48240e15eb6d081861f27437ec0",
         "test/native-profile-restore.test.ts": "sha256:609b6689272de67cdf8dc808243b86d012df9f7eb4a2e53825cd24c8a2b36b0b",
@@ -125,13 +135,11 @@
         "test/portable-transfer-git-package.test.ts": "sha256:b52720548bd5c38a94296d06652e97b35b38e584262f97cb6f804c88d8f8aed9",
         "tsconfig.json": "sha256:30ca9a93e51148cb6791dfe5b757267a0b4455d08ce525c20fe24366c9c023c3"
       },
+      "recordedAt": "2026-11-09T19:38:00.374020+00:00",
       "output": {
         "path": "research/native-development/implementation/test-output.tap",
-        "sha256": "sha256:0d8d2d5ddfd9a920421235245199fee561666c7ac37b254542912894525db1c0"
-      },
-      "recordedAt": "2026-11-09 11:08:15 UTC",
-      "baseCommit": "efaeda107a91e1cb7ad320e3762d842e6457d9a1",
-      "revisionKind": "CURRENT_BYTE_SNAPSHOT"
+        "sha256": "sha256:64b9a4abc951104eb9dc24adad365e7e5a8d9a98e39f662a9a7c1ed32f29dbfd"
+      }
     }
   ]
 }

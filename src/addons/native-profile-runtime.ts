@@ -10,6 +10,8 @@ import { parseCheckoutGuardPolicy, type CheckoutGuardHost, type CheckoutGuardPol
 import { createNativeProfileSnapshot, parseNativeProfileManifest, parseNativeProfileSnapshot } from "./native-profile.js"
 import { prepareNativeObservation, recheckNativeObservation } from "./native-observation.js"
 import { prepareNativeHttp, recheckNativeHttp } from "./native-http.js"
+import { parseNativeGithubRequest, type NativeGithubRequest } from "./native-github.js"
+import { captureNativeGithubProfileHosts, prepareNativeGithubProfileResource, type NativeGithubProfileHost } from "./native-github-profile.js"
 import type { NativeProfileStore } from "./native-profile-store.js"
 
 const identifier = z.string().regex(/^[A-Za-z_][A-Za-z0-9_.-]*$/u).max(256)
@@ -28,12 +30,17 @@ const environmentSchema = z.strictObject({
   checkouts: z.record(identifier, z.strictObject({ workspace: identifier, root: absolutePath })),
   checkoutPolicies: z.array(z.unknown()).max(128),
   httpPolicies: z.array(httpPolicySchema).max(128).default([]),
+  // Optional preserves the existing environment digest when GitHub is not registered.
+  githubPolicies: z.array(z.strictObject({ resource: contractText, representation: identifier, url: httpUrl,
+    request: z.unknown(), expectedObservationDigest: contractHash.optional() })).max(128).optional(),
 })
 export interface NativeProfileEnvironment {
   readonly workspaces: Readonly<Record<string, string>>
   readonly checkouts: CheckoutGuardHost["checkouts"]
   readonly checkoutPolicies: readonly CheckoutGuardPolicy[]
   readonly httpPolicies: readonly z.infer<typeof httpPolicySchema>[]
+  readonly githubPolicies?: readonly { readonly resource: string; readonly representation: string; readonly url: string;
+    readonly request: NativeGithubRequest; readonly expectedObservationDigest?: string }[]
 }
 export class NativeProfileRuntimeError extends Error {
   constructor(readonly code: "INVALID_INPUT" | "PIN_MISMATCH" | "RESOURCE_SCOPE" | "UNAVAILABLE", message: string) {
@@ -44,13 +51,22 @@ export const parseNativeProfileEnvironment = (input: unknown): NativeProfileEnvi
   const raw = environmentSchema.parse(contractSnapshot(input)), checkoutPolicies = raw.checkoutPolicies.map(parseCheckoutGuardPolicy)
   uniqueContractIds(checkoutPolicies.map(policy => policy.resource), "checkout resource policy")
   uniqueContractIds(raw.httpPolicies.map(policy => policy.resource), "HTTP resource policy")
+  const githubPolicies = raw.githubPolicies?.map(({ request, expectedObservationDigest, ...policy }) => ({ ...policy, request: parseNativeGithubRequest(request),
+    ...(expectedObservationDigest === undefined ? {} : { expectedObservationDigest }) }))
+  uniqueContractIds((githubPolicies ?? []).map(policy => policy.resource), "GitHub resource policy")
+  for (const policy of githubPolicies ?? []) {
+    if (!policy.url.startsWith("https:") || raw.httpPolicies.some(item => item.resource === policy.resource) || checkoutPolicies.some(item => item.resource === policy.resource)) {
+      throw new NativeProfileRuntimeError("RESOURCE_SCOPE", "GitHub policy conflicts with another resource owner")
+    }
+  }
   for (const policy of raw.httpPolicies) {
     if (!policy.allowedUrls.includes(policy.url) || checkoutPolicies.some(item => item.resource === policy.resource)) throw new NativeProfileRuntimeError("RESOURCE_SCOPE", "HTTP policy is not allowlisted or conflicts with a checkout policy")
   }
   for (const entry of Object.values(raw.checkouts)) {
     if (raw.workspaces[entry.workspace] !== entry.root) throw new NativeProfileRuntimeError("RESOURCE_SCOPE", "checkout root differs from its registered workspace")
   }
-  return freezeContract({ ...raw, checkoutPolicies })
+  const { githubPolicies: _githubPolicies, ...rest } = raw
+  return freezeContract({ ...rest, checkoutPolicies, ...(githubPolicies === undefined ? {} : { githubPolicies }) })
 }
 /** Opaque portable pin for the host-local configuration; the configuration itself stays with the owner. */
 export const nativeHostBindingDigest = (environment: unknown): string => contractDigest(parseNativeProfileEnvironment(environment))
@@ -108,9 +124,10 @@ const prepareProfileValue = (stored: StoredProfileObservation): PreparedNativePr
 }
 const httpObservationDigest = (selection: { readonly resource: string; readonly representation: string }, report: Awaited<ReturnType<typeof prepareNativeHttp>>["report"]): string => contractDigest({ schema: "usl-native-profile-http-observation/v1", selection, finalUrl: report.finalUrl, bodyDigest: report.bodyDigest, bytes: report.bytes })
 
-/** Prepare every selected local/HTTP representation once for a later process-local gate. */
-export const prepareNativeProfileObservation = async (graphInput: string, snapshotInput: unknown, environmentInput: unknown, maxResources = 16): Promise<PreparedNativeProfileObservation> => {
+/** Prepare selected local/HTTP bytes or registered GitHub facts for a process-local gate. */
+export const prepareNativeProfileObservation = async (graphInput: string, snapshotInput: unknown, environmentInput: unknown, maxResources = 16, githubHosts: readonly NativeGithubProfileHost[] = []): Promise<PreparedNativeProfileObservation> => {
   const snapshot = parseNativeProfileSnapshot(snapshotInput), environment = parseNativeProfileEnvironment(environmentInput)
+  const registeredGithub = captureNativeGithubProfileHosts(githubHosts)
   if (!Number.isSafeInteger(maxResources) || maxResources < 1 || maxResources > 128) throw new Error("maxResources must be an integer from 1 to 128")
   if (snapshot.manifest.selections.length > maxResources) {
     const report = observationReport(snapshot.digest, "HOLD", ["OBSERVATION_RESOURCE_BUDGET"], [])
@@ -125,6 +142,21 @@ export const prepareNativeProfileObservation = async (graphInput: string, snapsh
     if (!resolved) return prepareProfileValue({ graph: graphInput, snapshot, environment, compilation, items, report: observationReport(snapshot.digest, "HOLD", ["PROFILE_SELECTION_MISSING"], items.map(item => item.digest), compilation.digest) })
     const requiredSource = snapshot.manifest.requiredSources.find(source => source.resource === selection.resource)
     const expectedDigest = resolved.expectedDigest ?? requiredSource?.digest
+    const githubPolicy = environment.githubPolicies?.find(policy => policy.resource === selection.resource)
+    if (githubPolicy !== undefined) {
+      let reason: string | undefined
+      if (githubPolicy.representation !== selection.representation || githubPolicy.url !== resolved.locator || resolved.kind !== "locator") reason = "GITHUB_REGISTRATION_MISMATCH"
+      else if (expectedDigest !== undefined || requiredSource !== undefined) reason = "GITHUB_SOURCE_BYTES_NOT_AVAILABLE"
+      else {
+        try {
+          const prepared = await prepareNativeGithubProfileResource(registeredGithub, snapshot.manifest.ownerNamespace, selection, githubPolicy.request)
+          if (prepared.report.status !== "PASS" || (githubPolicy.expectedObservationDigest !== undefined && prepared.report.digest !== githubPolicy.expectedObservationDigest)) reason = "GITHUB_OBSERVATION_HELD"
+          else { items.push({ digest: prepared.digest, recheck: prepared.recheck }); continue }
+        } catch { reason = "GITHUB_OWNER_UNAVAILABLE" }
+      }
+      return prepareProfileValue({ graph: graphInput, snapshot, environment, compilation, items,
+        report: observationReport(snapshot.digest, "HOLD", [reason!], items.map(item => item.digest), compilation.digest) })
+    }
     const httpPolicy = environment.httpPolicies.find(policy => policy.resource === selection.resource)
     if (httpPolicy !== undefined) {
       if (httpPolicy.representation !== selection.representation || httpPolicy.url !== resolved.locator || resolved.kind !== "locator") return prepareProfileValue({ graph: graphInput, snapshot, environment, compilation, items, report: observationReport(snapshot.digest, "HOLD", ["HTTP_REGISTRATION_MISMATCH"], items.map(item => item.digest), compilation.digest) })
@@ -165,9 +197,10 @@ export const recheckNativeProfileObservation = async (value: PreparedNativeProfi
 /**
  * A switch uses read-only native rechecks followed by the owner's registry CAS.
  * Filesystem observations and registry commit are not one atomic transaction.
- * HTTP requires a separately pinned host allowlist. Other remote schemes hold.
+ * HTTP requires a pinned allowlist; GitHub requires separate live registered hosts.
  */
-export const switchNativeProfile = async (store: NativeProfileStore, input: unknown) => {
+export const switchNativeProfile = async (store: NativeProfileStore, input: unknown, githubHosts: readonly NativeGithubProfileHost[] = []) => {
+  const registeredGithub = captureNativeGithubProfileHosts(githubHosts)
   const request = switchSchema.parse(contractSnapshot(input, 2 * 1024 * 1024))
   const manifest = parseNativeProfileManifest(request.manifest), environment = parseNativeProfileEnvironment(request.environment)
   const read = store.read.bind(store), activate = store.activate.bind(store)
@@ -177,7 +210,7 @@ export const switchNativeProfile = async (store: NativeProfileStore, input: unkn
   if (current.active !== null && manifest.graphDigest !== current.active.manifest.graphDigest) return freezeContract({ status: "HOLD" as const, reason: "ENVIRONMENT_SWITCH_MUST_PRESERVE_SOURCE_GRAPH" })
   if (manifest.selections.length > request.maxResources) return freezeContract({ status: "HOLD" as const, reason: "OBSERVATION_RESOURCE_BUDGET" })
   const snapshot = createNativeProfileSnapshot(manifest, current.generation + 1, contractDigest(environment))
-  const prepared = await prepareNativeProfileObservation(request.graph, snapshot, environment, request.maxResources)
+  const prepared = await prepareNativeProfileObservation(request.graph, snapshot, environment, request.maxResources, registeredGithub)
   if (prepared.report.status !== "PASS") return freezeContract({ status: "HOLD" as const, reason: prepared.report.reasons[0] ?? "NATIVE_OBSERVATION_HELD", observation: prepared.report })
   const checked = await recheckNativeProfileObservation(prepared)
   if (checked.status !== "PASS") return freezeContract({ status: "HOLD" as const, reason: checked.reasons[0] ?? "NATIVE_RECHECK_HELD", observation: checked })

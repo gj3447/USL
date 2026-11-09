@@ -2,7 +2,7 @@
 
 [SDK 구현](NATIVE_PROFILE.md)의 코드·테스트·실제 실행 결과를 [원래 개발 계획](NATIVE_DEVELOPMENT_PLAN.md)의 stable ID에 연결한다. 원래 계획과 24개 수용 명세는 `be6e87f450169f8caa85cba9b18b26ae436e9657`의 Git blob·SHA-256으로 고정했다. 당시 `PLANNED`/`SPECIFIED_NOT_RUN` 기록을 덮어쓰지 않는다. 이전 66개 테스트 기반 P09 구현 기록은 Git commit `e4260bc3dcc8fd2f3240d8f8fa409a106cf70dd7`에 보존되어 있다.
 
-현재 [실행 기록](../research/native-development/implementation/checks.json)은 **P01/P02/P03/P04/P05/P06/P08/P09/P10의 한정된 구현과 2026-11-09 테스트 99개 통과 근거**다. P07/P11/P12는 `PLANNED`다. P04는 raw regular dirty package 복원·owner profile CAS를 연결하며, 교차 OS나 live HSWM 적용을 뜻하지 않는다. [P10](NATIVE_AGENT.md)은 필수 원문 문맥·한 번의 모델 호출·등록된 P09 실행을 연결한다. 문맥 압축·인계 시 기존 전달을 철회하며, HTTP 모델 응답을 검증한다. 초기 2026-10-12의 DGX 상태는 `NOT_CONFIGURED_NOT_RUN`이었으며, 후속 [2026-10-17 합성 도구 호출 검증](NATIVE_AGENT.md#2026-10-17-실제-호환성-검사-서버-설정-수정-후-pass)과 [2026-10-18/19 생태계 종단 근거](ECOSYSTEM_INTEGRATION.md)는 별도로 연결한다. 임의 agent 도구 전체를 통제하거나 기존 계획의 모든 수용 명세를 완료했다는 뜻은 아니다.
+현재 [실행 기록](../research/native-development/implementation/checks.json)은 **P01–P10의 한정된 구현과 2026-11-09 테스트 131개 통과 근거**다. P11/P12는 `PLANNED`다. P04는 raw regular dirty package 복원·owner profile CAS를 연결하며, 교차 OS나 live HSWM 적용을 뜻하지 않는다. [P07](NATIVE_GITHUB.md)은 등록 GitHub host의 service/PR/Git identity 관측을 profile CAS와 dispatcher/agent gate에 연결한다. 실제 공개 API 검사는 131개의 mock/local 묶음과 별도로 기록한다. [P10](NATIVE_AGENT.md)은 필수 원문 문맥·한 번의 모델 호출·등록된 P09 실행을 연결한다. 문맥 압축·인계 시 기존 전달을 철회하며, HTTP 모델 응답을 검증한다. 초기 2026-10-12의 DGX 상태는 `NOT_CONFIGURED_NOT_RUN`이었으며, 후속 [2026-10-17 합성 도구 호출 검증](NATIVE_AGENT.md#2026-10-17-실제-호환성-검사-서버-설정-수정-후-pass)과 [2026-10-18/19 생태계 종단 근거](ECOSYSTEM_INTEGRATION.md)는 별도로 연결한다. 임의 agent 도구 전체를 통제하거나 기존 계획의 모든 수용 명세를 완료했다는 뜻은 아니다.
 
 [verification.json](../research/native-development/implementation/verification.json)은 과거 판본의 추가 검증 기록이며 이번 수정의 재검증 결과가 아니다. 당시 별도 CLI 실행·복구 테스트 23개, 그래프 테스트 8개, 실제 RDF/SHACL 및 적대적 변조 7개, 타입·빌드·모듈 import·문서 검증 결과와 해당 산출물의 pin을 별도로 기록했다.
 
@@ -41,8 +41,11 @@ pin은 선언한 진입 파일에서 기존 `source-closure.ts`로 상대 import
 
 ```sh
 python3 scripts/build-native-implementation.py --check
-TSX_DISABLE_CACHE=1 TMPDIR=/dev/shm node --import tsx --test test/native-implementation.test.ts
+TSX_DISABLE_CACHE=1 node --import tsx --test test/native-implementation.test.ts
 python3 scripts/validate-native-implementation.py
 ```
 
 RDF/SHACL 검사는 [고정 Python 의존성](../scripts/requirements-standards.txt)을 사용한다. 생성만 하려면 `python3 scripts/build-native-implementation.py`를 실행한다. 새로운 실행 기록은 `--input <report.json>`으로 검증한 뒤 저장하며, `--check`는 파일을 수정하지 않는다. 이 그래프의 byte pin은 현재 checkout의 코드 내용 기준이고 원래 계획의 pin은 고정 Git revision 기준이다.
+임시 filesystem을 쓰는 테스트는 관리형 scratch가 제공한 TMPDIR에서 실행한다. native
+진행 표의 P07은 raw source 전달·Git clone/fetch/push·실제 private credential/Enterprise·
+운영 업무 효과를 완료로 뜻하지 않는다. API 관측과 로컬 owner CAS는 비원자 경계다.

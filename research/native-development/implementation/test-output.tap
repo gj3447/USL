@@ -2,603 +2,795 @@ TAP version 13
 # Subtest: host plan and run reserve durable intent then bind a successful result
 ok 1 - host plan and run reserve durable intent then bind a successful result
   ---
-  duration_ms: 1597.398713
+  duration_ms: 1734.233394
   type: 'test'
   ...
 # Subtest: owner authorization is persisted and blocks a child before start
 ok 2 - owner authorization is persisted and blocks a child before start
   ---
-  duration_ms: 2567.091015
+  duration_ms: 2699.242384
   type: 'test'
   ...
 # Subtest: stale plan and changed pinned source refuse before a subprocess side effect
 ok 3 - stale plan and changed pinned source refuse before a subprocess side effect
   ---
-  duration_ms: 722.738441
+  duration_ms: 769.195472
   type: 'test'
   ...
 # Subtest: invalid child output becomes indeterminate after its single attempt
 ok 4 - invalid child output becomes indeterminate after its single attempt
   ---
-  duration_ms: 1441.343847
+  duration_ms: 1527.188876
   type: 'test'
   ...
 # Subtest: post-execution pin drift is indeterminate, while denied effects never start a child
 ok 5 - post-execution pin drift is indeterminate, while denied effects never start a child
   ---
-  duration_ms: 1159.062948
+  duration_ms: 1181.747342
   type: 'test'
   ...
 # Subtest: GraphSpec dangling edges and incoming entry dependencies refuse planning
 ok 6 - GraphSpec dangling edges and incoming entry dependencies refuse planning
   ---
-  duration_ms: 46.042603
+  duration_ms: 49.494263
   type: 'test'
   ...
 # Subtest: moving a registered workspace preserves binding IDs but invalidates the old plan
 ok 7 - moving a registered workspace preserves binding IDs but invalidates the old plan
   ---
-  duration_ms: 1023.458372
+  duration_ms: 1105.425746
   type: 'test'
   ...
 # Subtest: CLI wrapper exposes list, plan and run using registered IDs
 ok 8 - CLI wrapper exposes list, plan and run using registered IDs
   ---
-  duration_ms: 3969.641471
+  duration_ms: 4729.743272
   type: 'test'
   ...
 # Subtest: Git state CLI rejects malformed flags before IO and bounds spec bytes/encoding/type
 ok 9 - Git state CLI rejects malformed flags before IO and bounds spec bytes/encoding/type
   ---
-  duration_ms: 6949.911039
+  duration_ms: 8503.081059
   type: 'test'
   ...
 # Subtest: P10 posts the exact pinned chat request and parses final and tool replies
 ok 10 - P10 posts the exact pinned chat request and parses final and tool replies
   ---
-  duration_ms: 52.269324
+  duration_ms: 61.362254
   type: 'test'
   ...
 # Subtest: P10 rejects redirects, malformed tool replies, and bounded or cancelled transports
 ok 11 - P10 rejects redirects, malformed tool replies, and bounded or cancelled transports
   ---
-  duration_ms: 8.696048
+  duration_ms: 10.390103
   type: 'test'
   ...
 # Subtest: P10 rejects invalid requests before network and malformed, invalid-UTF8, or oversized replies
 ok 12 - P10 rejects invalid requests before network and malformed, invalid-UTF8, or oversized replies
   ---
-  duration_ms: 14.719858
+  duration_ms: 17.532589
   type: 'test'
   ...
 # Subtest: P10 applies configured request budgets and aborts a slow response body
 ok 13 - P10 applies configured request budgets and aborts a slow response body
   ---
-  duration_ms: 21.330516
+  duration_ms: 20.725823
   type: 'test'
   ...
 # Subtest: P10 rejects HTTP endpoints unless explicitly enabled
 ok 14 - P10 rejects HTTP endpoints unless explicitly enabled
   ---
-  duration_ms: 0.392695
+  duration_ms: 0.455567
   type: 'test'
   ...
 # Subtest: P10 traces ordered full instruction delivery through exactly one P09 tool dispatch
 ok 15 - P10 traces ordered full instruction delivery through exactly one P09 tool dispatch
   ---
-  duration_ms: 2125.272581
+  duration_ms: 2326.513529
   type: 'test'
   ...
 # Subtest: P10 holds wrong instruction order and unregistered model tools before any effect
 ok 16 - P10 holds wrong instruction order and unregistered model tools before any effect
   ---
-  duration_ms: 35.640267
+  duration_ms: 55.962565
   type: 'test'
   ...
 # Subtest: P10 compaction aborts the active turn, revokes its context, then permits a fresh epoch
 ok 17 - P10 compaction aborts the active turn, revokes its context, then permits a fresh epoch
   ---
-  duration_ms: 30.292196
+  duration_ms: 32.371519
   type: 'test'
   ...
 # Subtest: P10 enforces the live probe input contract before any CLI effect
 ok 18 - P10 enforces the live probe input contract before any CLI effect
   ---
-  duration_ms: 2275.310666
+  duration_ms: 2494.901089
   type: 'test'
   ...
 # Subtest: P10 serializes opaque sessions, maps model timeout to UNKNOWN, and hands off only to a new target
 ok 19 - P10 serializes opaque sessions, maps model timeout to UNKNOWN, and hands off only to a new target
   ---
-  duration_ms: 1054.736774
+  duration_ms: 1053.651641
   type: 'test'
   ...
 # Subtest: P10 cloned/reused sessions cannot create a second effect, and compaction during P09 evaluation stops the CLI
 ok 20 - P10 cloned/reused sessions cannot create a second effect, and compaction during P09 evaluation stops the CLI
   ---
-  duration_ms: 2425.170574
+  duration_ms: 2501.194567
   type: 'test'
   ...
 # Subtest: P10 accepts a registered loopback HTTP reader only after its representation is rechecked
 ok 21 - P10 accepts a registered loopback HTTP reader only after its representation is rechecked
   ---
-  duration_ms: 2071.546902
+  duration_ms: 2199.405199
   type: 'test'
   ...
 # Subtest: P10 preserves exact two-source order and full bytes in model context
 ok 22 - P10 preserves exact two-source order and full bytes in model context
   ---
-  duration_ms: 31.026383
+  duration_ms: 44.517552
   type: 'test'
   ...
 # Subtest: P10 OpenAI-compatible loopback model receives pinned context and its function proposal alone reaches P09
 ok 23 - P10 OpenAI-compatible loopback model receives pinned context and its function proposal alone reaches P09
   ---
-  duration_ms: 2064.878793
+  duration_ms: 2141.447549
   type: 'test'
   ...
 # Subtest: ND01 delivers complete pinned source bytes and accepts only the issued opaque handle
 ok 24 - ND01 delivers complete pinned source bytes and accepts only the issued opaque handle
   ---
-  duration_ms: 31.063156
+  duration_ms: 24.200875
   type: 'test'
   ...
 # Subtest: ND01 refuses pin/revision/ack mismatches and does not retry callbacks
 ok 25 - ND01 refuses pin/revision/ack mismatches and does not retry callbacks
   ---
-  duration_ms: 5.418161
+  duration_ms: 5.829136
   type: 'test'
   ...
 # Subtest: ND01 holds partial or mutable delivery bytes and acknowledgement context drift
 ok 26 - ND01 holds partial or mutable delivery bytes and acknowledgement context drift
   ---
-  duration_ms: 3.3168
+  duration_ms: 3.0907
   type: 'test'
   ...
 # Subtest: ND01 captures callbacks and never retries or invokes delivery after budget/timeout
 ok 27 - ND01 captures callbacks and never retries or invokes delivery after budget/timeout
   ---
-  duration_ms: 5.307249
+  duration_ms: 5.519293
   type: 'test'
   ...
 # Subtest: ND01 validates JSON pointer existence while delivering the complete backing document
 ok 28 - ND01 validates JSON pointer existence while delivering the complete backing document
   ---
-  duration_ms: 4.231476
+  duration_ms: 4.168904
   type: 'test'
   ...
 # Subtest: ND01 holds stale snapshot, invocation or target handles
 ok 29 - ND01 holds stale snapshot, invocation or target handles
   ---
-  duration_ms: 4.44573
+  duration_ms: 5.327989
   type: 'test'
   ...
 # Subtest: ND01 holds callback timeouts, exceptions, and declared budget excess
 ok 30 - ND01 holds callback timeouts, exceptions, and declared budget excess
   ---
-  duration_ms: 2.888217
+  duration_ms: 6.390341
   type: 'test'
   ...
 # Subtest: ND09 fault: an uncertain begin commit never starts the CLI and leaves reconciliation evidence
 ok 31 - ND09 fault: an uncertain begin commit never starts the CLI and leaves reconciliation evidence
   ---
-  duration_ms: 1322.289344
+  duration_ms: 1384.862441
   type: 'test'
   ...
 # Subtest: ND09 fault: an uncertain finalization retains the durable execution gate and forbids retry
 ok 32 - ND09 fault: an uncertain finalization retains the durable execution gate and forbids retry
   ---
-  duration_ms: 2018.173133
+  duration_ms: 2136.905934
   type: 'test'
   ...
 # Subtest: ND09 fault: profile context drift after begin downgrades an otherwise successful CLI effect
 ok 33 - ND09 fault: profile context drift after begin downgrades an otherwise successful CLI effect
   ---
-  duration_ms: 2012.800066
+  duration_ms: 2058.665646
   type: 'test'
   ...
 # Subtest: ND09 fault: a post-begin CLI exception persists UNKNOWN rather than rejecting a possibly started attempt
 ok 34 - ND09 fault: a post-begin CLI exception persists UNKNOWN rather than rejecting a possibly started attempt
   ---
-  duration_ms: 1213.969861
+  duration_ms: 1309.543901
   type: 'test'
   ...
 # Subtest: ND09 dispatches the pinned CLI once and durably clears its execution gate
 ok 35 - ND09 dispatches the pinned CLI once and durably clears its execution gate
   ---
-  duration_ms: 2125.154835
+  duration_ms: 2301.583414
   type: 'test'
   ...
 # Subtest: ND09 refuses cloned, revoked, and duplicate-invocation dispatches before any effect
 ok 36 - ND09 refuses cloned, revoked, and duplicate-invocation dispatches before any effect
   ---
-  duration_ms: 2792.127301
+  duration_ms: 2965.988278
   type: 'test'
   ...
 # Subtest: ND09 holds missing delivery and failing, unknown, or timed-out evaluators
 ok 37 - ND09 holds missing delivery and failing, unknown, or timed-out evaluators
   ---
-  duration_ms: 1589.323399
+  duration_ms: 1659.010626
   type: 'test'
   ...
 # Subtest: ND09 preserves an execution gate for an indeterminate CLI timeout and never retries it
 ok 38 - ND09 preserves an execution gate for an indeterminate CLI timeout and never retries it
   ---
-  duration_ms: 2025.914336
+  duration_ms: 2023.412355
   type: 'test'
   ...
 # Subtest: ND09 rechecks selected bytes, host bindings, policy pins, and source pins before spawning
 ok 39 - ND09 rechecks selected bytes, host bindings, policy pins, and source pins before spawning
   ---
-  duration_ms: 1698.790844
+  duration_ms: 1742.919729
   type: 'test'
   ...
 # Subtest: ND09 holds when evaluator evidence or live delivery changes during the pre-spawn gate
 ok 40 - ND09 holds when evaluator evidence or live delivery changes during the pre-spawn gate
   ---
-  duration_ms: 2338.66969
+  duration_ms: 2572.760911
   type: 'test'
   ...
 # Subtest: ND09 rejects a same-path CWD under an unselected resource identity
 ok 41 - ND09 rejects a same-path CWD under an unselected resource identity
   ---
-  duration_ms: 380.849193
+  duration_ms: 423.018336
   type: 'test'
   ...
 # Subtest: ND09 blocks a profile switch performed by the second evaluator gate
 ok 42 - ND09 blocks a profile switch performed by the second evaluator gate
   ---
-  duration_ms: 1168.499597
+  duration_ms: 1283.524374
+  type: 'test'
+  ...
+# Subtest: P07/P09: registered GitHub profile facts gate actual local CLI dispatch and cannot authorize a second effect
+ok 43 - P07/P09: registered GitHub profile facts gate actual local CLI dispatch and cannot authorize a second effect
+  ---
+  duration_ms: 2395.396783
+  type: 'test'
+  ...
+# Subtest: P07/P09: PR drift or host revocation after preparation prevents every CLI effect
+ok 44 - P07/P09: PR drift or host revocation after preparation prevents every CLI effect
+  ---
+  duration_ms: 984.449545
+  type: 'test'
+  ...
+# Subtest: P07/P09: dispatch captures host registry before async owner reads and rejects copied handles
+ok 45 - P07/P09: dispatch captures host registry before async owner reads and rejects copied handles
+  ---
+  duration_ms: 445.122379
+  type: 'test'
+  ...
+# Subtest: P07/P10: owner agent session retains registered GitHub gates while a mock model proposes one local action
+ok 46 - P07/P10: owner agent session retains registered GitHub gates while a mock model proposes one local action
+  ---
+  duration_ms: 2125.500643
+  type: 'test'
+  ...
+# Subtest: P07 profile: selected GitHub facts participate in prepare/recheck without raw-source or local-object claims
+ok 47 - P07 profile: selected GitHub facts participate in prepare/recheck without raw-source or local-object claims
+  ---
+  duration_ms: 55.206866
+  type: 'test'
+  ...
+# Subtest: P07 profile: missing or copied registered host cannot authorize metadata-selected API calls
+ok 48 - P07 profile: missing or copied registered host cannot authorize metadata-selected API calls
+  ---
+  duration_ms: 5.663461
+  type: 'test'
+  ...
+# Subtest: P07 profile: owner namespace, representation, URL and independent host pins are checked before API access
+ok 49 - P07 profile: owner namespace, representation, URL and independent host pins are checked before API access
+  ---
+  duration_ms: 11.383394
+  type: 'test'
+  ...
+# Subtest: P07 profile: API facts cannot satisfy required-source bytes or representation raw digest
+ok 50 - P07 profile: API facts cannot satisfy required-source bytes or representation raw digest
+  ---
+  duration_ms: 10.720322
+  type: 'test'
+  ...
+# Subtest: P07 profile: stale fact digest, PR state drift and host revocation block use of prepared observations
+ok 51 - P07 profile: stale fact digest, PR state drift and host revocation block use of prepared observations
+  ---
+  duration_ms: 13.294859
+  type: 'test'
+  ...
+# Subtest: P07 profile: registry containers and environment are captured before awaiting native compilation
+ok 52 - P07 profile: registry containers and environment are captured before awaiting native compilation
+  ---
+  duration_ms: 3.270848
+  type: 'test'
+  ...
+# Subtest: P07 profile: existing environment pins stay byte-compatible; multiple policy owners cannot claim one resource
+ok 53 - P07 profile: existing environment pins stay byte-compatible; multiple policy owners cannot claim one resource
+  ---
+  duration_ms: 1.441279
+  type: 'test'
+  ...
+# Subtest: P07 profile: unapproved revision, owner timeout, and revocation during a query prevent profile readiness
+ok 54 - P07 profile: unapproved revision, owner timeout, and revocation during a query prevent profile readiness
+  ---
+  duration_ms: 20.761873
+  type: 'test'
+  ...
+# Subtest: P07 profile: actual owner store activation preserves graph identity and rejects stale or revoked switches
+ok 55 - P07 profile: actual owner store activation preserves graph identity and rejects stale or revoked switches
+  ---
+  duration_ms: 39.650472
+  type: 'test'
+  ...
+# Subtest: P07 profile: concurrent local store writers use existing CAS and do not imply an atomic API snapshot
+ok 56 - P07 profile: concurrent local store writers use existing CAS and do not imply an atomic API snapshot
+  ---
+  duration_ms: 20.46803
+  type: 'test'
+  ...
+# Subtest: P07: fixed commit observations preserve service identity, scope and separate native Git identity
+ok 57 - P07: fixed commit observations preserve service identity, scope and separate native Git identity
+  ---
+  duration_ms: 41.694816
+  type: 'test'
+  ...
+# Subtest: P07: PR head/fork identity is explicit and does not authorize an API call to the fork
+ok 58 - P07: PR head/fork identity is explicit and does not authorize an API call to the fork
+  ---
+  duration_ms: 5.419812
+  type: 'test'
+  ...
+# Subtest: P07: request URLs, tokens, headers, foreign scopes and unapproved revisions cause zero host calls
+ok 59 - P07: request URLs, tokens, headers, foreign scopes and unapproved revisions cause zero host calls
+  ---
+  duration_ms: 7.082582
+  type: 'test'
+  ...
+# Subtest: P07: approved private host credentials reach only the approved endpoint and never the report/handle
+ok 60 - P07: approved private host credentials reach only the approved endpoint and never the report/handle
+  ---
+  duration_ms: 2.105526
+  type: 'test'
+  ...
+# Subtest: P07: missing/malformed/throwing credentials never fall back to an unauthenticated request
+ok 61 - P07: missing/malformed/throwing credentials never fall back to an unauthenticated request
+  ---
+  duration_ms: 3.134555
+  type: 'test'
+  ...
+# Subtest: P07: repository ID/node changes at the same URL are rejected before a commit call
+ok 62 - P07: repository ID/node changes at the same URL are rejected before a commit call
+  ---
+  duration_ms: 2.62943
+  type: 'test'
+  ...
+# Subtest: P07: repository replacement during the read never yields a successful Git correspondence
+ok 63 - P07: repository replacement during the read never yields a successful Git correspondence
+  ---
+  duration_ms: 0.974637
+  type: 'test'
+  ...
+# Subtest: P07: PR ID, head repository and fixed Git revisions are independently checked
+ok 64 - P07: PR ID, head repository and fixed Git revisions are independently checked
+  ---
+  duration_ms: 5.058069
+  type: 'test'
+  ...
+# Subtest: P07: redirects, unexpected cache responses and API errors are never followed or exposed
+ok 65 - P07: redirects, unexpected cache responses and API errors are never followed or exposed
+  ---
+  duration_ms: 3.970966
+  type: 'test'
+  ...
+# Subtest: P07: invalid UTF-8, JSON, schema and content types fail closed
+ok 66 - P07: invalid UTF-8, JSON, schema and content types fail closed
+  ---
+  duration_ms: 4.560423
+  type: 'test'
+  ...
+# Subtest: P07: the body budget is shared across all three responses
+ok 67 - P07: the body budget is shared across all three responses
+  ---
+  duration_ms: 1.262648
+  type: 'test'
+  ...
+# Subtest: P07: early body-limit refusal cancels an endless producer without waiting on its cancel promise
+ok 68 - P07: early body-limit refusal cancels an endless producer without waiting on its cancel promise
+  ---
+  duration_ms: 1.215014
+  type: 'test'
+  ...
+# Subtest: P07: one deadline covers credential acquisition and prevents late credentials from starting GETs
+ok 69 - P07: one deadline covers credential acquisition and prevents late credentials from starting GETs
+  ---
+  duration_ms: 20.776421
+  type: 'test'
+  ...
+# Subtest: P07: stalled fetch and stalled response body are bounded and aborted
+ok 70 - P07: stalled fetch and stalled response body are bounded and aborted
+  ---
+  duration_ms: 42.519749
+  type: 'test'
+  ...
+# Subtest: P07: host revocation cancels in-flight observations and prohibits later requests
+ok 71 - P07: host revocation cancels in-flight observations and prohibits later requests
+  ---
+  duration_ms: 2.093044
+  type: 'test'
+  ...
+# Subtest: P07: concurrent requests cannot exceed the host slot limit
+ok 72 - P07: concurrent requests cannot exceed the host slot limit
+  ---
+  duration_ms: 1.567254
+  type: 'test'
+  ...
+# Subtest: P07: prepared observations are adapter-local and rechecks track selected facts only
+ok 73 - P07: prepared observations are adapter-local and rechecks track selected facts only
+  ---
+  duration_ms: 5.011481
+  type: 'test'
+  ...
+# Subtest: P07: host policy snapshots cannot be widened by mutating the original object
+ok 74 - P07: host policy snapshots cannot be widened by mutating the original object
+  ---
+  duration_ms: 3.983379
   type: 'test'
   ...
 # Subtest: P06 allowlisted HTTP GET reports bounded stable facts without clock freshness
-ok 43 - P06 allowlisted HTTP GET reports bounded stable facts without clock freshness
+ok 75 - P06 allowlisted HTTP GET reports bounded stable facts without clock freshness
   ---
-  duration_ms: 38.790667
+  duration_ms: 45.288691
   type: 'test'
   ...
 # Subtest: P06 redirects require every normalized target to be allowlisted
-ok 44 - P06 redirects require every normalized target to be allowlisted
+ok 76 - P06 redirects require every normalized target to be allowlisted
   ---
-  duration_ms: 12.533653
+  duration_ms: 14.743045
   type: 'test'
   ...
 # Subtest: P06 shares byte and time bounds across the request
-ok 45 - P06 shares byte and time bounds across the request
+ok 77 - P06 shares byte and time bounds across the request
   ---
-  duration_ms: 14.678594
+  duration_ms: 17.425466
   type: 'test'
   ...
 # Subtest: P06 closes the response after early BODY_LIMIT rejection
-ok 46 - P06 closes the response after early BODY_LIMIT rejection
+ok 78 - P06 closes the response after early BODY_LIMIT rejection
   ---
-  duration_ms: 6.353281
+  duration_ms: 7.110463
   type: 'test'
   ...
 # Subtest: P06 closes the response after early CACHE_CONTROL_LIMIT rejection
-ok 47 - P06 closes the response after early CACHE_CONTROL_LIMIT rejection
+ok 79 - P06 closes the response after early CACHE_CONTROL_LIMIT rejection
   ---
-  duration_ms: 3.346302
+  duration_ms: 4.255459
   type: 'test'
   ...
 # Subtest: P06 conditional 304 only reuses an exact opaque process-local cache handle
-ok 48 - P06 conditional 304 only reuses an exact opaque process-local cache handle
+ok 80 - P06 conditional 304 only reuses an exact opaque process-local cache handle
   ---
-  duration_ms: 7.268746
+  duration_ms: 8.935422
   type: 'test'
   ...
 # Subtest: P06 recheck accepts a conditional 304 only when representation identity is unchanged
-ok 49 - P06 recheck accepts a conditional 304 only when representation identity is unchanged
+ok 81 - P06 recheck accepts a conditional 304 only when representation identity is unchanged
   ---
-  duration_ms: 4.176105
+  duration_ms: 4.736454
   type: 'test'
   ...
 # Subtest: P06 recheck preserves absent and explicit Accept header semantics
-ok 50 - P06 recheck preserves absent and explicit Accept header semantics
+ok 82 - P06 recheck preserves absent and explicit Accept header semantics
   ---
-  duration_ms: 7.018559
+  duration_ms: 6.941313
   type: 'test'
   ...
 # Subtest: P06 sends conditional validation at the cached final redirect target
-ok 51 - P06 sends conditional validation at the cached final redirect target
+ok 83 - P06 sends conditional validation at the cached final redirect target
   ---
-  duration_ms: 8.525761
+  duration_ms: 8.118247
   type: 'test'
   ...
 # Subtest: P06 rejects a 304 without an exact, requested cache validator
-ok 52 - P06 rejects a 304 without an exact, requested cache validator
+ok 84 - P06 rejects a 304 without an exact, requested cache validator
   ---
-  duration_ms: 13.639819
+  duration_ms: 12.792406
   type: 'test'
   ...
 # Subtest: P06 enforces the current body budget when reusing a cached body
-ok 53 - P06 enforces the current body budget when reusing a cached body
+ok 85 - P06 enforces the current body budget when reusing a cached body
   ---
-  duration_ms: 3.803328
+  duration_ms: 4.719958
   type: 'test'
   ...
 # Subtest: P06 snapshots data descriptors once and rejects input accessors
-ok 54 - P06 snapshots data descriptors once and rejects input accessors
+ok 86 - P06 snapshots data descriptors once and rejects input accessors
   ---
-  duration_ms: 0.696238
+  duration_ms: 1.036841
   type: 'test'
   ...
 # Subtest: P03 native observation reports linked-worktree SHA facts only through the owner registry
-ok 55 - P03 native observation reports linked-worktree SHA facts only through the owner registry
+ok 87 - P03 native observation reports linked-worktree SHA facts only through the owner registry
   ---
-  duration_ms: 163.281876
+  duration_ms: 159.006082
   type: 'test'
   ...
 # Subtest: P03 native observation supports a pinned ordinary local file without Git
-ok 56 - P03 native observation supports a pinned ordinary local file without Git
+ok 88 - P03 native observation supports a pinned ordinary local file without Git
   ---
-  duration_ms: 9.77012
+  duration_ms: 10.658256
   type: 'test'
   ...
 # Subtest: P03 native observation holds unsupported locators, symlink checkout facts, and content pin mismatch
-ok 57 - P03 native observation holds unsupported locators, symlink checkout facts, and content pin mismatch
+ok 89 - P03 native observation holds unsupported locators, symlink checkout facts, and content pin mismatch
   ---
-  duration_ms: 97.604657
+  duration_ms: 104.192299
   type: 'test'
   ...
 # Subtest: P03 native observation recheck holds a ref move or dirty change and rejects fabricated handles
-ok 58 - P03 native observation recheck holds a ref move or dirty change and rejects fabricated handles
+ok 90 - P03 native observation recheck holds a ref move or dirty change and rejects fabricated handles
   ---
-  duration_ms: 182.250555
+  duration_ms: 185.858215
   type: 'test'
   ...
 # Subtest: P03 native observation rejects an in-root symlink before it can be canonicalized
-ok 59 - P03 native observation rejects an in-root symlink before it can be canonicalized
+ok 91 - P03 native observation rejects an in-root symlink before it can be canonicalized
   ---
-  duration_ms: 1.64291
+  duration_ms: 1.841384
   type: 'test'
   ...
 # Subtest: P03 native observation fingerprints a symbolic-ref move even at the same commit
-ok 60 - P03 native observation fingerprints a symbolic-ref move even at the same commit
+ok 92 - P03 native observation fingerprints a symbolic-ref move even at the same commit
   ---
-  duration_ms: 195.59779
+  duration_ms: 224.186877
   type: 'test'
   ...
 # Subtest: P03 native observation recognizes a SHA-256 repository when host Git supports it
-ok 61 - P03 native observation recognizes a SHA-256 repository when host Git supports it
+ok 93 - P03 native observation recognizes a SHA-256 repository when host Git supports it
   ---
-  duration_ms: 94.219588
+  duration_ms: 109.706764
   type: 'test'
   ...
 # Subtest: P04 restores dirty state then registers only selected bindings through owner profile CAS
-ok 62 - P04 restores dirty state then registers only selected bindings through owner profile CAS
+ok 94 - P04 restores dirty state then registers only selected bindings through owner profile CAS
   ---
-  duration_ms: 950.179601
+  duration_ms: 1228.590836
   type: 'test'
   ...
 # Subtest: P04 refuses stale state or another owner before creating a restore
-ok 63 - P04 refuses stale state or another owner before creating a restore
+ok 95 - P04 refuses stale state or another owner before creating a restore
   ---
-  duration_ms: 503.631978
+  duration_ms: 585.986803
   type: 'test'
   ...
 # Subtest: P04 retains a verified restore when activation would change an unselected root or remove a policy
-ok 64 - P04 retains a verified restore when activation would change an unselected root or remove a policy
+ok 96 - P04 retains a verified restore when activation would change an unselected root or remove a policy
   ---
-  duration_ms: 1371.574235
+  duration_ms: 1459.880004
   type: 'test'
   ...
 # Subtest: P04 rejects serialized or stale restore handles without registering paths
-ok 65 - P04 rejects serialized or stale restore handles without registering paths
+ok 97 - P04 rejects serialized or stale restore handles without registering paths
   ---
-  duration_ms: 756.76891
+  duration_ms: 691.450061
   type: 'test'
   ...
 # Subtest: P04 rechecks the complete restore again at the final CAS boundary
-ok 66 - P04 rechecks the complete restore again at the final CAS boundary
+ok 98 - P04 rechecks the complete restore again at the final CAS boundary
   ---
-  duration_ms: 888.35363
+  duration_ms: 1022.910352
   type: 'test'
   ...
 # Subtest: P04 cumulative activation deadline cannot activate a late result
-ok 67 - P04 cumulative activation deadline cannot activate a late result
+ok 99 - P04 cumulative activation deadline cannot activate a late result
   ---
-  duration_ms: 820.599434
+  duration_ms: 1017.192493
   type: 'test'
   ...
 # Subtest: P04 reports an unknown owner commit without retrying or deleting restored evidence
-ok 68 - P04 reports an unknown owner commit without retrying or deleting restored evidence
+ok 100 - P04 reports an unknown owner commit without retrying or deleting restored evidence
   ---
-  duration_ms: 845.978558
+  duration_ms: 967.284486
   type: 'test'
   ...
 # Subtest: P04 preserves a concurrent owner CAS conflict and does not activate twice
-ok 69 - P04 preserves a concurrent owner CAS conflict and does not activate twice
+ok 101 - P04 preserves a concurrent owner CAS conflict and does not activate twice
   ---
-  duration_ms: 839.165169
+  duration_ms: 1007.929131
   type: 'test'
   ...
 # Subtest: native profile compilation and root switch preserve portable graph identity while rebinding only locators
-ok 70 - native profile compilation and root switch preserve portable graph identity while rebinding only locators
+ok 102 - native profile compilation and root switch preserve portable graph identity while rebinding only locators
   ---
-  duration_ms: 78.095939
+  duration_ms: 82.362777
   type: 'test'
   ...
 # Subtest: native profile runtime holds altered pins, missing paths, alias scope, and resource budgets
-ok 71 - native profile runtime holds altered pins, missing paths, alias scope, and resource budgets
+ok 103 - native profile runtime holds altered pins, missing paths, alias scope, and resource budgets
   ---
-  duration_ms: 22.835716
+  duration_ms: 24.443327
   type: 'test'
   ...
 # Subtest: native profile switch uses public store CAS: stale and concurrent writers cannot activate twice
-ok 72 - native profile switch uses public store CAS: stale and concurrent writers cannot activate twice
+ok 104 - native profile switch uses public store CAS: stale and concurrent writers cannot activate twice
   ---
-  duration_ms: 63.986507
+  duration_ms: 79.000761
   type: 'test'
   ...
 # Subtest: native profile switch requires pinned HTTP registration and fresh matching bytes, including a conditional 304
-ok 73 - native profile switch requires pinned HTTP registration and fresh matching bytes, including a conditional 304
+ok 105 - native profile switch requires pinned HTTP registration and fresh matching bytes, including a conditional 304
   ---
-  duration_ms: 61.089984
+  duration_ms: 75.028554
   type: 'test'
   ...
 # Subtest: native profile observation handles are process-local and hold on source drift or an initial hold
-ok 74 - native profile observation handles are process-local and hold on source drift or an initial hold
+ok 106 - native profile observation handles are process-local and hold on source drift or an initial hold
   ---
-  duration_ms: 27.79275
+  duration_ms: 34.108279
   type: 'test'
   ...
 # Subtest: native profile switch applies required-source byte pins even when local representations omit a digest
-ok 75 - native profile switch applies required-source byte pins even when local representations omit a digest
+ok 107 - native profile switch applies required-source byte pins even when local representations omit a digest
   ---
-  duration_ms: 72.06476
+  duration_ms: 81.685268
   type: 'test'
   ...
 # Subtest: P02 persists a profile, consumes an admission before an effect, and rejects replay
-ok 76 - P02 persists a profile, consumes an admission before an effect, and rejects replay
+ok 108 - P02 persists a profile, consumes an admission before an effect, and rejects replay
   ---
-  duration_ms: 39.224733
+  duration_ms: 36.272762
   type: 'test'
   ...
 # Subtest: P02 CAS rejects stale handles and monotonic generation prevents ABA
-ok 77 - P02 CAS rejects stale handles and monotonic generation prevents ABA
+ok 109 - P02 CAS rejects stale handles and monotonic generation prevents ABA
   ---
-  duration_ms: 14.144253
+  duration_ms: 15.126171
   type: 'test'
   ...
 # Subtest: P02 holds concurrent writer locks and refuses malformed or reinitialised state
-ok 78 - P02 holds concurrent writer locks and refuses malformed or reinitialised state
+ok 110 - P02 holds concurrent writer locks and refuses malformed or reinitialised state
   ---
-  duration_ms: 7.242595
+  duration_ms: 14.286246
   type: 'test'
   ...
 # Subtest: P02 retains admission tombstones across profile changes and holds clock or scope drift
-ok 79 - P02 retains admission tombstones across profile changes and holds clock or scope drift
+ok 111 - P02 retains admission tombstones across profile changes and holds clock or scope drift
   ---
-  duration_ms: 20.078845
+  duration_ms: 23.545304
   type: 'test'
   ...
 # Subtest: P02 rejects a self-consistent forged admission whose action scope is absent from active capabilities
-ok 80 - P02 rejects a self-consistent forged admission whose action scope is absent from active capabilities
+ok 112 - P02 rejects a self-consistent forged admission whose action scope is absent from active capabilities
   ---
-  duration_ms: 7.150101
+  duration_ms: 5.539153
   type: 'test'
   ...
 # Subtest: P02 consumes an owner-wide attempt ID only once
-ok 81 - P02 consumes an owner-wide attempt ID only once
+ok 113 - P02 consumes an owner-wide attempt ID only once
   ---
-  duration_ms: 24.191902
+  duration_ms: 18.64441
   type: 'test'
   ...
 # Subtest: P02 rejects a self-consistent persisted state whose active profile owner differs
-ok 82 - P02 rejects a self-consistent persisted state whose active profile owner differs
+ok 114 - P02 rejects a self-consistent persisted state whose active profile owner differs
   ---
-  duration_ms: 4.924771
+  duration_ms: 5.831016
   type: 'test'
   ...
 # Subtest: P09 durable execution gates block profile changes until a known effect finalizes
-ok 83 - P09 durable execution gates block profile changes until a known effect finalizes
+ok 115 - P09 durable execution gates block profile changes until a known effect finalizes
   ---
-  duration_ms: 20.284288
+  duration_ms: 24.91961
   type: 'test'
   ...
 # Subtest: P09 beginEffect rejects a forged same-ID admission and a regressed clock
-ok 84 - P09 beginEffect rejects a forged same-ID admission and a regressed clock
+ok 116 - P09 beginEffect rejects a forged same-ID admission and a regressed clock
   ---
-  duration_ms: 14.673466
+  duration_ms: 17.764869
   type: 'test'
   ...
 # Subtest: P01 native profile has a stable canonical digest vector and excludes host roots
-ok 85 - P01 native profile has a stable canonical digest vector and excludes host roots
+ok 117 - P01 native profile has a stable canonical digest vector and excludes host roots
   ---
-  duration_ms: 12.181059
+  duration_ms: 8.079804
   type: 'test'
   ...
 # Subtest: P01 rejects aliases, representations, pins, selectors, and nonportable fields that silently alter identity
-ok 86 - P01 rejects aliases, representations, pins, selectors, and nonportable fields that silently alter identity
+ok 118 - P01 rejects aliases, representations, pins, selectors, and nonportable fields that silently alter identity
   ---
-  duration_ms: 3.762048
+  duration_ms: 3.931632
   type: 'test'
   ...
 # Subtest: P01 full backing-document receipt and evaluator coverage hold on missing, extra, stale, partial, or unknown evidence
-ok 87 - P01 full backing-document receipt and evaluator coverage hold on missing, extra, stale, partial, or unknown evidence
+ok 119 - P01 full backing-document receipt and evaluator coverage hold on missing, extra, stale, partial, or unknown evidence
   ---
-  duration_ms: 12.377465
+  duration_ms: 13.825017
   type: 'test'
   ...
 # Subtest: P01 admissions bind scope, exact snapshot, and a bounded canonical TTL
-ok 88 - P01 admissions bind scope, exact snapshot, and a bounded canonical TTL
+ok 120 - P01 admissions bind scope, exact snapshot, and a bounded canonical TTL
   ---
-  duration_ms: 5.204456
+  duration_ms: 6.642761
   type: 'test'
   ...
 # Subtest: P01 snapshot rollback uses a new generation while retaining manifest identity
-ok 89 - P01 snapshot rollback uses a new generation while retaining manifest identity
+ok 121 - P01 snapshot rollback uses a new generation while retaining manifest identity
   ---
-  duration_ms: 2.007695
+  duration_ms: 2.883399
   type: 'test'
   ...
 # Subtest: P01 preserves CLI indeterminate as unknown and never represents automatic retry
-ok 90 - P01 preserves CLI indeterminate as unknown and never represents automatic retry
+ok 122 - P01 preserves CLI indeterminate as unknown and never represents automatic retry
   ---
-  duration_ms: 2.854143
+  duration_ms: 3.783004
   type: 'test'
   ...
 # Subtest: P09 permits an owner-reported unknown dispatch only with an unknown outcome
-ok 91 - P09 permits an owner-reported unknown dispatch only with an unknown outcome
+ok 123 - P09 permits an owner-reported unknown dispatch only with an unknown outcome
   ---
-  duration_ms: 1.595499
+  duration_ms: 1.603045
   type: 'test'
   ...
 # Subtest: coordinated sha1 export restores staged/working/selected bytes after the dirty source is removed
-ok 92 - coordinated sha1 export restores staged/working/selected bytes after the dirty source is removed
+ok 124 - coordinated sha1 export restores staged/working/selected bytes after the dirty source is removed
   ---
-  duration_ms: 672.964088
+  duration_ms: 718.078685
   type: 'test'
   ...
 # Subtest: coordinated sha256 export restores staged/working/selected bytes after the dirty source is removed
-ok 93 - coordinated sha256 export restores staged/working/selected bytes after the dirty source is removed
+ok 125 - coordinated sha256 export restores staged/working/selected bytes after the dirty source is removed
   ---
-  duration_ms: 614.133865
+  duration_ms: 666.57495
   type: 'test'
   ...
 # Subtest: coordinated export refuses stale refs and exceeded byte/time budgets without publishing partial packages
-ok 94 - coordinated export refuses stale refs and exceeded byte/time budgets without publishing partial packages
+ok 126 - coordinated export refuses stale refs and exceeded byte/time budgets without publishing partial packages
   ---
-  duration_ms: 542.838562
+  duration_ms: 572.800003
   type: 'test'
   ...
 # Subtest: coordinated export rechecks working bytes across history construction
-ok 95 - coordinated export rechecks working bytes across history construction
+ok 127 - coordinated export rechecks working bytes across history construction
   ---
-  duration_ms: 418.800458
+  duration_ms: 421.775051
   type: 'test'
   ...
 # Subtest: coordinated export refuses index changes during history construction
-ok 96 - coordinated export refuses index changes during history construction
+ok 128 - coordinated export refuses index changes during history construction
   ---
-  duration_ms: 441.660158
+  duration_ms: 435.821746
   type: 'test'
   ...
 # Subtest: coordinated export refuses HEAD changes during history construction
-ok 97 - coordinated export refuses HEAD changes during history construction
+ok 129 - coordinated export refuses HEAD changes during history construction
   ---
-  duration_ms: 400.22649
+  duration_ms: 461.522075
   type: 'test'
   ...
 # Subtest: coordinated export refuses ref changes during history construction
-ok 98 - coordinated export refuses ref changes during history construction
+ok 130 - coordinated export refuses ref changes during history construction
   ---
-  duration_ms: 454.640504
+  duration_ms: 491.773163
   type: 'test'
   ...
 # Subtest: package verification rejects changed pins, owner identity, unselected entries and payload tampering
-ok 99 - package verification rejects changed pins, owner identity, unselected entries and payload tampering
+ok 131 - package verification rejects changed pins, owner identity, unselected entries and payload tampering
   ---
-  duration_ms: 567.008306
+  duration_ms: 518.806325
   type: 'test'
   ...
-1..99
-# tests 99
+1..131
+# tests 131
 # suites 0
-# pass 99
+# pass 131
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 75298.565753
+# duration_ms 48586.963043

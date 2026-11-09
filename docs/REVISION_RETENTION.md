@@ -1,6 +1,7 @@
 # Peer ack·보존 기간·revision compaction
 
 `src/addons/revision-retention.ts`는 CP13의 owner-controlled retention consumer다.
+설치한 패키지에서는 `usl/revision-retention`에서 가져온다.
 retired payload를 별도 archive로 옮기는 **active-payload GC**를 수행하며, 모든 revision
 header·tombstone·operation identity는 checkpoint에 유지한다. archive의 실제 bytes를
 다시 읽어 검증한 뒤에만 controller의 in-memory 상태를 compaction 결과로 바꾼다.

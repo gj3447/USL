@@ -5,6 +5,8 @@ CP09 registry는 기존 **22 assessments·40 technologies·12 controls, 총 74�
 [`registry.json`](../research/standard-profiles/registry.json),
 [`source-lock.json`](../research/standard-profiles/source-lock.json),
 [`standard-profiles.ts`](../src/addons/standard-profiles.ts)다.
+설치한 SDK는 `usl/standard-profiles`로 import한다. registry JSON은 owner가 선택해 pin한
+입력이며 SDK import가 원격 registry를 다운로드하거나 갱신하지 않는다.
 **NOT_A_STANDARDS_SUPERSET** 판정과 원래 한계·반례·미지원 요구를 유지한다.
 
 registry는 표준 processor, 실행 권한 또는 적합성 인증서가 아니다. 선언이 맞는 요청을

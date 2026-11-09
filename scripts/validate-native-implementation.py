@@ -44,7 +44,7 @@ def main():
             raise AssertionError("resource type lost in RDF projection")
         if json.loads(str(graph.value(subject, NI.metadata))) != resource["metadata"]:
             raise AssertionError("resource metadata lost in RDF projection")
-    p04, p08, p09, p10, p11 = NI["work:P04"], NI["work:P08"], NI["work:P09"], NI["work:P10"], NI["work:P11"]
+    p04, p07, p08, p09, p10, p11 = NI["work:P04"], NI["work:P07"], NI["work:P08"], NI["work:P09"], NI["work:P10"], NI["work:P11"]
     if set(graph.objects(p04, NI.addresses)) != {URIRef("urn:usl:dev:req:R04")}:
         raise AssertionError("P04 must retain the original dirty transfer requirement")
     p04_paths = {json.loads(str(graph.value(node, NI.metadata)))["path"] for node in graph.objects(p04, NI.implementedBy)}
@@ -58,14 +58,20 @@ def main():
         raise AssertionError("P10 must preserve required-reading and execution-control requirements")
     if (p11, NI.status, Literal("PLANNED")) not in graph:
         raise AssertionError("pending P11 changed")
+    if set(graph.objects(p07, NI.addresses)) != {URIRef("urn:usl:dev:req:R05")}:
+        raise AssertionError("P07 must retain the original service identity/scope requirement")
+    p07_paths = {json.loads(str(graph.value(node, NI.metadata)))["path"] for node in graph.objects(p07, NI.implementedBy)}
+    if not {"src/addons/native-github.ts", "src/addons/native-github-profile.ts", "src/addons/native-profile-runtime.ts"}.issubset(p07_paths):
+        raise AssertionError("P07 registered service/profile evidence missing")
     implemented = [s for s in work if (s, NI.status, Literal("IMPLEMENTED_BOUNDED")) in graph]
-    if len(implemented) != 9:
-        raise AssertionError("expected nine bounded, evidenced work items")
+    if len(implemented) != 10:
+        raise AssertionError("expected ten bounded, evidenced work items")
     code = graph.value(p08, NI.implementedBy)
     check = graph.value(p08, NI.observedBy)
     cases = [
         ([(p04, NI.observedBy, None)], []),
         ([(p04, NI.checkedBy, None)], []),
+        ([(p07, NI.observedBy, None)], []),
         ([(p08, NI.observedBy, check)], []),
         ([(code, NI.sha256, None)], [(code, NI.sha256, Literal("sha256:invalid"))]),
         ([(p09, NI.implementedBy, None)], []),

@@ -3,7 +3,8 @@
 `src/addons/owner-reconciliation.ts`는 CP14의 등록 owner 조회 계약이다. 과거 intent와
 receipt를 불변으로 보관하고, 현재 operation status와 state를 별도 observation으로
 append한다. 복원된 성공 영수증으로 현재 성공을 추정하거나 불명 결과를 자동 재실행하지 않는다.
-공개 package export 등록은 아직 별도이며 현재는 repository source 모듈이다.
+설치한 패키지에서는 `usl/owner-reconciliation`에서 가져온다. Linux managed-run reader는
+`usl/storage-guard-reconciliation`이며, import만으로 등록·조회·명령 실행을 하지 않는다.
 
 ## 이력·조회·권한
 

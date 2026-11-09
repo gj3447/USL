@@ -9,6 +9,7 @@ import { checkNativeDelivery, type PreparedNativeDelivery } from "./native-deliv
 import { checkNativeEvaluations, createNativeAdmission, createNativeEffectReceipt, createNativeEvaluatorReceipt, mapNativeCliEffect, type NativeAdmission, type NativeEffectReceipt, type NativeProfileSnapshot } from "./native-profile.js"
 import { compileNativeProfileGraph, prepareNativeProfileObservation, recheckNativeProfileObservation, type PreparedNativeProfileObservation } from "./native-profile-runtime.js"
 import type { NativeProfileDispatchStore } from "./native-profile-store.js"
+import { captureNativeGithubProfileHosts, type NativeGithubProfileHost } from "./native-github-profile.js"
 
 const absolutePath = z.string().min(1).max(4096).refine(isAbsolute)
 const registrationSchema = z.strictObject({
@@ -34,6 +35,7 @@ export interface NativeDispatchHost {
   readonly ttlMs?: number
   readonly evaluatorTimeoutMs?: number
   readonly maxResources?: number
+  readonly githubHosts?: readonly NativeGithubProfileHost[]
 }
 export interface PreparedNativeDispatch {
   readonly schema: "usl-prepared-native-dispatch/v1"
@@ -79,7 +81,7 @@ const captureHost = (host: NativeDispatchHost) => {
   })
   uniqueContractIds(evaluators.map(entry => entry.id), "registered evaluator")
   if (host.clock !== undefined) requirePass(typeof host.clock === "function", "OWNER_CLOCK_REQUIRED")
-  return Object.freeze({ registration, store, evaluators, readContext: host.readContext.bind(host), clock: host.clock?.bind(host) ?? (() => new Date()),
+  return Object.freeze({ registration, store, evaluators, githubHosts: captureNativeGithubProfileHosts(host.githubHosts), readContext: host.readContext.bind(host), clock: host.clock?.bind(host) ?? (() => new Date()),
     ttlMs: bounded(host.ttlMs, 60_000, 15 * 60_000), evaluatorTimeoutMs: bounded(host.evaluatorTimeoutMs, 5000, 60_000), maxResources: bounded(host.maxResources, 16, 128) })
 }
 /** Timeout bounds the wait. Owner callbacks must cooperate with abort; no callback is retried. */
@@ -157,7 +159,7 @@ export const prepareNativeDispatch = async (hostInput: NativeDispatchHost, input
     requirePass(snapshot && !state.executionGate, "ACTIVE_PROFILE_UNAVAILABLE")
     requirePass(!state.admissions.some(entry => entry.admission.invocationId === input.invocationId), "INVOCATION_ID_REUSED")
     await receiptRoot(host)
-    const current = await context(host), observation = await prepareNativeProfileObservation(current.graph, snapshot, current.environment, host.maxResources)
+    const current = await context(host), observation = await prepareNativeProfileObservation(current.graph, snapshot, current.environment, host.maxResources, host.githubHosts)
     requirePass(observation.report.status === "PASS", "PROFILE_OBSERVATION_HELD")
     const plan = await planCliAction(host.registration.cli.configFile, host.registration.cli.actionId, input.request)
     requirePass(plan.status === "READY", "CLI_PREFLIGHT_HELD")

@@ -196,6 +196,42 @@
     "./federation": {
       "types": "./dist/src/integrations/federation.d.ts",
       "import": "./dist/src/integrations/federation.js"
+    },
+    "./git-dependencies": {
+      "types": "./dist/src/addons/portable-transfer-git-dependencies.d.ts",
+      "import": "./dist/src/addons/portable-transfer-git-dependencies.js"
+    },
+    "./git-dependency-package": {
+      "types": "./dist/src/addons/portable-transfer-git-dependency-package.d.ts",
+      "import": "./dist/src/addons/portable-transfer-git-dependency-package.js"
+    },
+    "./native-github": {
+      "types": "./dist/src/addons/native-github.d.ts",
+      "import": "./dist/src/addons/native-github.js"
+    },
+    "./native-github-profile": {
+      "types": "./dist/src/addons/native-github-profile.d.ts",
+      "import": "./dist/src/addons/native-github-profile.js"
+    },
+    "./standard-profiles": {
+      "types": "./dist/src/addons/standard-profiles.d.ts",
+      "import": "./dist/src/addons/standard-profiles.js"
+    },
+    "./revision-merge": {
+      "types": "./dist/src/addons/revision-merge.d.ts",
+      "import": "./dist/src/addons/revision-merge.js"
+    },
+    "./revision-retention": {
+      "types": "./dist/src/addons/revision-retention.d.ts",
+      "import": "./dist/src/addons/revision-retention.js"
+    },
+    "./owner-reconciliation": {
+      "types": "./dist/src/addons/owner-reconciliation.d.ts",
+      "import": "./dist/src/addons/owner-reconciliation.js"
+    },
+    "./storage-guard-reconciliation": {
+      "types": "./dist/src/addons/storage-guard-reconciliation.d.ts",
+      "import": "./dist/src/addons/storage-guard-reconciliation.js"
     }
   },
   "engines": {

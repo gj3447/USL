@@ -23,6 +23,14 @@ test("packed package runs installed CLI, every SDK export and MCP outside its so
   const manifest = JSON.parse(await readFile(join(root, "package.json"), "utf8")) as {
     name: string; version: string; dependencies: Record<string, string>; bin: Record<string, string>; engines: Record<string, string>; exports: Record<string, { import: string; types: string }>
   }
+  const optionalSdk = {
+    "git-dependencies": "exportGitObjectClosure", "git-dependency-package": "importGitDependencyPackage",
+    "native-github": "createNativeGithubAdapter", "native-github-profile": "createNativeGithubProfileHost",
+    "standard-profiles": "parseStandardProfileRegistry", "revision-merge": "createRevisionConsumer",
+    "revision-retention": "createRevisionRetentionController", "owner-reconciliation": "createOwnerReconciliationHost",
+    "storage-guard-reconciliation": "createStorageGuardReconciliationOwner",
+  }
+  for (const name of Object.keys(optionalSdk)) assert.ok(manifest.exports[`./${name}`], `required SDK subpath missing: ${name}`)
   // Fail visibly if build was omitted; never compile silently inside this gate.
   assert.match(await readFile(join(root, "dist/src/cli.js"), "utf8"), /^#!\/usr\/bin\/env node/)
   const env = { ...process.env, PATH: `${dirname(process.execPath)}${delimiter}${process.env.PATH ?? ""}`, NODE_OPTIONS: "", NODE_PATH: "", USL_MCP_POLICY: "", USL_GIT_REPOS: "{}", USL_KG_SOURCES: "{}", npm_config_update_notifier: "false" }
@@ -62,7 +70,7 @@ test("packed package runs installed CLI, every SDK export and MCP outside its so
     const e = error as { code?: number; stdout?: string }; return e.code === 64 && e.stdout === ""
   })
   const sdkProbe = join(consumer, "exports.mjs")
-  await writeFile(sdkProbe, `import assert from 'node:assert/strict';\nfor (const name of ${JSON.stringify(Object.keys(manifest.exports).map(k => k === "." ? "usl" : "usl/" + k.slice(2)))}) { const exported = await import(name); assert(Object.keys(exported).length > 0, name); }\n`)
+  await writeFile(sdkProbe, `import assert from 'node:assert/strict';\nfor (const name of ${JSON.stringify(Object.keys(manifest.exports).map(k => k === "." ? "usl" : "usl/" + k.slice(2)))}) { const exported = await import(name); assert(Object.keys(exported).length > 0, name); }\nfor (const [name, symbol] of Object.entries(${JSON.stringify(optionalSdk)})) { assert.equal(typeof (await import('usl/' + name))[symbol], 'function', name + ':' + symbol); }\n`)
   await run(process.execPath, [sdkProbe], { cwd: elsewhere, env, timeout: 20_000 })
   // Exercise the optional addon through the installed bin, including source
   // removal before verify/import. No source-tree or tsx fallback is available.

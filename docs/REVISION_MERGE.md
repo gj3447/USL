@@ -1,6 +1,7 @@
 # Revision DAG와 충돌 보존
 
 `src/addons/revision-merge.ts`는 CP12의 선택형 in-memory revision consumer다.
+설치한 패키지의 import 경로는 `usl/revision-merge`다.
 원본 파일·Git 저장소·registry·외부 owner 상태를 변경하지 않는다. 호출한 host가 저장,
 현재 상태 확인, 인증과 durable CAS를 담당한다. 이력의 구조·bytes 검증이 사람의 의도나
 원본의 진실성, 장치 인증 또는 활성화 권한을 증명하지 않는다.
