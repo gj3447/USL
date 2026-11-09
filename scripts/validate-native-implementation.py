@@ -44,7 +44,12 @@ def main():
             raise AssertionError("resource type lost in RDF projection")
         if json.loads(str(graph.value(subject, NI.metadata))) != resource["metadata"]:
             raise AssertionError("resource metadata lost in RDF projection")
-    p08, p09, p10, p11 = NI["work:P08"], NI["work:P09"], NI["work:P10"], NI["work:P11"]
+    p04, p08, p09, p10, p11 = NI["work:P04"], NI["work:P08"], NI["work:P09"], NI["work:P10"], NI["work:P11"]
+    if set(graph.objects(p04, NI.addresses)) != {URIRef("urn:usl:dev:req:R04")}:
+        raise AssertionError("P04 must retain the original dirty transfer requirement")
+    p04_paths = {json.loads(str(graph.value(node, NI.metadata)))["path"] for node in graph.objects(p04, NI.implementedBy)}
+    if not {"src/addons/native-profile-restore.ts", "src/addons/portable-transfer-git-package.ts", "src/addons/checkout-guard.ts"}.issubset(p04_paths):
+        raise AssertionError("P04 restore/registration/read-only observation evidence missing")
     if (p08, NI.addresses, URIRef("urn:usl:dev:req:R06")) not in graph or len(list(graph.objects(p09, NI.implementedBy))) != 2 or len(list(graph.objects(p09, NI.checkedBy))) != 4:
         raise AssertionError("competency query changed delivery or dispatcher dependency evidence")
     if (p09, NI.addresses, URIRef("urn:usl:dev:req:R07")) not in graph or len(list(graph.objects(p10, NI.implementedBy))) != 2 or len(list(graph.objects(p10, NI.checkedBy))) != 2:
@@ -54,11 +59,13 @@ def main():
     if (p11, NI.status, Literal("PLANNED")) not in graph:
         raise AssertionError("pending P11 changed")
     implemented = [s for s in work if (s, NI.status, Literal("IMPLEMENTED_BOUNDED")) in graph]
-    if len(implemented) != 8:
-        raise AssertionError("expected eight bounded, evidenced work items")
+    if len(implemented) != 9:
+        raise AssertionError("expected nine bounded, evidenced work items")
     code = graph.value(p08, NI.implementedBy)
     check = graph.value(p08, NI.observedBy)
     cases = [
+        ([(p04, NI.observedBy, None)], []),
+        ([(p04, NI.checkedBy, None)], []),
         ([(p08, NI.observedBy, check)], []),
         ([(code, NI.sha256, None)], [(code, NI.sha256, Literal("sha256:invalid"))]),
         ([(p09, NI.implementedBy, None)], []),

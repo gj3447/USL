@@ -99,6 +99,37 @@ CLI host의 durable operation store는 필수다. 순서는 **CLI intent 저장 
 
 이 순서는 여러 파일과 외부 효과를 하나의 원자적 transaction으로 만드는 것이 아니다. crash는 intent/operation/gate를 남겨 이후 진행을 차단할 수 있다. 관측과 실제 실행 사이의 파일·HTTP 상태를 원자적으로 고정하지 않으며 선언된 source만 검사한다. 명령이 관측 대상 자체를 바꾸면 실행 후 검사에서 UNKNOWN이 될 수 있다. receipt/operation/store와 명령 출력은 관측 대상 입력 디렉터리와 분리해야 한다. 여러 컴퓨터에서 복제한 writable registry의 전역 exactly-once, 임의 agent 도구의 전면 통제, HSWM 실행 연결은 이번 범위가 아니다.
 
+## P04 dirty 복원과 owner registry 등록
+
+`usl/native-profile-restore`의 `restoreAndActivateNativeProfile(store, input)`는
+`usl/git-state` 통합 package import를 기존 owner profile CAS의 선택적 선행 단계로
+연결한다. `activateRestoredNativeProfile(store, restoreHandle, activation)`는 이미
+복원한 같은 프로세스의 opaque handle을 사용한다. 원래 계획의 P04 ID를 재사용한다.
+
+`input.restore`는 Git state package import 요청이다. `input.activation`은
+`expectedStateDigest`, 원래 `graph`, 현재 `currentEnvironment`, owner가 선택한
+`targetEnvironment`, worktree→workspace alias의 `workspaces`, 명시적 binding
+`selections`를 받는다. 선택마다 resource·bindingRepresentation·nativeId·state revision
+URN·representationId·worktreeId를 고정한다. [실행 예시와 부정 사례](../test/native-profile-restore.test.ts).
+
+현재 host mapping digest·owner·registry CAS를 먼저 확인한다. 기존 graph ID·roles·
+provenance·policy·required sources·선택하지 않은 representation을 보존하며, 새 root는
+검증된 restore의 실제 worktree root와 같아야 한다. 선택하지 않은 workspace·HTTP/
+checkout policy 변경, 기존 checkout policy 제거, 다른 자원의 checkout ID 재사용은
+거부한다. dirty 허용 등 변경한 checkout policy는 owner가 명시적으로 제공해야 한다.
+
+등록 직전에는 선택 파일뿐 아니라 복원한 Git metadata/index/working tree 전체를 다시
+검사한다. `diff.autoRefreshIndex=false`를 적용해 Git의 읽기 관측 자체가 index stat
+cache를 바꾸지 않게 했다. Linux에서 전체 복원 bytes가 관측 전후 같음을 검사했다.
+기본 누계 activation 기간 60초(최대 300초)가 지나면 CAS를 시작하지 않는다. 이미
+진행 중인 filesystem IO나 owner CAS를 원자적으로 취소한다는 보장은 아니다.
+
+활성화가 HOLD/CONFLICT/COMMIT_UNKNOWN이면 복원 파일은 보존한다. `VERIFIED_AT_IMPORT`는
+import 시점의 검증이며, 현재 유효성은 opaque handle의 재검사가 필요하다. 불명 결과는
+재시도하지 않고 owner registry를 조회한다. 정상 CAS는 generation을 증가시켜 이전
+admission을 무효화한다. 파일 관측과 registry commit은 하나의 원자 transaction이
+아니며, 이 기능은 restored code 실행이나 원격 공유를 수행하지 않는다.
+
 ## 검증과 남은 연결
 
 실행 가능한 예시는 [환경 전환 테스트](../test/native-profile-runtime.test.ts)와 [필수 전달 테스트](../test/native-delivery.test.ts), [실행 테스트](../test/native-dispatch.test.ts)에 있다. 테스트는 임시 로컬 Git 저장소·파일과 loopback HTTP 서버를 사용한다. 외부 서비스에 쓰거나 실제 HSWM 작업을 실행하지 않는다.
@@ -114,4 +145,6 @@ npm run typecheck
 npm run build
 ```
 
-다음 연결은 P04의 dirty 복원→전환 orchestration, P07 GitHub 서비스 adapter, P11 조합 확률/W review, P12 입운구 종단 pilot이다. 기존 portable-transfer/CLI/HSWM 기능은 재사용 기반이며 이 신규 프로필과의 종단 연결 완료를 뜻하지 않는다. 필수 규칙과 권한을 W나 샘플링 확률로 완화하지 않는다.
+P04의 raw regular dirty 복원→로컬 profile 전환은 위 범위에서 구현·검증했다. 다음 연결은
+P07 GitHub 서비스 adapter, P11 조합 확률/W review, P12 입운구 종단 pilot이다.
+고급 Git 의존성·교차 OS·실기기 인수는 별도다. 필수 규칙과 권한을 W나 샘플링 확률로 완화하지 않는다.

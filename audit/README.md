@@ -12,7 +12,8 @@ scratch 1 GiB 이내의 관리형 runner를 사용한다. 같은 가설에서 �
 |---|---|
 | CP03 coordinated-export | 구현·집중 검사 PASS. dirty 원본의 변경 없이 history+state package를 생성하고 SHA-1/SHA-256 원본 삭제 후 staged/working/선택 untracked를 복원했다. HEAD·ref·index·working 변경 및 한도 초과는 게시 전에 거부한다. |
 | CP03 state-cli | `usl/git-state` SDK와 `usl-git-state export/verify/import` bin 구현. 실제 tarball 설치 후 원래 checkout 밖에서 export→원본 삭제→verify→import와 기존 목적지 거부까지 PASS. |
-| 다음 단계 | owner local binding 등록과 P04의 복원→profile CAS 연결. 이 뒤 crash recovery·지원표·OS/장치·owner 운영 자료의 인수는 별도다. |
+| binding-registration / P04 | 로컬 owner registry의 기존 profile CAS에 복원·정확한 binding 선택·전체 restore 재검사를 연결했다. stale owner/state/handle·선택하지 않은 mapping 변경·정책 제거·늦은 활성화는 HOLD/CONFLICT다. 불명 CAS는 재시도하지 않고 복원 파일을 보존한다. |
+| 다음 단계 | crash recovery·Git 지원 profile, P07/P11/P12 및 전체 통합 검사. OS/장치·owner 운영 자료 인수는 해당 외부 조건을 확인해야 한다. |
 
 현재 집중 실행은 Node 24.20.0이다. 초기 관련 **13 PASS**, 후속 변경·CLI 경계 **9 PASS**,
 타입·빌드·설치 package gate PASS. 13과 9에는 겹치는 검사가 있으므로 합산하지 않는다.
@@ -22,6 +23,22 @@ package/코드 pin을 소비하는 기존 산출물 갱신은 다음 통합 검�
 `npm run typecheck`, `npm run build`, `npm run test:package-bin`이다.
 관리형 실행 ID는 `987667ebfd4e4b3bb4b716c034282e41`, `4d0d5e4df59d4eb785983740694eb1dc`이며
 원시 logs는 그 artifact store에 보존했다. 이번 루프는 자동 원격 접근·공유 등록·owner 적용을 허가하지 않는다.
+
+P04 첫 회귀는 21개 중 2개가 `RESTORE_CHANGED_BEFORE_ACTIVATION`으로 실패했다.
+재현은 `6d5b8468156c4b019f76748656ed026a`, 이유 진단은 `c5007e9cba214129b9b4ca4e51ce8223`,
+파일 차이 확인은 `2295966ac8fc4a25bad7ea560caa066b`에 보존했다. 바뀐 파일은
+`repository.git/worktrees/main/index`였다. Git의 기본
+[diff.autoRefreshIndex](https://git-scm.com/docs/git-config/2.47.0)는 stat cache를 갱신할 수 있다.
+관측 명령에 `-c diff.autoRefreshIndex=false`를 적용해 원인을 수정했으며 전체 restore pin은 유지했다.
+수정 후 관련 **41 PASS**, 불명 결과·재실행 거부까지 추가한 최종 집중 **42 PASS**,
+타입·빌드·설치 패키지 PASS다. 실행 ID는 `21960b9f983b40a8a3133efcaf31ca59`,
+`a0f61d9220f54fd3b13e2a159b12602e`다.
+
+기존 native 구현 묶음과 CP03/P04를 함께 재실행한 **99 PASS**, 구현 그래프 테스트 **3 PASS**,
+독립 RDF/SHACL과 부정 변조 **9 PASS**를 현재 native progress에 연결했다. 실행 ID는
+`89247e83f07d41fd9a23c78e39bb5c84`다. 원래 native 계획의 PLANNED 원문은 유지하며,
+현재 projection은 P04를 포함한 9개 `IMPLEMENTED_BOUNDED`, P07/P11/P12는 PLANNED다.
+로컬 전체 회귀·다른 OS·실기기·live owner 적용은 여전히 이 집중 결과와 구별한다.
 
 ## 2026-11-09 Lean 안정화·B4 Linux 코어 인수 완료
 

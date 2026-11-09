@@ -76,7 +76,7 @@
       ],
       "ni:observedBy": [
         {
-          "@id": "urn:usl:native-implementation:check:998b031ee920969382ea52dc65ec3f52a337ff7ca8d1708f4baeb044eed9ef42"
+          "@id": "urn:usl:native-implementation:check:39e89d599326b156dd33c7064130cca568b61569e2ff9a6ed6b627cf72ad4d80"
         }
       ],
       "ni:addresses": [
@@ -179,7 +179,7 @@
       ],
       "ni:observedBy": [
         {
-          "@id": "urn:usl:native-implementation:check:998b031ee920969382ea52dc65ec3f52a337ff7ca8d1708f4baeb044eed9ef42"
+          "@id": "urn:usl:native-implementation:check:39e89d599326b156dd33c7064130cca568b61569e2ff9a6ed6b627cf72ad4d80"
         }
       ],
       "ni:addresses": [
@@ -276,7 +276,7 @@
       ],
       "ni:observedBy": [
         {
-          "@id": "urn:usl:native-implementation:check:998b031ee920969382ea52dc65ec3f52a337ff7ca8d1708f4baeb044eed9ef42"
+          "@id": "urn:usl:native-implementation:check:39e89d599326b156dd33c7064130cca568b61569e2ff9a6ed6b627cf72ad4d80"
         }
       ],
       "ni:addresses": [
@@ -376,7 +376,7 @@
       ],
       "ni:observedBy": [
         {
-          "@id": "urn:usl:native-implementation:check:998b031ee920969382ea52dc65ec3f52a337ff7ca8d1708f4baeb044eed9ef42"
+          "@id": "urn:usl:native-implementation:check:39e89d599326b156dd33c7064130cca568b61569e2ff9a6ed6b627cf72ad4d80"
         }
       ],
       "ni:addresses": [
@@ -479,7 +479,7 @@
       ],
       "ni:observedBy": [
         {
-          "@id": "urn:usl:native-implementation:check:998b031ee920969382ea52dc65ec3f52a337ff7ca8d1708f4baeb044eed9ef42"
+          "@id": "urn:usl:native-implementation:check:39e89d599326b156dd33c7064130cca568b61569e2ff9a6ed6b627cf72ad4d80"
         }
       ],
       "ni:addresses": [
@@ -576,7 +576,7 @@
       ],
       "ni:observedBy": [
         {
-          "@id": "urn:usl:native-implementation:check:998b031ee920969382ea52dc65ec3f52a337ff7ca8d1708f4baeb044eed9ef42"
+          "@id": "urn:usl:native-implementation:check:39e89d599326b156dd33c7064130cca568b61569e2ff9a6ed6b627cf72ad4d80"
         }
       ],
       "ni:addresses": [
@@ -688,7 +688,7 @@
       ],
       "ni:observedBy": [
         {
-          "@id": "urn:usl:native-implementation:check:998b031ee920969382ea52dc65ec3f52a337ff7ca8d1708f4baeb044eed9ef42"
+          "@id": "urn:usl:native-implementation:check:39e89d599326b156dd33c7064130cca568b61569e2ff9a6ed6b627cf72ad4d80"
         }
       ],
       "ni:addresses": [
@@ -863,7 +863,7 @@
       ],
       "ni:observedBy": [
         {
-          "@id": "urn:usl:native-implementation:check:998b031ee920969382ea52dc65ec3f52a337ff7ca8d1708f4baeb044eed9ef42"
+          "@id": "urn:usl:native-implementation:check:39e89d599326b156dd33c7064130cca568b61569e2ff9a6ed6b627cf72ad4d80"
         }
       ],
       "ni:addresses": [
@@ -956,13 +956,19 @@
       "ni:metadata": {
         "@value": {
           "workItem": "P04",
-          "status": "PLANNED",
+          "status": "IMPLEMENTED_BOUNDED",
           "plannedStatus": "PLANNED",
+          "scope": "RAW_REGULAR_RESTORE_OWNER_PROFILE_CAS_NON_ATOMIC_NO_CODE_EXECUTION",
+          "limitations": [
+            "NO_GENERAL_ACCEPTANCE_CLAIM",
+            "NO_AUTHORITY_GRANT",
+            "READ_ONLY_PROGRESS_PROJECTION"
+          ],
           "authorityClass": "SECONDARY_AI"
         },
         "@type": "@json"
       },
-      "ni:status": "PLANNED",
+      "ni:status": "IMPLEMENTED_BOUNDED",
       "ni:snapshotOf": [
         {
           "@id": "urn:usl:dev:work:P04"
@@ -971,6 +977,68 @@
       "prov:wasDerivedFrom": [
         {
           "@id": "urn:usl:dev:work:P04"
+        },
+        {
+          "@id": "urn:usl:native-implementation:baseline:plan"
+        }
+      ],
+      "ni:derivedFrom": [
+        {
+          "@id": "urn:usl:native-implementation:baseline:plan"
+        }
+      ],
+      "ni:implementedBy": [
+        {
+          "@id": "urn:usl:native-implementation:artifact:P04:code-1"
+        },
+        {
+          "@id": "urn:usl:native-implementation:artifact:P04:code-2"
+        },
+        {
+          "@id": "urn:usl:native-implementation:artifact:P04:code-3"
+        },
+        {
+          "@id": "urn:usl:native-implementation:artifact:P04:code-4"
+        },
+        {
+          "@id": "urn:usl:native-implementation:artifact:P04:code-5"
+        },
+        {
+          "@id": "urn:usl:native-implementation:artifact:P04:code-6"
+        },
+        {
+          "@id": "urn:usl:native-implementation:artifact:P04:code-7"
+        },
+        {
+          "@id": "urn:usl:native-implementation:artifact:P04:code-8"
+        },
+        {
+          "@id": "urn:usl:native-implementation:artifact:P04:code-9"
+        },
+        {
+          "@id": "urn:usl:native-implementation:artifact:P04:code-10"
+        },
+        {
+          "@id": "urn:usl:native-implementation:artifact:P04:code-11"
+        }
+      ],
+      "ni:checkedBy": [
+        {
+          "@id": "urn:usl:native-implementation:artifact:P04:test-12"
+        },
+        {
+          "@id": "urn:usl:native-implementation:artifact:P04:test-13"
+        },
+        {
+          "@id": "urn:usl:native-implementation:artifact:P04:test-14"
+        },
+        {
+          "@id": "urn:usl:native-implementation:artifact:P04:test-15"
+        }
+      ],
+      "ni:observedBy": [
+        {
+          "@id": "urn:usl:native-implementation:check:39e89d599326b156dd33c7064130cca568b61569e2ff9a6ed6b627cf72ad4d80"
         }
       ],
       "ni:addresses": [
@@ -978,6 +1046,276 @@
           "@id": "urn:usl:dev:req:R04"
         }
       ]
+    },
+    {
+      "@id": "urn:usl:native-implementation:artifact:P04:code-1",
+      "@type": [
+        "urn:usl:native-implementation:Artifact"
+      ],
+      "ni:locator": "file://usl-root/src/addons/native-profile-restore.ts",
+      "ni:metadata": {
+        "@value": {
+          "role": "CODE",
+          "path": "src/addons/native-profile-restore.ts",
+          "sha256": "sha256:d2686663e620ed1d076f2c5fbc467592cb815e0c98627cc69b4a1d844d0579ee",
+          "authorityClass": "SECONDARY_AI"
+        },
+        "@type": "@json"
+      },
+      "ni:sha256": "sha256:d2686663e620ed1d076f2c5fbc467592cb815e0c98627cc69b4a1d844d0579ee",
+      "ni:role": "CODE"
+    },
+    {
+      "@id": "urn:usl:native-implementation:artifact:P04:code-2",
+      "@type": [
+        "urn:usl:native-implementation:Artifact"
+      ],
+      "ni:locator": "file://usl-root/src/addons/portable-transfer-git-package.ts",
+      "ni:metadata": {
+        "@value": {
+          "role": "CODE",
+          "path": "src/addons/portable-transfer-git-package.ts",
+          "sha256": "sha256:f16f4278dc4f8fc0c64fe52349ccc68cd550ececaef90d560ad1e4526f2094d0",
+          "authorityClass": "SECONDARY_AI"
+        },
+        "@type": "@json"
+      },
+      "ni:sha256": "sha256:f16f4278dc4f8fc0c64fe52349ccc68cd550ececaef90d560ad1e4526f2094d0",
+      "ni:role": "CODE"
+    },
+    {
+      "@id": "urn:usl:native-implementation:artifact:P04:code-3",
+      "@type": [
+        "urn:usl:native-implementation:Artifact"
+      ],
+      "ni:locator": "file://usl-root/src/addons/portable-transfer-git.ts",
+      "ni:metadata": {
+        "@value": {
+          "role": "CODE",
+          "path": "src/addons/portable-transfer-git.ts",
+          "sha256": "sha256:2b678af85610457daf1a311386ab6c1f9a657569778e499ea2db478fac0cb21a",
+          "authorityClass": "SECONDARY_AI"
+        },
+        "@type": "@json"
+      },
+      "ni:sha256": "sha256:2b678af85610457daf1a311386ab6c1f9a657569778e499ea2db478fac0cb21a",
+      "ni:role": "CODE"
+    },
+    {
+      "@id": "urn:usl:native-implementation:artifact:P04:code-4",
+      "@type": [
+        "urn:usl:native-implementation:Artifact"
+      ],
+      "ni:locator": "file://usl-root/src/addons/portable-transfer-git-state.ts",
+      "ni:metadata": {
+        "@value": {
+          "role": "CODE",
+          "path": "src/addons/portable-transfer-git-state.ts",
+          "sha256": "sha256:bfa37e745998f9ee09cd085c3e293da41cb20c185161a93a2dad87aac5524984",
+          "authorityClass": "SECONDARY_AI"
+        },
+        "@type": "@json"
+      },
+      "ni:sha256": "sha256:bfa37e745998f9ee09cd085c3e293da41cb20c185161a93a2dad87aac5524984",
+      "ni:role": "CODE"
+    },
+    {
+      "@id": "urn:usl:native-implementation:artifact:P04:code-5",
+      "@type": [
+        "urn:usl:native-implementation:Artifact"
+      ],
+      "ni:locator": "file://usl-root/src/addons/portable-transfer-git-state-restore.ts",
+      "ni:metadata": {
+        "@value": {
+          "role": "CODE",
+          "path": "src/addons/portable-transfer-git-state-restore.ts",
+          "sha256": "sha256:0d9095fcbee76dd3c13d5d09e5040261766b42818d02414396a2a2cdd0571dc6",
+          "authorityClass": "SECONDARY_AI"
+        },
+        "@type": "@json"
+      },
+      "ni:sha256": "sha256:0d9095fcbee76dd3c13d5d09e5040261766b42818d02414396a2a2cdd0571dc6",
+      "ni:role": "CODE"
+    },
+    {
+      "@id": "urn:usl:native-implementation:artifact:P04:code-6",
+      "@type": [
+        "urn:usl:native-implementation:Artifact"
+      ],
+      "ni:locator": "file://usl-root/src/addons/portable-transfer-git-state-bindings.ts",
+      "ni:metadata": {
+        "@value": {
+          "role": "CODE",
+          "path": "src/addons/portable-transfer-git-state-bindings.ts",
+          "sha256": "sha256:6ff2d35b71129d5bc7b64887691a5c7e9e0e91d08e6589c325089af79d7a4ffa",
+          "authorityClass": "SECONDARY_AI"
+        },
+        "@type": "@json"
+      },
+      "ni:sha256": "sha256:6ff2d35b71129d5bc7b64887691a5c7e9e0e91d08e6589c325089af79d7a4ffa",
+      "ni:role": "CODE"
+    },
+    {
+      "@id": "urn:usl:native-implementation:artifact:P04:code-7",
+      "@type": [
+        "urn:usl:native-implementation:Artifact"
+      ],
+      "ni:locator": "file://usl-root/src/addons/portable-transfer-git-bindings.ts",
+      "ni:metadata": {
+        "@value": {
+          "role": "CODE",
+          "path": "src/addons/portable-transfer-git-bindings.ts",
+          "sha256": "sha256:de33ca248de6ace2c47e3b02292cec74534e0e75b1af376d01e4ef39f506528d",
+          "authorityClass": "SECONDARY_AI"
+        },
+        "@type": "@json"
+      },
+      "ni:sha256": "sha256:de33ca248de6ace2c47e3b02292cec74534e0e75b1af376d01e4ef39f506528d",
+      "ni:role": "CODE"
+    },
+    {
+      "@id": "urn:usl:native-implementation:artifact:P04:code-8",
+      "@type": [
+        "urn:usl:native-implementation:Artifact"
+      ],
+      "ni:locator": "file://usl-root/src/addons/checkout-guard.ts",
+      "ni:metadata": {
+        "@value": {
+          "role": "CODE",
+          "path": "src/addons/checkout-guard.ts",
+          "sha256": "sha256:031c685714c457439690fa8cb21edf52f11a486cbf1233c8737ec8e2b17c3f28",
+          "authorityClass": "SECONDARY_AI"
+        },
+        "@type": "@json"
+      },
+      "ni:sha256": "sha256:031c685714c457439690fa8cb21edf52f11a486cbf1233c8737ec8e2b17c3f28",
+      "ni:role": "CODE"
+    },
+    {
+      "@id": "urn:usl:native-implementation:artifact:P04:code-9",
+      "@type": [
+        "urn:usl:native-implementation:Artifact"
+      ],
+      "ni:locator": "file://usl-root/src/git-state-cli.ts",
+      "ni:metadata": {
+        "@value": {
+          "role": "CODE",
+          "path": "src/git-state-cli.ts",
+          "sha256": "sha256:d28ed52839c23c040e4e5cd211d96599a7542cc6faf941e649f91661e385de32",
+          "authorityClass": "SECONDARY_AI"
+        },
+        "@type": "@json"
+      },
+      "ni:sha256": "sha256:d28ed52839c23c040e4e5cd211d96599a7542cc6faf941e649f91661e385de32",
+      "ni:role": "CODE"
+    },
+    {
+      "@id": "urn:usl:native-implementation:artifact:P04:code-10",
+      "@type": [
+        "urn:usl:native-implementation:Artifact"
+      ],
+      "ni:locator": "file://usl-root/package.json",
+      "ni:metadata": {
+        "@value": {
+          "role": "CODE",
+          "path": "package.json",
+          "sha256": "sha256:fccf3c935d79a2728b320aa8c355543c291fd4ca612c9fa8f366084727465652",
+          "authorityClass": "SECONDARY_AI"
+        },
+        "@type": "@json"
+      },
+      "ni:sha256": "sha256:fccf3c935d79a2728b320aa8c355543c291fd4ca612c9fa8f366084727465652",
+      "ni:role": "CODE"
+    },
+    {
+      "@id": "urn:usl:native-implementation:artifact:P04:code-11",
+      "@type": [
+        "urn:usl:native-implementation:Artifact"
+      ],
+      "ni:locator": "file://usl-root/package-lock.json",
+      "ni:metadata": {
+        "@value": {
+          "role": "CODE",
+          "path": "package-lock.json",
+          "sha256": "sha256:e50f616e1749051edfde0a1e5ea2ae8c8dbfaedfc8d8f25f7f6e0f59af53c64a",
+          "authorityClass": "SECONDARY_AI"
+        },
+        "@type": "@json"
+      },
+      "ni:sha256": "sha256:e50f616e1749051edfde0a1e5ea2ae8c8dbfaedfc8d8f25f7f6e0f59af53c64a",
+      "ni:role": "CODE"
+    },
+    {
+      "@id": "urn:usl:native-implementation:artifact:P04:test-12",
+      "@type": [
+        "urn:usl:native-implementation:Artifact"
+      ],
+      "ni:locator": "file://usl-root/test/native-profile-restore.test.ts",
+      "ni:metadata": {
+        "@value": {
+          "role": "TEST",
+          "path": "test/native-profile-restore.test.ts",
+          "sha256": "sha256:609b6689272de67cdf8dc808243b86d012df9f7eb4a2e53825cd24c8a2b36b0b",
+          "authorityClass": "SECONDARY_AI"
+        },
+        "@type": "@json"
+      },
+      "ni:sha256": "sha256:609b6689272de67cdf8dc808243b86d012df9f7eb4a2e53825cd24c8a2b36b0b",
+      "ni:role": "TEST"
+    },
+    {
+      "@id": "urn:usl:native-implementation:artifact:P04:test-13",
+      "@type": [
+        "urn:usl:native-implementation:Artifact"
+      ],
+      "ni:locator": "file://usl-root/test/portable-transfer-git-package.test.ts",
+      "ni:metadata": {
+        "@value": {
+          "role": "TEST",
+          "path": "test/portable-transfer-git-package.test.ts",
+          "sha256": "sha256:b52720548bd5c38a94296d06652e97b35b38e584262f97cb6f804c88d8f8aed9",
+          "authorityClass": "SECONDARY_AI"
+        },
+        "@type": "@json"
+      },
+      "ni:sha256": "sha256:b52720548bd5c38a94296d06652e97b35b38e584262f97cb6f804c88d8f8aed9",
+      "ni:role": "TEST"
+    },
+    {
+      "@id": "urn:usl:native-implementation:artifact:P04:test-14",
+      "@type": [
+        "urn:usl:native-implementation:Artifact"
+      ],
+      "ni:locator": "file://usl-root/test/git-state-cli.test.ts",
+      "ni:metadata": {
+        "@value": {
+          "role": "TEST",
+          "path": "test/git-state-cli.test.ts",
+          "sha256": "sha256:2d9d8520512c92f8bfa4b870f9f3a1d5de2ccceac6112591c4fa01a3569125ab",
+          "authorityClass": "SECONDARY_AI"
+        },
+        "@type": "@json"
+      },
+      "ni:sha256": "sha256:2d9d8520512c92f8bfa4b870f9f3a1d5de2ccceac6112591c4fa01a3569125ab",
+      "ni:role": "TEST"
+    },
+    {
+      "@id": "urn:usl:native-implementation:artifact:P04:test-15",
+      "@type": [
+        "urn:usl:native-implementation:Artifact"
+      ],
+      "ni:locator": "file://usl-root/test/git-state-package-fixture.ts",
+      "ni:metadata": {
+        "@value": {
+          "role": "TEST",
+          "path": "test/git-state-package-fixture.ts",
+          "sha256": "sha256:10c8a862574d20d8b728561d3a500c06b3a03d7c9d0a1e4280914427b7fac3a5",
+          "authorityClass": "SECONDARY_AI"
+        },
+        "@type": "@json"
+      },
+      "ni:sha256": "sha256:10c8a862574d20d8b728561d3a500c06b3a03d7c9d0a1e4280914427b7fac3a5",
+      "ni:role": "TEST"
     },
     {
       "@id": "urn:usl:native-implementation:work:P07",
@@ -1091,7 +1429,7 @@
       ]
     },
     {
-      "@id": "urn:usl:native-implementation:check:998b031ee920969382ea52dc65ec3f52a337ff7ca8d1708f4baeb044eed9ef42",
+      "@id": "urn:usl:native-implementation:check:39e89d599326b156dd33c7064130cca568b61569e2ff9a6ed6b627cf72ad4d80",
       "@type": [
         "urn:usl:native-implementation:ObservedCheck"
       ],
@@ -1100,31 +1438,29 @@
         "@value": {
           "schema": "usl-native-implementation-check/v1",
           "status": "PASS",
-          "count": 82,
           "command": [
-            "env",
-            "TSX_DISABLE_CACHE=1",
             "node",
             "--import",
             "tsx",
             "--test",
             "--test-concurrency=1",
             "--test-reporter=tap",
-            "test/native-profile.test.ts",
-            "test/native-profile-store.test.ts",
-            "test/native-observation.test.ts",
-            "test/native-profile-runtime.test.ts",
-            "test/native-http.test.ts",
-            "test/native-delivery.test.ts",
-            "test/native-dispatch.test.ts",
-            "test/native-dispatch-fault.test.ts",
             "test/cli-host.test.ts",
+            "test/git-state-cli.test.ts",
+            "test/native-agent-http.test.ts",
             "test/native-agent.test.ts",
-            "test/native-agent-http.test.ts"
+            "test/native-delivery.test.ts",
+            "test/native-dispatch-fault.test.ts",
+            "test/native-dispatch.test.ts",
+            "test/native-http.test.ts",
+            "test/native-observation.test.ts",
+            "test/native-profile-restore.test.ts",
+            "test/native-profile-runtime.test.ts",
+            "test/native-profile-store.test.ts",
+            "test/native-profile.test.ts",
+            "test/portable-transfer-git-package.test.ts"
           ],
-          "recordedAt": "2026-11-03 05:28:33 UTC",
-          "baseCommit": "264f034cc07d6a58164f1c508ef8beb5dc7c860f",
-          "revisionKind": "CURRENT_BYTE_SNAPSHOT",
+          "count": 99,
           "pins": {
             "src/addons/native-profile.ts": "sha256:f7050a87b1227f5286c406f8f1c917224de492a2bee4291232d6bcbca26809d2",
             "test/native-profile.test.ts": "sha256:7c4178d2f1dd782f8e79b090c6d3b3ffee970ba73236da25452008bc93bbe098",
@@ -1147,12 +1483,30 @@
             "src/addons/native-agent.ts": "sha256:8f5c539cb4130242e1c2836c093faab9fbad4ede9d71d9a14677f545770e1f1e",
             "src/addons/native-agent-http.ts": "sha256:1b79bc61ed6d8501ed50d2591e0118da1a5a112e09ba820e704f8af83d724beb",
             "test/native-agent.test.ts": "sha256:40f237967d0b2e570d72a361db3e6ab43c34bcb32b6be6795cc2457233096ff8",
-            "test/native-agent-http.test.ts": "sha256:0e55be95cf7c5f88ff4d3a8d91e3dc904f7d59665c04243361028c5a3bf71e4c"
+            "test/native-agent-http.test.ts": "sha256:0e55be95cf7c5f88ff4d3a8d91e3dc904f7d59665c04243361028c5a3bf71e4c",
+            "src/addons/native-profile-restore.ts": "sha256:d2686663e620ed1d076f2c5fbc467592cb815e0c98627cc69b4a1d844d0579ee",
+            "src/addons/portable-transfer-git-package.ts": "sha256:f16f4278dc4f8fc0c64fe52349ccc68cd550ececaef90d560ad1e4526f2094d0",
+            "src/addons/portable-transfer-git.ts": "sha256:2b678af85610457daf1a311386ab6c1f9a657569778e499ea2db478fac0cb21a",
+            "src/addons/portable-transfer-git-state.ts": "sha256:bfa37e745998f9ee09cd085c3e293da41cb20c185161a93a2dad87aac5524984",
+            "src/addons/portable-transfer-git-state-restore.ts": "sha256:0d9095fcbee76dd3c13d5d09e5040261766b42818d02414396a2a2cdd0571dc6",
+            "src/addons/portable-transfer-git-state-bindings.ts": "sha256:6ff2d35b71129d5bc7b64887691a5c7e9e0e91d08e6589c325089af79d7a4ffa",
+            "src/addons/portable-transfer-git-bindings.ts": "sha256:de33ca248de6ace2c47e3b02292cec74534e0e75b1af376d01e4ef39f506528d",
+            "src/addons/checkout-guard.ts": "sha256:031c685714c457439690fa8cb21edf52f11a486cbf1233c8737ec8e2b17c3f28",
+            "src/git-state-cli.ts": "sha256:d28ed52839c23c040e4e5cd211d96599a7542cc6faf941e649f91661e385de32",
+            "package.json": "sha256:fccf3c935d79a2728b320aa8c355543c291fd4ca612c9fa8f366084727465652",
+            "package-lock.json": "sha256:e50f616e1749051edfde0a1e5ea2ae8c8dbfaedfc8d8f25f7f6e0f59af53c64a",
+            "test/native-profile-restore.test.ts": "sha256:609b6689272de67cdf8dc808243b86d012df9f7eb4a2e53825cd24c8a2b36b0b",
+            "test/portable-transfer-git-package.test.ts": "sha256:b52720548bd5c38a94296d06652e97b35b38e584262f97cb6f804c88d8f8aed9",
+            "test/git-state-cli.test.ts": "sha256:2d9d8520512c92f8bfa4b870f9f3a1d5de2ccceac6112591c4fa01a3569125ab",
+            "test/git-state-package-fixture.ts": "sha256:10c8a862574d20d8b728561d3a500c06b3a03d7c9d0a1e4280914427b7fac3a5"
           },
           "output": {
             "path": "research/native-development/implementation/test-output.tap",
-            "sha256": "sha256:ae5544aba5b7a49bb655d6438816cc561791091cd20577e3d1872597a1d486a1"
+            "sha256": "sha256:faa7d0ae26e9d8d5de721b4ecc27f3fd9d66de9ac94107b4d56b2e1150c9cb28"
           },
+          "recordedAt": "2026-11-09 09:21:34 UTC",
+          "baseCommit": "1d49f0cad82ab12b59d9d35f36ed5f1cc251d77e",
+          "revisionKind": "CURRENT_BYTE_SNAPSHOT",
           "evidenceRole": "RECORDED_LOCAL_RUN_NOT_SIGNED_ATTESTATION",
           "authorityClass": "SECONDARY_AI"
         },

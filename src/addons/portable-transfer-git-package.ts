@@ -45,6 +45,7 @@ const importSchema = verifySchema.extend({ schema: z.literal("usl-git-state-pack
   worktreePath: leaf, freshnessMode: z.enum(["HISTORICAL_SNAPSHOT", "LOCAL_BRANCH"]).default("HISTORICAL_SNAPSHOT"),
   files: z.array(z.strictObject({ nativeId: label, representationId: label, path: z.string().min(1).max(1024).refine(safeRestorePath),
     expectedByteDigest: digest, expectedByteLength: z.number().int().min(0).max(64 * 1024 * 1024) })).max(1024) })
+export const parseGitStatePackageImport = (input: unknown) => freezeContract(importSchema.parse(contractSnapshot(input, META)))
 const remaining = (end: number) => { deadline(end); return Math.max(1, end - Date.now()) }
 const json = (bytes: Uint8Array): unknown => JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes))
 const entries = async (root: string, expected: string[]) => {
@@ -151,7 +152,7 @@ export async function verifyGitStatePackage(input: unknown) {
 
 /** Restore through the existing independent history/index/working-byte verifier, with one shared deadline. */
 export async function importGitStatePackage(input: unknown) {
-  const r = importSchema.parse(contractSnapshot(input, META)), end = Date.now() + r.maxDurationMs
+  const r = parseGitStatePackageImport(input), end = Date.now() + r.maxDurationMs
   const limits = { maxBundleBytes: r.maxBundleBytes, maxUncompressedBytes: r.maxUncompressedBytes, maxCheckoutBytes: r.maxCheckoutBytes,
     maxObjects: r.maxObjects, maxStateBytes: r.maxStateBytes, maxStateEntries: r.maxStateEntries }
   const checked = await verifyGitStatePackage({ schema: "usl-git-state-package-verify/v1", artifactPath: r.artifactPath,

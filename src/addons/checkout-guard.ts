@@ -163,7 +163,8 @@ const git = async (cwd: string, args: readonly string[], budget: Budget): Promis
   const remainingMs = budget.deadline - Date.now()
   if (remainingMs < 1 || budget.remaining < 1) throw new Error("checkout guard observation exceeded its shared bound")
   const result = await new Promise<GitResult>((done, reject) => {
-    execFile(GIT, ["-C", cwd, "-c", "core.hooksPath=/dev/null", "-c", "core.fsmonitor=false", "-c", "core.attributesfile=/dev/null", "-c", "diff.external=", ...args], {
+    // Porcelain diff may refresh stat entries even during a read-only probe.
+    execFile(GIT, ["-C", cwd, "-c", "core.hooksPath=/dev/null", "-c", "core.fsmonitor=false", "-c", "core.attributesfile=/dev/null", "-c", "diff.external=", "-c", "diff.autoRefreshIndex=false", ...args], {
       shell: false, timeout: remainingMs, maxBuffer: Math.min(MAX_OUTPUT, budget.remaining), encoding: "utf8",
       env: { PATH, GIT_CONFIG_NOSYSTEM: "1", GIT_CONFIG_GLOBAL: process.platform === "win32" ? "NUL" : "/dev/null", GIT_OPTIONAL_LOCKS: "0", LC_ALL: "C" },
     }, (error, stdout, stderr) => {
