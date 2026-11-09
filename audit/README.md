@@ -15,12 +15,13 @@ scratch 1 GiB 이내의 관리형 runner를 사용한다. 같은 가설에서 �
 | binding-registration / P04 | 로컬 owner registry의 기존 profile CAS에 복원·정확한 binding 선택·전체 restore 재검사를 연결했다. stale owner/state/handle·선택하지 않은 mapping 변경·정책 제거·늦은 활성화는 HOLD/CONFLICT다. 불명 CAS는 재시도하지 않고 복원 파일을 보존한다. |
 | snapshot-crash / CP05의 로컬 범위 | 실제 Linux 협력 file-lock owner와 Git capture journal 구현. 중단 전후의 부분 결과·자식 생존·게시 응답 유실을 구분하며, retry 예산을 유지하고 미확인 게시를 자동 재실행하지 않는다. 실제 DB/FS snapshot owner 및 전원 차단 인수는 아직 별도다. |
 | CP04 객체 이력 하위 범위 | 명시한 object store로 alternates·shallow/partial prerequisites를 수집하고 원본 삭제 후 독립 bare 복원을 구현했다. Node 22/24 각각 집중 13 PASS. LFS 실제 payload·재귀 submodule·dirty/sparse 통합은 아직 별도다. |
-| CP04 재귀·LFS 패키지 | 명시적 repository binding으로 재귀 이력과 실제 LFS bytes를 묶는 구현·추가 반례 13개를 작성했다. 새 모듈 범위의 타입·declaration 생성은 PASS, Git fixture 실행은 관리형 admission 대기로 NOT_RUN이다. |
+| CP04 재귀·LFS 패키지 | 명시적 repository binding으로 재귀 이력과 실제 LFS bytes를 묶었다. 관리형 admission이 열린 뒤 Git fixture 13개가 Node 22/24 각각 PASS했다. 타입·declaration도 PASS. dirty/sparse 통합은 별도다. |
 | P07 GitHub adapter | Node 22/24 각각 mock 경계 18개와 실제 공개 API 검사 2개 PASS. 타입·declaration 생성 PASS. SDK package 등록/설치와 native 통합 projection 갱신은 별도다. |
 | CP09 표준 profile registry | 기존 74개 ID/원문 기록을 보존하는 versioned registry와 선택·migration 계약 구현. Node 22/24 각각 순수 계약 검사 12개, 타입·declaration 생성과 baseline 보존 검사 PASS. 74개 표준/제품 구현 완료가 아니다. |
 | CP12 revision DAG | resource/revision/representation 분리, actor incarnation/operation 충돌 보존, 명시적 선택·typed set merge 구현. Node 22/24 각각 21 PASS, 타입·declaration PASS. in-memory 계약이며 실제 장치·durable CAS·peer 인증은 별도다. |
 | CP13 retention | Ed25519 peer ack·monotonic 보존 기간·archive read-back·payload GC·epoch 재가입·restore-as-new 구현. CP12/CP13 합계 Node 22/24 각각 47 PASS, 타입·declaration PASS. 실제 장치/production archive/durable owner CAS와 구별한다. |
-| 다음 단계 | 관리형 CP04 Git fixture·패키지/통합 검증과 Git 작업환경 dirty/sparse 통합을 이어간다. 실제 domain data 교환(CP10), owner 현재 상태 대조(CP14), 나머지 native 작업도 남아 있다. OS/장치·owner 운영 자료 인수는 해당 외부 조건을 확인해야 한다. |
+| CP14 owner reconciliation | 불변 history·versioned owner profile·exact operation/state 대조·query 예약·dry conditional plan과 기존 recovery bridge 구현. Node 22/24 각각 계약 31개, 실제 receipt IO 2개, 실제 managed-run owner 조회 2개 PASS. 실제 business owner 적용·분산 exactly-once는 주장하지 않는다. |
+| 다음 단계 | 최신 전체 회귀·패키지/통합 검증과 Git 작업환경 dirty/sparse 통합을 이어간다. 실제 domain data 교환(CP10), 나머지 native 작업도 남아 있다. OS/장치·owner 운영 자료 인수는 해당 외부 조건을 확인해야 한다. |
 
 현재 집중 실행은 Node 24.20.0이다. 초기 관련 **13 PASS**, 후속 변경·CLI 경계 **9 PASS**,
 타입·빌드·설치 package gate PASS. 13과 9에는 겹치는 검사가 있으므로 합산하지 않는다.
@@ -375,6 +376,47 @@ archive를 사용했고, private key를 JSON이나 로그에 기록하지 않았
 archive의 영속성, owner 권한의 현재 유효성 또는 전체 CI 성공으로 승격하지 않는다.
 18:12 UTC 관리형 runner의 사용 가능 메모리는 11,738,691,584 bytes로 예비 한도
 12,884,901,888 bytes보다 작았으며, 임시 Git/설치 작업의 admission 차단은 그대로다.
+
+### CP14 owner 대조와 대기 중 CP04 Git fixture 인수
+
+[owner reconciliation](../docs/OWNER_RECONCILIATION.md)은 historical intent/receipt를 그대로
+보관하고 exact operation namespace/key/semantic digest, owner/scope/resource/effect domain,
+현재 state/token pin을 별도 observation에서 비교한다. 조회 전 예약과 이후 결과를 hash chain에
+append하며, request 재사용·history 변조·unknown/nonterminal·만료·철회·timeout·늦은 응답·
+예산 초과를 HOLD한다. 재시작에서도 미확인 예약을 자동 재조회하지 않고 누적 query 예산을 유지한다.
+조건부 변경은 live 관측과 등록된 owner idempotency/CAS 범위에서 state/token을 재확인한
+dry plan만 반환한다. 실제 mutation port가 없고 owner mutation 요청 수는 0이다.
+
+초기 편집에서 누락된 닫는 괄호를 수정했다. 첫 보존 타입 검사에서는 테스트 코드의 union
+`includes` 인자 TS2345와 readonly digest 대입 TS2540이 실패했다. 이를 수정하기 전의
+Node 24 계약 **31 PASS**와 타입 실패는
+`.usl/local/checks/owner-reconciliation-66845542ff7f43b792bd030d59078cee`에 보존했다.
+최종 `.usl/local/checks/owner-reconciliation-final-de7c1ea92896433f92c89a00ed7a3f67`에서는
+**Node 24.20.0/22.23.4 각각 33 PASS**(mock 계약 31 + 실제 owner read 2), 엄격한 타입과
+declaration 생성 PASS다. Node heap 96/256 MiB, 명령 45초, log/file 1 MiB, core dump 금지를
+유지했다. 같은 계약 검사를 중복 합산하지 않는다.
+
+실제 조회 대상은 이번 작업에서 이미 완료한 명시적 managed run 한 건이다. private 등록
+directory/project/run ID에 한정해 canonical owner ledger와 실제 systemd user scope를 조회했다.
+ledger에서 operation 의미를 독립 재계산하고 상태 조회 전후의 source digest를 비교했다.
+결과는 **MANAGED_RUN_LIFECYCLE_ONLY**다. 원래 제출 intent 대신 DERIVED_OWNER_REFERENCE를
+사용하며 해당 job의 업무 효과, HSWM 적용, owner CAS 또는 분산 중복 방지 성공을 뜻하지 않는다.
+등록 파일은 ignored local 폴더에만 있고 raw 경로·환경·token을 public 관측에 넣지 않았다.
+
+19:03 UTC 재확인에서 관리형 memory reserve 차단이 해소되어 실제 임시 filesystem 검사도
+재개했다. 실행 `9a1f2aafedf34d3ca42e89b2db7cd424`에서 Node 22/24 각각 recovery bridge
+**2 PASS**: 기존 `connectCliReconciler`로 실제 receipt를 읽고 별도 reconciliation을 한 번만
+append하며, 원래 intent 불변·permanent lock·unsupported owner의 UNKNOWN/조회 0회를 확인했다.
+따라서 CP14의 서로 다른 검사는 각 Node에서 총 **35개**다. 실제 business owner나 durable
+distributed protocol의 완료로 확대하지 않는다.
+
+그 직전 실행 `9ff6975bb34d4cbfb4030dce77b4ed1f`는 CP04 재귀/LFS fixture **13개**와 기존
+CLI recovery **8개**, 합계 **21 PASS**를 Node 22/24 각각 기록했다. 모든 Git 원본 삭제 후
+독립 복원, SHA-1/SHA-256 gitlink, 실제 LFS bytes, missing/corrupt payload·edge·cycle·depth·
+aggregate 예산·기존 목적지 보존을 확인했다. 과거 admission 실패는 위에 보존하고 이 새 실행으로
+Git fixture의 NOT_RUN을 해소한다. dirty/sparse 통합, 최신 전체 suite·설치 package는 별도다.
+두 관리형 실행은 RAM 2 GiB, disk 1 GiB, private tmpfs 64 MiB, 각 180/300초로 제한했다.
+원시 node22/node24 로그와 source hash는 해당 run의 artifact store에 남아 있다.
 
 ## 2026-11-09 Lean 안정화·B4 Linux 코어 인수 완료
 
