@@ -2,8 +2,8 @@
   "schema": "usl-development-lineage-catalog/v1",
   "id": "lineage:usl-development-2026-10-07",
   "authority": "SECONDARY_AI",
-  "recordedOn": "2026-11-06",
-  "sourceCommit": "ded1a94c1bfaf8374040ac6b5e37f294b038894d",
+  "recordedOn": "2026-11-09",
+  "sourceCommit": "e27501c9189c8499888c05ef97266a28d0f72ffb",
   "userRequest": {
     "id": "user:usl-lineage-request-2026-10-07",
     "authority": "USER_PRIMARY",
@@ -595,6 +595,30 @@
         "package:CP20",
         "package:CP23"
       ]
+    },
+    {
+      "id": "milestone:usl:lean-process-lifecycle-2026-11-09",
+      "commit": "e62640a5687e49364140061632c699005c5df30e",
+      "title": "Lean import 범위·timeout 자식 정리·UTF-8/출력 한도 수정",
+      "sourcePath": "src/integrations/lean4.ts",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": [
+        "package:CP20",
+        "package:CP23"
+      ]
+    },
+    {
+      "id": "milestone:usl:b4-linux-core-acceptance-2026-11-09",
+      "commit": "e27501c9189c8499888c05ef97266a28d0f72ffb",
+      "title": "B4 Linux 코어 인수·Node 22/24 각 661 PASS·Lean 반복 검증",
+      "sourcePath": "audit/README.md",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": [
+        "package:CP20",
+        "package:CP23"
+      ]
     }
   ],
   "nextTask": "task:usl-remaining:coordinated-export",
@@ -977,7 +1001,7 @@
     },
     "implementationBoundary": "평가 관점과 비교 계약의 로컬 그래프다. 새 점수 계산기·학습기·HSWM 실행이나 측정된 순위를 구현했다고 주장하지 않는다."
   },
-  "previousSourceCommit": "8fc1ee0afda20203f71260ecb70c18cfc1b8ad24",
+  "previousSourceCommit": "ded1a94c1bfaf8374040ac6b5e37f294b038894d",
   "refreshRequest": {
     "id": "user:usl-lineage-refresh-2026-10-22",
     "authority": "USER_PRIMARY",
