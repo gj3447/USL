@@ -16,9 +16,9 @@
       "d:status": "LOCAL_CASES_PASS",
       "d:implementation": "IMPLEMENTED_LOCAL_SCOPE",
       "d:scope": "OWNER_OPT_IN_CHECKOUT_GUARD_AND_LOCAL_COMPATIBILITY",
-      "d:recordedAt": "2026-10-13T16:00:46.000541+00:00",
+      "d:recordedAt": "2026-11-09T11:41:07.044374+00:00",
       "d:authority": "SECONDARY_AI",
-      "d:sourceCommit": "7d1a3f1a1d6d101273a97c70731e75f10c9026ba",
+      "d:sourceCommit": "9cee253de312b9a3f82fc96dcc542e04f7c649a6",
       "d:criterion": [
         {
           "@id": "criterion:DG01-C1"
@@ -84,9 +84,9 @@
       "d:status": "LOCAL_CASES_PASS",
       "d:implementation": "IMPLEMENTED_LOCAL_SCOPE",
       "d:scope": "PINNED_FILES_EXPORT_AND_EXPLICIT_EXTERNAL_DEPENDENCIES",
-      "d:recordedAt": "2026-10-13T16:00:46.000541+00:00",
+      "d:recordedAt": "2026-11-09T11:41:07.044374+00:00",
       "d:authority": "SECONDARY_AI",
-      "d:sourceCommit": "7d1a3f1a1d6d101273a97c70731e75f10c9026ba",
+      "d:sourceCommit": "9cee253de312b9a3f82fc96dcc542e04f7c649a6",
       "d:criterion": [
         {
           "@id": "criterion:PT02-C1"
@@ -188,9 +188,9 @@
       "d:status": "LOCAL_CASES_PASS",
       "d:implementation": "IMPLEMENTED_FILE_PROFILE_GIT_PENDING",
       "d:scope": "PINNED_FILE_RESTORE_REBINDING_REJECTION_ONLY_GIT_RESTORE_PENDING",
-      "d:recordedAt": "2026-10-13T16:00:46.000541+00:00",
+      "d:recordedAt": "2026-11-09T11:41:07.044374+00:00",
       "d:authority": "SECONDARY_AI",
-      "d:sourceCommit": "7d1a3f1a1d6d101273a97c70731e75f10c9026ba",
+      "d:sourceCommit": "9cee253de312b9a3f82fc96dcc542e04f7c649a6",
       "d:criterion": [
         {
           "@id": "criterion:PT03-C1"
@@ -283,9 +283,9 @@
       "d:status": "LOCAL_CASES_PASS",
       "d:implementation": "LOCAL_ACCEPTANCE_AND_CI_MATRIX",
       "d:scope": "LINUX_LOCAL_ONLY; PT04-C3_LINUX_MEASURED_OTHER_PLATFORMS_NOT_RUN",
-      "d:recordedAt": "2026-10-13T16:00:46.000541+00:00",
+      "d:recordedAt": "2026-11-09T11:41:07.044374+00:00",
       "d:authority": "SECONDARY_AI",
-      "d:sourceCommit": "7d1a3f1a1d6d101273a97c70731e75f10c9026ba",
+      "d:sourceCommit": "9cee253de312b9a3f82fc96dcc542e04f7c649a6",
       "d:criterion": [
         {
           "@id": "criterion:PT04-C1"
@@ -341,9 +341,9 @@
         "prov:Entity"
       ],
       "d:path": "research/development-progress/receipt.json",
-      "d:sha256": "sha256:d8c169cdad37ab8ee917235e21f498d01c663a7f5d21347cc7eee6c6acf767de",
-      "d:tapDigest": "sha256:ed6aaeeb8c7ff7200ed924d7fcd48fa0e4a6a5a3c455791a4224089a9c463353",
-      "d:acceptanceDigest": "sha256:7c9651310b1681a34e5da4d42996be52bd470827b6ab67df7ce9ccbf4480904b",
+      "d:sha256": "sha256:3355797652ab53e3ff3239cfc30c2d91277d78701a0d595ecc2673d23e7573ee",
+      "d:tapDigest": "sha256:0b73bfe2522d54491362a36d046fe8713789d653258530622293d5e1ee998e43",
+      "d:acceptanceDigest": "sha256:b2a86b1ac9ed6c5dbb58346a49b488325411f14ac60e3ca271af5533b22e6cc4",
       "d:acceptance": {
         "@id": "urn:usl:development-progress:acceptance"
       }
@@ -355,8 +355,8 @@
         "prov:Entity"
       ],
       "d:path": "research/development-progress/acceptance.json",
-      "d:sha256": "sha256:7c9651310b1681a34e5da4d42996be52bd470827b6ab67df7ce9ccbf4480904b",
-      "d:sourceCommit": "7d1a3f1a1d6d101273a97c70731e75f10c9026ba",
+      "d:sha256": "sha256:b2a86b1ac9ed6c5dbb58346a49b488325411f14ac60e3ca271af5533b22e6cc4",
+      "d:sourceCommit": "9cee253de312b9a3f82fc96dcc542e04f7c649a6",
       "d:linux": "LOCAL_PASS",
       "d:macos": "NOT_RUN",
       "d:windows": "NOT_RUN",

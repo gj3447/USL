@@ -2,307 +2,307 @@ TAP version 13
 # Subtest: selected local and Git representations preserve graph identities while relocated addresses change
 ok 1 - selected local and Git representations preserve graph identities while relocated addresses change
   ---
-  duration_ms: 36.379246
+  duration_ms: 48.533344
   type: 'test'
   ...
 # Subtest: binding requires explicit, known, unique graph resource selections
 ok 2 - binding requires explicit, known, unique graph resource selections
   ---
-  duration_ms: 4.53984
+  duration_ms: 5.18042
   type: 'test'
   ...
 # Subtest: binding snapshots mutable callers before workspace resolution
 ok 3 - binding snapshots mutable callers before workspace resolution
   ---
-  duration_ms: 3.387261
+  duration_ms: 3.676612
   type: 'test'
   ...
 # Subtest: explicit workspace inspection hashes files and emits a redacted Git candidate
 ok 4 - explicit workspace inspection hashes files and emits a redacted Git candidate
   ---
-  duration_ms: 58.071862
+  duration_ms: 101.376692
   type: 'test'
   ...
 # Subtest: worktree facts survive a moved registered root and report a common Git directory
 ok 5 - worktree facts survive a moved registered root and report a common Git directory
   ---
-  duration_ms: 40.098352
+  duration_ms: 44.62448
   type: 'test'
   ...
 # Subtest: a linked worktree uses the main checkout common Git directory
 ok 6 - a linked worktree uses the main checkout common Git directory
   ---
-  duration_ms: 46.567193
+  duration_ms: 55.382652
   type: 'test'
   ...
 # Subtest: ordinary directories and unborn repositories are distinguished without origin
 ok 7 - ordinary directories and unborn repositories are distinguished without origin
   ---
-  duration_ms: 28.875615
+  duration_ms: 32.773976
   type: 'test'
   ...
 # Subtest: limits and input contracts fail before filesystem resolution
 ok 8 - limits and input contracts fail before filesystem resolution
   ---
-  duration_ms: 3.776172
+  duration_ms: 3.509727
   type: 'test'
   ...
 # Subtest: operation keys block duplicate and conflicting effects, including concurrent requests
 ok 9 - operation keys block duplicate and conflicting effects, including concurrent requests
   ---
-  duration_ms: 3387.317862
+  duration_ms: 3461.657498
   type: 'test'
   ...
 # Subtest: moving a workspace changes the plan while retaining logical operation identity
 ok 10 - moving a workspace changes the plan while retaining logical operation identity
   ---
-  duration_ms: 2163.491959
+  duration_ms: 2267.525822
   type: 'test'
   ...
 # Subtest: an incomplete reservation left by interruption remains blocked
 ok 11 - an incomplete reservation left by interruption remains blocked
   ---
-  duration_ms: 1841.034118
+  duration_ms: 1830.493541
   type: 'test'
   ...
 # Subtest: CLI exposes binding inspection, operation keys and historical receipt inspection
 ok 12 - CLI exposes binding inspection, operation keys and historical receipt inspection
   ---
-  duration_ms: 3779.187936
+  duration_ms: 3805.097274
   type: 'test'
   ...
 # Subtest: manifest preserves owner-scoped identities despite equal raw-byte hashes
 ok 13 - manifest preserves owner-scoped identities despite equal raw-byte hashes
   ---
-  duration_ms: 17.178808
+  duration_ms: 13.791255
   type: 'test'
   ...
 # Subtest: explicit fork alone permits a cross-resource parent and boundary pins close omitted history
 ok 14 - explicit fork alone permits a cross-resource parent and boundary pins close omitted history
   ---
-  duration_ms: 1.754549
+  duration_ms: 1.800235
   type: 'test'
   ...
 # Subtest: identity, revision DAG, tombstone, and closed-boundary violations are refused
 ok 15 - identity, revision DAG, tombstone, and closed-boundary violations are refused
   ---
-  duration_ms: 2.419317
+  duration_ms: 2.485241
   type: 'test'
   ...
 # Subtest: portable ASCII paths reject traversal, Windows aliases, collisions, and unknown fields
 ok 16 - portable ASCII paths reject traversal, Windows aliases, collisions, and unknown fields
   ---
-  duration_ms: 4.501345
+  duration_ms: 5.761267
   type: 'test'
   ...
 # Subtest: unknown dialects, duplicate IDs, invalid declared time, and boundary identity mismatch are refused
 ok 17 - unknown dialects, duplicate IDs, invalid declared time, and boundary identity mismatch are refused
   ---
-  duration_ms: 6.411494
+  duration_ms: 3.287911
   type: 'test'
   ...
 # Subtest: a declared bundle-relative location can relocate without changing identity or content pin
 ok 18 - a declared bundle-relative location can relocate without changing identity or content pin
   ---
-  duration_ms: 0.942197
+  duration_ms: 1.022087
   type: 'test'
   ...
 # Subtest: a valid revision diamond is accepted and declared observation time never selects a latest revision
 ok 19 - a valid revision diamond is accepted and declared observation time never selects a latest revision
   ---
-  duration_ms: 2.804272
+  duration_ms: 2.621718
   type: 'test'
   ...
 # Subtest: host check is manifest-only and rejects mismatched policy pins
 ok 20 - host check is manifest-only and rejects mismatched policy pins
   ---
-  duration_ms: 3.039081
+  duration_ms: 2.610655
   type: 'test'
   ...
 # Subtest: manifest input is bounded and envelope digests cannot be reconstructed after tampering
 ok 21 - manifest input is bounded and envelope digests cannot be reconstructed after tampering
   ---
-  duration_ms: 12.699303
+  duration_ms: 11.308655
   type: 'test'
   ...
 # Subtest: a lexically intervening filename cannot conceal a file/directory collision
 ok 22 - a lexically intervening filename cannot conceal a file/directory collision
   ---
-  duration_ms: 0.751699
+  duration_ms: 0.720672
   type: 'test'
   ...
 # Subtest: parsing snapshots source data before later source mutation
 ok 23 - parsing snapshots source data before later source mutation
   ---
-  duration_ms: 0.467083
+  duration_ms: 0.543328
   type: 'test'
   ...
 # Subtest: a manifest at its byte limit still round-trips inside its envelope
 ok 24 - a manifest at its byte limit still round-trips inside its envelope
   ---
-  duration_ms: 487.850105
+  duration_ms: 484.781722
   type: 'test'
   ...
 # Subtest: stable resource IDs allow root relocation while representations remain explicit
 ok 25 - stable resource IDs allow root relocation while representations remain explicit
   ---
-  duration_ms: 17.954861
+  duration_ms: 39.453583
   type: 'test'
   ...
 # Subtest: locator selection is explicit and carries no local workspace requirement
 ok 26 - locator selection is explicit and carries no local workspace requirement
   ---
-  duration_ms: 0.909492
+  duration_ms: 0.901347
   type: 'test'
   ...
 # Subtest: parser rejects mutable, credentialed and nonportable representations
 ok 27 - parser rejects mutable, credentialed and nonportable representations
   ---
-  duration_ms: 0.782591
+  duration_ms: 0.795734
   type: 'test'
   ...
 # Subtest: public boundaries capture immutable data and reject inherited/getter fields
 ok 28 - public boundaries capture immutable data and reject inherited/getter fields
   ---
-  duration_ms: 0.921157
+  duration_ms: 0.941013
   type: 'test'
   ...
 # Subtest: workspace resolution rejects a symlink that leaves its registered root
 ok 29 - workspace resolution rejects a symlink that leaves its registered root
   ---
-  duration_ms: 4.27612
+  duration_ms: 5.706668
   type: 'test'
   ...
 # Subtest: native IDs and a filesystem-root workspace remain representable
 ok 30 - native IDs and a filesystem-root workspace remain representable
   ---
-  duration_ms: 1.079986
+  duration_ms: 1.21684
   type: 'test'
   ...
 # Subtest: literal filenames cannot turn into a different file's line selector
 ok 31 - literal filenames cannot turn into a different file's line selector
   ---
-  duration_ms: 2.620353
+  duration_ms: 4.222814
   type: 'test'
   ...
 # Subtest: native Windows drive paths map to RFC 8089 locator paths; other Windows forms stay unrepresentable
 ok 32 - native Windows drive paths map to RFC 8089 locator paths; other Windows forms stay unrepresentable
   ---
-  duration_ms: 0.49588
+  duration_ms: 0.678191
   type: 'test'
   ...
 # Subtest: remapping a real linked worktree rejects a stale main-worktree plan before an attempt
 ok 33 - remapping a real linked worktree rejects a stale main-worktree plan before an attempt
   ---
-  duration_ms: 1231.203908
+  duration_ms: 1353.018584
   type: 'test'
   ...
 # Subtest: a shared operation store prevents re-execution after remapping between real worktrees
 ok 34 - a shared operation store prevents re-execution after remapping between real worktrees
   ---
-  duration_ms: 2222.806482
+  duration_ms: 2315.741262
   type: 'test'
   ...
 # Subtest: separate operation stores are an explicit cross-worktree duplicate-execution limitation
 ok 35 - separate operation stores are an explicit cross-worktree duplicate-execution limitation
   ---
-  duration_ms: 2977.428976
+  duration_ms: 3015.905927
   type: 'test'
   ...
 # Subtest: a Git branch HEAD change is not attested when the declared pinned files are unchanged
 ok 36 - a Git branch HEAD change is not attested when the declared pinned files are unchanged
   ---
-  duration_ms: 1113.414701
+  duration_ms: 1097.989939
   type: 'test'
   ...
 # Subtest: a changed pinned runner in a sibling worktree blocks before the external effect
 ok 37 - a changed pinned runner in a sibling worktree blocks before the external effect
   ---
-  duration_ms: 754.880859
+  duration_ms: 758.758598
   type: 'test'
   ...
 # Subtest: worktree graph rebinding preserves complete logical links while selecting divergent content
 ok 38 - worktree graph rebinding preserves complete logical links while selecting divergent content
   ---
-  duration_ms: 66.648635
+  duration_ms: 100.628665
   type: 'test'
   ...
 # Subtest: CLI inspection selects the linked worktree through host-relative workspace configuration
 ok 39 - CLI inspection selects the linked worktree through host-relative workspace configuration
   ---
-  duration_ms: 860.380925
+  duration_ms: 1130.000099
   type: 'test'
   ...
 # Subtest: a subdirectory workspace observes its enclosing Git root without asserting checkout identity
 ok 40 - a subdirectory workspace observes its enclosing Git root without asserting checkout identity
   ---
-  duration_ms: 62.444916
+  duration_ms: 84.442487
   type: 'test'
   ...
 # Subtest: a worktree directory digest declaration remains unchecked rather than proving a tree snapshot
 ok 41 - a worktree directory digest declaration remains unchecked rather than proving a tree snapshot
   ---
-  duration_ms: 48.370839
+  duration_ms: 71.571635
   type: 'test'
   ...
 # Subtest: inspects explicit main and linked-worktree representations as one logical resource
 ok 42 - inspects explicit main and linked-worktree representations as one logical resource
   ---
-  duration_ms: 95.228132
+  duration_ms: 140.992557
   type: 'test'
   ...
 # Subtest: observes dirty working tree and index state independently per worktree
 ok 43 - observes dirty working tree and index state independently per worktree
   ---
-  duration_ms: 117.720544
+  duration_ms: 125.787271
   type: 'test'
   ...
 # Subtest: observes detached HEAD at the same commit without merging distinct representations
 ok 44 - observes detached HEAD at the same commit without merging distinct representations
   ---
-  duration_ms: 67.328793
+  duration_ms: 74.068627
   type: 'test'
   ...
 # Subtest: git worktree move plus host remapping preserves selected resource and representation IDs
 ok 45 - git worktree move plus host remapping preserves selected resource and representation IDs
   ---
-  duration_ms: 51.912624
+  duration_ms: 55.732282
   type: 'test'
   ...
 # Subtest: manual main and linked-worktree moves report NO_REPOSITORY before repair and recover after repair
 ok 46 - manual main and linked-worktree moves report NO_REPOSITORY before repair and recover after repair
   ---
-  duration_ms: 50.120634
+  duration_ms: 64.345035
   type: 'test'
   ...
 # Subtest: observes limitation: a copied linked checkout retains Git metadata pointing at the original common directory
 ok 47 - observes limitation: a copied linked checkout retains Git metadata pointing at the original common directory
   ---
-  duration_ms: 50.138981
+  duration_ms: 62.953281
   type: 'test'
   ...
 # Subtest: observes limitation: removing a selected worktree never falls back to a sibling and a recreated path has no cached Git identity
 ok 48 - observes limitation: removing a selected worktree never falls back to a sibling and a recreated path has no cached Git identity
   ---
-  duration_ms: 36.358066
+  duration_ms: 39.896936
   type: 'test'
   ...
 # Subtest: observes limitation: sparse checkout omission has no representation fallback
 ok 49 - observes limitation: sparse checkout omission has no representation fallback
   ---
-  duration_ms: 36.481851
+  duration_ms: 39.802351
   type: 'test'
   ...
 # Subtest: rejects a symlink from one worktree into another registered worktree
 ok 50 - rejects a symlink from one worktree into another registered worktree
   ---
-  duration_ms: 26.850481
+  duration_ms: 38.160647
   type: 'test'
   ...
 # Subtest: observes limitation: a wrong workspace alias can match bytes while its Git head differs
 ok 51 - observes limitation: a wrong workspace alias can match bytes while its Git head differs
   ---
-  duration_ms: 70.148014
+  duration_ms: 94.063236
   type: 'test'
   ...
 1..51
@@ -313,4 +313,4 @@ ok 51 - observes limitation: a wrong workspace alias can match bytes while its G
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 12012.872557
+# duration_ms 12392.305686

@@ -82,6 +82,13 @@ dependency도 거부한다. closure/구현 그래프 검사는 합쳐 **6 PASS**
 `d6d6cd2cd5f9421dbf27dc981900a84c`, 경계 보완 후 최종 `4dc9f770ea7148209a4c97abdfa7629b`다.
 전체 회귀는 이 갱신 뒤 고정 후보에서 별도로 수행한다.
 
+CI의 다른 현재-source gate도 확인해 worktree **51 PASS**, file-profile **83 PASS**와
+해당 로컬 복원/측정·RDF 근거를 재생성했다. 이 결과는 여전히 해당 제한 profile의
+근거이며 macOS/Windows·전체 Git portability로 승격하지 않는다. 실행 ID는
+`676530c0f1b44df08a0521cbef63d3c0`다. 새 공학 기록은 실제 로컬 root 대신 `file://usl-root`
+별칭을 사용한다. 다음 작업 조회를 catalog 값으로 연결하는 과정의 TS2322/TS2538은
+명시적 실패 반환으로 narrowing을 보완한 뒤 타입 검사를 통과했다.
+
 ## 2026-11-09 Lean 안정화·B4 Linux 코어 인수 완료
 
 **판정: B4의 Linux Node 22/24 코어 인수 범위를 완료했다.** 검증한 구현 후보는
