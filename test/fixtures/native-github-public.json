@@ -1,0 +1,30 @@
+{
+  "schema": "usl-public-github-test-pins/v1",
+  "authority": "SECONDARY_AI_CAPTURE_OF_PUBLIC_GITHUB_RESPONSE",
+  "observedAt": "2026-11-09T13:43:19Z",
+  "scope": "PUBLIC_METADATA_ONLY;NO_PRIVATE_REPOSITORY_OR_CREDENTIALS",
+  "sources": [
+    "https://api.github.com/repos/octocat/Hello-World",
+    "https://api.github.com/repos/octocat/Hello-World/branches/master",
+    "https://api.github.com/repos/octocat/Hello-World/git/commits/7fd1a60b01f91b314f59955a4e4d4e80d8edf11d",
+    "https://api.github.com/repos/octocat/Hello-World/pulls/6"
+  ],
+  "repository": {
+    "id": 1296269,
+    "nodeId": "MDEwOlJlcG9zaXRvcnkxMjk2MjY5",
+    "owner": "octocat",
+    "name": "Hello-World",
+    "commit": "7fd1a60b01f91b314f59955a4e4d4e80d8edf11d"
+  },
+  "pull": {
+    "number": 6,
+    "id": 328698,
+    "nodeId": "MDExOlB1bGxSZXF1ZXN0MzI4Njk4",
+    "baseCommit": "553c2077f0edc3d5dc5d17262f6aa498e69d6f8e",
+    "head": {
+      "serviceId": 2383294,
+      "nodeId": "MDEwOlJlcG9zaXRvcnkyMzgzMjk0",
+      "commit": "762941318ee16e59dabbacb1b4049eec22f0d303"
+    }
+  }
+}

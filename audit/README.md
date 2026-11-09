@@ -16,7 +16,8 @@ scratch 1 GiB 이내의 관리형 runner를 사용한다. 같은 가설에서 �
 | snapshot-crash / CP05의 로컬 범위 | 실제 Linux 협력 file-lock owner와 Git capture journal 구현. 중단 전후의 부분 결과·자식 생존·게시 응답 유실을 구분하며, retry 예산을 유지하고 미확인 게시를 자동 재실행하지 않는다. 실제 DB/FS snapshot owner 및 전원 차단 인수는 아직 별도다. |
 | CP04 객체 이력 하위 범위 | 명시한 object store로 alternates·shallow/partial prerequisites를 수집하고 원본 삭제 후 독립 bare 복원을 구현했다. Node 22/24 각각 집중 13 PASS. LFS 실제 payload·재귀 submodule·dirty/sparse 통합은 아직 별도다. |
 | CP04 재귀·LFS 패키지 | 명시적 repository binding으로 재귀 이력과 실제 LFS bytes를 묶는 구현·추가 반례 13개를 작성했다. 타입·빌드·실행은 admission 대기로 NOT_RUN이다. 앞 행의 객체 검사와 합쳐 PASS로 표시하지 않는다. |
-| 다음 단계 | 새 패키지 집중 검사·빌드·계보 RDF를 먼저 완료하고, Git 작업환경의 dirty/sparse 통합과 P07/P11/P12를 진행한다. OS/장치·owner 운영 자료 인수는 해당 외부 조건을 확인해야 한다. |
+| P07 GitHub adapter | CP04와 독립인 P06 후속으로 host 정책·고정 repository/PR/Git pin·private credential 경계·철회를 구현했다. mock 경계 18개와 공개 API 검사 2개를 작성했으나 실행은 NOT_RUN이다. |
+| 다음 단계 | CP04/P07의 타입·집중 검사·빌드·계보 RDF를 먼저 완료하고, Git 작업환경의 dirty/sparse 통합과 나머지 native 작업을 진행한다. 표준 profile registry(CP09)·revision DAG(CP12) 등 독립 로컬 작업도 남아 있다. OS/장치·owner 운영 자료 인수는 해당 외부 조건을 확인해야 한다. |
 
 현재 집중 실행은 Node 24.20.0이다. 초기 관련 **13 PASS**, 후속 변경·CLI 경계 **9 PASS**,
 타입·빌드·설치 package gate PASS. 13과 9에는 겹치는 검사가 있으므로 합산하지 않는다.
@@ -192,6 +193,51 @@ npm exec --offline --package=node@22 -- node --import tsx --test --test-concurre
 
 위 명령은 관리형 admission이 허용될 때 재개한다. CP04 전체의 dirty/index/sparse 상태
 연결과 실제 OS/장치 인수, 나머지 native/운영 항목은 계속 미완료로 유지한다.
+
+### P07 GitHub 서비스 관측 — 구현 작성, 실행 NOT_RUN
+
+메모리 차단 중 P06에만 의존하는 독립 P07을 진행했다.
+[Native GitHub 계약](../docs/NATIVE_GITHUB.md)과 `src/addons/native-github.ts`는 신뢰한
+owner host의 API base/version·scope/policy digest·repository ID/node ID·native Git ID·
+고정 commit/PR pin만 사용한다. 요청 JSON은 URL·header·credential·다른 native identity를
+지정할 수 없다. 같은 URL/OID로 다른 repository 권한을 얻지 못하도록 ID/node/native
+대응을 별도로 대조한다. PR head fork의 관측이 fork API 호출 권한을 추가하지 않는다.
+
+commit/PR 관측은 repository metadata를 앞뒤로 읽는 최대 세 GET이며, HTTP redirect·
+304·실패·bytes/시간 한도를 HOLD로 처리한다. 토큰 callback은 host 전용이고 목적지·
+scope·policy 문맥을 받는다. PUBLIC 모드에서는 callback을 호출하지 않는다. 결과는
+선택한 사실만 포함하며 임시 clone token·본문·credential을 보관하지 않는다. `prepare`
+handle은 adapter 내부에서만 유효하고, `revoke`는 진행 중/후속 요청과 늦은 credential의
+추가 호출을 차단하도록 구현했다. 로컬 Git 객체 검증이나 repository 소유권 증명은 아니다.
+
+`test/native-github.test.ts`에 mock transport 기반 경계 18개, 별도의
+`test/native-github.integration.ts`에 공개 GitHub GET 검사 2개를 작성했다.
+공개 `octocat/Hello-World`의 repository/commit/PR pin은 GitHub connector의 **별도 GET**으로
+확보해 `test/fixtures/native-github-public.json`에 선택 필드와 원문 URL만 기록했다.
+초기에 추정한 SHA `7fd1a60b01f91b314f5999e9cfbaaaafc1c5bb23`은 422였으며,
+실제 branch와 Git commit API를 조회해 `7fd1a60b01f91b314f59955a4e4d4e80d8edf11d`로
+고정했다. 이 source 조회는 adapter가 통과했다는 근거가 아니다. private credential이나
+private repository를 사용하지 않았고 GitHub의 메시지/변경 API도 호출하지 않았다.
+
+문서 검사 결과는 active 85개·archive hash 23개 확인·깨진 링크 0개다. 새 코드의 타입,
+Node 22/24 mock 실행, 실제 API 2개 검사는 아직 **NOT_RUN**이다. 13:54 UTC preflight에서
+사용 가능 메모리는 11,902,867,456 bytes로 예비 한도 12,884,901,888 bytes에 미달했다.
+실행 슬롯이 4개여도 admission 조건을 우회하지 않았고, 같은 조건에서 새 job을 반복해
+제출하지 않았다. 원래 native 구현 projection의 P07 PLANNED를 PASS로 바꾸지 않았다.
+
+```sh
+npm run typecheck
+npm run build
+node --import tsx --test test/native-github.test.ts
+npm exec --offline --package=node@22 -- node --import tsx --test test/native-github.test.ts
+node --import tsx --test test/native-github.integration.ts
+```
+
+메모리 예비 한도는 `proxmox-runtime-guardrails`의 `SKILL.md`에 있는
+"use the shared runner's admission, storage and resource checks" 원칙에 따라 유지한다.
+이 규칙은 외부 owner 작업을 중단하거나 host 한도를 임의 변경할 권한을 주지 않는다.
+이 skill을 저장소 밖 상대 링크로 추가한 첫 문서 검사는 broken link 1개로 실패했다.
+이동 가능한 문서에는 skill 이름과 적용한 문장을 남기는 방식으로 수정한 뒤 재검사했다.
 
 ## 2026-11-09 Lean 안정화·B4 Linux 코어 인수 완료
 
