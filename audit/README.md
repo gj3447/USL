@@ -18,7 +18,8 @@ scratch 1 GiB 이내의 관리형 runner를 사용한다. 같은 가설에서 �
 | CP04 재귀·LFS 패키지 | 명시적 repository binding으로 재귀 이력과 실제 LFS bytes를 묶는 구현·추가 반례 13개를 작성했다. 새 모듈 범위의 타입·declaration 생성은 PASS, Git fixture 실행은 관리형 admission 대기로 NOT_RUN이다. |
 | P07 GitHub adapter | Node 22/24 각각 mock 경계 18개와 실제 공개 API 검사 2개 PASS. 타입·declaration 생성 PASS. SDK package 등록/설치와 native 통합 projection 갱신은 별도다. |
 | CP09 표준 profile registry | 기존 74개 ID/원문 기록을 보존하는 versioned registry와 선택·migration 계약 구현. Node 22/24 각각 순수 계약 검사 12개, 타입·declaration 생성과 baseline 보존 검사 PASS. 74개 표준/제품 구현 완료가 아니다. |
-| 다음 단계 | 관리형 CP04 Git fixture·패키지/통합 검증과 Git 작업환경 dirty/sparse 통합을 이어간다. CP09 다음 실제 domain data 교환(CP10), revision DAG(CP12), 나머지 native 작업도 남아 있다. OS/장치·owner 운영 자료 인수는 해당 외부 조건을 확인해야 한다. |
+| CP12 revision DAG | resource/revision/representation 분리, actor incarnation/operation 충돌 보존, 명시적 선택·typed set merge 구현. Node 22/24 각각 21 PASS, 타입·declaration PASS. in-memory 계약이며 실제 장치·durable CAS·peer 인증은 별도다. |
+| 다음 단계 | 관리형 CP04 Git fixture·패키지/통합 검증과 Git 작업환경 dirty/sparse 통합을 이어간다. 실제 domain data 교환(CP10), peer ack/GC/재가입(CP13), 나머지 native 작업도 남아 있다. OS/장치·owner 운영 자료 인수는 해당 외부 조건을 확인해야 한다. |
 
 현재 집중 실행은 Node 24.20.0이다. 초기 관련 **13 PASS**, 후속 변경·CLI 경계 **9 PASS**,
 타입·빌드·설치 package gate PASS. 13과 9에는 겹치는 검사가 있으므로 합산하지 않는다.
@@ -295,6 +296,44 @@ RDF가 미완료였다. 문서 검사는 active 86개, archive hash 23개, 깨�
 주소 공간 768 MiB·명령 90초·log/file 1 MiB 한도와 bytecode/core dump 금지를 적용했다.
 실제 workspace copy를 만드는 TypeScript relocation 검사와 CP04/설치/전체 회귀는
 이 읽기 전용 결과에 합치지 않는다.
+
+### CP12 revision DAG·충돌 보존 인수
+
+[revision consumer](../src/addons/revision-merge.ts)와 [계약](../docs/REVISION_MERGE.md)을
+구현했다. resource identity, immutable revision, representation, raw-byte payload를 분리하고
+parent DAG로 후속/동시 변경을 구별한다. clock/mtime/LWW를 winner로 쓰지 않는다.
+동일 operation의 재수입은 멱등이며, 같은 ID/actor counter의 다른 유효한 기록은 양쪽
+bytes·provenance를 유지한 HOLD다. missing parent·cycle·cross-resource parent·actor counter
+역행/재사용·incarnation 재할당도 구별한다.
+
+writer는 host가 발급한 process-local handle이다. 같은 actor/device 이름으로 복원한
+consumer도 새 incarnation을 발급하며, JSON handle이나 다른 consumer의 handle은 거부한다.
+scope·정확한 history/frontier·등록 policy/version/digest를 확인하고, 외부에서 현재 writer의
+incarnation으로 새로운 기록이 오면 그 writer를 철회한다. actor/peer의 실제 신원을 인증했다는
+주장은 하지 않는다. 저장은 in-memory이며 실제 owner CAS/활성화를 수행하지 않는다.
+
+기본 import와 preserve 정책은 충돌을 그대로 남긴다. 명시적 선택 또는 owner가 등록한
+`GROW_ONLY_STRING_SET`만 새 merge revision을 만든다. policy·selector·모든 입력 parent pin·
+선택 방식·plan digest를 기록하고, 수입한 merge도 실제 parent bytes로 재계산한다.
+집합 원소 제거·중복/list 오용·잘못된 UTF-8/JSON/Unicode·위조된 merge 결과를 거부한다.
+동일한 결과 bytes도 다른 결정/provenance의 revision이면 자동 소거하지 않는다.
+
+처음 관련 **17 PASS**와 타입 검사를 `.usl/local/checks/revision-5ce784063724411dabfb871e2154d4aa`
+에 보존했다. 이후 incarnation/counter·binary 표현·동일 값의 동시 변경·900,002-byte 공유
+입력·initial pin 짝 검사를 보강하고, graph/merge의 work budget 및 typed-set decode cache를
+한 작업 안에서 공유하도록 했다. 최종 **Node 24.20.0/22.23.4 각각 21 PASS**, fail/skip/cancel 0,
+엄격한 타입 검사·declaration 생성 PASS다. 앞선 17개와 최종 21개는 겹치므로 합산하지 않는다.
+
+최종 원시 로그·명령·source SHA-256·exit code는
+`.usl/local/checks/revision-final-c5e445cfe30d4edaa113373ccd3706d3/summary.json`과 같은 폴더에
+있다. 명령은 새 모듈 범위로 한정했으며 Node heap 96/256 MiB, 명령 45초, log/file 1 MiB,
+core dump 금지를 유지했다. 외부 I/O와 임시 Git 작업환경을 만들지 않는 검사다.
+
+tombstone의 기초 경계도 확인했다. 삭제 전 backup, delete-vs-update와 tombstone 뒤의
+CONTENT를 자동 활성화하지 않는다. 하지만 peer acknowledgement, retention/GC,
+epoch 재가입 및 restore-as-new는 **CP13 미완료**다. 실제 다기기 왕복/owner 운영 또는
+전체 CI 완료로 이 21개 결과를 확대하지 않는다. 17:00 UTC 관리형 runner는 사용 가능
+메모리 11,894,300,672 bytes로 기존 12,884,901,888 bytes 예비 한도에 계속 미달했다.
 
 ## 2026-11-09 Lean 안정화·B4 Linux 코어 인수 완료
 
