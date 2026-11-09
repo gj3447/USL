@@ -38,6 +38,15 @@ const packageSchema = z.strictObject({ schema: z.literal("usl-git-state-package/
   state: z.strictObject({ path: z.literal("state"), receiptDigest: digest }),
   consistency: z.literal("NON_ATOMIC_RECHECKED"), scope: z.literal("PINNED_HISTORY_AND_SELECTED_RAW_REGULAR_STATE"), authority: z.literal("NOT_GRANTED") })
 export type GitStatePackage = Readonly<z.infer<typeof packageSchema>>
+const sourceChecks = new WeakMap<object, (maxDurationMs: number) => Promise<void>>()
+export const parseGitStatePackageExport = (input: unknown) => freezeContract(requestSchema.parse(contractSnapshot(input, META)))
+/** Extend the original source observation through a surrounding publication transaction. */
+export async function recheckGitStatePackageSource(value: object, maxDurationMs: number) {
+  const check = sourceChecks.get(value)
+  if (!check) throw new Error("unknown Git state package source handle")
+  if (!Number.isSafeInteger(maxDurationMs) || maxDurationMs < 1 || maxDurationMs > 300_000) throw new Error("invalid source recheck duration")
+  await check(maxDurationMs)
+}
 const verifySchema = z.strictObject({ schema: z.literal("usl-git-state-package-verify/v1"), artifactPath: path, expectedPackageDigest: digest,
   allowedOwnerNamespace: contractIri.max(512), expectedRepositoryId: label, expectedWorktreeId: label, ...budget })
 const leaf = z.string().min(1).max(128).regex(/^[A-Za-z0-9][A-Za-z0-9._-]*$/u).refine(safeRestorePath)
@@ -117,7 +126,12 @@ export async function exportGitStatePackage(input: unknown) {
     await recheckGitWorktreeSource(state, remaining(end)); await observedRefs(root, r.expectedRefs, end)
     await safeDirectory(parent, end); await safeDirectory(stage, end); await absent(artifactPath, "existing package destination")
     deadline(end); await rename(stage, artifactPath)
-    return freezeContract({ artifactPath, packageDigest, historyPath: join(artifactPath, "history"), statePath: join(artifactPath, "state"), manifest })
+    const result = freezeContract({ artifactPath, packageDigest, historyPath: join(artifactPath, "history"), statePath: join(artifactPath, "state"), manifest })
+    sourceChecks.set(result, async maxDurationMs => {
+      const recheckEnd = Date.now() + maxDurationMs
+      await recheckGitWorktreeSource(state, maxDurationMs); await observedRefs(root, r.expectedRefs, recheckEnd)
+    })
+    return result
   } catch (error) { await rm(stage, { recursive: true, force: true }); throw error }
 }
 

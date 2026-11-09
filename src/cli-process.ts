@@ -1,4 +1,5 @@
 import { spawn } from "node:child_process"
+import { inheritedProcessLocks } from "./process-locks.js"
 
 export type CliProcessReason = "TIMEOUT" | "OUTPUT_LIMIT" | "ABORTED" | "SPAWN_ERROR" | "NONZERO_EXIT" | "INVALID_UTF8"
 
@@ -50,7 +51,7 @@ export const runCliProcess = (options: CliProcessOptions): Promise<CliProcessRes
       cwd: options.cwd,
       env: { ...options.env },
       shell: false,
-      stdio: ["pipe", "pipe", "pipe"],
+      stdio: ["pipe", "pipe", "pipe", ...inheritedProcessLocks()],
       // A POSIX group lets timeout/cancellation terminate a command's direct
       // descendants too. Windows retains the direct-child fallback below.
       detached: process.platform !== "win32",

@@ -82,7 +82,19 @@ test("packed package runs installed CLI, every SDK export and MCP outside its so
     expectedHead: head, expectedRefs: { "refs/heads/main": head }, expectedObjectFormat: "sha1", selectedUntracked: [] }))
   const stateCli = (args: string[]) => run(stateBin, args, { cwd: elsewhere, env, timeout: 30_000, maxBuffer: 1024 * 1024 })
   const exported = JSON.parse((await stateCli(["export", "--spec", exportSpec, "--destination-parent", backup])).stdout)
+  const captureSpec = join(elsewhere, "capture.json")
+  if (process.platform === "linux") {
+    await writeFile(captureSpec, JSON.stringify({ ...JSON.parse(await readFile(exportSpec, "utf8")), schema: "usl-git-state-capture/v1", requestId: "installed:capture" }))
+    const captured = JSON.parse((await stateCli(["capture", "--spec", captureSpec, "--destination-parent", backup])).stdout)
+    assert.equal(captured.status, "COMPLETE"); assert.equal(captured.attempts, 1)
+  }
   await rm(gitSource, { recursive: true })
+  if (process.platform === "linux") {
+    const inspected = JSON.parse((await stateCli(["inspect", "--spec", captureSpec, "--destination-parent", backup])).stdout)
+    const reused = JSON.parse((await stateCli(["capture", "--spec", captureSpec, "--destination-parent", backup])).stdout)
+    assert.equal(inspected.status, "COMPLETE"); assert.equal(reused.packageDigest, inspected.packageDigest); assert.equal(reused.attempts, 1)
+    await assert.rejects(stateCli(["discard", "--spec", captureSpec, "--destination-parent", backup]))
+  }
   const pins = { artifactPath: exported.artifactPath, expectedPackageDigest: exported.packageDigest,
     allowedOwnerNamespace: "urn:installed:owner", expectedRepositoryId: "repo", expectedWorktreeId: "main" }
   await writeFile(verifySpec, JSON.stringify({ schema: "usl-git-state-package-verify/v1", ...pins }))

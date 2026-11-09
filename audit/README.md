@@ -13,7 +13,8 @@ scratch 1 GiB 이내의 관리형 runner를 사용한다. 같은 가설에서 �
 | CP03 coordinated-export | 구현·집중 검사 PASS. dirty 원본의 변경 없이 history+state package를 생성하고 SHA-1/SHA-256 원본 삭제 후 staged/working/선택 untracked를 복원했다. HEAD·ref·index·working 변경 및 한도 초과는 게시 전에 거부한다. |
 | CP03 state-cli | `usl/git-state` SDK와 `usl-git-state export/verify/import` bin 구현. 실제 tarball 설치 후 원래 checkout 밖에서 export→원본 삭제→verify→import와 기존 목적지 거부까지 PASS. |
 | binding-registration / P04 | 로컬 owner registry의 기존 profile CAS에 복원·정확한 binding 선택·전체 restore 재검사를 연결했다. stale owner/state/handle·선택하지 않은 mapping 변경·정책 제거·늦은 활성화는 HOLD/CONFLICT다. 불명 CAS는 재시도하지 않고 복원 파일을 보존한다. |
-| 다음 단계 | crash recovery·Git 지원 profile, P07/P11/P12 및 전체 통합 검사. OS/장치·owner 운영 자료 인수는 해당 외부 조건을 확인해야 한다. |
+| snapshot-crash / CP05의 로컬 범위 | 실제 Linux 협력 file-lock owner와 Git capture journal 구현. 중단 전후의 부분 결과·자식 생존·게시 응답 유실을 구분하며, retry 예산을 유지하고 미확인 게시를 자동 재실행하지 않는다. 실제 DB/FS snapshot owner 및 전원 차단 인수는 아직 별도다. |
+| 다음 단계 | 전체 회귀와 변경된 기존 근거 pin 갱신을 먼저 수행한 뒤 Git 지원 profile, P07/P11/P12를 진행한다. OS/장치·owner 운영 자료 인수는 해당 외부 조건을 확인해야 한다. |
 
 현재 집중 실행은 Node 24.20.0이다. 초기 관련 **13 PASS**, 후속 변경·CLI 경계 **9 PASS**,
 타입·빌드·설치 package gate PASS. 13과 9에는 겹치는 검사가 있으므로 합산하지 않는다.
@@ -39,6 +40,40 @@ P04 첫 회귀는 21개 중 2개가 `RESTORE_CHANGED_BEFORE_ACTIVATION`으로 �
 `89247e83f07d41fd9a23c78e39bb5c84`다. 원래 native 계획의 PLANNED 원문은 유지하며,
 현재 projection은 P04를 포함한 9개 `IMPLEMENTED_BOUNDED`, P07/P11/P12는 PLANNED다.
 로컬 전체 회귀·다른 OS·실기기·live owner 적용은 여전히 이 집중 결과와 구별한다.
+
+CP05는 [owner snapshot·복구 계약](../docs/PORTABLE_SNAPSHOT_OWNER.md)으로 구현했다.
+`openCooperativeSnapshotOwner`의 실제 Linux flock·협력 writer 배제·revision/generation·
+만료·clock regression·명시적 reconciliation과 Git capture의 INTENT/STAGING/READY/
+PUBLISHED/COMPLETE 전이를 검사했다. 부모가 죽어도 등록된 CLI/Git 자식이 살아 있으면
+상속한 lock이 유지되므로 staging 정리를 거부한다. 종료한 scope에서 늦게 시작하는
+subprocess는 재사용된 descriptor를 상속하지 못한다.
+
+실제 `SIGKILL`은 staging, 실제 capture IO, ready, published, complete에 주입했다.
+원본 보존·동일 request 재개·입력 충돌·누적 시도/시간 예약·게시 bytes 변조·새 owner lease를
+요구하는 명시적 confirm·외부 파일/링크 정리 거부를 확인했다. 기존 `NON_ATOMIC_RECHECKED`는
+유지하며, file hash를 원자 snapshot이나 전원 차단 durability의 증명으로 승격하지 않는다.
+SQLite·live DB·filesystem snapshot owner의 실제 인수나 교차 OS/장치 완료를 주장하지 않는다.
+
+최종 집중 검사는 Linux Node 24.20.0과 22.23.4에서 각각 **39 PASS**, fail/skip/cancel 0이다.
+타입·빌드 PASS. 설치 tarball에서는 capture→원본 제거→inspect/같은 request 재호출 및
+게시 산출물 discard 거부가 Node 22/24에서 통과했다. 최종 실행은
+`6dc9c78fdfe24a85b4b01e83f78a021a`이며 `node24.log`, `node22.log`, `node22-package.log`에
+명령별 원시 결과가 있다. Node 24 설치 검사는 `81fbb002715847d0ad648f5839977eab`다.
+초기 owner 5개 검사는 `f0270ee258d04379b892bb58f6e24a16`, 첫 crash 묶음 23개는
+`cdd8e14a6c5042c4a142b5f5efe9eb71`, clock 경계 묶음은 `8d5c1dfcc205412288e2fd999700a04d`에
+보존했다. 이 묶음들은 겹치므로 합산하지 않는다. 사용한 lock 도구는 util-linux flock 2.41이다.
+
+```sh
+node --import tsx --test --test-concurrency=1 test/portable-transfer-git-recovery.test.ts test/portable-snapshot-owner.test.ts test/cli-process.test.ts test/portable-transfer-git-package.test.ts test/git-state-cli.test.ts
+npm exec --offline --package=node@22 -- node --import tsx --test --test-concurrency=1 test/portable-transfer-git-recovery.test.ts test/portable-snapshot-owner.test.ts test/cli-process.test.ts test/portable-transfer-git-package.test.ts test/git-state-cli.test.ts
+npm run typecheck
+npm run build
+npm run test:package-bin
+```
+
+새 CLI/공통 process adapter·Git helper 변경으로 기존 engineering/native/portable receipt의
+code/package pin이 오래될 수 있다. 이 집중 검사 결과를 전체 회귀나 최신 전체 CI로
+대체하지 않으며, 다음 통합 단계에서 실제 재실행 후 기존 reader가 쓰는 근거를 갱신한다.
 
 ## 2026-11-09 Lean 안정화·B4 Linux 코어 인수 완료
 

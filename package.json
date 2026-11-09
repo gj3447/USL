@@ -13,6 +13,14 @@
     "usl-git-state": "./dist/src/git-state-cli.js"
   },
   "exports": {
+    "./snapshot-owner": {
+      "types": "./dist/src/addons/portable-snapshot-owner.d.ts",
+      "import": "./dist/src/addons/portable-snapshot-owner.js"
+    },
+    "./git-state-recovery": {
+      "types": "./dist/src/addons/portable-transfer-git-recovery.d.ts",
+      "import": "./dist/src/addons/portable-transfer-git-recovery.js"
+    },
     "./native-profile-restore": {
       "types": "./dist/src/addons/native-profile-restore.d.ts",
       "import": "./dist/src/addons/native-profile-restore.js"

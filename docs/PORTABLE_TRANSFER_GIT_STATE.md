@@ -11,7 +11,8 @@ capture·verification profile이다. 이를 독립 Git bundle과 결합해 새 �
 history와 선택한 raw state를 함께 게시한다. 별도 clean checkout을 준비할 필요가 없다.
 내부의 제한된 임시 HEAD checkout에서 기존 clean exporter를 재사용하며, 수집 전체에
 걸쳐 HEAD·선택 refs·index·working bytes를 재검사한다. 원본 변경·한도 초과는 실패하고
-정상 예외 처리에서는 자신의 staging만 제거한다. 강제 종료의 crash recovery는 별도 작업이다.
+정상 예외 처리에서는 자신의 staging만 제거한다. 강제 종료의 복구는 별도의
+[owner snapshot/capture API](PORTABLE_SNAPSHOT_OWNER.md)에서 제공한다.
 
 최종 디렉터리는 `package.json`, `history/`, `state/`다. `packageDigest`를 payload와
 독립적으로 보관한다. `verifyGitStatePackage`는 package/receipt/payload의 byte pin과

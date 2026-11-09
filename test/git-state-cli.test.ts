@@ -10,7 +10,8 @@ const run = promisify(execFile)
 const cli = (...args: string[]) => run(process.execPath, ["--import", "tsx", "src/git-state-cli.ts", ...args], { timeout: 15_000 })
 test("Git state CLI rejects malformed flags before IO and bounds spec bytes/encoding/type", async t => {
   assert.match((await cli("--help")).stdout, /export.*--spec/)
-  for (const args of [["unknown"], ["verify", "--spec", "absent", "--destination-parent", "/absent"], ["export", "--spec", "absent"]])
+  for (const args of [["unknown"], ["verify", "--spec", "absent", "--destination-parent", "/absent"], ["export", "--spec", "absent"],
+    ["confirm", "--spec", "absent", "--destination-parent", "/absent", "--expected-package-digest", "invalid"]])
     await assert.rejects(cli(...args), (e: unknown) => (e as { code: number; stdout: string }).code === 64 && (e as { stdout: string }).stdout === "")
   const dir = await temporary(t), spec = join(dir, "spec.json")
   for (const bytes of [Buffer.from([0xff]), Buffer.alloc(2 * 1024 * 1024 + 1), Buffer.from("[]")]) {

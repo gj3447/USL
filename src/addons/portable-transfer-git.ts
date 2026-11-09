@@ -6,6 +6,7 @@ import { lstat, mkdir, open, opendir, readdir, rename, rm, rmdir, writeFile } fr
 import { dirname, isAbsolute, join, parse, relative, resolve, sep } from "node:path"
 import { z } from "zod"
 import { contractDigest, contractIri, contractSnapshot, freezeContract } from "../contract-core.js"
+import { inheritedProcessLocks } from "../process-locks.js"
 
 export const CLEAN_GIT_TRANSFER_SCHEMA = "usl-clean-git-export/v1" as const
 export const CLEAN_GIT_IMPORT_SCHEMA = "usl-clean-git-import/v1" as const
@@ -70,7 +71,8 @@ const runGit = (cwd: string, args: readonly string[], end: number, maxOutput = M
   deadline(end)
   return new Promise((done, reject) => {
     const processGroup = process.platform !== "win32"
-    const child = spawn(GIT, ["-C", cwd, ...config, ...args], { shell: false, env, detached: processGroup, stdio: ["pipe", "pipe", "pipe"] })
+    const child = spawn(GIT, ["-C", cwd, ...config, ...args], { shell: false, env, detached: processGroup, stdio: ["pipe", "pipe", "pipe", ...inheritedProcessLocks()] })
+    if (!child.stdin || !child.stdout || !child.stderr) { child.kill("SIGKILL"); reject(new Error("Git subprocess pipes unavailable")); return }
     const chunks: Buffer[] = []
     let total = 0, errors = 0, failure: Error | undefined
     const stop = (message: string) => {
