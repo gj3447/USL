@@ -76,7 +76,7 @@ const setRefs = async (root: string, p: Pins, end: number) => {
  * Never give Git the source config, shallow file, alternates, promisor metadata,
  * hooks, URLs or credentials. Every additional store is an explicit caller input.
  */
-async function copyStores(stores: string[], reader: string, r: z.infer<typeof exportSchema>, end: number) {
+async function copyStores(stores: string[], reader: string, r: Pick<z.infer<typeof exportSchema>, "objectFormat" | "maxStoredBytes" | "maxStoreEntries">, end: number) {
   let bytes = 0, count = 0
   const copied = new Map<string, string>(), width = r.objectFormat === "sha1" ? 40 : 64
   for (const store of stores) {
@@ -117,6 +117,9 @@ async function copyStores(stores: string[], reader: string, r: z.infer<typeof ex
   }
   return { copiedBytes: bytes, inspectedEntries: count }
 }
+
+/** @internal Shared inert object-store reader; callers must retain aggregate budgets and owner scope. */
+export const gitObjectClosureInternals = Object.freeze({ init, copyStores, setRefs })
 
 async function inspect(root: string, p: Pins, b: Budget, end: number) {
   const tips = [...new Set([p.expectedHead, ...Object.values(p.expectedRefs)])]

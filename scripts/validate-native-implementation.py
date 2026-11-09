@@ -48,7 +48,7 @@ def main():
     if set(graph.objects(p04, NI.addresses)) != {URIRef("urn:usl:dev:req:R04")}:
         raise AssertionError("P04 must retain the original dirty transfer requirement")
     p04_paths = {json.loads(str(graph.value(node, NI.metadata)))["path"] for node in graph.objects(p04, NI.implementedBy)}
-    if not {"src/addons/native-profile-restore.ts", "src/addons/portable-transfer-git-package.ts", "src/addons/checkout-guard.ts"}.issubset(p04_paths):
+    if not {"src/addons/native-profile-restore.ts", "src/addons/portable-transfer-git-package.ts", "src/addons/checkout-guard.ts", "src/addons/portable-transfer-git-workspace.ts"}.issubset(p04_paths):
         raise AssertionError("P04 restore/registration/read-only observation evidence missing")
     if (p08, NI.addresses, URIRef("urn:usl:dev:req:R06")) not in graph or len(list(graph.objects(p09, NI.implementedBy))) != 2 or len(list(graph.objects(p09, NI.checkedBy))) != 4:
         raise AssertionError("competency query changed delivery or dispatcher dependency evidence")

@@ -3,6 +3,7 @@
 import { parseArgs } from "node:util"
 import { resolve } from "node:path"
 import { exportGitStatePackage, importGitStatePackage, verifyGitStatePackage } from "./addons/portable-transfer-git-package.js"
+import { exportGitWorkspacePackage, importGitWorkspacePackage, verifyGitWorkspacePackage } from "./addons/portable-transfer-git-workspace.js"
 import { gitTransferInternals } from "./addons/portable-transfer-git.js"
 import { captureGitStatePackage, confirmGitStateCapture, discardGitStateCapture, inspectGitStateCapture } from "./addons/portable-transfer-git-recovery.js"
 
@@ -12,7 +13,8 @@ usage: usl-git-state export --spec FILE --destination-parent DIRECTORY
        usl-git-state import --spec FILE --destination-parent DIRECTORY --destination-name NAME
        usl-git-state capture|inspect|discard --spec FILE --destination-parent DIRECTORY
        usl-git-state confirm --spec FILE --destination-parent DIRECTORY --expected-package-digest SHA256
-Recovery commands require Linux and util-linux flock. Owner-backed captures use the host SDK.
+export/verify/import select the raw-state or recursive-workspace profile through the explicit spec schema.
+Recovery commands apply to raw-state packages and require Linux and util-linux flock. Owner-backed captures use the host SDK.
 The spec is bounded UTF-8 JSON with explicit owner and digest pins. No restored code is executed.`
 class UsageError extends Error {}
 const main = async () => {
@@ -41,8 +43,9 @@ const main = async () => {
     console.log(JSON.stringify(result))
     if (result.status !== "COMPLETE" && result.status !== "DISCARDED_PARTIAL") process.exitCode = 2
   }
-  else if (command === "export") console.log(JSON.stringify(await exportGitStatePackage({ ...spec, ...destination })))
-  else if (command === "import") console.log(JSON.stringify(await importGitStatePackage({ ...spec, ...destination })))
+  else if (command === "export") console.log(JSON.stringify(await ("schema" in spec && spec.schema === "usl-git-workspace-export/v1" ? exportGitWorkspacePackage : exportGitStatePackage)({ ...spec, ...destination })))
+  else if (command === "import") console.log(JSON.stringify(await ("schema" in spec && spec.schema === "usl-git-workspace-import/v1" ? importGitWorkspacePackage : importGitStatePackage)({ ...spec, ...destination })))
+  else if ("schema" in spec && spec.schema === "usl-git-workspace-verify/v1") console.log(JSON.stringify(await verifyGitWorkspacePackage(spec)))
   else {
     const { state, ...result } = await verifyGitStatePackage(spec)
     // Verification reports counts and pins, never dumps captured file contents.

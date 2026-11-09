@@ -16,14 +16,15 @@ scratch 1 GiB 이내의 관리형 runner를 사용한다. 같은 가설에서 �
 | snapshot-crash / CP05의 로컬 범위 | 실제 Linux 협력 file-lock owner와 Git capture journal 구현. 중단 전후의 부분 결과·자식 생존·게시 응답 유실을 구분하며, retry 예산을 유지하고 미확인 게시를 자동 재실행하지 않는다. 실제 DB/FS snapshot owner 및 전원 차단 인수는 아직 별도다. |
 | CP04 객체 이력 하위 범위 | 명시한 object store로 alternates·shallow/partial prerequisites를 수집하고 원본 삭제 후 독립 bare 복원을 구현했다. Node 22/24 각각 집중 13 PASS. LFS 실제 payload·재귀 submodule·dirty/sparse 통합은 아직 별도다. |
 | CP04 재귀·LFS 패키지 | 명시적 repository binding으로 재귀 이력과 실제 LFS bytes를 묶었다. 관리형 admission이 열린 뒤 Git fixture 13개가 Node 22/24 각각 PASS했다. 타입·declaration도 PASS. dirty/sparse 통합은 별도다. |
+| CP04 선택 workspace | 재귀 dirty·여러 worktree·sparse/split index·충돌/resolve-undo·symlink·LFS의 선택 상태를 독립 복원하는 별도 profile 구현. 새 31개와 기존 33개를 합쳐 Node 22/24 각각 64 PASS, 실제 설치 CLI/SDK gate PASS. 원자 snapshot·stash/reflog·진행 중 명령 재개·새 native owner 활성화는 별도다. |
 | P07 GitHub adapter | 독립 adapter의 mock 경계 18개에 profile/dispatch/agent 연결 14개를 추가했다. Node 22/24 각각 native 묶음 131개와 실제 공개 API/profile 검사 3개 PASS. SDK 설치와 현재 native projection 연결도 PASS. private/Enterprise·운영 owner 인수는 별도다. |
 | CP09 표준 profile registry | 기존 74개 ID/원문 기록을 보존하는 versioned registry와 선택·migration 계약 구현. Node 22/24 각각 순수 계약 검사 12개, 타입·declaration 생성과 baseline 보존 검사 PASS. 74개 표준/제품 구현 완료가 아니다. |
 | CP12 revision DAG | resource/revision/representation 분리, actor incarnation/operation 충돌 보존, 명시적 선택·typed set merge 구현. Node 22/24 각각 21 PASS, 타입·declaration PASS. in-memory 계약이며 실제 장치·durable CAS·peer 인증은 별도다. |
 | CP13 retention | Ed25519 peer ack·monotonic 보존 기간·archive read-back·payload GC·epoch 재가입·restore-as-new 구현. CP12/CP13 합계 Node 22/24 각각 47 PASS, 타입·declaration PASS. 실제 장치/production archive/durable owner CAS와 구별한다. |
 | CP14 owner reconciliation | 불변 history·versioned owner profile·exact operation/state 대조·query 예약·dry conditional plan과 기존 recovery bridge 구현. Node 22/24 각각 계약 31개, 실제 receipt IO 2개, 실제 managed-run owner 조회 2개 PASS. 실제 business owner 적용·분산 exactly-once는 주장하지 않는다. |
-| 최신 전체 회귀 | `a1a76d927ed4345aafc41b7d7c9f582956bc0368`에서 Node 22/24 각각 **851 PASS**. 코드·package·설치 gate 소스는 앞서 타입/build·두 버전 설치 검사를 통과한 `ec34b18`과 동일하다. 837개 기준선은 아래에 보존했다. |
-| 새 addon SDK | dependency 2개·GitHub 2개·표준 registry·revision/retention·owner reconciliation 2개, 총 9개 subpath를 등록했다. Node 22/24 실제 설치 후 공개 경로와 예상 symbol을 import했다. |
-| 다음 단계 | Git dirty/sparse 통합, fragment 재탐색(CP08), 실제 domain data 교환(CP10), 나머지 native 작업을 이어간다. OS/장치·owner 운영 자료 인수는 해당 외부 조건을 확인해야 한다. |
+| 전체 회귀 기준선 | `a1a76d927ed4345aafc41b7d7c9f582956bc0368`에서 Node 22/24 각각 **851 PASS**. 아래 CP04 workspace를 추가하기 전 후보의 근거이며 이후 변경의 전체 회귀로 재사용하지 않는다. |
+| 새 addon SDK | 기존 9개 subpath에 `usl/git-workspace`를 추가했다. Node 22/24 실제 설치 후 공개 경로와 예상 symbol을 import하고 새 CLI schema로 원본 삭제 후 복원했다. |
+| 다음 단계 | CP04 변경을 소비하는 현재 pin과 전체 회귀를 갱신한 뒤 fragment 재탐색(CP08), 실제 domain data 교환(CP10), 나머지 native/owner 연결을 이어간다. OS/장치·owner 운영 자료 인수는 해당 외부 조건을 확인해야 한다. |
 
 현재 집중 실행은 Node 24.20.0이다. 초기 관련 **13 PASS**, 후속 변경·CLI 경계 **9 PASS**,
 타입·빌드·설치 package gate PASS. 13과 9에는 겹치는 검사가 있으므로 합산하지 않는다.
@@ -517,6 +518,54 @@ portable의 현재 pin 검사, 문서 link 검사까지 PASS했다. supervisor �
 RAM 4 GiB·disk 1 GiB·private tmpfs 64 MiB였으며 약 517초에 종료했다. native 131개와
 관련 source pin 재실행 이후 남은 전체 회귀를 완료한 결과이며, 모든 CI job·OS·owner 운영
 수용 조건을 완료했다는 뜻은 아니다.
+
+### CP04 선택 recursive workspace — dirty/sparse와 실제 payload 연결
+
+[workspace profile](../docs/PORTABLE_TRANSFER_GIT_WORKSPACE.md)은 source object store와
+configuration을 실행 경계에서 분리하고, HEAD/선택 refs·index·working·sparse patterns를
+독립 capture한다. 고정 history와 index/resolve-undo blob, 실제 LFS bytes를 함께 보관하며
+빈 경로에 self-import한 뒤 원본을 재관측해야 package를 게시한다. 실제 복원은 source
+gitfile/common-directory 경로를 복사하지 않고 새 topology를 구성한다. 기존 raw-state의
+HOLD를 완화하거나 전체 실행 환경/원자 snapshot으로 승격하지 않았다.
+
+초기 실험 `fb14000b010c4177856448297b9dc89e`에서 **Git 2.47.3**의 sparse index를 private
+bare reader에서 확장하고 split index를 source 밖에서 병합할 수 있음을 확인했다.
+`674d57039b5945c3bfa474f54d0daacc`의 codec 검사 11개는 통과했지만 Buffer generic의 TS2345가
+발생했다. 배열을 `Buffer[]`로 명시한 뒤 타입 오류를 수정했다.
+
+첫 통합 `67e58e4728f641018d0bd80aeacfdada`는 index 11 + workspace 9, **20 PASS**였다.
+이어 verifier 자체를 공격한 `6ee7eacfab754828841a2f879f53c8ea`에서 **1 FAIL**을 재현했다.
+다시 hash한 parent state가 child-owned 파일을 ABSENT라고 선언해도 child 복원으로 그 파일을
+생성한 뒤 성공을 반환했다. parent/child·symlink 경계의 중복 소유를 거부하고, 모든 nested
+worktree 생성 후 각 working entry를 실제 파일과 대조하도록 수정했다. 성공한 자체 생성
+패키지의 hash만으로 그 선언을 참으로 취급하지 않는다.
+
+후속 `9d92ba7a7cd942a590feee10aff92fd1`은 **28 PASS/1 FAIL**이었다. 남은 실패는
+`--no-checkout`으로 만든 fixture에 index/파일이 없는 상태에서 파일 복원을 기대한 문제였다.
+fixture에서 실제 index와 파일을 구성하고 원본 bytes를 먼저 확인하도록 수정했다. 원본
+index가 없을 때 HEAD로 데이터를 발명하는 fallback은 추가하지 않았다. 세 실패 로그를
+보존했다.
+
+최종 집중 실행 `65ccc5902c5c4ea4931e740b1e07f4b6`에서 Node 24.20.0/22.23.4 각각
+**64 PASS**, fail/skip/cancel 0, 전체 타입·build PASS였다. 64개는 신규 codec 11 + workspace
+20과 기존 객체 13 + 재귀/LFS 13 + raw-state 6 + CLI 1이다. 실제 tarball 설치 후 모든
+public SDK export와 bin/MCP를 검사했고, 새 `usl-git-workspace-{export,verify,import}/v1`
+schema로 export→원본 삭제→verify→import, 기존 목적지 거부를 두 Node 버전에서 통과했다.
+
+검사는 SHA-1/SHA-256, staged A/working B, cone/non-cone sparse, split/expanded index,
+skip-worktree/assume-valid/intent-to-add, conflict/resolve-undo, linked worktree별 패턴,
+parent gitlink보다 앞선 child HEAD, gitlink를 일반 파일로 바꾸는 상태를 포함한다. 모든
+source와 cache 삭제 뒤 actual LFS bytes와 Git objects를 읽었다. source cache에만 있는
+미선택 child commit, source drift, unsafe/긴 symlink chain, 변조 payload, owner/path 불일치,
+기존/동시 목적지, config include·진행 중 operation은 거부했다. recheck는 Git 명령 없이
+복원 config/index/전체 bytes를 먼저 검사해 변경된 callback을 실행하지 않는다.
+
+이번 실행은 Linux/선택 profile의 근거다. permission은 executable bit만, ignored data는
+명시 선택만 다룬다. stash/reflog/진행 중 operation 재개·실제 owner snapshot·고급 profile의
+native owner 활성화·교차 OS/실기기는 별도다. shared runner 한도는 RAM 2/4 GiB·disk 1 GiB·
+private tmpfs 64 MiB, 실행별 90–500초로 유지했고 실패·재실행 비용을 함께 남겼다.
+현재 source/package pin을 소비하는 native/engineering/worktree/development 기록과 전체
+회귀는 다음 통합 검사에서 실제 재실행한다.
 
 ## 2026-11-09 Lean 안정화·B4 Linux 코어 인수 완료
 

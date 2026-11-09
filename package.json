@@ -232,6 +232,10 @@
     "./storage-guard-reconciliation": {
       "types": "./dist/src/addons/storage-guard-reconciliation.d.ts",
       "import": "./dist/src/addons/storage-guard-reconciliation.js"
+    },
+    "./git-workspace": {
+      "types": "./dist/src/addons/portable-transfer-git-workspace.d.ts",
+      "import": "./dist/src/addons/portable-transfer-git-workspace.js"
     }
   },
   "engines": {

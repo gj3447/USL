@@ -28,6 +28,8 @@ test("native implementation projection pins existing bounded code/test evidence 
   assert.match(progress.pins["test/native-github-dispatch.test.ts"], /^sha256:[a-f0-9]{64}$/)
   assert.deepEqual(graph.links.filter((v: { meaning:string; participants: { resource:string }[] }) => v.meaning === "addresses" && v.participants[0]?.resource.endsWith("work:P07")).map((v: { participants: { resource:string }[] }) => v.participants[1]?.resource), ["urn:usl:dev:req:R05"])
   assert.ok(graph.resources.some((v: { metadata?: { workItem?:string; status?:string } }) => v.metadata?.workItem === "P04" && v.metadata.status === expectedStatus))
+  assert.match(progress.pins["src/addons/portable-transfer-git-workspace.ts"], /^sha256:[a-f0-9]{64}$/)
+  assert.match(progress.pins["test/portable-transfer-git-workspace.test.ts"], /^sha256:[a-f0-9]{64}$/)
   assert.ok(graph.links.some((v: { meaning:string; participants: { resource:string }[] }) => v.meaning === "addresses" && v.participants[0]?.resource.endsWith("work:P04") && v.participants[1]?.resource === "urn:usl:dev:req:R04"))
   assert.ok(graph.links.some((v: { meaning:string; participants: { resource:string }[] }) => v.meaning === "addresses" && v.participants[0]?.resource.endsWith("work:P08") && v.participants[1]?.resource === "urn:usl:dev:req:R06"))
   assert.equal(graph.links.filter((v: { meaning:string; participants: { resource:string }[] }) => v.meaning === "implementedBy" && v.participants[0]?.resource.endsWith("work:P09")).length, 2)

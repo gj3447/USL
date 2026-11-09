@@ -57,7 +57,8 @@ manifest는 `PINNED_GIT_OBJECTS_ONLY_V1`, `gitObjectClosure: COMPLETE`,
 `externalDependencyPayloads: NOT_CAPTURED`, `worktreeState: NOT_CAPTURED`를 함께 담는다.
 Git 객체 이력이 완전하더라도 submodule 저장소나 LFS 실제 bytes, 작업환경 전체가
 독립 복원됐다는 뜻은 아니다. 아래 재귀 패키지는 submodule·LFS payload를 별도로 다룬다.
-선택 dirty/sparse 상태의 통합은 다음 CP04 단계에 남아 있다.
+선택 dirty/sparse 상태는 별도 [workspace profile](PORTABLE_TRANSFER_GIT_WORKSPACE.md)이
+객체 이력과 함께 복원한다. 이 객체 하위 계약 자체의 worktree 범위는 바뀌지 않는다.
 기존 CP03 raw regular profile의 HOLD를 완화하지 않는다.
 
 ## 한도와 실패
@@ -144,7 +145,8 @@ digest 검사를 수행하고 모든 gitlink 대상과 실제 LFS bytes를 대�
 `externalDependencyPayloads: INCLUDED_AND_HASH_VERIFIED`와
 `worktreeState: NOT_CAPTURED`를 함께 기록한다. dirty index/working bytes, sparse 의미,
 symlink checkout, 실행 중 작업 상태·원자 snapshot·owner profile 활성화는 이 패키지의
-완료 판정에 합치지 않는다. **CP04 전체 작업환경 통합은 아직 별도 미완료 범위다.**
+완료 판정에 합치지 않는다. 별도 [선택 workspace 계약](PORTABLE_TRANSFER_GIT_WORKSPACE.md)이
+dirty/sparse·submodule working state를 다루며, 원자 owner snapshot과 전체 실행 환경은 여전히 별도다.
 
 기본 총량 한도는 저장소 16개, 깊이 8, link 10,000개, Git 객체 20,000개,
 source store entry 40,000개, 읽는 Git store 64 MiB, 비압축 Git 객체 64 MiB,

@@ -24,6 +24,7 @@ test("packed package runs installed CLI, every SDK export and MCP outside its so
     name: string; version: string; dependencies: Record<string, string>; bin: Record<string, string>; engines: Record<string, string>; exports: Record<string, { import: string; types: string }>
   }
   const optionalSdk = {
+    "git-workspace": "exportGitWorkspacePackage",
     "git-dependencies": "exportGitObjectClosure", "git-dependency-package": "importGitDependencyPackage",
     "native-github": "createNativeGithubAdapter", "native-github-profile": "createNativeGithubProfileHost",
     "standard-profiles": "parseStandardProfileRegistry", "revision-merge": "createRevisionConsumer",
@@ -96,6 +97,12 @@ test("packed package runs installed CLI, every SDK export and MCP outside its so
     const captured = JSON.parse((await stateCli(["capture", "--spec", captureSpec, "--destination-parent", backup])).stdout)
     assert.equal(captured.status, "COMPLETE"); assert.equal(captured.attempts, 1)
   }
+  const workspaceSpec = join(elsewhere, "workspace.json")
+  await writeFile(workspaceSpec, JSON.stringify({ schema: "usl-git-workspace-export/v1", ownerNamespace: "urn:installed:owner", rootRepositoryId: "repo",
+    repositories: [{ repositoryId: "repo", expectedHead: head, expectedRefs: { "refs/heads/main": head }, objectFormat: "sha1", objectStores: [join(gitSource, ".git/objects")] }],
+    worktrees: [{ worktreeId: "main", repositoryId: "repo", sourceRoot: gitSource, path: "main", expectedHead: head, expectedBranch: "refs/heads/main", selectedUntracked: [] }],
+    historicalLinks: [], mounts: [], lfsSources: [] }))
+  const workspace = JSON.parse((await stateCli(["export", "--spec", workspaceSpec, "--destination-parent", backup])).stdout)
   await rm(gitSource, { recursive: true })
   if (process.platform === "linux") {
     const inspected = JSON.parse((await stateCli(["inspect", "--spec", captureSpec, "--destination-parent", backup])).stdout)
@@ -114,6 +121,14 @@ test("packed package runs installed CLI, every SDK export and MCP outside its so
   assert.equal(await readFile(join(restored.destinationPath, "worktrees/main/note.txt"), "utf8"), "working\n")
   assert.equal((await git(join(restored.destinationPath, "worktrees/main"), ["show", ":note.txt"])).stdout, "staged\n")
   await assert.rejects(stateCli(["import", "--spec", importSpec, "--destination-parent", output, "--destination-name", "restored"]))
+  const workspacePins = { artifactPath: workspace.artifactPath, expectedPackageDigest: workspace.packageDigest, allowedOwnerNamespace: "urn:installed:owner", expectedRootRepositoryId: "repo" }
+  await writeFile(workspaceSpec, JSON.stringify({ schema: "usl-git-workspace-verify/v1", ...workspacePins }))
+  assert.equal(JSON.parse((await stateCli(["verify", "--spec", workspaceSpec])).stdout).verification, "BYTES_IDENTITY_AND_DEPENDENCIES_ONLY")
+  await writeFile(workspaceSpec, JSON.stringify({ schema: "usl-git-workspace-import/v1", ...workspacePins }))
+  const restoredWorkspace = JSON.parse((await stateCli(["import", "--spec", workspaceSpec, "--destination-parent", output, "--destination-name", "workspace"])).stdout)
+  assert.equal(await readFile(join(restoredWorkspace.destinationPath, "worktrees/main/note.txt"), "utf8"), "working\n")
+  assert.equal((await git(join(restoredWorkspace.destinationPath, "worktrees/main"), ["show", ":note.txt"])).stdout, "staged\n")
+  await assert.rejects(stateCli(["import", "--spec", workspaceSpec, "--destination-parent", output, "--destination-name", "workspace"]))
   const config = join(elsewhere, "mcp.json")
   await writeFile(config, JSON.stringify({ programs: {}, allowedLocators: [], maxResources: 64, maxInputBytes: 1048576, maxOutputBytes: 1048576 }))
   const client = new Client({ name: "installed-package-gate", version: "1" })
