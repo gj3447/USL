@@ -2,7 +2,7 @@
 
 [원래 개발 계획](DEVELOPMENT_PLAN.md)은 당시의 PLANNED/NOT_RUN 스냅샷으로 보존한다. 이 문서는 별도 실행 기록으로 구현 진행을 나타낸다.
 
-기록 2026-11-09T11:41:07.044374+00:00; 소스 `9cee253de312b9a3f82fc96dcc542e04f7c649a6`.
+기록 2026-11-09T19:40:56.470513+00:00; 소스 `ec34b18d96a1b0e8c57818606008c89a975e20b9`.
 
 실제 로컬 검사 **83개 PASS**, 실패/건너뜀 0. 실행 환경: Linux / v24.20.0 / git version 2.47.3.
 
@@ -64,9 +64,9 @@
 | 관측 | 값 |
 |---|---|
 | payload bytes / 파일 수 | 22 / 2 |
-| import·재바인딩 시간 | 47.369 ms |
-| 별도 import / 후속 해시 시간 | 28.720 / 0.467 ms |
-| 별도 측정 프로세스 peak RSS | 94972 KiB |
+| import·재바인딩 시간 | 56.065 ms |
+| 별도 import / 후속 해시 시간 | 29.398 / 0.491 ms |
+| 별도 측정 프로세스 peak RSS | 97220 KiB |
 | Linux / macOS / Windows | LOCAL_PASS / NOT_RUN / NOT_RUN |
 
 [실제 consumer·측정 출력](../research/development-progress/acceptance.json). OS 전달 CI는 작성되었으며 이 기록에서 원격 실행하지 않았다.

@@ -497,6 +497,13 @@ package pin 변경에 따라 engineering 반례 25개와 portable 계약 12개�
 기존 receipt를 갱신했다. worktree/development progress 및 최신 전체 회귀는 이어서 수행한다.
 위 관리형 실행은 RAM 4 GiB·disk 1 GiB·private tmpfs 64 MiB, 최초 400초/후속 600초 한도다.
 
+source commit `ec34b18d96a1b0e8c57818606008c89a975e20b9` 뒤 실행
+`ca012873995241dbb865aad91b5dcf7c`에서 package pin을 소비하는 worktree **51개**, development
+progress **83개**를 재실행해 기존 reader의 receipt/graph를 갱신했다. native RDF/SHACL은
+12개 work 중 10개 bounded 구현, 100개 관계·509 triples·부정 변조 10개를 통과했다.
+engineering RDF/SHACL(부정 3개), portable RDF/SHACL(질문 8개·부정 11개), binding-progress
+현재 pin 검사가 통과했다. 원래 partial-worktree·비원자·cross-device 미실행 범위는 유지한다.
+
 ## 2026-11-09 Lean 안정화·B4 Linux 코어 인수 완료
 
 **판정: B4의 Linux Node 22/24 코어 인수 범위를 완료했다.** 검증한 구현 후보는

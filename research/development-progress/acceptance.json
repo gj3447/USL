@@ -1,6 +1,6 @@
 {
   "schema": "usl-development-progress-acceptance/v1",
-  "sourceCommit": "9cee253de312b9a3f82fc96dcc542e04f7c649a6",
+  "sourceCommit": "ec34b18d96a1b0e8c57818606008c89a975e20b9",
   "platforms": {
     "linux": "LOCAL_PASS",
     "macos": "NOT_RUN",
@@ -16,7 +16,7 @@
   },
   "consumer": {
     "schema": "usl-portable-transfer-consumer-report/v1",
-    "observedAt": "2026-11-09T11:41:05.762Z",
+    "observedAt": "2026-11-09T19:40:55.059Z",
     "platform": "linux",
     "node": "v24.20.0",
     "sourceBundleReceiptDigest": "sha256:4b3aa4c4906d7d1cac4c790b6becb8e0801416ff9214f625038c316c7bc76753",
@@ -50,26 +50,26 @@
       }
     ],
     "roleVerification": "PASS",
-    "importAndRebindWallMs": 47.368937,
-    "peakRssKiB": 132612,
+    "importAndRebindWallMs": 56.064596,
+    "peakRssKiB": 149676,
     "operations": "HISTORICAL_UNRECONCILED",
     "executionCalls": 0
   },
   "measurement": {
     "schema": "usl-portable-transfer-measurement/v1",
     "scope": "one local import process; benchmark only, not an operation-effect or Lean-proof claim",
-    "pid": 3285156,
+    "pid": 3639423,
     "platform": "linux",
     "node": "v24.20.0",
     "importedBytes": 22,
     "restoredFiles": 2,
-    "importWallMs": 28.720423,
-    "postRestoreHashWallMs": 0.46705,
+    "importWallMs": 29.397836,
+    "postRestoreHashWallMs": 0.491002,
     "postRestoreDigests": [
       "sha256:4ce74248227e9e9e86d4c8906c7ec8a985df17cec0febc32c3db59fc238fda41",
       "sha256:16d4dd4e9a3e0f620a0dffd15a5104283c6fc8d2849fc4fa0622c25bbf7d4d71"
     ],
-    "peakRssKiB": 94972,
+    "peakRssKiB": 97220,
     "executionCalls": 0,
     "operations": "HISTORICAL_UNRECONCILED"
   }
