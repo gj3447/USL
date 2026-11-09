@@ -8,9 +8,11 @@ import { fragmentByteDigest } from "../src/addons/fragment-bindings.js"
 import { createStandardProfile, parseStandardProfileRegistry, validateStandardRegistryTransition } from "../src/addons/standard-profiles.js"
 import { sourceClosure } from "./source-closure.js"
 
-const root = resolve(import.meta.dirname, ".."), registryPath = "research/standard-profiles/registry.json", migrationPath = "research/standard-profiles/fragment-migration.json"
-const { values } = parseArgs({ options: { check: { type: "boolean" }, "source-commit": { type: "string" }, help: { type: "boolean" } }, allowPositionals: false })
-if (values.help) { console.log("usage: record-fragment-profile.ts --source-commit SHA | --check"); process.exit(0) }
+const root = resolve(import.meta.dirname, ".."), registryPath = "research/standard-profiles/registry.json"
+const { values } = parseArgs({ options: { check: { type: "boolean" }, "source-commit": { type: "string" }, migration: { type: "string" }, help: { type: "boolean" } }, allowPositionals: false })
+if (values.help) { console.log("usage: record-fragment-profile.ts (--source-commit SHA | --check) [--migration research/standard-profiles/NAME.json]"); process.exit(0) }
+const migrationPath = values.migration ?? "research/standard-profiles/fragment-migration.json"
+if (!/^research\/standard-profiles\/[A-Za-z0-9_-]+\.json$/u.test(migrationPath)) throw new Error("migration record must have a selected filename below research/standard-profiles")
 if (Boolean(values.check) === Boolean(values["source-commit"])) throw new Error("select exactly --source-commit or --check")
 const existing = JSON.parse(await readFile(resolve(root, registryPath), "utf8")), recorded = values.check ? JSON.parse(await readFile(resolve(root, migrationPath), "utf8")) : null
 const commit = values["source-commit"] ?? recorded?.sourceCommit
@@ -40,13 +42,13 @@ const sourceRecord = { id: "source:annotation:2017-text-selectors", title: "Web 
   limit: "This implementation handles pinned UTF-8 source text only, with host Intl grapheme boundaries; not full Annotation/JSON-LD/DOM/media conformance." }
 for (const coverageId of ["assessment:annotation", "technology:S37"]) {
   const from = before.active.find(s => s.coverageId === coverageId)!, prior = before.profiles.find(p => p.id === from.profileId && p.version === from.version)!
-  if (from.version !== 1) throw new Error("CP08 baseline migration must start from version 1; later changes need another explicit plan")
   const { digest: _, ...base } = prior
-  const next = createStandardProfile({ ...base, version: 2, disposition: "IMPLEMENTED_BOUNDED",
+  const edition = { sourceId: sourceRecord.id, sourceRecord, sourceDigest: contractDigest(sourceRecord), publicationClass: "RECOMMENDATION", normativeAccess: "PUBLIC_SECTIONS", normativeBodyDigest: null,
+    freshness: "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION" }
+  const next = createStandardProfile({ ...base, version: from.version + 1, disposition: "IMPLEMENTED_BOUNDED",
     scope: "Pinned UTF-8 plain/Markdown source-text quote capture, exhaustive owner-scoped re-anchoring and explicitly selected fragment reads. Source paths and callbacks are separately registered; origin bytes are required.",
     limitation: "No HTML/XML rendering, DOM/CSS/XPath/SVG/media selector processor, JSON-LD context loader, Unicode normalization, semantic identity inference or automatic binding mutation. Grapheme behavior records the host Node/ICU/Unicode/locale runtime.",
-    editions: [...prior.editions, { sourceId: sourceRecord.id, sourceRecord, sourceDigest: contractDigest(sourceRecord), publicationClass: "RECOMMENDATION", normativeAccess: "PUBLIC_SECTIONS", normativeBodyDigest: null,
-      freshness: "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION" }],
+    editions: prior.editions.some(e => e.sourceId === edition.sourceId && e.sourceDigest === edition.sourceDigest) ? prior.editions : [...prior.editions, edition],
     support: { terms: ["TextQuoteSelector", "TextPositionSelector", "exact", "prefix", "suffix", "start", "end"].map(t => "http://www.w3.org/ns/oa#" + t),
       termSemantics: "EXPLICIT_PROCESSOR_PROFILE", syntaxes: [...new Set(routes.flatMap(r => [r.inputSyntax, r.outputSyntax]))].sort(), operations: routes.map(r => r.operation), routes, entailments: ["NONE"],
       context: { mode: "NO_CONTEXT_PROCESSOR", remoteLoading: "FORBIDDEN", imports: "NO_AUTO_IMPORTS" } },
@@ -75,6 +77,8 @@ if (values.check) {
       after.profiles.some(p => !current.profiles.some(q => q.id === p.id && q.version === p.version && q.digest === p.digest)) ||
       after.inputs.some(p => !current.inputs.some(q => p.path === q.path && p.digest === q.digest))) throw new Error("historical fragment registry transition was rewritten")
 } else {
+  const exists = await readFile(resolve(root, migrationPath)).then(() => true, error => { if ((error as NodeJS.ErrnoException).code === "ENOENT") return false; throw error })
+  if (exists) throw new Error("existing migration records are immutable; select a new migration filename")
   if (contractDigest(parseStandardProfileRegistry(existing)) !== contractDigest(before)) throw new Error("registry changed since the pinned source commit")
   await writeFile(resolve(root, registryPath), JSON.stringify(after, null, 2) + "\n")
   await writeFile(resolve(root, migrationPath), JSON.stringify(migration, null, 2) + "\n")

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
-import { setImmediate as tick } from "node:timers/promises"
+import { setImmediate as tick, setTimeout as delay } from "node:timers/promises"
 import { contractDigest } from "../src/contract-core.js"
 import { createFragmentAnchor, createFragmentResolver, createFragmentResolverPolicy, fragmentByteDigest, parseFragmentAnchor,
   type FragmentReadContext, type FragmentReader, type FragmentSourcePin } from "../src/addons/fragment-bindings.js"
@@ -266,4 +266,17 @@ test("CP08: identical quotes in other registered documents remain separate candi
   assert.equal(result.status, "AMBIGUOUS"); assert.equal(result.candidates.length, 2)
   assert.deepEqual(result.candidates.map(c => c.sourceRelation), ["SAME_SOURCE_ID", "OTHER_REGISTERED_SOURCE"])
   assert.ok(result.candidates.every(c => c.identity === "NOT_ASSERTED_BY_MATCH"))
+})
+
+test("CP08: CPU scanning cannot overrun its real deadline when owner test clocks are stationary", async () => {
+  const fx = fixture({ original: "aaaaab", needle: "aaaaab", candidates: ["a".repeat(256 * 1024) + "b"], policy: { timeoutMs: 1 } })
+  const result = await fx.resolver.search(fx.anchor, fx.request())
+  assert.equal(result.status, "HOLD"); assert.ok(result.reasons.includes("DEADLINE")); assert.equal(result.complete, false)
+})
+
+test("CP08: a stationary owner clock cannot extend the real lifetime of a source lease", async () => {
+  const fx = fixture({ policy: { validUntil: new Date(at + 20).toISOString() } })
+  await delay(25)
+  assert.deepEqual((await fx.resolver.search(fx.anchor, fx.request())).reasons, ["OWNER_SCOPE_EXPIRED"])
+  assert.equal(fx.calls.length, 0)
 })

@@ -137,6 +137,9 @@ binding 변경은 없다. source bytes/revision을 다시 검사하므로 삭제
 실제 `readCalls`, 예약/청구/반환 byte 수를 구분한다. reader가 넘겨준 초과 bytes도 청구하고
 남은 예산을 늘리지 않는다. 단계 수는 명시적 scalar/비교 작업이며 CPU instruction/OS I/O
 계측은 아니다. native UTF-8/hash/ICU 작업은 전후에 deadline을 확인한다.
+owner가 제공한 clock과 별도로 실제 monotonic 경과 시간도 상한으로 사용한다. timer callback이
+대기 중인 CPU 검색이나 정지한 test clock이 deadline을 연장하지 못한다. `actualReadBytes`는
+취소 전에 반환받아 검사한 buffer의 bytes이며 물리 IO나 늦은 미채택 응답의 계측은 아니다.
 
 같은 request ID와 입력은 같은 관측을 재사용하고 freshness를 갱신하지 않는다. 입력이 바뀌면
 ID 재사용을 거부한다. 새 request나 readMatch도 같은 lifetime 예산을 소비한다. 이 예산과
@@ -148,7 +151,8 @@ report byte budget을 넘으면 `HOLD`, `complete: false`, `outputTruncated: tru
 불완전한 후보 목록을 unique 또는 missing으로 표시하지 않는다. 원문 문자열은 데이터이며
 owner 권한이나 실행 지시가 아니다. 자동 fetch·retry·쓰기·source migration·binding CAS는 없다.
 
-CP09의 annotation/S37 선언은 기존 v1 원문을 보존한 별도 v2와 migration record로 연결한다.
+CP09의 annotation/S37 선언은 기존 v1 원문과 초기 v2를 보존하고, deadline 보완은 별도 v3와
+migration record로 연결한다.
 registry의 `DECLARATION_MATCH`는 processor 실행이나 전체 Web Annotation 적합성 인증이 아니다.
 HTML/일반 selector/state와 독립 conformance는 CP19/CP20 등 별도 범위에 남긴다.
 

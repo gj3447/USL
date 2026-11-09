@@ -177,7 +177,7 @@ export function createFragmentResolver(policyInput: unknown, reader: FragmentRea
   const policy = createFragmentResolverPolicy(body), descriptor = descriptorSchema.parse(contractSnapshot(reader.descriptor)), readSource = reader.readSource
   if (policy.digest !== digest || contractDigest(descriptor) !== contractDigest(policy.reader) || typeof readSource !== "function") fail("OWNER_READER_REGISTRATION_MISMATCH")
   const read = readSource.bind(reader)
-  const wall = clocks.wallNow ?? Date.now, mono = clocks.monotonicNow ?? (() => performance.now()), startedWall = wall(), startedMono = mono(), expires = Date.parse(policy.validUntil)
+  const wall = clocks.wallNow ?? Date.now, mono = clocks.monotonicNow ?? (() => performance.now()), startedWall = wall(), startedMono = mono(), expires = Date.parse(policy.validUntil), registeredRealTime = performance.now()
   let lastWall = startedWall, lastMono = startedMono, revoked = false, busy = false
   const usage: Usage = { requests: 0, readReservations: 0, readCalls: 0, reservedReadBytes: 0, chargedReadBytes: 0, actualReadBytes: 0, steps: 0 }, controllers = new Set<AbortController>()
   const requests = new Map<string, { digest: string; promise: Promise<FragmentSearchResult> }>()
@@ -188,7 +188,7 @@ export function createFragmentResolver(policyInput: unknown, reader: FragmentRea
     if (![nowWall, nowMono, startedWall, startedMono].every(Number.isFinite) || nowWall < lastWall || nowMono < lastMono) fail("OWNER_CLOCK_REGRESSION")
     lastWall = nowWall; lastMono = nowMono
     if (nowWall < Date.parse(policy.validFrom)) fail("OWNER_SCOPE_NOT_YET_VALID")
-    if (nowWall >= expires || nowMono - startedMono >= expires - startedWall) fail("OWNER_SCOPE_EXPIRED")
+    if (nowWall >= expires || nowMono - startedMono >= expires - startedWall || performance.now() - registeredRealTime >= expires - startedWall) fail("OWNER_SCOPE_EXPIRED")
   }
   const report = (a: FragmentAnchor | null, r: Request | null, status: FragmentSearchResult["status"], reasons: string[], candidates: FragmentCandidate[] = [],
     sources: SourceObservation[] = [], originVerified = false, excluded = 0): FragmentSearchResult => {
@@ -205,11 +205,11 @@ export function createFragmentResolver(policyInput: unknown, reader: FragmentRea
   }
   const operation = async <T>(signal: AbortSignal | undefined, task: (check: () => void, step: Step, controller: AbortController) => Promise<T>) => {
     scope(); if (busy) fail("OWNER_READER_BUSY"); if (signal?.aborted) fail("CANCELLED")
-    busy = true; const controller = new AbortController(), start = mono(); controllers.add(controller)
+    busy = true; const controller = new AbortController(), start = mono(), operationRealTime = performance.now(); controllers.add(controller)
     const abort = () => controller.abort(new Held("CANCELLED")); signal?.addEventListener("abort", abort, { once: true })
     const lease = Math.min(expires - lastWall, expires - startedWall - (lastMono - startedMono)), timeout = Math.min(policy.timeoutMs, lease)
     const timer = setTimeout(() => controller.abort(new Held(lease <= policy.timeoutMs ? "OWNER_SCOPE_EXPIRED" : "DEADLINE")), timeout)
-    const check = () => { scope(); if (controller.signal.aborted) throw controller.signal.reason instanceof Held ? controller.signal.reason : new Held("CANCELLED"); if (mono() - start >= policy.timeoutMs) fail("DEADLINE") }
+    const check = () => { scope(); if (controller.signal.aborted) throw controller.signal.reason instanceof Held ? controller.signal.reason : new Held("CANCELLED"); if (mono() - start >= policy.timeoutMs || performance.now() - operationRealTime >= policy.timeoutMs) fail("DEADLINE") }
     const step: Step = (n = 1) => { usage.steps += n; if (usage.steps > policy.maxSteps) fail("STEP_BUDGET"); check() }
     try { check(); const value = await task(check, step, controller); check(); return value }
     finally { clearTimeout(timer); signal?.removeEventListener("abort", abort); controller.abort(new Held("OPERATION_FINISHED")); controllers.delete(controller); busy = false }

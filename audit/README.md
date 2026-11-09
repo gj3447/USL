@@ -646,6 +646,11 @@ deadline 반례 **1 FAIL**을 재현했다. 1ms 한도에서 약 326ms 뒤 MATCH
 보존하고 v2 선언도 유지한다. 실제 monotonic 시간 상한을 추가한 구현은 별도 source commit과
 v3 선언으로 이어서 검증한다. 현재 이 경계의 수정/전체 회귀는 아직 진행 중이다.
 
+실제 monotonic 경과 시간은 owner/test clock과 별도로 operation 및 lease 상한에 적용했다.
+수정 후 `e31e35f682674ef8b123912269bcbca6`에서 타입과 Node 22/24 각각 관련 **49 PASS**를
+확인했다. `2dd034ce2a4e4580842d2a49dadfcd44`에서는 CPU deadline와 정지 clock의 실제 lease
+만료 두 반례가 각 Node에서 통과했다. 기존 v2를 덮어쓰지 않는 후속 선언을 준비한다.
+
 ## 2026-11-09 Lean 안정화·B4 Linux 코어 인수 완료
 
 **판정: B4의 Linux Node 22/24 코어 인수 범위를 완료했다.** 검증한 구현 후보는
