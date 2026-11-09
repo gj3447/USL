@@ -14,7 +14,8 @@ scratch 1 GiB 이내의 관리형 runner를 사용한다. 같은 가설에서 �
 | CP03 state-cli | `usl/git-state` SDK와 `usl-git-state export/verify/import` bin 구현. 실제 tarball 설치 후 원래 checkout 밖에서 export→원본 삭제→verify→import와 기존 목적지 거부까지 PASS. |
 | binding-registration / P04 | 로컬 owner registry의 기존 profile CAS에 복원·정확한 binding 선택·전체 restore 재검사를 연결했다. stale owner/state/handle·선택하지 않은 mapping 변경·정책 제거·늦은 활성화는 HOLD/CONFLICT다. 불명 CAS는 재시도하지 않고 복원 파일을 보존한다. |
 | snapshot-crash / CP05의 로컬 범위 | 실제 Linux 협력 file-lock owner와 Git capture journal 구현. 중단 전후의 부분 결과·자식 생존·게시 응답 유실을 구분하며, retry 예산을 유지하고 미확인 게시를 자동 재실행하지 않는다. 실제 DB/FS snapshot owner 및 전원 차단 인수는 아직 별도다. |
-| 다음 단계 | 전체 회귀와 변경된 기존 근거 pin 갱신을 먼저 수행한 뒤 Git 지원 profile, P07/P11/P12를 진행한다. OS/장치·owner 운영 자료 인수는 해당 외부 조건을 확인해야 한다. |
+| CP04 객체 이력 하위 범위 | 명시한 object store로 alternates·shallow/partial prerequisites를 수집하고 원본 삭제 후 독립 bare 복원을 구현했다. Node 22/24 각각 집중 13 PASS. LFS 실제 payload·재귀 submodule·dirty/sparse 통합은 아직 별도다. |
+| 다음 단계 | 새 객체 모듈의 빌드·갱신된 계보 RDF 검증을 마친 뒤 실제 LFS payload·재귀 submodule 복원, P07/P11/P12를 진행한다. OS/장치·owner 운영 자료 인수는 해당 외부 조건을 확인해야 한다. |
 
 현재 집중 실행은 Node 24.20.0이다. 초기 관련 **13 PASS**, 후속 변경·CLI 경계 **9 PASS**,
 타입·빌드·설치 package gate PASS. 13과 9에는 겹치는 검사가 있으므로 합산하지 않는다.
@@ -121,7 +122,7 @@ PASS다. 해당 trace는 여전히 합성 proposal/보관된 offline learner rev
 실행 PASS나 전체 CI PASS를 아직 기록하지 않는다. 앞서 통과한 gate는 해당 고정 후보의
 근거로 보존하며 소스 변경이 없는 전체 701개 TS 검사를 반복하지 않는다.
 
-### CP04 객체 의존성 하위 구현 — 검증 대기
+### CP04 객체 의존성 하위 구현 — 집중 검증 PASS, 후속 빌드·계보 RDF 대기
 
 [객체 의존성 복원](../docs/PORTABLE_TRANSFER_GIT_DEPENDENCIES.md)의
 `exportGitObjectClosure`/`importGitObjectClosure`와 반례 포함 검사 13개를 작성했다.
@@ -137,11 +138,26 @@ admission 180초 대기 후 명령 없이 종료했다. 당시 `MemAvailable`은
 요구값 12,884,901,888 bytes보다 작았다. 실행 슬롯이 남아도 이 조건은 유지하며,
 직접 실행·다른 wrapper로 우회하거나 메모리 예비 한도를 바꾸지 않았다.
 뒤이은 정적 검토에서 게시 목적지 예약, locale 독립 의존성 정렬, 추가 pack 객체와
-legacy/확장 LFS pointer 반례까지 보완했다. **이 신규 코드의 타입·런타임 검증은 아직
-NOT_RUN**이다. 새 실제 headroom 근거가 생기면 수정한 binding gate와 이 집중 검사를
-먼저 실행한 뒤 다음 CP04 통합 작업으로 진행한다. 이전 701 PASS를 이 새 코드의 PASS로
-재사용하지 않는다. 미완료 0개는 아직 아니며, macOS/Windows runner·별도 실기기·live owner
+legacy/확장 LFS pointer 반례까지 보완했다. 이 대기 시점의 신규 코드 타입·런타임 검증은
+NOT_RUN으로 보존했으며, 다음 실제 headroom 근거가 생겼을 때 아래 집중 검사를 실행했다.
+이전 701 PASS를 이 새 코드의 PASS로 재사용하지 않는다. 미완료 0개는 아직 아니며,
+macOS/Windows runner·별도 실기기·live owner
 운영/적용 조건도 계속 별도로 남는다.
+
+2026-11-09 12:45 UTC에 headroom 회복을 확인한 뒤 고정 후보
+`07bd15faade842f1c5042b91f574f3bdf510abcd`를 실행했다.
+`b226c014edb34931a17ca42f9f3092cb`에서 **타입 검사 PASS, binding 생성 일치·RDF PASS,
+Node 24.20.0/22.23.4 각각 CP04 13 PASS**, fail/skip/cancel 0이다. 문서 검사와
+lineage `--check-current`도 PASS다. 실제 shared clone·depth-1 clone·blob:none filtered
+clone을 사용했으며, 명시한 원본 store를 모두 삭제한 뒤 고정 부모 이력/bytes를 조회했다.
+원격 접근은 수행하지 않았고 Git 전송 금지 설정을 유지했다. source config의 filter·
+credential helper marker도 실행되지 않았다. 이 근거는 객체 이력 하위 계약에만 해당한다.
+
+후속 빌드·변경된 계보 USL/RDF validator 요청 `a2cc69b2630444f3bb8f9aaf296fd10c`는
+다시 memory-reserve 조건에 걸려 120초 admission 대기 후 명령 없이 종료했다.
+따라서 새 모듈의 declaration build나 갱신된 계보 RDF까지 PASS라고 합치지 않는다.
+직전 후보의 37개 gate 성공과 수정한 binding gate 성공은 모두 개별 판본/실행 ID로
+보존한다. 이 CI 확인은 로컬 Linux replay이며 새 GitHub Actions run 완료가 아니다.
 
 ## 2026-11-09 Lean 안정화·B4 Linux 코어 인수 완료
 
