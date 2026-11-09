@@ -150,4 +150,6 @@ npm run build
 P04의 raw regular dirty 복원→로컬 profile 전환과 P07의 등록 GitHub facts→profile CAS→
 dispatcher/agent 재확인은 위 범위에서 구현·검증했다. 등록 방법과 raw source 전달의 구분은
 [GitHub 연결](NATIVE_GITHUB.md)을 따른다. 다음 연결은 P11 조합 확률/W review와 P12 입운구 종단 pilot이다.
-고급 Git 의존성·교차 OS·실기기 인수는 별도다. 필수 규칙과 권한을 W나 샘플링 확률로 완화하지 않는다.
+[선택 recursive dirty/sparse workspace 복원](PORTABLE_TRANSFER_GIT_WORKSPACE.md)은 별도
+profile로 제공한다. 그 handle의 native owner 활성화와 실제 snapshot·교차 OS·실기기 인수는
+별도다. 필수 규칙과 권한을 W나 샘플링 확률로 완화하지 않는다.

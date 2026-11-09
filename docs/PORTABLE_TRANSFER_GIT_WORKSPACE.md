@@ -97,7 +97,7 @@ metadata만 해석하며 include나 credential helper를 추종하지 않는다.
 | skip-worktree·assume-valid·intent-to-add | 서로 다른 index flag로 유지 |
 | index v2/v3/v4·split/sparse index | source checksum/형식 근거를 남기고, 실제 logical entries를 복원 |
 | cone/non-cone sparse | raw pattern bytes, cone/enabled 설정, logical omission flag를 worktree별로 유지 |
-| symlink | UTF-8 상대 target bytes를 보존하며, root 밖/관리 디렉터리로 가는 해석과 40-hop 초과를 거부 |
+| working symlink | UTF-8 상대 target bytes를 보존하며, root 밖/관리 디렉터리로 가는 해석과 40-hop 초과를 거부 |
 | untracked/ignored | 정확히 선택한 file/symlink만 보관; glob·암묵 재귀 수집 없음 |
 
 index는 host stat cache가 없는 expanded v3로 재구축한다. source index의 원시 bytes나

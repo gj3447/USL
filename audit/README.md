@@ -567,6 +567,14 @@ private tmpfs 64 MiB, 실행별 90–500초로 유지했고 실패·재실행 �
 현재 source/package pin을 소비하는 native/engineering/worktree/development 기록과 전체
 회귀는 다음 통합 검사에서 실제 재실행한다.
 
+구현 commit `7ea2a2d702a9e3dd4e0dd6ea4ce7abd2abe16600` 뒤 실행
+`8eb80ab89a604405b43e4f1b32199ef1`에서 Node 24 native 묶음 **162 PASS**, projection 반례
+3 PASS, native RDF/SHACL(545 triples·106 관계·부정 10개)이 통과했다. P04의 raw owner CAS와
+선택 workspace 복원을 서로 다른 범위로 명시했고 advanced owner 활성화로 승격하지 않았다.
+engineering 반례 25개, portable 계약 12개, worktree 51개, development progress 83개를 실제
+재실행해 기존 receipt를 갱신했다. engineering/portable RDF와 binding-progress pin 검사도
+PASS다. 이들 묶음은 기존 전체/집중 검사와 겹치므로 합산하지 않는다.
+
 ## 2026-11-09 Lean 안정화·B4 Linux 코어 인수 완료
 
 **판정: B4의 Linux Node 22/24 코어 인수 범위를 완료했다.** 검증한 구현 후보는
