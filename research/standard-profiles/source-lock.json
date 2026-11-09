@@ -1,0 +1,13 @@
+{
+  "schema": "usl-standard-profile-source-lock/v1",
+  "registryId": "urn:usl:standard-profiles:baseline-74",
+  "implementationCommit": "62fb18613ef32136117314aabb36604705413859",
+  "coverage": {
+    "path": "research/standards-coverage/coverage.json",
+    "digest": "sha256:ae16473f590aaf4c70402fba2c21ef23d67aa66734247b2cfeac6e8c569a7f19"
+  },
+  "catalog": {
+    "path": "research/engineering/catalog.json",
+    "digest": "sha256:537b2b8d8cfd843fbbf7d2ea2b245873c73c5854f2faaef7e5aef71193e6cc2e"
+  }
+}

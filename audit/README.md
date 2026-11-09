@@ -15,9 +15,10 @@ scratch 1 GiB 이내의 관리형 runner를 사용한다. 같은 가설에서 �
 | binding-registration / P04 | 로컬 owner registry의 기존 profile CAS에 복원·정확한 binding 선택·전체 restore 재검사를 연결했다. stale owner/state/handle·선택하지 않은 mapping 변경·정책 제거·늦은 활성화는 HOLD/CONFLICT다. 불명 CAS는 재시도하지 않고 복원 파일을 보존한다. |
 | snapshot-crash / CP05의 로컬 범위 | 실제 Linux 협력 file-lock owner와 Git capture journal 구현. 중단 전후의 부분 결과·자식 생존·게시 응답 유실을 구분하며, retry 예산을 유지하고 미확인 게시를 자동 재실행하지 않는다. 실제 DB/FS snapshot owner 및 전원 차단 인수는 아직 별도다. |
 | CP04 객체 이력 하위 범위 | 명시한 object store로 alternates·shallow/partial prerequisites를 수집하고 원본 삭제 후 독립 bare 복원을 구현했다. Node 22/24 각각 집중 13 PASS. LFS 실제 payload·재귀 submodule·dirty/sparse 통합은 아직 별도다. |
-| CP04 재귀·LFS 패키지 | 명시적 repository binding으로 재귀 이력과 실제 LFS bytes를 묶는 구현·추가 반례 13개를 작성했다. 타입·빌드·실행은 admission 대기로 NOT_RUN이다. 앞 행의 객체 검사와 합쳐 PASS로 표시하지 않는다. |
-| P07 GitHub adapter | CP04와 독립인 P06 후속으로 host 정책·고정 repository/PR/Git pin·private credential 경계·철회를 구현했다. mock 경계 18개와 공개 API 검사 2개를 작성했으나 실행은 NOT_RUN이다. |
-| 다음 단계 | CP04/P07의 타입·집중 검사·빌드·계보 RDF를 먼저 완료하고, Git 작업환경의 dirty/sparse 통합과 나머지 native 작업을 진행한다. 표준 profile registry(CP09)·revision DAG(CP12) 등 독립 로컬 작업도 남아 있다. OS/장치·owner 운영 자료 인수는 해당 외부 조건을 확인해야 한다. |
+| CP04 재귀·LFS 패키지 | 명시적 repository binding으로 재귀 이력과 실제 LFS bytes를 묶는 구현·추가 반례 13개를 작성했다. 새 모듈 범위의 타입·declaration 생성은 PASS, Git fixture 실행은 관리형 admission 대기로 NOT_RUN이다. |
+| P07 GitHub adapter | Node 22/24 각각 mock 경계 18개와 실제 공개 API 검사 2개 PASS. 타입·declaration 생성 PASS. SDK package 등록/설치와 native 통합 projection 갱신은 별도다. |
+| CP09 표준 profile registry | 기존 74개 ID/원문 기록을 보존하는 versioned registry와 선택·migration 계약 구현. Node 22/24 각각 순수 계약 검사 12개, 타입·declaration 생성과 baseline 보존 검사 PASS. 74개 표준/제품 구현 완료가 아니다. |
+| 다음 단계 | 관리형 CP04 Git fixture·패키지/통합 검증과 Git 작업환경 dirty/sparse 통합을 이어간다. CP09 다음 실제 domain data 교환(CP10), revision DAG(CP12), 나머지 native 작업도 남아 있다. OS/장치·owner 운영 자료 인수는 해당 외부 조건을 확인해야 한다. |
 
 현재 집중 실행은 Node 24.20.0이다. 초기 관련 **13 PASS**, 후속 변경·CLI 경계 **9 PASS**,
 타입·빌드·설치 package gate PASS. 13과 9에는 겹치는 검사가 있으므로 합산하지 않는다.
@@ -238,6 +239,51 @@ node --import tsx --test test/native-github.integration.ts
 이 규칙은 외부 owner 작업을 중단하거나 host 한도를 임의 변경할 권한을 주지 않는다.
 이 skill을 저장소 밖 상대 링크로 추가한 첫 문서 검사는 broken link 1개로 실패했다.
 이동 가능한 문서에는 skill 이름과 적용한 문장을 남기는 방식으로 수정한 뒤 재검사했다.
+
+### CP09 registry와 소규모 검사 완료 — 복합 job의 차단과 구분
+
+CP09의 [registry](../research/standard-profiles/registry.json),
+[source lock](../research/standard-profiles/source-lock.json),
+[계약 코드](../src/addons/standard-profiles.ts), [사용 문서](../docs/STANDARD_PROFILES.md)를
+추가했다. 기존 22 assessments·40 technologies·12 controls의 정확한 ID와 원문 record/digest를
+유지한다. 각 profile은 term·입출력 syntax/operation 방향·entailment·context·loss report·
+자원 allowance·engine/source/suite pin·명시적 version migration·후속 책임을 갖는다.
+source lock과 초기 74 profile을 보존하는 Python 검사는 통과했다. 이 생성/보존 작업은
+runtime나 공식 standards suite 실행이 아니며, `NOT_A_STANDARDS_SUPERSET` 판정을 유지한다.
+
+전역 job의 메모리 차단을 모든 검사에 넓게 적용했던 실행 계획을 수정했다. **임시 Git
+저장소/설치 작업을 만들지 않는 작은 순수 계약 검사, 읽기 전용 타입 검사와 제한된 공개
+API GET**을 각각 짧은 실행으로 분리했다. Node heap 96 MiB(타입/declaration은 256 MiB),
+명령별 30–70초 종료 한도, log/file 1 MiB 한도와 core dump 금지를 적용했다. heap 한도는
+전체 RSS/cgroup 한도를 뜻하지 않는다. declaration 출력은 8개 파일·33,117 bytes였다.
+관리형 복원/패키지/대량 회귀 job의 admission이나 host 메모리 예비 한도를 변경하지 않았다.
+
+| 새 검사의 실제 결과 | 범위 |
+|---|---|
+| CP09 Node 24.20.0 **12 PASS**, Node 22.23.4 **12 PASS** | 74 ID·원문 보존, 제한된 선언 선택, 손실·방향·normative 접근·예산, source/role/version 변조와 migration 반례 |
+| P07 각 Node 버전 **18 PASS** | mock transport의 정체성·scope·credential·timeout·철회 경계 |
+| P07 각 Node 버전 **2 PASS** | 고정한 공개 GitHub repository/commit/PR에 실제 HTTPS GET; private credential/Enterprise 검증이 아님 |
+| 새 모듈/테스트 9개 엄격한 타입 검사 PASS | CP04 객체/재귀 package, P07, CP09와 해당 테스트; 전체 프로젝트 CI 대체가 아님 |
+| 새 모듈 4개 declaration 생성 PASS | 배포 타입 출력 가능성을 확인; 실제 package 설치 gate 대체가 아님 |
+
+모두 fail/skip/cancel 0이다. Node 22의 한 command는 P07 18개와 CP09 12개를 합친
+30 PASS이며, 위 항목과 다시 합산하지 않는다. CP09 첫 terminal 12 PASS 뒤 raw log 보존을
+위해 동일 후보를 한 차례 더 실행해 최종 12 PASS를 기록했다. 오래된 701 PASS를 새 전체
+suite의 실행 결과로 승격하지 않는다.
+
+실제 명령·source bytes pin·exit code·log SHA-256은 아래 로컬 evidence 경로의
+`summary.json`에 보존했다. 실제 private registration이나 credential은 포함하지 않는다.
+
+- `.usl/local/checks/pure-3ba68a48819c44aea8ba5199092446e7`: P07 Node 24 18개, Node 22 P07/CP09 30개.
+- `.usl/local/checks/readonly-ffe91ef42e294d03bb1526ef85c01434`: 엄격한 타입 검사와 공개 API 2개씩.
+- `.usl/local/checks/declarations-12a7ef681b534cac9380e4e9e946389e`: declaration 8개 출력.
+- `.usl/local/checks/registry-ee81f9d515844044a17353f994bc8a32`: 최종 Node 24 CP09 12개.
+
+Developer connector도 재확인했다. capability 응답의 worker는 같은 dev-01이며 현재 노출된
+도구에는 `exec_start`가 없다. 따라서 별도 장치나 실행 가능한 대체 runner가 확인됐다고
+기록하지 않는다. 앞선 소유 관리형 run 9개의 systemd scope는 모두 inactive/빈 cgroup으로
+확인했다. 새 CP04 재귀 Git fixture와 새 SDK package 설치·전체 CI·갱신 계보 RDF는 계속
+미완료다. 문서 검사는 active 86개, archive hash 23개, 깨진 링크/절대 파일 링크 0개로 통과했다.
 
 ## 2026-11-09 Lean 안정화·B4 Linux 코어 인수 완료
 

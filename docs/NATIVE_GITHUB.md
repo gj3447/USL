@@ -3,8 +3,10 @@
 `src/addons/native-github.ts`는 Native P07의 owner host용 읽기 전용 adapter다.
 `parseNativeGithubHostPolicy`는 순수 계약 검사이고, `createNativeGithubAdapter`는
 검증한 host 정책과 private transport/credential callback으로 관측기를 만든다.
-현재 구현·검사 정의를 작성한 단계이며 실제 통과 여부는 [검증 기록](../audit/README.md)을
-따른다. 원래 Native 계획의 P07 전체 인수를 완료했다고 주장하지 않는다.
+소스 모듈은 Linux Node 22.23.4/24.20.0 각각 mock 경계 18개와 실제 공개 API 검사 2개를
+통과했다. 새 모듈 범위의 엄격한 타입 검사와 declaration 생성도 통과했다.
+실행 pin과 로그는 [검증 기록](../audit/README.md)에 남긴다. SDK package 등록·설치 검사,
+native 통합 projection 갱신과 private/Enterprise/profile 종단 인수는 별도로 남아 있다.
 
 ## Host와 요청의 경계
 
@@ -89,8 +91,8 @@ owner는 `adapter.revoke()`로 진행 중 관측을 중단하고 이후 호출�
 
 ## 검증 정의
 
-- `test/native-github.test.ts`: host-owned mock transport를 사용하는 18개 경계 검사.
-- `test/native-github.integration.ts`: 명시적으로 실행할 때만 공개 GitHub에 GET하는 검사 2개.
+- `test/native-github.test.ts`: host-owned mock transport를 사용하는 18개 경계 검사. 두 Node 버전에서 PASS.
+- `test/native-github.integration.ts`: 명시적으로 실행할 때만 공개 GitHub에 GET하는 검사 2개. 두 Node 버전에서 PASS.
 - `test/fixtures/native-github-public.json`: GitHub connector의 별도 GET으로 확보한 공개
   repository/commit/PR pin. 이 조회 결과 자체는 새 adapter의 실행 PASS가 아니다.
 

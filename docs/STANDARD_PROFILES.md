@@ -1,0 +1,114 @@
+# 표준 profile registry
+
+CP09 registry는 기존 **22 assessments·40 technologies·12 controls, 총 74개 ID**를
+버전이 있는 지원 선언에 연결한다. 산출물은
+[`registry.json`](../research/standard-profiles/registry.json),
+[`source-lock.json`](../research/standard-profiles/source-lock.json),
+[`standard-profiles.ts`](../src/addons/standard-profiles.ts)다.
+**NOT_A_STANDARDS_SUPERSET** 판정과 원래 한계·반례·미지원 요구를 유지한다.
+
+registry는 표준 processor, 실행 권한 또는 적합성 인증서가 아니다. 선언이 맞는 요청을
+찾고, 불명확한 버전·방향·손실·예산·출처 조건을 거부하는 계약이다. 실제 domain data의
+교환·질의·추론·owner 실행·공식 suite 인수는 CP10/11/18/19/20 등의 별도 작업이다.
+
+## 기록의 의미
+
+| disposition | 의미 |
+|---|---|
+| `IMPLEMENTED_BOUNDED` | pin한 USL 소스의 명시된 기능 범위. upstream 제품 전체나 표준 전체의 구현이 아님 |
+| `DELEGATED_TEST_TOOLING` | 고정 repository fixture에 쓰는 RDFLib/pySHACL 등. 일반 runtime engine으로 사용할 수 없음 |
+| `UNSUPPORTED` | 요청을 거부하고 후속 package·담당을 남김 |
+| `RESEARCH_REQUIRED` | edition·규범 접근·adapter 범위의 추가 확인이 필요하며 요청을 거부함 |
+
+40개 기술 중 4개 profile은 기존 MCP/OpenAPI inventory, RDF/JSON-LD 선언, PROV 어휘의
+제한된 기능을 연결한다. 이 숫자는 4개 제품의 전체 구현을 뜻하지 않는다. 원래 40개
+기술 기록의 `upstreamExecution: NOT_TESTED`도 그대로 남긴다. `relatedControls`는
+관련된 로컬 검사이며 upstream 구현을 상속하는 관계가 아니다.
+
+각 profile은 원래 source record와 그 digest, edition 출처, term·입출력 syntax·operation
+방향, entailment·context 정책, loss report, 자원 allowance, engine/검사 정의 pin,
+version migration 및 후속 책임을 담는다. `origin.record`는 원문 기록이며 나머지 지원
+선언은 SECONDARY_AI의 명시적 해석이다.
+
+edition은 원래 조사 당시의 Recommendation/Note/Draft/Candidate/ISO/Local/Unknown을
+구분한다. 같은 이름의 최신 명세를 다시 읽었다는 뜻은 아니다. `freshness`는
+`RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION`이며, body를 보관하지 않은 명세는
+normative body digest가 없다. ISO 공개 catalog/abstract를 규범 전문 접근으로 승격하지 않는다.
+현재 registry만으로 규범 전문이나 전체 조항의 적합성을 확인할 수 없다.
+
+## 정확한 profile 선택
+
+```ts
+const registry = parseStandardProfileRegistry(registryJson)
+const selected = registry.active.find(s => s.coverageId === "control:C01")!
+const profile = registry.profiles.find(p => p.id === selected.profileId && p.version === selected.version)!
+const route = profile.support.routes[0]!
+
+const result = evaluateStandardProfile(registry, {
+  schema: "usl-standard-profile-request/v1",
+  registryDigest: independentlyPinnedRegistryDigest,
+  ...selected, ...route,
+  declaredResources: { inputBytes: 100, outputBytes: 100, items: 1, durationMs: 100 },
+})
+```
+
+버전과 registry/profile digest를 정확히 대조한다. 알 수 없거나 inactive인 버전에서
+최신 profile로 fallback하지 않는다. operation뿐 아니라 입력·출력 syntax의 조합과
+방향도 일치해야 한다. 예를 들어 USL→JSON-LD 선언 export가 JSON-LD→USL 일반 import를
+허용하지 않는다. syntax ID는 해당 adapter의 제한된 입출력 형태이며 전체 표준 지원명이 아니다.
+로컬 control의 입력/결과 이름은 pin한 함수의 argument/result 형태를 가리키는 profile
+별칭이다. 새 직렬화 protocol이나 자동 호출 wrapper를 구현했다는 뜻은 아니다. 예를 들어
+process-local validator/connection은 wire data가 아니다. 실제 호출에는 해당 SDK의 인자와
+Either/결과 처리 계약을 지켜야 한다.
+
+term의 보존·어휘 사용과 semantic processor를 구별한다. 일반 RDFS/OWL entailment,
+remote context loading, 규범 전문이 필요한 요청은 현재 해당 근거가 없으면 HOLD다.
+fixture 위임은 `executionContext: REPOSITORY_FIXTURE`로만 선언할 수 있으며 결과도
+`DELEGATION_REQUIRED`다. 자동으로 외부 engine을 실행하지 않는다.
+
+JSON-LD 선언이나 lossy projection에는 `requireLossless: false`와 정확한
+`acknowledgedLossDigest`가 필요하다. 이는 호출자의 선언 확인이며 owner의 실행 동의나
+손실 수용 권한을 증명하지 않는다. source/owner 정책의 독립 확인은 실행 consumer의 책임이다.
+
+`DECLARATION_MATCH`도 실행 성공이 아니다. 결과는 `actualExecution: NOT_PERFORMED`,
+`actualResources: NOT_MEASURED`, `authority: NOT_GRANTED`, `semanticTruth: NOT_EVALUATED`다.
+숫자 allowance는 요청에 선언한 크기·시간을 비교할 뿐이다. 실제 입력/출력 크기, timeout,
+엔진 정체성·권한·현재 코드 pin은 실행 adapter가 별도로 확인해야 한다.
+
+## 버전 변경
+
+`createStandardProfile`은 새로운 profile body를 검사하고 USL JSON contract digest를
+붙인다. 이 digest는 RDFC canonical dataset digest나 의미적 동치의 증명이 아니다.
+
+`validateStandardRegistryTransition(before, after, plans)`는 다음을 검사한다.
+
+- registry ID 유지와 revision 1 증가
+- 기존 input snapshot과 profile 버전의 보존
+- 같은 profile ID의 coverage 정체성 및 빠짐없는 버전 이력
+- active 선택을 바꾸는 정확한 from/to pin과 대상 loss report digest
+
+각 plan은 `usl-standard-profile-migration/v1`이고 `sourcePreservation: REQUIRED`다.
+검사가 성공해도 실제 data migration·registry 저장·owner activation을 실행하지 않는다.
+이전 버전으로의 명시적 선택 변경도 기존 이력을 보존하고 정확한 plan을 요구한다.
+
+## baseline과 검증
+
+초기 74개 profile의 원본은 기존 standards coverage와 engineering catalog다.
+source lock은 두 파일의 bytes를 고정하며, engine 정의는
+`62fb18613ef32136117314aabb36604705413859`의 Git blob에 pin한다. `codePins`는 선택한
+정의·검사 소스의 pin이다. 현재 설치된 바이너리나 전체 실행 환경을 자동 검증하지 않는다.
+
+```sh
+python3 -B scripts/build-standard-profiles.py
+python3 -B scripts/build-standard-profiles.py --check
+node --import tsx --test test/standard-profiles.test.ts
+```
+
+builder는 초기 기록을 만들고, 이후에는 그 기록이 그대로 보존됐는지 확인한다. 기존 v1을
+다른 내용으로 덮어쓰지 않는다. 후속 registry는 이전 profile을 유지하고 새 버전·명시적
+migration plan을 추가해야 한다. builder의 baseline 보존 검사는 runtime/conformance 검사가 아니다.
+
+현재 Node 22.23.4/24.20.0에서 계약 검사 **12개씩 통과**했다. 원래 74개 ID/record,
+손실·방향·scope·예산·규범 접근, source/버전/역할 변조 및 migration 반례를 확인했다.
+새 모듈의 엄격한 타입 검사도 통과했다. 기록과 실행 범위는 [audit](../audit/README.md)에
+보존하며, 이 결과를 74개 표준/제품의 runtime 구현 완료로 합치지 않는다.
