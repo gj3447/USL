@@ -33,7 +33,7 @@ test("CP09: all 22 assessments, 40 technologies and 12 controls retain exact his
   assert.deepEqual(new Set(registry.active.map(s => s.coverageId)), new Set(original.map((p: any) => p.id)))
   assert.deepEqual(new Set(STANDARD_BASELINE_IDS), new Set(original.map((p: any) => p.id)))
   for (const row of original) assert.deepEqual(profile(row.id).origin.record, row)
-  const technologies = registry.profiles.filter(p => p.kind === "TECHNOLOGY")
+  const technologies = registry.profiles.filter(p => p.kind === "TECHNOLOGY" && p.version === 1)
   assert.equal(technologies.filter(p => p.disposition === "IMPLEMENTED_BOUNDED").length, 4)
   assert.ok(technologies.every(p => p.origin.record.upstreamExecution === "NOT_TESTED"))
   assert.equal(registry.overallVerdict, "NOT_A_STANDARDS_SUPERSET")

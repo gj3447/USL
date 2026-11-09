@@ -236,6 +236,14 @@
     "./git-workspace": {
       "types": "./dist/src/addons/portable-transfer-git-workspace.d.ts",
       "import": "./dist/src/addons/portable-transfer-git-workspace.js"
+    },
+    "./fragment-bindings": {
+      "types": "./dist/src/addons/fragment-bindings.d.ts",
+      "import": "./dist/src/addons/fragment-bindings.js"
+    },
+    "./fragment-local": {
+      "types": "./dist/src/addons/fragment-local.d.ts",
+      "import": "./dist/src/addons/fragment-local.js"
     }
   },
   "engines": {

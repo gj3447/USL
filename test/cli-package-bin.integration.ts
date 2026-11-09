@@ -24,6 +24,7 @@ test("packed package runs installed CLI, every SDK export and MCP outside its so
     name: string; version: string; dependencies: Record<string, string>; bin: Record<string, string>; engines: Record<string, string>; exports: Record<string, { import: string; types: string }>
   }
   const optionalSdk = {
+    "fragment-bindings": "createFragmentResolver", "fragment-local": "createLocalFragmentReader",
     "git-workspace": "exportGitWorkspacePackage",
     "git-dependencies": "exportGitObjectClosure", "git-dependency-package": "importGitDependencyPackage",
     "native-github": "createNativeGithubAdapter", "native-github-profile": "createNativeGithubProfileHost",
@@ -73,6 +74,30 @@ test("packed package runs installed CLI, every SDK export and MCP outside its so
   const sdkProbe = join(consumer, "exports.mjs")
   await writeFile(sdkProbe, `import assert from 'node:assert/strict';\nfor (const name of ${JSON.stringify(Object.keys(manifest.exports).map(k => k === "." ? "usl" : "usl/" + k.slice(2)))}) { const exported = await import(name); assert(Object.keys(exported).length > 0, name); }\nfor (const [name, symbol] of Object.entries(${JSON.stringify(optionalSdk)})) { assert.equal(typeof (await import('usl/' + name))[symbol], 'function', name + ':' + symbol); }\n`)
   await run(process.execPath, [sdkProbe], { cwd: elsewhere, env, timeout: 20_000 })
+  if (process.platform === "linux") {
+    const fragmentProbe = join(consumer, "fragments.mjs")
+    await writeFile(fragmentProbe, `import assert from 'node:assert/strict';
+import { writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { dirname } from 'node:path';
+import { createFragmentAnchor, createFragmentResolver, createFragmentResolverPolicy, fragmentByteDigest } from 'usl/fragment-bindings';
+import { createLocalFragmentReader } from 'usl/fragment-local';
+const root = dirname(fileURLToPath(import.meta.url));
+const owner = 'urn:installed:fragment-owner', scopeDigest = fragmentByteDigest(Buffer.from('scope'));
+const original = 'left target right', current = 'header left target right';
+await writeFile(new URL('origin.txt', import.meta.url), original); await writeFile(new URL('current.txt', import.meta.url), current);
+const pin = (text, revision) => ({ ownerNamespace: owner, sourceId: 'urn:installed:document', revisionId: 'urn:installed:' + revision, representationId: 'urn:installed:text', mediaType: 'text/plain', byteDigest: fragmentByteDigest(Buffer.from(text)), byteLength: Buffer.byteLength(text) });
+const origin = { key: 'urn:installed:origin', pin: pin(original, 'original'), workspace: 'notes', path: 'origin.txt' };
+const candidate = { key: 'urn:installed:current', pin: pin(current, 'current'), workspace: 'notes', path: 'current.txt' };
+const anchor = createFragmentAnchor({ schema: 'usl-fragment-anchor-input/v1', id: 'urn:installed:fragment', source: origin.pin, position: { type: 'TextPositionSelector', start: 5, end: 11 }, provenance: ['urn:installed:selection'], contextCodePoints: 4 }, Buffer.from(original));
+const reader = createLocalFragmentReader({ schema: 'usl-local-fragment-reader/v1', id: 'urn:installed:reader', ownerNamespace: owner, scopeDigest, roots: { notes: root }, sources: [origin, candidate] });
+const now = Date.now(), policy = createFragmentResolverPolicy({ schema: 'usl-fragment-resolver-policy/v1', id: 'urn:installed:policy', version: 1, ownerNamespace: owner, scopeDigest, reader: reader.descriptor, validFrom: new Date(now - 1000).toISOString(), validUntil: new Date(now + 30000).toISOString(), sources: [origin, candidate].map(({ key, pin }) => ({ key, pin })), anchors: [{ id: anchor.id, digest: anchor.digest, originKey: origin.key }] });
+const resolver = createFragmentResolver(policy, reader), result = await resolver.search(anchor, { schema: 'usl-fragment-search/v1', id: 'urn:installed:search', policyDigest: policy.digest, scopeDigest, expectedAnchorDigest: anchor.digest, sourceKeys: [candidate.key] });
+assert.equal(result.status, 'MATCHED'); assert.equal((await resolver.readMatch(result, result.candidates[0].id)).text, 'target');
+resolver.revoke(); assert.equal((await resolver.readMatch(result, result.candidates[0].id)).status, 'HOLD');
+`)
+    await run(process.execPath, [fragmentProbe], { cwd: elsewhere, env, timeout: 20_000 })
+  }
   // Exercise the optional addon through the installed bin, including source
   // removal before verify/import. No source-tree or tsx fallback is available.
   const gitSource = join(elsewhere, "git-source"), backup = join(elsewhere, "backup"), output = join(elsewhere, "output")

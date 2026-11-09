@@ -19,12 +19,13 @@ scratch 1 GiB 이내의 관리형 runner를 사용한다. 같은 가설에서 �
 | CP04 선택 workspace | 재귀 dirty·여러 worktree·sparse/split index·충돌/resolve-undo·symlink·LFS의 선택 상태를 독립 복원하는 별도 profile 구현. 새 31개와 기존 33개를 합쳐 Node 22/24 각각 64 PASS, 실제 설치 CLI/SDK gate PASS. 원자 snapshot·stash/reflog·진행 중 명령 재개·새 native owner 활성화는 별도다. |
 | P07 GitHub adapter | 독립 adapter의 mock 경계 18개에 profile/dispatch/agent 연결 14개를 추가했다. Node 22/24 각각 native 묶음 131개와 실제 공개 API/profile 검사 3개 PASS. SDK 설치와 현재 native projection 연결도 PASS. private/Enterprise·운영 owner 인수는 별도다. |
 | CP09 표준 profile registry | 기존 74개 ID/원문 기록을 보존하는 versioned registry와 선택·migration 계약 구현. Node 22/24 각각 순수 계약 검사 12개, 타입·declaration 생성과 baseline 보존 검사 PASS. 74개 표준/제품 구현 완료가 아니다. |
+| CP08 fragment | 독립 source/revision/byte pin과 exact/prefix/suffix, code-point/grapheme 경계 기반 검색·명시적 읽기 구현. Node 22/24 각각 33 PASS, 실제 설치 SDK gate PASS. 원문 부재·불완전 검색은 HOLD, 여러 후보는 AMBIGUOUS이며 자동 alias/owner 변경은 없다. |
 | CP12 revision DAG | resource/revision/representation 분리, actor incarnation/operation 충돌 보존, 명시적 선택·typed set merge 구현. Node 22/24 각각 21 PASS, 타입·declaration PASS. in-memory 계약이며 실제 장치·durable CAS·peer 인증은 별도다. |
 | CP13 retention | Ed25519 peer ack·monotonic 보존 기간·archive read-back·payload GC·epoch 재가입·restore-as-new 구현. CP12/CP13 합계 Node 22/24 각각 47 PASS, 타입·declaration PASS. 실제 장치/production archive/durable owner CAS와 구별한다. |
 | CP14 owner reconciliation | 불변 history·versioned owner profile·exact operation/state 대조·query 예약·dry conditional plan과 기존 recovery bridge 구현. Node 22/24 각각 계약 31개, 실제 receipt IO 2개, 실제 managed-run owner 조회 2개 PASS. 실제 business owner 적용·분산 exactly-once는 주장하지 않는다. |
-| 최신 전체 회귀 | `f816db88519d9372a3bda44223446547011d05cc`에서 Node 22/24 각각 **882 PASS**, 전체 타입 검사 PASS. 실제 설치 gate에서 검사한 14개 source hash도 동일하다. 이전 851/837개 기준선은 아래에 보존했다. |
+| 전체 회귀 기준선 | `f816db88519d9372a3bda44223446547011d05cc`에서 Node 22/24 각각 **882 PASS**. CP08 추가 전의 근거이며 이후 변경의 전체 회귀로 재사용하지 않는다. |
 | 새 addon SDK | 기존 9개 subpath에 `usl/git-workspace`를 추가했다. Node 22/24 실제 설치 후 공개 경로와 예상 symbol을 import하고 새 CLI schema로 원본 삭제 후 복원했다. |
-| 다음 단계 | fragment 재탐색(CP08), 실제 domain data 교환(CP10), 나머지 native/owner 연결을 이어간다. OS/장치·owner 운영 자료 인수는 해당 외부 조건을 확인해야 한다. |
+| 다음 단계 | CP08의 versioned 지원 선언·현재 pin·전체 회귀를 갱신한 뒤 실제 domain data 교환(CP10), 나머지 native/owner 연결을 이어간다. OS/장치·owner 운영 자료 인수는 해당 외부 조건을 확인해야 한다. |
 
 현재 집중 실행은 Node 24.20.0이다. 초기 관련 **13 PASS**, 후속 변경·CLI 경계 **9 PASS**,
 타입·빌드·설치 package gate PASS. 13과 9에는 겹치는 검사가 있으므로 합산하지 않는다.
@@ -593,6 +594,46 @@ CP04의 위 8회 관리형 실험/검증 wall time 합계는 **899.465초**다. 
 새 검증으로 누계를 초기화하지 않았다. 초기 실패는 첫 구현 commit 전 working-tree 실행
 로그이며, 뒤의 `7ea2a2d`가 실패한 판본이라고 주장하지 않는다. 모든 후속 검증/문서 commit은
 해당 실행 후보와 구별한다. 전체 CI·모든 OS·실기기·owner 운영 수용 완료를 뜻하지 않는다.
+
+### CP08 pinned source-text fragment와 owner 범위 검색
+
+[fragment 계약](../docs/FRAGMENT_BINDINGS.md)은 원래 source/revision/representation/byte pin과
+selector/provenance를 보존하고, owner 등록 source에서 exact/prefix/suffix 전체를 검색한다.
+원문 selector를 실제 bytes에서 먼저 검증한다. 모르는 revision, 없는 원문·후보, scope/pin
+불일치, expiry/revocation/cancellation/budget은 HOLD이고 전체 범위를 검증한 0개/1개/여러
+match만 MISSING/MATCHED/AMBIGUOUS다. 예전 위치·첫 결과·유사도를 tie-break로 쓰지 않는다.
+
+KMP와 bounded offset ring은 Unicode code point와 UTF-8 byte 위치를 분리한다. BOM을
+삭제하거나 NFC/NFD·공백·대소문자를 합치지 않고, grapheme 경계는 host Intl에서 확인한다.
+Node/ICU/Unicode/locale을 결과에 기록한다. 원본 anchor는 고치지 않고 별도 observation을
+생성하며, 명시적 live match read에서 source를 재검증한다. 의미적 동일성이나 alias/쓰기
+권한으로 승격하지 않는다. Linux reader는 private roots/files의 descriptor를 유지해
+parent/leaf symlink를 추종하지 않고 bounded regular-file read와 전후 identity를 대조한다.
+
+초기 타입 검사에서 nullable/narrowing 및 callback 인자 타입 오류를 발견했다.
+`.usl/local/checks/fragment-types-2262bd46ab554b96a10e8db7000e96a1`에 source snapshots와
+실패 로그를 보존한 뒤 명시적인 never-returning 함수/인자 타입으로 수정했다.
+`41aada05235c49b2a931953a75f297d1`에서는 검색 22개가 통과했지만 테스트 tuple의
+TS2379 두 곳이 남아 readonly tuple로 고쳤다. 이 실행도 source snapshots와 로그가 있다.
+
+관측 수치의 반례 실행 `95906848320f4142a295913e75c241af`에서 **2 FAIL**을 재현했다.
+match 예산 중단 시 앞서 제외한 grapheme hit 수가 0으로 사라지고, reader 호출 전에 철회된
+예약을 실제 호출 1회로 표시했다. partial counter를 즉시 누적하고 reservation/actual call을
+구분하도록 수정했다. 초과 response bytes도 청구하며 실패 후 quota를 초기화하지 않는다.
+실패 판본의 코드와 테스트를 artifact store에 보존했다.
+
+`b0adf360646f477596af1ca0f06216f7`에서 전체 타입과 Node 22/24 각각 31개가 통과했다.
+최종 `85aae7ff856941cba48583c1a7569d21`은 전체/기록 script 타입·build, Node 24.20.0/22.23.4
+각각 **33 PASS**, fail/skip/cancel 0이다. 33개는 계약/검색 26 + 실제 파일 reader 7이다.
+삽입·삭제·파일 이동, immutable 원문 부재, overlapping/다른 문서의 동일 quote, astral/한글/
+결합문자/emoji/BOM, bytes/revision 변조, 생명주기와 누계 예산, FIFO·symlink·descriptor 정리를
+검사했다. 별도 native string-search oracle과 256 KiB 반복 prefix 입력도 검사했다.
+
+같은 실행에서 실제 tarball을 설치하고 `usl/fragment-bindings`, `usl/fragment-local`을 import해
+원문/후보 파일 검색→명시적 조각 읽기→철회 후 HOLD까지 두 Node 버전에서 통과했다.
+기존 bin·SDK·MCP gate도 PASS다. 이 결과를 HTML/일반 Annotation·JSON-LD·모든 OS/owner
+운영 수용으로 확대하지 않는다. CP09 v1을 보존하는 v2 선언/migration과 package 변경을
+소비하는 current-source 기록·전체 회귀를 이어서 연결한다.
 
 ## 2026-11-09 Lean 안정화·B4 Linux 코어 인수 완료
 
