@@ -1,7 +1,6 @@
 /** Replay local attacks, pin implementation bytes, then emit the review graph and standard projection. */
 import { existsSync } from "node:fs"
 import { readFile, writeFile } from "node:fs/promises"
-import { hostname } from "node:os"
 import { resolve, dirname } from "node:path"
 import { fileURLToPath } from "node:url"
 import { randomUUID } from "node:crypto"
@@ -49,7 +48,8 @@ if (fromReceipt) {
     catch (error) { checks.push({ id: entry.id, control: entry.control, status: "FAIL", detail: String(error).slice(0,4096) }) }
   }
   const body = { schema: "usl-engineering-receipt/v1" as const, runId: `urn:uuid:${randomUUID()}`, startedAt, finishedAt: new Date().toISOString(),
-    catalogDigest: contractDigest(catalog), sourceRoot: `file://${hostname()}${root}`, sourceDigests: digests, checks,
+    // Portable alias only; the actual checkout mapping remains owner-local.
+    catalogDigest: contractDigest(catalog), sourceRoot: "file://usl-root", sourceDigests: digests, checks,
     scope: "LOCAL_USL_COUNTEREXAMPLES" as const, upstreamExecution: "NOT_TESTED" as const }
   receipt = { ...body, receiptDigest: contractDigest(body) }
 }
