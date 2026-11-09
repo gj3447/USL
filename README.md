@@ -74,7 +74,7 @@ npm run mcp -- --config examples/usl.config.json
 Lean 4 연동은 저장소의 `lean/lean-toolchain`을 사용한다.
 
 ```sh
-lake --dir lean build
+(cd lean && lake build)
 npm run example:lean
 npm run test:lean
 ```

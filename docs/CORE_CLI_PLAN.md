@@ -6,6 +6,11 @@
 
 ## 현재 구현 상태
 
+2026-11-09 후속: `e62640a`에서 Lean import·프로세스 정리를 수정하고 Linux Node 22/24
+각 **661개 회귀**, 설치 패키지, Lean 및 코어 인수 검사를 통과했다. **B4의 Linux 코어
+범위는 완료**이며, 14개 인수 항목과 실패 보존·실행 비용은 [최신 감사 기록](../audit/README.md)에 있다.
+아래 2026-11-06 영수증은 그때의 C02/C03/C04 판본을 고정한 역사적 근거다.
+
 USL의 바인딩 CLI와 등록 CLI host는 구현되어 있고 각각의 단위 테스트도 있다. C01은 메인 `usl` 명령의 도움말과 명령군 계약을 정리했다. 2026-11-06 C02/C03/C04를 구현하고 Linux Node 22.23.4/24.20.0에서 전체 회귀 각각 657개와 실제 설치 패키지 gate를 통과했다. [현재 구현 근거](../research/architecture/core-cli-c02-c04.receipt.json)는 제품 전체 qualification과 구별한다.
 
 - 최상위·명령군·개별 명령 도움말은 하나의 명령 계약에서 만든다. `help core|platform|adapter|capability|host|legacy`와 기존 `COMMAND --help`는 실행 없이 stdout으로 도움말을 낸다.

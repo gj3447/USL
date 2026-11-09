@@ -38,9 +38,12 @@ end Demo
 저장소 예제:
 
 ```sh
-lake --dir lean build
+(cd lean && lake build)
 npm run example:lean
 ```
+
+`lean/` 안에서 실행해야 elan이 이 저장소의 `lean-toolchain`을 먼저 선택한다.
+루트의 `lake --dir lean build`는 shim이 다른 기본 toolchain을 먼저 선택할 수 있다.
 
 외부 Lake 프로젝트에서는 이 저장소의 `lean` 디렉터리를 로컬 Lake 의존성으로 등록한 뒤 `import Usl`을 사용한다. 프로젝트의 Lean 버전과 맞게 빌드해야 한다. 이 저장소에서 검증한 toolchain은 `lean/lean-toolchain`의 **4.33.1**이다. 기존 4.29/4.32 프로젝트까지 테스트했다고 주장하지 않는다.
 

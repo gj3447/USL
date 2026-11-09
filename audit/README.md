@@ -1,5 +1,116 @@
 # 검증 기록
 
+## 2026-11-09 Lean 안정화·B4 Linux 코어 인수 완료
+
+**판정: B4의 Linux Node 22/24 코어 인수 범위를 완료했다.** 검증한 구현 후보는
+`e62640a5687e49364140061632c699005c5df30e`다. 검사 시작·종료 시 tracked bytes가
+그 commit과 같은지 확인했다. 이후 변경은 실행 안내·이 기록·개발 이력이다.
+아래 2026-11-06 실패와 영수증은 당시 판본의 기록으로 그대로 보존한다.
+이 절은 SECONDARY_AI 실행 평가이며 제품 전체·다른 OS·원격 서비스의 완료 선언이 아니다.
+
+### 재현한 원인과 수정
+
+- `lake env /usr/bin/true`는 0.29초에 끝났다. 반면 기존 `import Lean`을 사용하는
+  export는 30초 추적 동안 11,023회 `read`를 수행했고, NFS toolchain 파일 읽기에
+  합계 약 19.1초가 관측됐다. worker 1/2 모두 timeout이었다.
+- [Export.lean](../lean/Usl/Export.lean)을 필요한 elaboration·pretty printer·공리 수집
+  모듈 import로 좁혔다. 같은 환경의 수정된 Connections 실행은 strace 포함 3.35초에
+  끝났고, 그 입력에 `import Lean`만 다시 추가한 대조 실행은 30초에 timeout이었다.
+  이것은 해당 환경의 import I/O 병목 근거이며 모든 host의 지연 원인을 단정하지 않는다.
+- [Lean 실행 경계](../src/integrations/lean4.ts)는 기존 [공통 프로세스 실행기](../src/cli-process.ts)를
+  사용한다. timeout·취소·출력 초과에서 POSIX 프로세스 그룹을 종료하며, stdout/stderr
+  합계 예산과 엄격한 UTF-8을 검사한다. 기본 30초·1 MiB, 54개 정리·허용 공리·444건 대조는 유지했다.
+- [신규 회귀](../test/lean4.test.ts)는 수정 전 잘못된 UTF-8 수용, timeout 뒤 자식 생존,
+  취소 뒤 자식 생존으로 **3 FAIL**했다. 수정 후 기존 process 검사와 합쳐 **15 PASS**다.
+  실제 Lean 통합은 먼저 **3회 연속 4/4 PASS**했고, 고정 후보의 두 Node 버전에서도 각각 통과했다.
+
+### 같은 후보의 결과
+
+| 검사 | 결과 |
+|---|---|
+| Node 24.20.0 전체 TS | **661 PASS**, fail/skip/cancel/todo 0; 173.35초 |
+| Node 22.23.4 전체 TS | **661 PASS**, fail/skip/cancel/todo 0; 179.89초 |
+| 타입·빌드 | PASS |
+| 실제 tarball 설치 bin·모든 SDK export·MCP | Node 22/24 각각 PASS |
+| Lean 4.33.1 | 고정 cwd 빌드 PASS; Node 22/24 각각 **4 PASS**, 실패·skip 0 |
+| 독립 RDF/SHACL | 선언 2개 부정 사례·native type 충돌, engineering 3개 부정 사례, PT01 질의 8·부정 사례 11 PASS |
+| 기능 인수 계획·기존 구조 | Python **24 PASS**, 계획의 독립 RDF/질의 검사 PASS, architecture 부정 사례 **18 PASS** |
+| Git 출처·이력 | Python **14 PASS**; 원래 blob·replace 방어·서로 다른 authored/committed 시각·부모 확인 |
+| 문서·기존 artifact pin | 문서 링크/보존 hash, engineering/portable/architecture 일치 검사 PASS |
+
+초기 B4 묶음의 **전체 exit는 1**이었다. 루트의 `lake --dir lean build`에서 elan이
+저장소의 4.33.1 대신 기본 4.35.0 설치를 시도해 해당 명령이 60초 한도에서 종료됐다.
+그 실패를 PASS로 덮지 않았다. `(cd lean && lake build)`로 고쳐 같은 후보에서 버전·빌드
+(0.25초) 및 두 Node의 Lean 4/4를 다시 검증했다. 이 시도가 만든 미완료 4.35 임시
+toolchain만 elan의 uninstall로 정리했으며 기존 toolchain과 기본 설정은 유지했다.
+보충 실행은 exit 0이다. 한 보충 Node 22 호출은 외부 명령 wall time 109.84초, 내부 TAP
+12.73초였으며 두 시간을 같은 Lean 실행 지연으로 합치지 않는다. 그 외부 대기의 원인은 미확정이다.
+
+### 코어 14개 인수 명세와 실행 근거
+
+ID 접두사는 `urn:usl:functional-assurance:case:`다. 아래 각 행은 `positive`와
+`adversarial` **두 ID**를 매핑하므로 총 14개다. 모두 위 후보의 전체 TS 또는 명시한
+별도 검사에서 실행됐다. 원래 계획 JSON의 NOT_RUN은 당시 명세로 보존한다.
+
+| ID의 요구 부분 | positive 근거 | adversarial 근거 |
+|---|---|---|
+| `semantics` | [code 왕복](../test/code.test.ts), [8쌍 관측](../test/pierce.test.ts), [resource graph](../test/resource-graph.test.ts), [property graph](../test/property-graph.test.ts) | 같은 graph 검사와 [navigation](../test/navigation.test.ts)의 dangling·역할·별칭·예산 검사 |
+| `read-boundaries` | [resolver](../test/resolve.test.ts), [observation](../test/observation.test.ts), [파일 읽기](../test/bounded-read.test.ts) | [permissions](../test/permissions.test.ts), [관측 경계](../test/observation-boundaries.test.ts), [HTTP 정리](../test/native-http.test.ts), Lean 취소/timeout; SHA-256 Git 복원은 기존 portable Git 회귀에 포함 |
+| `provenance` | [Git 이력 14개](../scripts/test_lineage_coverage.py), resolver commit/file/line pin | 같은 이력 검사·[위조 관측](../test/observation-validation.test.ts)·Git replace/환경/hex ref 거부 |
+| `adapt-parity` | [source/property/resource/federation 대조](../test/cli-adapter-parity.test.ts) | 같은 검사와 [compact](../test/compact.test.ts)의 malformed/budget/cache invalidation |
+| `stdin` | [file/stdin 동등성·경계·다중 바이트](../test/cli-stdin.test.ts) | 같은 검사의 EOF deadline·오류·초과·invalid UTF-8·실행 명령 거부 |
+| `package-bin` | [두 Node의 실제 설치 검사](../test/cli-package-bin.integration.ts): 이동 cwd의 bin·SDK·MCP | 같은 gate의 shebang/export/declaration/설치 realpath·잘못된 명령 exit/stdout assertion |
+| `release-evidence` | 위 두 runtime 전체 회귀·빌드·Lean·RDF/SHACL·아래 고정 workload 측정 | 실제 실패 및 수정 전 3 FAIL 보존, source pin/위조/구조 mutation 검사, OS·증명·측정 범위 분리 |
+
+### 고정 CLI workload와 비용
+
+[측정 스크립트](../scripts/benchmark-core-cli.py)는 기존 5,307-byte resource fixture의
+`adapt --operation context --compact --stats`를 새 Node 프로세스로 순차 실행한다.
+예열 1회를 제외한 20회, nearest-rank p50/p95이며 `/proc`의 RSS·프로세스 수를 10ms마다 샘플링한다.
+
+| runtime | 지연 p50 / p95 | stdout / stderr bytes | 샘플 peak RSS p95 | 샘플 peak process p95 |
+|---|---|---|---|---|
+| Node 24.20.0 | 550.00 / 573.17 ms | 22,330 / 79 | 117.90 MiB | 1 |
+| Node 22.23.4 | 608.68 / 680.55 ms | 22,330 / 79 | 99.16 MiB | 1 |
+
+관측 overhead를 포함한 작은 warm-cache 로컬 fixture다. 짧은 peak를 놓칠 수 있고,
+heap·cold-cache·운영 부하·다른 OS의 SLO나 운영 효능으로 일반화하지 않는다.
+주 실행은 **512 MiB disk + 64 MiB memory scratch**, RAM 2 GiB,
+wall 1,200초의 기존 runner 한도 안에서 약 528초에 종료됐다. 원시 로그는 commit하지 않았다.
+
+관리형 artifact 실행 ID: 초기 재현 `c96ea7f429304a668825916a2f26708a`(중단),
+syscall 추적 `4a7a33adc27b48cd8b4570a9c0656cf8`, import 수정 `da898239aef2464799be477280e5ab13`,
+수정 전 반례 `c12a4b9d63a84efb98106ba928880c98`(3 FAIL), 수정 후 반복 `42460dc725284f45a9ad1ab510f9cd3d`,
+import 대조 `7b03ff24ccd3402893891972f205a5d0`, 주 인수 `53dfb819527a40c284830429a0df1010`(명령 실패 포함),
+고정 toolchain 보충 `126fc81fee1349ff8be1ec49fadbedb7`(PASS).
+두 인수 실행의 `summary.json`은 명령·cwd(보충)·exit·시간·각 로그 hash를 담고,
+SHA-256은 각각 `c98f630162c058012b814ffe6b3056da7d2fd4ba383558f3d72d56b1f16ce3d6`,
+`948227f16aa92e5eb1d6eccecf5946e4b626243796bd7b542bf4f36e804948da`다.
+
+```sh
+npm run typecheck
+npm run build
+node --import tsx --test --test-concurrency=2 test/*.test.ts
+npm exec --offline --package=node@22 -- node --import tsx --test --test-concurrency=2 test/*.test.ts
+npm run test:package-bin
+npm exec --offline --package=node@22 -- node --import tsx --test test/cli-package-bin.integration.ts
+(cd lean && lake build)
+node --import tsx --test test/lean4.integration.ts
+npm exec --offline --package=node@22 -- node --import tsx --test test/lean4.integration.ts
+python3 -B scripts/benchmark-core-cli.py --samples 20
+npm exec --offline --package=node@22 -- python3 -B scripts/benchmark-core-cli.py --samples 20
+uv run --offline --no-project --with-requirements scripts/requirements-standards.txt python3 -B scripts/validate-rdf.py
+python3 -B scripts/test_functional_assurance.py
+uv run --offline --no-project --with-requirements scripts/requirements-standards.txt python3 -B scripts/functional_assurance.py validate
+python3 -B scripts/test_lineage_coverage.py
+python3 -B scripts/check-docs.py
+```
+
+RDF 도구는 Python 3.12.13 / RDFLib 7.6.0 / pySHACL 0.40.1이었다. 전체 명령은 위 artifact
+summary에 있다. 공유 호스트에서는 기존 managed runner의 admission과 예산을 사용한다.
+다음 구현은 **CP03의 dirty bundle+sidecar 통합 export → P04 복원·프로필 전환 연결**이다.
+P07/P11/P12 및 다른 profile 인수는 미완료다. 이번 범위에서 HSWM 학습 효능·원격 KG 갱신·배포는 수행하지 않았다.
+
 ## 2026-11-06 B0 → C04 → C02/C03 → 통합 검증
 
 최종 구현·전체 CLI 회귀 판본은 `1523f27822864e8267ef3cb049f346b644648531`다. 최초 CLI 구현은 `4d80a74`다. 구현·테스트·package 파일

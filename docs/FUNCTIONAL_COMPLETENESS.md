@@ -4,7 +4,23 @@
 
 2026-11-03 기준 `1cb134b`의 원문을 고정했다. 최근 감사 6종의 수정은 `989276e`, `a68c46b`에 연결한다. 기존 23개 CP 작업과 C02/C03/C04, native P04/P07/P11/P12의 ID·원래 상태를 그대로 참조한다. 소스는 Git revision·경로·SHA-256으로, 개별 작업은 해당 JSON Pointer로 확인한다. 과거 계획을 현재 구현 상태로 덮어쓰지 않는다.
 
-## 2026-11-06 구현 반영
+## 2026-11-09 B4 Linux 코어 인수 완료
+
+구현 후보 `e62640a5687e49364140061632c699005c5df30e`에서 Node 22.23.4/24.20.0 각각
+661개 회귀·실제 설치 패키지·Lean 4개 검사를 통과했다. Lean의 광범위한 import 읽기를
+줄이고 timeout·취소 시 자식 프로세스까지 정리했다. 기존 30초 제한은 유지한다.
+코어의 14개 인수 명세별 근거, 독립 RDF/SHACL·부정 검사와 고정 workload의 p50/p95
+측정은 [검증 기록](../audit/README.md)에 있다. 초기 검증 명령이 다른 기본 toolchain을
+선택한 실패도 보존하고, `lean/`에서 고정 4.33.1을 사용한 빌드·연동을 다시 확인했다.
+
+완료 범위는 **B4의 Linux Node 22/24 코어 인수**다. 다른 OS·운영 부하·원격 서비스·
+`symbols/portable/interchange/native/product` profile 전체 완료를 뜻하지 않는다.
+아래 원래 계획 및 `functional_assurance.py status`의 NOT_READY/NOT_RUN은 당시 계획
+snapshot이며 실행 결과를 자동 수집하는 출시 판정기가 아니다. native P04/P07/P11/P12와
+기존 CP 후속 작업은 유지한다. 다음 구현은 CP03의 통합 bundle+sidecar 내보내기 및
+이를 P04의 복원 후 프로필 전환에 연결하는 범위다.
+
+## 2026-11-06 구현 반영 — 당시 기록
 
 C02 탐색·compact 옵션, C03 bounded stdin, C04 실제 설치 패키지 gate를 구현했다.
 현재 작업 상태와 source pin은 [Core CLI 계획](CORE_CLI_PLAN.md) 및
