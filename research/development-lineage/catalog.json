@@ -3,7 +3,7 @@
   "id": "lineage:usl-development-2026-10-07",
   "authority": "SECONDARY_AI",
   "recordedOn": "2026-11-09",
-  "sourceCommit": "e27501c9189c8499888c05ef97266a28d0f72ffb",
+  "sourceCommit": "248ee304cd6fdd8a45ec4d11dfaf5afa044a8675",
   "userRequest": {
     "id": "user:usl-lineage-request-2026-10-07",
     "authority": "USER_PRIMARY",
@@ -619,9 +619,56 @@
         "package:CP20",
         "package:CP23"
       ]
+    },
+    {
+      "id": "milestone:usl:coordinated-git-state-2026-11-09",
+      "commit": "1d49f0cad82ab12b59d9d35f36ed5f1cc251d77e",
+      "title": "dirty Git 통합 package·설치 SDK/CLI",
+      "sourcePath": "src/addons/portable-transfer-git-package.ts",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": [
+        "package:CP03",
+        "package:CP17"
+      ]
+    },
+    {
+      "id": "milestone:usl:p04-owner-profile-2026-11-09",
+      "commit": "e11458912174292e4761dbdb36aed2f275e89705",
+      "title": "P04 복원 재검사·owner profile CAS 및 읽기 관측 index 갱신 방지",
+      "sourcePath": "src/addons/native-profile-restore.ts",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": [
+        "package:CP02",
+        "package:CP03"
+      ]
+    },
+    {
+      "id": "milestone:usl:snapshot-capture-recovery-2026-11-09",
+      "commit": "efaeda107a91e1cb7ad320e3762d842e6457d9a1",
+      "title": "Linux owner snapshot lease·SIGKILL 복구·미확인 게시 대조",
+      "sourcePath": "docs/PORTABLE_SNAPSHOT_OWNER.md",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": [
+        "package:CP05"
+      ]
+    },
+    {
+      "id": "milestone:usl:completion-loop-evidence-2026-11-09",
+      "commit": "b45220b902c7f5ed32957ca6939fa44dae5b3ce7",
+      "title": "완료 루프의 실행 근거 갱신·로컬 의존성 closure pin",
+      "sourcePath": "audit/README.md",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": [
+        "package:CP20",
+        "package:CP23"
+      ]
     }
   ],
-  "nextTask": "task:usl-remaining:coordinated-export",
+  "nextTask": "task:usl-remaining:git-profiles",
   "remaining": [
     {
       "id": "task:usl-remaining:coordinated-export",
@@ -1001,7 +1048,7 @@
     },
     "implementationBoundary": "평가 관점과 비교 계약의 로컬 그래프다. 새 점수 계산기·학습기·HSWM 실행이나 측정된 순위를 구현했다고 주장하지 않는다."
   },
-  "previousSourceCommit": "ded1a94c1bfaf8374040ac6b5e37f294b038894d",
+  "previousSourceCommit": "e27501c9189c8499888c05ef97266a28d0f72ffb",
   "refreshRequest": {
     "id": "user:usl-lineage-refresh-2026-10-22",
     "authority": "USER_PRIMARY",
