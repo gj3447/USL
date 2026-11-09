@@ -132,7 +132,10 @@ const philosophySemantics = (catalogValue: unknown, graph: ResourceGraph) => {
 }
 
 const contextMustContainNativeIds = async (raw: string, profile: ReturnType<typeof parseDomainProfile>, policy: typeof DEFAULT_USL_POLICY,
-  focus = "lineage:usl-development-2026-10-07", target = "task:usl-remaining:coordinated-export") => {
+  focus = "lineage:usl-development-2026-10-07", selectedTarget?: string) => {
+  const catalog = record(await json(paths.catalog), "lineage catalog")
+  const target = selectedTarget ?? catalog.nextTask
+  if (typeof target !== "string" || !target) return fail("catalog next task is missing")
   const connection = connectUsl({ read: () => Effect.succeed(raw), adapt: source => adaptResourceGraph(source, { namespace, profile }), policy })
   const result = await Effect.runPromise(connection.context(undefined, { focus, target, maxHops: 1, maxResources: 64 }, { compact: true }))
   const delivered = result.result as { context: { focus: string; target: { resource: string; status: string };

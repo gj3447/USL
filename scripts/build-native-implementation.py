@@ -16,7 +16,12 @@ def load_checks():
  v=json.loads(p.read_text())
  if v.get("schema")!="usl-native-implementation-checks/v1" or not isinstance(v.get("checks"),list): raise ValueError("invalid check collection")
  return v
-def current_pins(): return {path:sha(path) for v in ITEMS.values() for path in v[3:] if (ROOT/path).is_file()}
+def current_pins():
+ entries=sorted({path for v in ITEMS.values() for path in v[3:]}|{"scripts/build-native-implementation.py","scripts/source-closure.ts","package.json","package-lock.json","tsconfig.json"})
+ paths=json.loads(subprocess.check_output(["node","--import","tsx","scripts/source-closure.ts",*entries],cwd=ROOT,text=True))
+ for path in paths:
+  if not isinstance(path,str) or not (ROOT/path).resolve().is_relative_to(ROOT.resolve()): raise ValueError("native evidence dependency leaves the repository")
+ return {path:sha(path) for path in paths}
 def validate_check(v,pins):
  if not isinstance(v,dict): raise ValueError("check report must be an object")
  if v.get("pins")!=pins: raise ValueError("check report pins are stale or incomplete")

@@ -75,6 +75,13 @@ npm run test:package-bin
 code/package pin이 오래될 수 있다. 이 집중 검사 결과를 전체 회귀나 최신 전체 CI로
 대체하지 않으며, 다음 통합 단계에서 실제 재실행 후 기존 reader가 쓰는 근거를 갱신한다.
 
+통합 준비에서 engineering 반례 **25 PASS**, portable 계약 **12 PASS**, native **99 PASS**를
+다시 실행해 기존 receipt를 갱신했다. native의 pin 수집은 선언된 파일뿐 아니라 상대 import와
+호출한 로컬 코드를 기존 source-closure로 포함한다. 저장소 밖 entry/import와 symlink code
+dependency도 거부한다. closure/구현 그래프 검사는 합쳐 **6 PASS**다. 실행 ID는
+`d6d6cd2cd5f9421dbf27dc981900a84c`, 경계 보완 후 최종 `4dc9f770ea7148209a4c97abdfa7629b`다.
+전체 회귀는 이 갱신 뒤 고정 후보에서 별도로 수행한다.
+
 ## 2026-11-09 Lean 안정화·B4 Linux 코어 인수 완료
 
 **판정: B4의 Linux Node 22/24 코어 인수 범위를 완료했다.** 검증한 구현 후보는

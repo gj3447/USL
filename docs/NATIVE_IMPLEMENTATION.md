@@ -15,6 +15,11 @@
 
 [checks.json](../research/native-development/implementation/checks.json)은 명령·실행 시각·구현/테스트/fixture 파일 pin·결과 pin을 저장한다. [test-output.tap](../research/native-development/implementation/test-output.tap)은 실제 출력이다. 생성기는 command에 모든 지정 테스트 파일이 포함되는지, TAP의 pass/fail/skip/count와 출력 해시가 일치하는지 확인한다. 기록은 서명된 외부 증명이 아니며 로컬 검증 근거다. 이후 소스가 바뀌면 기존 기록의 pin이 맞지 않아 검증이 실패한다. 새 실행 근거가 필요하다.
 
+pin은 선언한 진입 파일에서 기존 `source-closure.ts`로 상대 import와 호출한 로컬 CLI
+코드를 따라간다. 공통 process/lock helper와 package·lockfile·검증기 자체도 포함한다.
+저장소 밖 경로와 symlink code dependency는 거부한다. 정적 literal을 보수적으로 포함한
+목록이므로 pin된 모든 파일이 별도 테스트로 실행됐다는 뜻은 아니다.
+
 ## 그래프 계약
 
 [graph.json](../research/native-development/implementation/graph.json)은 실제 `usl-resource-graph/v1`이며, [trace.jsonld](../research/native-development/implementation/trace.jsonld)는 같은 ID·타입·metadata와 직접 RDF 간선을 보존한다. 원래 work/requirement ID는 해당 Git blob의 JSON Pointer까지 연결한다. 실제 host root나 접근 권한은 넣지 않는다. 모든 신규 해석은 `SECONDARY_AI`이며 사용자 원문을 대체하지 않는다.

@@ -17,6 +17,8 @@ test("native implementation projection pins existing bounded code/test evidence 
   assert.ok(Either.isRight(parseResourceGraph(JSON.stringify(graph))))
   assert.ok(Either.isRight(adaptResourceGraph(JSON.stringify(graph), { namespace: "native.implementation.progress" })))
   const progress = JSON.parse(await readFile(join(root, "research/native-development/implementation/progress.json"), "utf8"))
+  assert.match(progress.pins["src/process-locks.ts"], /^sha256:[a-f0-9]{64}$/)
+  assert.match(progress.pins["src/cli-process.ts"], /^sha256:[a-f0-9]{64}$/)
   const expectedStatus = progress.checks.length ? "IMPLEMENTED_BOUNDED" : "CODE_PRESENT_NOT_VERIFIED"
   assert.ok(graph.resources.some((v: { metadata?: { workItem?:string; status?:string } }) => v.metadata?.workItem === "P06" && v.metadata.status === expectedStatus))
   assert.ok(graph.links.some((v: { meaning:string; participants: { resource:string }[] }) => v.meaning === "snapshotOf" && v.participants.some(p => p.resource === "urn:usl:dev:work:P06")))

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
-import { mkdir, writeFile } from "node:fs/promises"
+import { mkdir, symlink, writeFile } from "node:fs/promises"
 import { dirname, join } from "node:path"
 import { sourceClosure } from "../scripts/source-closure.js"
 import { temporary } from "./fixtures.js"
@@ -50,4 +50,17 @@ test("an unresolved relative import or missing entry fails closed", async (t) =>
   await tree(root, { "test/a.test.ts": 'import "../src/missing.js"' })
   assert.throws(() => sourceClosure(root, ["test/a.test.ts"]), /unresolved relative import/)
   assert.throws(() => sourceClosure(root, ["test/none.test.ts"]), /missing/)
+})
+
+test("dependency collection rejects entries, imports and symlinks outside the selected repository", async t => {
+  const parent = await temporary(t), root = join(parent, "repository")
+  await mkdir(root); await writeFile(join(parent, "outside.ts"), "export const outside = 1")
+  await tree(root, { "src/main.ts": 'import "../../outside.ts"' })
+  assert.throws(() => sourceClosure(root, ["src/main.ts"]), /leaves repository/)
+  assert.throws(() => sourceClosure(root, ["../outside.ts"]), /leaves repository/)
+  if (process.platform !== "win32") {
+    await tree(root, { "src/main.ts": 'import "./linked.js"' })
+    await symlink(join(parent, "outside.ts"), join(root, "src/linked.ts"))
+    assert.throws(() => sourceClosure(root, ["src/main.ts"]), /symlinked evidence/)
+  }
 })

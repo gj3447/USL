@@ -12,7 +12,7 @@
  * Literal matching over-approximates on purpose; an unresolved relative import
  * fails closed.  Usage: node --import tsx scripts/source-closure.ts ENTRY...
  */
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
+import { existsSync, readdirSync, readFileSync, realpathSync, statSync } from "node:fs"
 import { basename, dirname, isAbsolute, relative, resolve, sep } from "node:path"
 import { fileURLToPath } from "node:url"
 import ts from "typescript"
@@ -38,6 +38,8 @@ const walk = (root: string, directory: string, out: string[]) => {
 /** Repository-relative code file for a relative import specifier, or undefined. */
 const resolveImport = (root: string, from: string, specifier: string): string | undefined => {
   const base = resolve(root, dirname(from), specifier)
+  const rel = relative(root, base)
+  if (rel === ".." || rel.startsWith(`..${sep}`) || isAbsolute(rel)) throw new Error(`${from}: relative import leaves repository`)
   const candidates = [base, base.replace(/\.js$/, ".ts"), base.replace(/\.mjs$/, ".mts"), base.replace(/\.cjs$/, ".cts"),
     base.replace(/\.jsx$/, ".tsx"), `${base}.ts`, `${base}/index.ts`]
   const found = candidates.find(isFile)
@@ -56,6 +58,7 @@ const literals = (file: string, text: string): string[] => {
 
 /** Sorted repository-relative paths: the entries plus every local code file they load. */
 export const sourceClosure = (root: string, entries: readonly string[]): string[] => {
+  const canonicalRoot = realpathSync(root)
   const known: string[] = []
   for (const directory of CODE_ROOTS) walk(root, directory, known)
   const byBasename = new Map<string, string[]>()
@@ -68,7 +71,10 @@ export const sourceClosure = (root: string, entries: readonly string[]): string[
   while (queue.length > 0) {
     const path = queue.pop()!
     if (seen.has(path)) continue
-    if (!isFile(resolve(root, path))) throw new Error(`closure entry or dependency is missing: ${path}`)
+    const absolute = resolve(root, path)
+    if (inside(absolute) === undefined) throw new Error(`closure entry leaves repository: ${path}`)
+    if (!isFile(absolute)) throw new Error(`closure entry or dependency is missing: ${path}`)
+    if (realpathSync(absolute) !== resolve(canonicalRoot, path)) throw new Error(`symlinked evidence dependency is unsupported: ${path}`)
     seen.add(path)
     if (!PARSED.test(path)) continue
     const text = readFileSync(resolve(root, path), "utf8")
