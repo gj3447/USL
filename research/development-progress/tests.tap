@@ -2,499 +2,499 @@ TAP version 13
 # Subtest: explicit workspace inspection hashes files and emits a redacted Git candidate
 ok 1 - explicit workspace inspection hashes files and emits a redacted Git candidate
   ---
-  duration_ms: 83.906147
+  duration_ms: 80.962723
   type: 'test'
   ...
 # Subtest: worktree facts survive a moved registered root and report a common Git directory
 ok 2 - worktree facts survive a moved registered root and report a common Git directory
   ---
-  duration_ms: 61.951783
+  duration_ms: 67.856829
   type: 'test'
   ...
 # Subtest: a linked worktree uses the main checkout common Git directory
 ok 3 - a linked worktree uses the main checkout common Git directory
   ---
-  duration_ms: 81.037096
+  duration_ms: 83.291357
   type: 'test'
   ...
 # Subtest: ordinary directories and unborn repositories are distinguished without origin
 ok 4 - ordinary directories and unborn repositories are distinguished without origin
   ---
-  duration_ms: 109.740516
+  duration_ms: 44.651253
   type: 'test'
   ...
 # Subtest: limits and input contracts fail before filesystem resolution
 ok 5 - limits and input contracts fail before filesystem resolution
   ---
-  duration_ms: 5.135363
+  duration_ms: 5.800669
   type: 'test'
   ...
 # Subtest: DG01-C1: equal bytes with a different HEAD or owner checkout identity hold
 ok 6 - DG01-C1: equal bytes with a different HEAD or owner checkout identity hold
   ---
-  duration_ms: 189.930424
+  duration_ms: 175.253949
   type: 'test'
   ...
 # Subtest: DG01-C1: an explicit Git worktree move and owner remap retain the selected logical binding
 ok 7 - DG01-C1: an explicit Git worktree move and owner remap retain the selected logical binding
   ---
-  duration_ms: 133.889473
+  duration_ms: 150.696457
   type: 'test'
   ...
 # Subtest: DG01-C2: dirty, detached, sparse, subdirectory and broken-gitfile states are held by policy
 ok 8 - DG01-C2: dirty, detached, sparse, subdirectory and broken-gitfile states are held by policy
   ---
-  duration_ms: 214.2817
+  duration_ms: 262.935562
   type: 'test'
   ...
 # Subtest: DG01-C2: an owner may explicitly allow a dirty checkout and an unborn checkout is distinguished
 ok 9 - DG01-C2: an owner may explicitly allow a dirty checkout and an unborn checkout is distinguished
   ---
-  duration_ms: 189.977004
+  duration_ms: 228.445914
   type: 'test'
   ...
 # Subtest: DG01-C3: a prepared guard holds after HEAD, index or runner changes and a caller action stays at zero
 ok 10 - DG01-C3: a prepared guard holds after HEAD, index or runner changes and a caller action stays at zero
   ---
-  duration_ms: 455.54188
+  duration_ms: 576.652142
   type: 'test'
   ...
 # Subtest: DG01-C2: a nested submodule is held unless a future profile closes its scope
 ok 11 - DG01-C2: a nested submodule is held unless a future profile closes its scope
   ---
-  duration_ms: 196.544875
+  duration_ms: 208.523228
   type: 'test'
   ...
 # Subtest: DG01-C3: a prepared guard is process-local, an initial HOLD cannot become PASS, and a remap is stale
 ok 12 - DG01-C3: a prepared guard is process-local, an initial HOLD cannot become PASS, and a remap is stale
   ---
-  duration_ms: 217.805979
+  duration_ms: 205.618185
   type: 'test'
   ...
 # Subtest: DG01-C2: malformed sparse configuration and unborn index changes fail closed
 ok 13 - DG01-C2: malformed sparse configuration and unborn index changes fail closed
   ---
-  duration_ms: 156.604768
+  duration_ms: 150.027279
   type: 'test'
   ...
 # Subtest: DG01-C2: FIFO, untracked nested repository and symlink inputs fail closed without traversal
 ok 14 - DG01-C2: FIFO, untracked nested repository and symlink inputs fail closed without traversal
   ---
-  duration_ms: 263.384354
+  duration_ms: 235.700664
   type: 'test'
   ...
 # Subtest: DG01-C2: configured Git clean filters hold before a selected-file observation can invoke them
 ok 15 - DG01-C2: configured Git clean filters hold before a selected-file observation can invoke them
   ---
-  duration_ms: 76.648638
+  duration_ms: 74.613003
   type: 'test'
   ...
 # Subtest: DG01-C1: a selected content pin reports exact MATCH then MISMATCH
 ok 16 - DG01-C1: a selected content pin reports exact MATCH then MISMATCH
   ---
-  duration_ms: 144.769262
+  duration_ms: 133.198351
   type: 'test'
   ...
 # Subtest: DG01-C3: policies and hosts are snapshotted, reject accessors, and bounded untracked capture fails closed
 ok 17 - DG01-C3: policies and hosts are snapshotted, reject accessors, and bounded untracked capture fails closed
   ---
-  duration_ms: 140.601792
+  duration_ms: 127.35751
   type: 'test'
   ...
 # Subtest: PT03-C1: verified restore rebinds only selected locators and preserves graph identities and ordered roles without the original source
 ok 18 - PT03-C1: verified restore rebinds only selected locators and preserves graph identities and ordered roles without the original source
   ---
-  duration_ms: 114.127144
+  duration_ms: 118.807904
   type: 'test'
   ...
 # Subtest: PT03-C1: rebinding rejects forged handles, changed restored bytes and mismatched explicit identities
 ok 19 - PT03-C1: rebinding rejects forged handles, changed restored bytes and mismatched explicit identities
   ---
-  duration_ms: 62.4406
+  duration_ms: 43.180913
   type: 'test'
   ...
 # Subtest: PT03-C1: rebinding captures mutable selections and refuses implicit remapping of unselected workspaces
 ok 20 - PT03-C1: rebinding captures mutable selections and refuses implicit remapping of unselected workspaces
   ---
-  duration_ms: 68.050839
+  duration_ms: 45.510496
   type: 'test'
   ...
 # Subtest: PT03-C3: historical snapshots cannot be implicitly rebound as working copies; explicit local branches retain their original revisions
 ok 21 - PT03-C3: historical snapshots cannot be implicitly rebound as working copies; explicit local branches retain their original revisions
   ---
-  duration_ms: 111.318657
+  duration_ms: 84.473442
   type: 'test'
   ...
 # Subtest: PT02-C1: records independent SHA-256 and length for the bytes actually published
 ok 22 - PT02-C1: records independent SHA-256 and length for the bytes actually published
   ---
-  duration_ms: 67.646712
+  duration_ms: 68.520511
   type: 'test'
   ...
 # Subtest: PT02-C1: unique staged publication never overwrites an existing export
 ok 23 - PT02-C1: unique staged publication never overwrites an existing export
   ---
-  duration_ms: 37.384436
+  duration_ms: 45.053258
   type: 'test'
   ...
 # Subtest: PT02-C1: an owner snapshot mismatch before or after copying aborts and cleans up the bundle
 ok 24 - PT02-C1: an owner snapshot mismatch before or after copying aborts and cleans up the bundle
   ---
-  duration_ms: 10.220255
+  duration_ms: 13.043025
   type: 'test'
   ...
 # Subtest: PT02-C1: snapshots mutable request fields before awaiting the owner
 ok 25 - PT02-C1: snapshots mutable request fields before awaiting the owner
   ---
-  duration_ms: 14.976973
+  duration_ms: 20.601627
   type: 'test'
   ...
 # Subtest: PT02-C1: accessor-backed requests are refused before their values can vary across awaits
 ok 26 - PT02-C1: accessor-backed requests are refused before their values can vary across awaits
   ---
-  duration_ms: 1.792792
+  duration_ms: 1.736268
   type: 'test'
   ...
 # Subtest: PT02-C2: required dependencies are self-contained only when represented by packaged payload
 ok 27 - PT02-C2: required dependencies are self-contained only when represented by packaged payload
   ---
-  duration_ms: 31.53232
+  duration_ms: 38.578909
   type: 'test'
   ...
 # Subtest: PT02-C2: a legacy caller-supplied verified flag cannot turn a dependency into a complete export
 ok 28 - PT02-C2: a legacy caller-supplied verified flag cannot turn a dependency into a complete export
   ---
-  duration_ms: 2.207413
+  duration_ms: 5.272682
   type: 'test'
   ...
 # Subtest: PT02-C3: unknown nested file fields cannot become inventory or restore metadata
 ok 29 - PT02-C3: unknown nested file fields cannot become inventory or restore metadata
   ---
-  duration_ms: 1.659572
+  duration_ms: 2.352103
   type: 'test'
   ...
 # Subtest: PT02-C2: dependency closure inputs are bounded and nested package evidence is captured before the owner await
 ok 30 - PT02-C2: dependency closure inputs are bounded and nested package evidence is captured before the owner await
   ---
-  duration_ms: 49.502725
+  duration_ms: 44.2129
   type: 'test'
   ...
 # Subtest: PT02-C2: rejects path escapes, special files, duplicate IDs, case collisions, excess entries, and byte budgets
 ok 31 - PT02-C2: rejects path escapes, special files, duplicate IDs, case collisions, excess entries, and byte budgets
   ---
-  duration_ms: 38.862826
+  duration_ms: 37.230737
   type: 'test'
   ...
 # Subtest: PT02-C2: restore paths preserve Unicode only when their NFC and case-folded forms are unambiguous
 ok 32 - PT02-C2: restore paths preserve Unicode only when their NFC and case-folded forms are unambiguous
   ---
-  duration_ms: 4.667733
+  duration_ms: 13.561475
   type: 'test'
   ...
 # Subtest: PT02-C2: a Git worktree restore profile is explicitly external without a Git closure adapter
 ok 33 - PT02-C2: a Git worktree restore profile is explicitly external without a Git closure adapter
   ---
-  duration_ms: 12.838014
+  duration_ms: 29.587448
   type: 'test'
   ...
 # Subtest: PT02-C3: packages policy and dictionary pins without host registration or machine-local secret paths
 ok 34 - PT02-C3: packages policy and dictionary pins without host registration or machine-local secret paths
   ---
-  duration_ms: 26.329298
+  duration_ms: 29.482139
   type: 'test'
   ...
 # Subtest: PT02-C1: duration budget expires before any complete bundle is published
 ok 35 - PT02-C1: duration budget expires before any complete bundle is published
   ---
-  duration_ms: 13.609062
+  duration_ms: 13.246721
   type: 'test'
   ...
 # Subtest: PT02-C1: PINNED_BYTE_SET accepts an optional host assertion but never relabels itself as OWNER_FROZEN
 ok 36 - PT02-C1: PINNED_BYTE_SET accepts an optional host assertion but never relabels itself as OWNER_FROZEN
   ---
-  duration_ms: 24.823179
+  duration_ms: 23.813108
   type: 'test'
   ...
 # Subtest: PT02-C4: unsupported Git closure remains explicitly external and no arbitrary host program runs
 ok 37 - PT02-C4: unsupported Git closure remains explicitly external and no arbitrary host program runs
   ---
-  duration_ms: 27.32343
+  duration_ms: 26.24284
   type: 'test'
   ...
 # Subtest: PT02-C3: the standalone CLI accepts only a bounded PINNED_BYTE_SET spec and exposes help
 ok 38 - PT02-C3: the standalone CLI accepts only a bounded PINNED_BYTE_SET spec and exposes help
   ---
-  duration_ms: 2357.922
+  duration_ms: 2402.6607
   type: 'test'
   ...
 # Subtest: PT02-C4: a PINNED_BYTE_SET Git-worktree closure digest is computed over exactly one normalized Git closure
 ok 39 - PT02-C4: a PINNED_BYTE_SET Git-worktree closure digest is computed over exactly one normalized Git closure
   ---
-  duration_ms: 17.42115
+  duration_ms: 10.515121
   type: 'test'
   ...
 # Subtest: PT02-C1: any staged-payload tamper or extra staged entry after the final owner assertion aborts publication
 ok 40 - PT02-C1: any staged-payload tamper or extra staged entry after the final owner assertion aborts publication
   ---
-  duration_ms: 13.691296
+  duration_ms: 17.808314
   type: 'test'
   ...
 # Subtest: PT02-C1: time spent in the final owner assertion counts against the export duration
 ok 41 - PT02-C1: time spent in the final owner assertion counts against the export duration
   ---
-  duration_ms: 5.01469
+  duration_ms: 4.272723
   type: 'test'
   ...
 # Subtest: PT02-C3: CLI refuses a FIFO spec promptly instead of reading an unbounded stream
 ok 42 - PT02-C3: CLI refuses a FIFO spec promptly instead of reading an unbounded stream
   ---
-  duration_ms: 420.513733
+  duration_ms: 399.835753
   type: 'test'
   ...
 # Subtest: PT02-C2: dependency class and required semantics cannot be forged with JSON lookalikes
 ok 43 - PT02-C2: dependency class and required semantics cannot be forged with JSON lookalikes
   ---
-  duration_ms: 3.442392
+  duration_ms: 3.404582
   type: 'test'
   ...
 # Subtest: PT02-C2: restore paths reject Windows-reserved, colon/control, and file-directory ambiguities
 ok 44 - PT02-C2: restore paths reject Windows-reserved, colon/control, and file-directory ambiguities
   ---
-  duration_ms: 4.235766
+  duration_ms: 4.07866
   type: 'test'
   ...
 # Subtest: PT04-C1: a copied self-contained bundle restores without source, cache, or original bundle
 ok 45 - PT04-C1: a copied self-contained bundle restores without source, cache, or original bundle
   ---
-  duration_ms: 111.732994
+  duration_ms: 129.04024
   type: 'test'
   ...
 # Subtest: PT04-C2: missing required dependencies and a one-byte payload change never publish a restored workspace
 ok 46 - PT04-C2: missing required dependencies and a one-byte payload change never publish a restored workspace
   ---
-  duration_ms: 91.052215
+  duration_ms: 87.573768
   type: 'test'
   ...
 # Subtest: PT04-C2: a budget-interrupted import leaves no completion marker and does not retry effects
 ok 47 - PT04-C2: a budget-interrupted import leaves no completion marker and does not retry effects
   ---
-  duration_ms: 64.392892
+  duration_ms: 84.410442
   type: 'test'
   ...
 # Subtest: PT04-C3: a separate producer and cache-free consumer report exact transport metrics
 ok 48 - PT04-C3: a separate producer and cache-free consumer report exact transport metrics
   ---
-  duration_ms: 2055.495362
+  duration_ms: 2223.067714
   type: 'test'
   ...
 # Subtest: PT04-C1: owned transport fixtures resolve temporary-directory aliases before strict filesystem checks
 ok 49 - PT04-C1: owned transport fixtures resolve temporary-directory aliases before strict filesystem checks
   ---
-  duration_ms: 942.145116
+  duration_ms: 916.326159
   type: 'test'
   ...
 # Subtest: PT03-C1: verifies a real PT02 bundle before rebinding exact IDs at a different root
 ok 50 - PT03-C1: verifies a real PT02 bundle before rebinding exact IDs at a different root
   ---
-  duration_ms: 87.707918
+  duration_ms: 74.627146
   type: 'test'
   ...
 # Subtest: PT03-C2: rejects receipt-pinned metadata and payload attacks without publishing a workspace
 ok 51 - PT03-C2: rejects receipt-pinned metadata and payload attacks without publishing a workspace
   ---
-  duration_ms: 75.417792
+  duration_ms: 72.975151
   type: 'test'
   ...
 # Subtest: PT03-C2: refuses extra entries, symlinks, FIFOs, and does not overwrite an incomplete reservation
 ok 52 - PT03-C2: refuses extra entries, symlinks, FIFOs, and does not overwrite an incomplete reservation
   ---
-  duration_ms: 122.999488
+  duration_ms: 150.387683
   type: 'test'
   ...
 # Subtest: PT03-C2: rechecks an existing same-digest result and only one concurrent reservation publishes
 ok 53 - PT03-C2: rechecks an existing same-digest result and only one concurrent reservation publishes
   ---
-  duration_ms: 67.553661
+  duration_ms: 77.683134
   type: 'test'
   ...
 # Subtest: PT03-C2: authenticated malformed dependency and inventory metadata cannot change the restore closure
 ok 54 - PT03-C2: authenticated malformed dependency and inventory metadata cannot change the restore closure
   ---
-  duration_ms: 97.278071
+  duration_ms: 105.879097
   type: 'test'
   ...
 # Subtest: PT03-C2: authenticated policy/schema substitutions and duplicate representations are rejected semantically
 ok 55 - PT03-C2: authenticated policy/schema substitutions and duplicate representations are rejected semantically
   ---
-  duration_ms: 261.451296
+  duration_ms: 271.786174
   type: 'test'
   ...
 # Subtest: PT03-C2: receipt-repinned case-folded restore paths cannot publish on a case-sensitive host
 ok 56 - PT03-C2: receipt-repinned case-folded restore paths cannot publish on a case-sensitive host
   ---
-  duration_ms: 69.485266
+  duration_ms: 43.250665
   type: 'test'
   ...
 # Subtest: PT03-C2: authenticated non-exportable registration and credential paths cannot reserve a destination
 ok 57 - PT03-C2: authenticated non-exportable registration and credential paths cannot reserve a destination
   ---
-  duration_ms: 87.284518
+  duration_ms: 71.178809
   type: 'test'
   ...
 # Subtest: PT03-C2: authenticated metadata outside the exporter bounds cannot reserve a destination
 ok 58 - PT03-C2: authenticated metadata outside the exporter bounds cannot reserve a destination
   ---
-  duration_ms: 157.649818
+  duration_ms: 176.229181
   type: 'test'
   ...
 # Subtest: PT03-C3: preserves unknown, diverged, and withdrawn history without automatic activation or merge
 ok 59 - PT03-C3: preserves unknown, diverged, and withdrawn history without automatic activation or merge
   ---
-  duration_ms: 73.832564
+  duration_ms: 72.367382
   type: 'test'
   ...
 # Subtest: PT03-C3: owner-state duplicate keys are rejected and __proto__ remains an ordinary withdrawn native ID
 ok 60 - PT03-C3: owner-state duplicate keys are rejected and __proto__ remains an ordinary withdrawn native ID
   ---
-  duration_ms: 52.087784
+  duration_ms: 59.476403
   type: 'test'
   ...
 # Subtest: PT03-C4: only an immutable in-process result can be rechecked; marker and workspace replacement are detected
 ok 61 - PT03-C4: only an immutable in-process result can be rechecked; marker and workspace replacement are detected
   ---
-  duration_ms: 29.701236
+  duration_ms: 34.740152
   type: 'test'
   ...
 # Subtest: PT03-C4: rejects unsupported Git closure and keeps operations as historical data
 ok 62 - PT03-C4: rejects unsupported Git closure and keeps operations as historical data
   ---
-  duration_ms: 16.797413
+  duration_ms: 18.177042
   type: 'test'
   ...
 # Subtest: PT03-C5: rejects conflicting owner registry definitions without truncating native IDs
 ok 63 - PT03-C5: rejects conflicting owner registry definitions without truncating native IDs
   ---
-  duration_ms: 23.650217
+  duration_ms: 52.018229
   type: 'test'
   ...
 # Subtest: PT03-C4: CLI accepts help but rejects bad arguments and a FIFO spec promptly
 ok 64 - PT03-C4: CLI accepts help but rejects bad arguments and a FIFO spec promptly
   ---
-  duration_ms: 991.139706
+  duration_ms: 1056.990317
   type: 'test'
   ...
 # Subtest: remapping a real linked worktree rejects a stale main-worktree plan before an attempt
 ok 65 - remapping a real linked worktree rejects a stale main-worktree plan before an attempt
   ---
-  duration_ms: 1587.842407
+  duration_ms: 1768.497404
   type: 'test'
   ...
 # Subtest: a shared operation store prevents re-execution after remapping between real worktrees
 ok 66 - a shared operation store prevents re-execution after remapping between real worktrees
   ---
-  duration_ms: 2258.68686
+  duration_ms: 2299.887592
   type: 'test'
   ...
 # Subtest: separate operation stores are an explicit cross-worktree duplicate-execution limitation
 ok 67 - separate operation stores are an explicit cross-worktree duplicate-execution limitation
   ---
-  duration_ms: 2912.386938
+  duration_ms: 2933.075889
   type: 'test'
   ...
 # Subtest: a Git branch HEAD change is not attested when the declared pinned files are unchanged
 ok 68 - a Git branch HEAD change is not attested when the declared pinned files are unchanged
   ---
-  duration_ms: 1066.253573
+  duration_ms: 1108.356446
   type: 'test'
   ...
 # Subtest: a changed pinned runner in a sibling worktree blocks before the external effect
 ok 69 - a changed pinned runner in a sibling worktree blocks before the external effect
   ---
-  duration_ms: 753.096307
+  duration_ms: 730.551223
   type: 'test'
   ...
 # Subtest: worktree graph rebinding preserves complete logical links while selecting divergent content
 ok 70 - worktree graph rebinding preserves complete logical links while selecting divergent content
   ---
-  duration_ms: 91.192692
+  duration_ms: 93.549065
   type: 'test'
   ...
 # Subtest: CLI inspection selects the linked worktree through host-relative workspace configuration
 ok 71 - CLI inspection selects the linked worktree through host-relative workspace configuration
   ---
-  duration_ms: 1316.181326
+  duration_ms: 1464.615987
   type: 'test'
   ...
 # Subtest: a subdirectory workspace observes its enclosing Git root without asserting checkout identity
 ok 72 - a subdirectory workspace observes its enclosing Git root without asserting checkout identity
   ---
-  duration_ms: 69.095246
+  duration_ms: 72.928597
   type: 'test'
   ...
 # Subtest: a worktree directory digest declaration remains unchecked rather than proving a tree snapshot
 ok 73 - a worktree directory digest declaration remains unchecked rather than proving a tree snapshot
   ---
-  duration_ms: 78.216648
+  duration_ms: 69.772794
   type: 'test'
   ...
 # Subtest: inspects explicit main and linked-worktree representations as one logical resource
 ok 74 - inspects explicit main and linked-worktree representations as one logical resource
   ---
-  duration_ms: 132.967452
+  duration_ms: 147.089347
   type: 'test'
   ...
 # Subtest: observes dirty working tree and index state independently per worktree
 ok 75 - observes dirty working tree and index state independently per worktree
   ---
-  duration_ms: 237.242055
+  duration_ms: 202.028507
   type: 'test'
   ...
 # Subtest: observes detached HEAD at the same commit without merging distinct representations
 ok 76 - observes detached HEAD at the same commit without merging distinct representations
   ---
-  duration_ms: 99.287137
+  duration_ms: 115.289491
   type: 'test'
   ...
 # Subtest: git worktree move plus host remapping preserves selected resource and representation IDs
 ok 77 - git worktree move plus host remapping preserves selected resource and representation IDs
   ---
-  duration_ms: 63.81823
+  duration_ms: 78.261967
   type: 'test'
   ...
 # Subtest: manual main and linked-worktree moves report NO_REPOSITORY before repair and recover after repair
 ok 78 - manual main and linked-worktree moves report NO_REPOSITORY before repair and recover after repair
   ---
-  duration_ms: 90.521024
+  duration_ms: 89.723746
   type: 'test'
   ...
 # Subtest: observes limitation: a copied linked checkout retains Git metadata pointing at the original common directory
 ok 79 - observes limitation: a copied linked checkout retains Git metadata pointing at the original common directory
   ---
-  duration_ms: 74.092707
+  duration_ms: 103.447567
   type: 'test'
   ...
 # Subtest: observes limitation: removing a selected worktree never falls back to a sibling and a recreated path has no cached Git identity
 ok 80 - observes limitation: removing a selected worktree never falls back to a sibling and a recreated path has no cached Git identity
   ---
-  duration_ms: 56.387964
+  duration_ms: 74.1533
   type: 'test'
   ...
 # Subtest: observes limitation: sparse checkout omission has no representation fallback
 ok 81 - observes limitation: sparse checkout omission has no representation fallback
   ---
-  duration_ms: 48.701625
+  duration_ms: 59.559113
   type: 'test'
   ...
 # Subtest: rejects a symlink from one worktree into another registered worktree
 ok 82 - rejects a symlink from one worktree into another registered worktree
   ---
-  duration_ms: 36.149244
+  duration_ms: 45.254986
   type: 'test'
   ...
 # Subtest: observes limitation: a wrong workspace alias can match bytes while its Git head differs
 ok 83 - observes limitation: a wrong workspace alias can match bytes while its Git head differs
   ---
-  duration_ms: 99.109319
+  duration_ms: 140.282192
   type: 'test'
   ...
 1..83
@@ -505,4 +505,4 @@ ok 83 - observes limitation: a wrong workspace alias can match bytes while its G
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 9770.223051
+# duration_ms 9945.737464

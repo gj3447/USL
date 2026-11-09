@@ -1,8 +1,8 @@
 {
   "schema": "usl-worktree-audit-receipt/v1",
   "status": "ASSERTIONS_PASS",
-  "recordedAt": "2026-11-09T20:56:26.040303+00:00",
-  "sourceCommit": "7ea2a2d702a9e3dd4e0dd6ea4ce7abd2abe16600",
+  "recordedAt": "2026-11-09T22:37:34.301195+00:00",
+  "sourceCommit": "b099511eec3c80e2a5d1afbaa80405a1775db67a",
   "environment": {
     "node": "v24.20.0",
     "git": "git version 2.47.3",
@@ -35,7 +35,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "sha256:283429783649aede4fb85425bd38d5a14bff2bc5d0a06c51f71497335b0b3d08"
+      "sha256": "sha256:8379a7b036ba97296b6ca792fac808ad7a4362211415a7daea963b3ccd259cdb"
     },
     {
       "path": "research/worktree-audit/catalog.json",
@@ -302,7 +302,7 @@
       "sha256": "sha256:30ca9a93e51148cb6791dfe5b757267a0b4455d08ce525c20fe24366c9c023c3"
     }
   ],
-  "tapDigest": "sha256:c9cf1b46fc351b6343c1755f05c6dd68a2d704be86e9ec6d843b1c61ffa54cc3",
+  "tapDigest": "sha256:891cee73bf9b52364312181c78883db540adbb155dc6451d3e9e118a6ca1959f",
   "tests": [
     {
       "id": "test:c2c297e89fceaa6e35c638f696ac372507c4284861c20885a33f6f5e9cb42bc1",

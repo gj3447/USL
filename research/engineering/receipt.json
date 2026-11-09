@@ -1,13 +1,13 @@
 {
   "schema": "usl-engineering-receipt/v1",
-  "runId": "urn:uuid:cc9d0810-1b18-475b-8a9d-b443b1bf479e",
-  "startedAt": "2026-11-09T20:56:08.864Z",
-  "finishedAt": "2026-11-09T20:56:09.666Z",
+  "runId": "urn:uuid:3dbdfebb-2ead-4c37-bcaa-ff06aca29387",
+  "startedAt": "2026-11-09T22:37:17.102Z",
+  "finishedAt": "2026-11-09T22:37:17.792Z",
   "catalogDigest": "sha256:9da6cfe51265097b710b2020fcb3feafe95bfdd71fa5497cab5641a025301ac8",
   "sourceRoot": "file://usl-root",
   "sourceDigests": {
     "package-lock.json": "sha256:e50f616e1749051edfde0a1e5ea2ae8c8dbfaedfc8d8f25f7f6e0f59af53c64a",
-    "package.json": "sha256:283429783649aede4fb85425bd38d5a14bff2bc5d0a06c51f71497335b0b3d08",
+    "package.json": "sha256:8379a7b036ba97296b6ca792fac808ad7a4362211415a7daea963b3ccd259cdb",
     "schemas/resource-graph.shacl.ttl": "sha256:f2cce68816c09ed74e574244e009616034c4507c624f78a5cb22b4db6190364a",
     "scripts/build-engineering-review.ts": "sha256:c0f784b7a2b1bbdc7b7085043c6a37158a7a5d2d6a1b35b60e7229b45c5caf6f",
     "scripts/source-closure.ts": "sha256:590824e41e69026e4671be256731d9d8888d75d358308f80a4d43a66491a45a6",
@@ -216,5 +216,5 @@
   ],
   "scope": "LOCAL_USL_COUNTEREXAMPLES",
   "upstreamExecution": "NOT_TESTED",
-  "receiptDigest": "sha256:8af8971e4bee7ab2b59cd5b1db7b5312fa3869f72e3aaca09083c6cd78082e2c"
+  "receiptDigest": "sha256:442ab3742ccb92066f51cbedc392dbc2c02ffb37971ff434d331b277c951653a"
 }

@@ -663,6 +663,13 @@ deadline 보완 source는 `2da34562355c86916884aceaf2a8aec9e15d7a6b`다. 별도
 겹치므로 합산하지 않는다. 위 실패와 성공 실행에는 해당 source snapshots와 hashes가 있다.
 현재 source/package pin을 소비하는 기존 receipt와 전체 회귀는 다음 통합 단계에서 갱신한다.
 
+source/선언 commit `b099511eec3c80e2a5d1afbaa80405a1775db67a` 뒤
+`40d16cbd12554407aa7392dd04b1791b`에서 Node 24 native 162개·projection 반례 3개,
+native RDF/SHACL 부정 10개, engineering 25개, portable 계약 12개, worktree 51개,
+development progress 83개를 실제 재실행하고 해당 current-source 기록을 갱신했다.
+engineering/portable RDF와 binding-progress pin 검사도 PASS다. 이전 단위 검사와의
+겹침은 합산하지 않으며 각 원래 partial/NOT_RUN 범위는 유지한다.
+
 ## 2026-11-09 Lean 안정화·B4 Linux 코어 인수 완료
 
 **판정: B4의 Linux Node 22/24 코어 인수 범위를 완료했다.** 검증한 구현 후보는
