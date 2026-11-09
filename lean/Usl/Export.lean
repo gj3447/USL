@@ -1,4 +1,6 @@
-import Lean
+import Lean.Elab.ElabRules
+import Lean.PrettyPrinter
+import Lean.Util.CollectAxioms
 
 open Lean Elab Command
 

@@ -1,5 +1,13 @@
 # Lean 4와 USL
 
+2026-11-09: NFS에 있는 toolchain의 광범위한 import 읽기에서 30초 초과를 재현했다.
+`Usl.Export`는 `Lean` 전체 대신 command elaboration·pretty printer·공리 수집에 필요한
+모듈만 import한다. 명제·54개 정리·허용 공리·444건 대조 및 30초 제한은 유지한다.
+`readLean4Export`는 공통 bounded process runner를 사용해 POSIX에서는 timeout·취소·출력
+초과 때 Lake와 Lean의 프로세스 그룹을 종료한다. Windows에서는 직접 자식 종료만
+지원하며 이번 검증 대상은 Linux다. stdout과 stderr의 **합계**에 `maxOutputBytes`를
+적용하고 잘못된 UTF-8은 거부한다. 실제 실행·실패와 반복 검증은 [감사 기록](../audit/README.md)을 따른다.
+
 2026-11-06: `readLean4Export`의 Lean 프로세스는 `--threads=1`로 실행한다.
 호스트 CPU 수와 무관하게 관측용 elaborator의 worker 수를 제한하며, 기존 30초
 마감시간·출력 한도·정리와 공리 검사는 유지한다. 큰 호스트에서 기본 스레드 설정이

@@ -1,12 +1,11 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { execFile } from "node:child_process"
-import { promisify } from "node:util"
 import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { Effect, Either } from "effect"
 import { readLean4Export, lean4ExportSchema } from "../src/integrations/lean4.js"
+import { runCliProcess } from "../src/cli-process.js"
 import { adaptResourceGraph, type ResourceGraph } from "../src/integrations/resource-graph.js"
 import { agentContext } from "../src/language/navigation.js"
 import { observeProgram } from "../src/language/runtime.js"
@@ -16,7 +15,6 @@ import { initialAttemptState, transitionAttempt, type AttemptEvent } from "../sr
 import { parseResourceBindings, resolveResourceRepresentation, selectResourceRepresentation } from "../src/resource-bindings.js"
 
 const cwd = fileURLToPath(new URL("../lean/", import.meta.url))
-const run = promisify(execFile)
 
 test("real Lean elaborates model proofs and exports full names, types and axiom dependencies", async () => {
   const raw = await Effect.runPromise(readLean4Export({ cwd, file: "Examples/Connections.lean" }))
@@ -62,7 +60,11 @@ test("transitive sorry is retained; failed compilation and duplicate exports nev
 })
 
 test("100 paths, 80 role routes, 192 read budgets, 11 graph cases, attempt and binding cases agree with TypeScript", async t => {
-  const { stdout } = await run("lake", ["env", "lean", "--threads=1", "Examples/Conformance.lean"], { cwd, timeout: 30000, maxBuffer: 1024 * 1024 })
+  const result = await runCliProcess({ executable: "lake", args: ["env", "lean", "--threads=1", "Examples/Conformance.lean"],
+    cwd, env: Object.fromEntries(Object.entries(process.env).filter((entry): entry is [string, string] => entry[1] !== undefined)),
+    input: "", timeoutMs: 30000, maxOutputBytes: 1024 * 1024 })
+  assert.equal(result.reason, null, result.stderr)
+  const { stdout } = result
   const expected = JSON.parse(stdout)
   const input: ResourceGraph = {
     schema: "usl-resource-graph/v1",

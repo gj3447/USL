@@ -1,9 +1,12 @@
-import { test } from "node:test"
+import { test, type TestContext } from "node:test"
 import assert from "node:assert/strict"
-import { Either } from "effect"
-import { adaptLean4Export, lean4ResourceGraph, leanDeclarationId, type Lean4AdaptOptions } from "../src/integrations/lean4.js"
+import { chmod, readFile, writeFile } from "node:fs/promises"
+import { join } from "node:path"
+import { Effect, Either } from "effect"
+import { adaptLean4Export, lean4ResourceGraph, leanDeclarationId, readLean4Export, type Lean4AdaptOptions } from "../src/integrations/lean4.js"
 import { agentContext } from "../src/language/navigation.js"
 import { planDigest, digestSource } from "../src/language/digest.js"
+import { temporary } from "./fixtures.js"
 
 const options: Lean4AdaptOptions = { namespace: "lean.test", source: { id: "proofs", locator: "file://fixture/Proof.lean" },
   bindings: [{ declaration: "Demo.theorem", description: "Formalization of the specification.",
@@ -37,3 +40,76 @@ test("unknown declarations, conflicting resources and malformed exports are refu
   const bad = JSON.parse(source()); bad.declarations[0].unsafe = "false"
   assert.ok(Either.isLeft(adaptLean4Export(JSON.stringify(bad), options)))
 })
+
+// A host-owned executable models Lake spawning Lean, without requiring Lean in
+// the pre-build suite. Real elaboration remains in lean4.integration.ts.
+const fakeLake = async (t: TestContext, body: string) => {
+  const cwd = await temporary(t), lake = join(cwd, "lake.cjs"), file = join(cwd, "Proof.lean")
+  await writeFile(file, "-- owner source\n")
+  await writeFile(lake, `#!${process.execPath}\n${body}\n`)
+  await chmod(lake, 0o700)
+  return { cwd, lake, file }
+}
+const message = JSON.stringify({ severity: "information", data: `USL_LEAN4:${source()}` }) + "\n"
+const pause = (ms: number) => new Promise<void>(resolve => setTimeout(resolve, ms))
+const exited = async (pid: number) => {
+  try { process.kill(pid, 0) }
+  catch (error) { return (error as NodeJS.ErrnoException).code === "ESRCH" }
+  return process.platform === "linux" && /\) Z /.test(await readFile(`/proc/${pid}/stat`, "utf8").catch(() => ""))
+}
+
+test("Lean runner preserves successful output, warnings, source pin and fixed arguments", { skip: process.platform === "win32" }, async t => {
+  const fixture = await fakeLake(t, `
+    require('node:assert/strict').deepEqual(process.argv.slice(2, 6), ['env', 'lean', '--threads=1', '--json']);
+    process.stdout.write(JSON.stringify({severity:'warning',data:'owner warning'})+'\\n');
+    process.stdout.write(${JSON.stringify(message)});
+  `)
+  const value = JSON.parse(await Effect.runPromise(readLean4Export(fixture)))
+  assert.deepEqual(value.declarations, JSON.parse(source()).declarations)
+  assert.equal(value.check.sourceDigest, digestSource("-- owner source\n"))
+  assert.deepEqual(value.check.warnings, ["owner warning"])
+})
+
+test("Lean runner rejects nonzero output, malformed UTF-8 and combined output overflow", { skip: process.platform === "win32" }, async t => {
+  for (const [body, maxOutputBytes] of [
+    [`process.stdout.write(${JSON.stringify(message)}); process.exitCode = 7`, 2048],
+    [`process.stdout.write(Buffer.concat([Buffer.from('{"severity":"warning","data":"'), Buffer.from([0xff]), Buffer.from(${JSON.stringify('"}\n' + message)})]))`, 2048],
+    [`process.stdout.write(${JSON.stringify(message)}); process.stderr.write('x'.repeat(${Buffer.byteLength(message)}))`, Buffer.byteLength(message) + 1],
+  ] as const) {
+    const fixture = await fakeLake(t, body)
+    await assert.rejects(Effect.runPromise(readLean4Export({ ...fixture, maxOutputBytes })))
+  }
+})
+
+for (const mode of ["timeout", "abort"] as const) {
+  test(`Lean runner ${mode} terminates the elaborator descendant`, { skip: process.platform === "win32" }, async t => {
+    const fixture = await fakeLake(t, `
+      const child = require('node:child_process').spawn(process.execPath, ['-e', 'setInterval(()=>{},1000)'], {stdio:'ignore'});
+      require('node:fs').writeFileSync('child.pid', String(child.pid));
+      setInterval(()=>{},1000);
+    `)
+    const controller = new AbortController()
+    const pending = Effect.runPromise(readLean4Export({ ...fixture, timeoutMs: 2000 }), { signal: controller.signal })
+    // Attach rejection handling immediately, including an early startup failure.
+    const outcome = pending.then(() => "accepted", error => String(error))
+    let pid: number | undefined
+    try {
+      const deadline = Date.now() + 1500
+      while (Date.now() < deadline) {
+        const value = await readFile(join(fixture.cwd, "child.pid"), "utf8").catch(() => "")
+        if (value) { pid = Number(value); break }
+        await pause(10)
+      }
+      assert.ok(pid !== undefined, "launcher must spawn the elaborator before termination")
+      if (mode === "abort") controller.abort()
+      assert.notEqual(await outcome, "accepted")
+      const deadlineExit = Date.now() + 1000
+      while (!await exited(pid) && Date.now() < deadlineExit) await pause(10)
+      assert.ok(await exited(pid), "elaborator must not survive its cancelled/timed-out launcher")
+    } finally {
+      controller.abort()
+      if (pid !== undefined) { try { process.kill(pid, "SIGKILL") } catch { /* already exited */ } }
+      await outcome
+    }
+  })
+}

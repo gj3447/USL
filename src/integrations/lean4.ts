@@ -1,10 +1,9 @@
 /** Host-owned Lean execution and pure adapters. Graph input never selects a command. */
-import { execFile } from "node:child_process"
 import { resolve } from "node:path"
-import { promisify } from "node:util"
 import { Effect, Either } from "effect"
 import { z } from "zod"
 import { readUtf8Bounded } from "../bounded-read.js"
+import { runCliProcess } from "../cli-process.js"
 import { digestSource } from "../language/digest.js"
 import { LanguageError } from "../language/model.js"
 import type { AdaptedGraph } from "../adapters.js"
@@ -26,9 +25,10 @@ export type Lean4Export = z.infer<typeof lean4ExportSchema>
 export interface Lean4ReadConfig {
   readonly cwd: string
   readonly file: string
-  /** Trusted host executable, typically lake. Runs `lake env lean --json FILE`. */
+  /** Trusted host executable, typically lake. Runs `lake env lean --threads=1 --json FILE`. */
   readonly lake?: string
   readonly timeoutMs?: number
+  /** Combined stdout and stderr byte budget; malformed UTF-8 is rejected. */
   readonly maxOutputBytes?: number
   readonly maxSourceBytes?: number
 }
@@ -51,7 +51,6 @@ const checked = (raw: string): Lean4Export => {
   if (new Set(names).size !== names.length) fail("duplicate Lean declaration name")
   return snapshot
 }
-const runFile = promisify(execFile)
 const limit = (value: number | undefined, fallback: number): number => {
   const result = value ?? fallback
   if (!Number.isSafeInteger(result) || result < 1 || result > 2147483647) fail("invalid Lean execution limit")
@@ -66,13 +65,17 @@ export const readLean4Export = (input: Lean4ReadConfig): Effect.Effect<string, L
     if (!config.cwd?.trim() || !config.file?.trim() || config.lake === "") fail("Lean cwd, file and executable must be nonempty")
     const cwd = resolve(config.cwd), file = resolve(cwd, config.file)
     if (!file.endsWith(".lean")) fail("Lean export input must be a .lean file")
-    const timeout = limit(config.timeoutMs, 30000), maxBuffer = limit(config.maxOutputBytes, 1024 * 1024)
+    const timeoutMs = limit(config.timeoutMs, 30000), maxOutputBytes = limit(config.maxOutputBytes, 1024 * 1024)
     const maxSource = limit(config.maxSourceBytes, 1024 * 1024)
     const source = await readUtf8Bounded(file, maxSource)
     // Bound the elaborator worker count independently of the host CPU count.
-    const { stdout } = await runFile(config.lake ?? "lake", ["env", "lean", "--threads=1", "--json", file], {
-      cwd, timeout, maxBuffer, encoding: "utf8", killSignal: "SIGKILL", signal,
+    const result = await runCliProcess({
+      executable: config.lake ?? "lake", args: ["env", "lean", "--threads=1", "--json", file],
+      cwd, env: Object.fromEntries(Object.entries(process.env).filter((entry): entry is [string, string] => entry[1] !== undefined)),
+      input: "", timeoutMs, maxOutputBytes, signal,
     })
+    if (result.reason !== null) fail(`Lean execution ${result.reason}: ${result.stderr || `exit=${result.exitCode} signal=${result.signal}`}`)
+    const { stdout } = result
     if (await readUtf8Bounded(file, maxSource) !== source) fail("Lean export source changed during execution")
     const outputs: Lean4Export[] = [], warnings: string[] = []
     for (const line of stdout.split(/\r?\n/).filter(line => line.trim())) {
