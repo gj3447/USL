@@ -16,9 +16,11 @@
 완료 범위는 **B4의 Linux Node 22/24 코어 인수**다. 다른 OS·운영 부하·원격 서비스·
 `symbols/portable/interchange/native/product` profile 전체 완료를 뜻하지 않는다.
 아래 원래 계획 및 `functional_assurance.py status`의 NOT_READY/NOT_RUN은 당시 계획
-snapshot이며 실행 결과를 자동 수집하는 출시 판정기가 아니다. native P04/P07/P11/P12와
-기존 CP 후속 작업은 유지한다. 다음 구현은 CP03의 통합 bundle+sidecar 내보내기 및
-이를 P04의 복원 후 프로필 전환에 연결하는 범위다.
+snapshot이며 실행 결과를 자동 수집하는 출시 판정기가 아니다. 원래 native/CP 작업의
+ID와 인수 조건은 유지한다. 후속 루프에서 CP03의 통합 bundle+sidecar SDK/CLI와 P04의
+복원 후 owner profile CAS를 구현했다. CP05의 Linux 협력 잠금·프로세스 중단 복구도
+구현했으며 실제 DB/FS snapshot owner·전원 차단·교차 OS 인수는 별도다. 최신 결과는
+[감사 기록](../audit/README.md)을 따른다. 다음 새 구현은 고급 Git profile 및 P07/P11/P12다.
 
 ## 2026-11-06 구현 반영 — 당시 기록
 

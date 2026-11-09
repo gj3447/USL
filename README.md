@@ -15,6 +15,7 @@ Copyright © 2026 **Ra Gyeongjun (라경준)**. **MetaHumotonic License 1.2**로
 - [현재 구조와 표준의 적용 범위](docs/ARCHITECTURE.md)
 - [단순 바인딩 문법과 선택형 애드온의 경계](docs/SYNTAX_CLI_GRAPH_ARCHITECTURE.md) · [최소 작업 계획](docs/HSWM_LIKE_EXECUTION_PLAN.md) · [요구사항·구현 근거·작업 그래프](research/architecture/syntax-cli.graph.json)
 - [바인딩 조회·경로 이동·중복 실행 차단·복구 조회](docs/BINDING_OPERATIONS.md)
+- [선택 Git 작업 상태의 SDK·설치 CLI](docs/PORTABLE_TRANSFER_GIT_STATE.md) · [owner snapshot·중단 복구](docs/PORTABLE_SNAPSHOT_OWNER.md)
 - [메모리 이동 이벤트·내용 검증·조건부 바인딩 갱신](docs/MEMORY_RELOCATION.md)
 - [선택형 규칙 강제 수준·가중치·평가 계약과 표준 그래프](docs/RULE_POLICY.md)
 - [규칙 웨이트·맥락·작업 결과·HSWM W 연결 근거와 변경 제안](docs/RULE_WEIGHT_EVIDENCE.md) · [기존 학습기 결과의 오프라인 검토 CLI](docs/RULE_WEIGHT_REVIEW.md)
@@ -103,7 +104,7 @@ JSON-LD 1.1/RDF 교환, PROV-O 출처 관계와 SHACL 구조 검사를 지원한
 
 Git·URL·환경 이동·필수 읽기·HSWM W·입운구 연결의 후속 개발은 [native 개발 그래프](docs/NATIVE_DEVELOPMENT_PLAN.md)에 모았다. 사용자 원문과 요구사항 10개, 개발 작업 12개, 수용 명세 24개를 근거·의존성·소유자 경계로 연결하며, 현재 구현과 앞으로 검증할 작업을 구분한다.
 
-후속 구현의 [native profile SDK](docs/NATIVE_PROFILE.md)는 프로필 계약·owner 저장소·Git/파일/HTTP 관측·환경 전환·필수 원문 전달·owner CLI 단일 실행 dispatcher와 [에이전트/HTTP 모델 연결](docs/NATIVE_AGENT.md)을 제공한다. [구현 진행 그래프](docs/NATIVE_IMPLEMENTATION.md)는 코드와 테스트의 실제 byte pin을 기존 작업 ID에 연결한다. DGX 합성 도구 호출과 선택된 생태계·입운구·저장공간 이동 경로의 후속 검증은 [종단 근거](docs/ECOSYSTEM_INTEGRATION.md)에 있다. Native P04/P07/P11/P12 등 남은 계획과 각 실행의 제한 범위는 [통합 이력](docs/DEVELOPMENT_LINEAGE.md)에서 구분한다.
+후속 구현의 [native profile SDK](docs/NATIVE_PROFILE.md)는 프로필 계약·owner 저장소·Git/파일/HTTP 관측·환경 전환·필수 원문 전달·owner CLI 단일 실행 dispatcher와 [에이전트/HTTP 모델 연결](docs/NATIVE_AGENT.md)을 제공한다. P04의 raw regular Git 복원→owner profile CAS도 로컬 범위에서 제공한다. [구현 진행 그래프](docs/NATIVE_IMPLEMENTATION.md)는 코드와 테스트의 실제 byte pin을 기존 작업 ID에 연결한다. DGX 합성 도구 호출과 선택된 생태계·입운구·저장공간 이동 경로의 후속 검증은 [종단 근거](docs/ECOSYSTEM_INTEGRATION.md)에 있다. Native P07/P11/P12 등 남은 계획과 각 실행의 제한 범위는 [통합 이력](docs/DEVELOPMENT_LINEAGE.md)에서 구분한다.
 
 ```sh
 npm run typecheck
