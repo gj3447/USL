@@ -89,6 +89,24 @@ CI의 다른 현재-source gate도 확인해 worktree **51 PASS**, file-profile 
 별칭을 사용한다. 다음 작업 조회를 catalog 값으로 연결하는 과정의 TS2322/TS2538은
 명시적 실패 반환으로 narrowing을 보완한 뒤 타입 검사를 통과했다.
 
+고정 후보 `62fb18613ef32136117314aabb36604705413859`에서 Linux Node 24.20.0과
+22.23.4의 전체 TS 검사는 각각 **701 PASS**, fail/skip/cancel 0이다. 타입·빌드와
+locked 산출물 hydration도 통과했다. 실행 `04e010f045ce4058a1e830327540d85c`는
+두 전체 검사 뒤 package 단계에서 memory scratch 64 MiB 한도를 초과해 중단됐다.
+그 package 결과는 PASS가 아니며 전체 TS 성공 기록과 분리한다. 후속 admission 대기는
+`1d7c0d6caee44ff788f86823c9a4db67`에서 실행 없이 종료됐다. 재개 script의 잘못된
+artifact 환경변수 이름으로 종료한 `dd6a1bbf7bbe4d0d9d66414cd1fdf27e`도 보존한다.
+
+새 scratch에서 TSX cache를 끈 `7ac4901d4666449288c19f75b71fb880`은 같은 후보의
+**Node 22/24 실제 tarball 설치 package gate 모두 PASS**다. 누적 공간 한도는 늘리지 않았다.
+이어 `e34a1bb5858f40b39dcb3fba743bfde0`에서 Lean build·Node 24 실제 통합과
+초기 CI gate 11개가 통과했지만 `rule-weight-evidence:check`가 실패했다.
+변경된 `test/rule-weight-review-cli.test.ts`의 source digest 하나가 오래된 원인이며,
+실행 증거의 상태를 바꾸지 않고 graph/JSON-LD를 재생성했다. 수정 결과는
+`350386a59b674e24873d33fa77f9acd5`에서 재생성 일치·RDF/SHACL·질의 5개·반례 12개
+PASS다. 해당 trace는 여전히 합성 proposal/보관된 offline learner review이며 live W가 아니다.
+이 시점의 전체 CI 성공은 아직 주장하지 않으며 나머지 gate는 이어서 확인한다.
+
 ## 2026-11-09 Lean 안정화·B4 Linux 코어 인수 완료
 
 **판정: B4의 Linux Node 22/24 코어 인수 범위를 완료했다.** 검증한 구현 후보는
