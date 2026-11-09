@@ -1,0 +1,75 @@
+{
+  "schema": "usl-fragment-profile-migration/v1",
+  "authority": "SECONDARY_AI",
+  "sourceCommit": "2da34562355c86916884aceaf2a8aec9e15d7a6b",
+  "runtimePaths": [
+    "package-lock.json",
+    "package.json",
+    "src/addons/fragment-bindings.ts",
+    "src/addons/fragment-local.ts",
+    "src/contract-core.ts",
+    "src/json-data.ts",
+    "tsconfig.json"
+  ],
+  "before": {
+    "revision": 2,
+    "path": "research/standard-profiles/registry.json",
+    "byteDigest": "sha256:5de0510a7aa7c80ac8a478e3fddf74ef623e54a36cf02068683a8407206f4ec2",
+    "digest": "sha256:72ae31b857f5c407bc3388d0f622965f3abc70c00b86d65bab59b3f1118b3a68"
+  },
+  "after": {
+    "revision": 3,
+    "digest": "sha256:185a0b27df52504940ce3c185a31cf07ff5e0748c1e3688ec4fc405134fa3ddf"
+  },
+  "plans": [
+    {
+      "schema": "usl-standard-profile-migration/v1",
+      "coverageId": "assessment:annotation",
+      "from": {
+        "coverageId": "assessment:annotation",
+        "profileId": "urn:usl:standard-profile:assessment%3Aannotation",
+        "version": 2,
+        "profileDigest": "sha256:88105d1b6c97b467188b17cb1eabd51b2f92e95298b0708f980beb0c6910c7d4"
+      },
+      "to": {
+        "coverageId": "assessment:annotation",
+        "profileId": "urn:usl:standard-profile:assessment%3Aannotation",
+        "version": 3,
+        "profileDigest": "sha256:6de6a8e2118ffb50450986859f367a5bb4a682507c7a0723fe1ef86cc260d0fd"
+      },
+      "sourcePreservation": "REQUIRED",
+      "targetLossReportDigest": "sha256:ea87d4963106ba19e93acd746bbe6929dd0b5180674d2b8fc85f2b63f53a2494"
+    },
+    {
+      "schema": "usl-standard-profile-migration/v1",
+      "coverageId": "technology:S37",
+      "from": {
+        "coverageId": "technology:S37",
+        "profileId": "urn:usl:standard-profile:technology%3AS37",
+        "version": 2,
+        "profileDigest": "sha256:b5fd0dcb692821175a268f53ff09747d9538aefd7c7aaaeb52e39a242e161054"
+      },
+      "to": {
+        "coverageId": "technology:S37",
+        "profileId": "urn:usl:standard-profile:technology%3AS37",
+        "version": 3,
+        "profileDigest": "sha256:403e298b55414ea18bbe6749df0dbafff39ab025b037471be13c1c00f7e1a319"
+      },
+      "sourcePreservation": "REQUIRED",
+      "targetLossReportDigest": "sha256:ea87d4963106ba19e93acd746bbe6929dd0b5180674d2b8fc85f2b63f53a2494"
+    }
+  ],
+  "reviewed": {
+    "status": "DECLARATION_TRANSITION_REVIEWED",
+    "changed": [
+      "assessment:annotation",
+      "technology:S37"
+    ],
+    "from": "sha256:72ae31b857f5c407bc3388d0f622965f3abc70c00b86d65bab59b3f1118b3a68",
+    "to": "sha256:185a0b27df52504940ce3c185a31cf07ff5e0748c1e3688ec4fc405134fa3ddf",
+    "sourcePreservation": "REQUIRED",
+    "actualMigration": "NOT_PERFORMED",
+    "authority": "NOT_GRANTED"
+  },
+  "actualProcessorExecution": "NOT_PERFORMED_BY_THIS_SCRIPT"
+}

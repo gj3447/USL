@@ -19,7 +19,7 @@ scratch 1 GiB 이내의 관리형 runner를 사용한다. 같은 가설에서 �
 | CP04 선택 workspace | 재귀 dirty·여러 worktree·sparse/split index·충돌/resolve-undo·symlink·LFS의 선택 상태를 독립 복원하는 별도 profile 구현. 새 31개와 기존 33개를 합쳐 Node 22/24 각각 64 PASS, 실제 설치 CLI/SDK gate PASS. 원자 snapshot·stash/reflog·진행 중 명령 재개·새 native owner 활성화는 별도다. |
 | P07 GitHub adapter | 독립 adapter의 mock 경계 18개에 profile/dispatch/agent 연결 14개를 추가했다. Node 22/24 각각 native 묶음 131개와 실제 공개 API/profile 검사 3개 PASS. SDK 설치와 현재 native projection 연결도 PASS. private/Enterprise·운영 owner 인수는 별도다. |
 | CP09 표준 profile registry | 기존 74개 ID/원문 기록을 보존하는 versioned registry와 선택·migration 계약 구현. Node 22/24 각각 순수 계약 검사 12개, 타입·declaration 생성과 baseline 보존 검사 PASS. 74개 표준/제품 구현 완료가 아니다. |
-| CP08 fragment | 독립 source/revision/byte pin과 exact/prefix/suffix, code-point/grapheme 경계 기반 검색·명시적 읽기 구현. Node 22/24 각각 33 PASS, 실제 설치 SDK gate PASS. 원문 부재·불완전 검색은 HOLD, 여러 후보는 AMBIGUOUS이며 자동 alias/owner 변경은 없다. |
+| CP08 fragment | 독립 source/revision/byte pin과 exact/prefix/suffix, code-point/grapheme 경계 기반 검색·명시적 읽기 구현. 수정 후 Node 22/24 각각 관련 51 PASS와 설치 gate PASS. annotation/S37 v1·v2를 보존하고 실제 시간 상한을 보완한 v3를 선택했다. 불완전 검색은 HOLD이며 자동 alias/owner 변경은 없다. |
 | CP12 revision DAG | resource/revision/representation 분리, actor incarnation/operation 충돌 보존, 명시적 선택·typed set merge 구현. Node 22/24 각각 21 PASS, 타입·declaration PASS. in-memory 계약이며 실제 장치·durable CAS·peer 인증은 별도다. |
 | CP13 retention | Ed25519 peer ack·monotonic 보존 기간·archive read-back·payload GC·epoch 재가입·restore-as-new 구현. CP12/CP13 합계 Node 22/24 각각 47 PASS, 타입·declaration PASS. 실제 장치/production archive/durable owner CAS와 구별한다. |
 | CP14 owner reconciliation | 불변 history·versioned owner profile·exact operation/state 대조·query 예약·dry conditional plan과 기존 recovery bridge 구현. Node 22/24 각각 계약 31개, 실제 receipt IO 2개, 실제 managed-run owner 조회 2개 PASS. 실제 business owner 적용·분산 exactly-once는 주장하지 않는다. |
@@ -641,7 +641,8 @@ CP09의 annotation/S37 v2는 source commit `473aa7b7a4eb519b057e9cac332a01ca6170
 적합성 인증을 수행하지 않는다.
 
 그 뒤 `3a2fe48c8109478c9191e1bdd663d67a`에서 custom clock이 정지한 CPU 검색에 대한
-deadline 반례 **1 FAIL**을 재현했다. 1ms 한도에서 약 326ms 뒤 MATCHED를 반환했다.
+deadline 반례 **1 FAIL**을 재현했다. 1ms 검색 한도에서 예상한 HOLD 대신 MATCHED를 반환했다.
+반례 test 전체 시간은 약 326ms였으며 이를 검색 단독 시간 측정으로 사용하지 않는다.
 앞의 33/15개 통과를 이 추가 조건의 성공으로 재사용하지 않는다. 실패 소스·테스트·로그를
 보존하고 v2 선언도 유지한다. 실제 monotonic 시간 상한을 추가한 구현은 별도 source commit과
 v3 선언으로 이어서 검증한다. 현재 이 경계의 수정/전체 회귀는 아직 진행 중이다.
@@ -650,6 +651,17 @@ v3 선언으로 이어서 검증한다. 현재 이 경계의 수정/전체 회�
 수정 후 `e31e35f682674ef8b123912269bcbca6`에서 타입과 Node 22/24 각각 관련 **49 PASS**를
 확인했다. `2dd034ce2a4e4580842d2a49dadfcd44`에서는 CPU deadline와 정지 clock의 실제 lease
 만료 두 반례가 각 Node에서 통과했다. 기존 v2를 덮어쓰지 않는 후속 선언을 준비한다.
+
+deadline 보완 source는 `2da34562355c86916884aceaf2a8aec9e15d7a6b`다. 별도
+`fragment-deadline-migration.json`으로 registry revision 2→3, annotation/S37 version 2→3을
+연결했다. 최초 74개 v1과 v2 정의·source pins·migration을 모두 유지한다. 정의와 실행/권한을
+구분하는 `NOT_A_STANDARDS_SUPERSET`, `NOT_ESTABLISHED_BY_REGISTRY` 판정도 유지한다.
+
+최종 집중 `e85fdf0370ea42ea9e27c2b1c7939ca0`에서 전체 타입·build, Node 22/24 각각
+**51 PASS**(fragment 35 + versioned 연결 4 + 기존 registry 12), fail/skip/cancel 0이었다.
+두 버전의 실제 설치 SDK·bin·MCP gate도 수정된 코드로 PASS했다. 앞의 33/49/51 결과는
+겹치므로 합산하지 않는다. 위 실패와 성공 실행에는 해당 source snapshots와 hashes가 있다.
+현재 source/package pin을 소비하는 기존 receipt와 전체 회귀는 다음 통합 단계에서 갱신한다.
 
 ## 2026-11-09 Lean 안정화·B4 Linux 코어 인수 완료
 

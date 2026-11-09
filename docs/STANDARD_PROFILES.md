@@ -22,10 +22,18 @@ registry는 표준 processor, 실행 권한 또는 적합성 인증서가 아니
 | `UNSUPPORTED` | 요청을 거부하고 후속 package·담당을 남김 |
 | `RESEARCH_REQUIRED` | edition·규범 접근·adapter 범위의 추가 확인이 필요하며 요청을 거부함 |
 
-40개 기술 중 4개 profile은 기존 MCP/OpenAPI inventory, RDF/JSON-LD 선언, PROV 어휘의
-제한된 기능을 연결한다. 이 숫자는 4개 제품의 전체 구현을 뜻하지 않는다. 원래 40개
+기존 v1의 40개 기술 중 4개 profile은 MCP/OpenAPI inventory, RDF/JSON-LD 선언, PROV 어휘의
+제한된 기능을 연결한다. 현재 선택에는 CP08의 bounded source-text anchoring(S37)을 추가했다.
+annotation/S37의 v1과 초기 v2는 보존하며 deadline 보완 구현은 v3로 선택한다. 이는 해당
+제품이나 표준 전체의 구현 수가 아니다. 원래 40개
 기술 기록의 `upstreamExecution: NOT_TESTED`도 그대로 남긴다. `relatedControls`는
 관련된 로컬 검사이며 upstream 구현을 상속하는 관계가 아니다.
+
+CP08 source/version pin과 선택 변경은 [초기 migration](../research/standard-profiles/fragment-migration.json)과
+[deadline 보완 migration](../research/standard-profiles/fragment-deadline-migration.json)에 있다.
+`node --import tsx scripts/record-fragment-profile.ts --check`와 같은 명령의
+`--migration research/standard-profiles/fragment-deadline-migration.json` 옵션으로 각각 대조한다.
+기존 definition이나 migration 파일을 덮어쓰지 않고 새 source commit/version/기록을 추가한다.
 
 각 profile은 원래 source record와 그 digest, edition 출처, term·입출력 syntax·operation
 방향, entailment·context 정책, loss report, 자원 allowance, engine/검사 정의 pin,

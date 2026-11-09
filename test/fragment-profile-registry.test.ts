@@ -53,3 +53,18 @@ test("CP08 registry: recorded transition and original baseline both pass their i
   const baseline = JSON.parse(execFileSync("python3", ["-B", "scripts/build-standard-profiles.py", "--check"], { encoding: "utf8", timeout: 30_000 }))
   assert.equal(baseline.mode, "BASELINE_PRESERVED"); assert.equal(baseline.profiles, 74)
 })
+
+test("CP08 registry: deadline fix is a new version and preserves the exact v2 definition", async () => {
+  const fix = JSON.parse(await readFile(new URL("../research/standard-profiles/fragment-deadline-migration.json", import.meta.url), "utf8"))
+  const previous = parseStandardProfileRegistry(JSON.parse(execFileSync("git", ["show", `${fix.sourceCommit}:research/standard-profiles/registry.json`], { encoding: "utf8", maxBuffer: 4 * 1024 * 1024 })))
+  for (const p of previous.profiles) assert.deepEqual(registry.profiles.find(q => q.id === p.id && q.version === p.version), p)
+  for (const id of ids) {
+    const selected = registry.active.find(s => s.coverageId === id)!
+    assert.ok(selected.version >= 3)
+    const current = registry.profiles.find(p => p.id === selected.profileId && p.version === 3)!
+    assert.equal(current.engine.sourceCommit, fix.sourceCommit)
+    assert.notEqual(current.digest, registry.profiles.find(p => p.id === current.id && p.version === 2)!.digest)
+  }
+  const checked = JSON.parse(execFileSync(process.execPath, ["--import", "tsx", "scripts/record-fragment-profile.ts", "--check", "--migration", "research/standard-profiles/fragment-deadline-migration.json"], { encoding: "utf8", timeout: 30_000 }))
+  assert.equal(checked.fromRevision, 2); assert.equal(checked.toRevision, 3); assert.equal(checked.actualExecution, "NOT_PERFORMED")
+})
