@@ -926,6 +926,13 @@ typecheck와 같은 registry **27개가 Node 24/22 각각 PASS**했다(fail/canc
 기록한다. CP18의 direct backend probe는 15개 관측 PASS이며 owner adapter 구현·
 direct-versus-USL 인수 완료를 뜻하지 않는다. 다음은 current-source 기록과 전체 회귀다.
 
+`bc8c1144e1a24a988663ae6590ed3733`에서는 source
+`c1a95ab6cd7a422dae02f3e5eeff9b85a7781f3a` 기준 current-source 기록을 다시 실행했다.
+native 162개·projection 3개, engineering 25개, portable 12개, worktree 51개,
+development 83개와 각 RDF/SHACL·binding·문서 검사가 PASS했다. 겹치는 검사 수는
+합산하지 않는다. worktree와 development 모두 고정 offline Python 환경을 사용했고,
+원래 계획의 미완료 상태나 OS/실기기/운영 owner 인수를 바꿔 쓰지 않았다.
+
 ## 2026-11-09 Lean 안정화·B4 Linux 코어 인수 완료
 
 **판정: B4의 Linux Node 22/24 코어 인수 범위를 완료했다.** 검증한 구현 후보는
