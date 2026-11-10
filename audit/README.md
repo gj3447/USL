@@ -24,9 +24,9 @@ scratch 1 GiB 이내의 관리형 runner를 사용한다. 같은 가설에서 �
 | CP12 revision DAG | resource/revision/representation 분리, actor incarnation/operation 충돌 보존, 명시적 선택·typed set merge 구현. Node 22/24 각각 21 PASS, 타입·declaration PASS. in-memory 계약이며 실제 장치·durable CAS·peer 인증은 별도다. |
 | CP13 retention | Ed25519 peer ack·monotonic 보존 기간·archive read-back·payload GC·epoch 재가입·restore-as-new 구현. CP12/CP13 합계 Node 22/24 각각 47 PASS, 타입·declaration PASS. 실제 장치/production archive/durable owner CAS와 구별한다. |
 | CP14 owner reconciliation | 불변 history·versioned owner profile·exact operation/state 대조·query 예약·dry conditional plan과 기존 recovery bridge 구현. Node 22/24 각각 계약 31개, 실제 receipt IO 2개, 실제 managed-run owner 조회 2개 PASS. 실제 business owner 적용·분산 exactly-once는 주장하지 않는다. |
-| 최신 전체 회귀 | `3382153507a5beb44e9fb9fca88853dea56a2c89`에서 Node 22/24 각각 **921 PASS**. CP08 v3의 고정 후보이며 이전 882개 기준선은 아래에 보존했다. |
+| 최신 전체 회귀 | `d0f9355a29a1ae227c31ec89796b6a02c2631942`에서 Node 22/24 각각 **961 PASS**. CP10·profile 연결·current-source 갱신을 포함한 고정 후보다. 이전 921/882개 기준선과 실패 기록은 아래에 보존했다. |
 | 새 addon SDK | 기존 9개 subpath에 `usl/git-workspace`를 추가했다. Node 22/24 실제 설치 후 공개 경로와 예상 symbol을 import하고 새 CLI schema로 원본 삭제 후 복원했다. |
-| 다음 단계 | 실제 domain data 교환(CP10), 나머지 native/owner 연결을 이어간다. 일반 Annotation·HTML/media selector와 OS/장치·owner 운영 자료 인수는 해당 별도 조건을 확인해야 한다. |
+| 다음 단계 | RDFC canonical dataset digest와 예산(CP11), 나머지 native/owner 연결을 이어간다. 일반 Annotation·HTML/media selector와 OS/장치·owner 운영 자료 인수는 해당 별도 조건을 확인해야 한다. |
 
 현재 집중 실행은 Node 24.20.0이다. 초기 관련 **13 PASS**, 후속 변경·CLI 경계 **9 PASS**,
 타입·빌드·설치 package gate PASS. 13과 9에는 겹치는 검사가 있으므로 합산하지 않는다.
@@ -786,6 +786,22 @@ native RDF/SHACL·부정 **10개**, engineering **25 PASS**, portable **12 PASS*
 이 숫자들은 겹치므로 합산하지 않는다. 원래 portability·futureChecks·P11/P12의
 미완료 범위와 historical source/계획 상태는 유지한다. 전체 회귀 후보는 이 갱신을
 커밋하고 lineage를 다시 고정한 뒤 선정한다.
+
+최종 통합 후보는 `d0f9355a29a1ae227c31ec89796b6a02c2631942`다. 실행
+`6f5657d123704bf0980b56f3caa29c1a`에서 `test/*.test.ts` 127개 파일의 **961개**가
+Node 24.20.0/22.23.4 각각 PASS했다(fail/cancel/skip/todo 0, 292.18/307.33초).
+이전 921개에 CP10 35개·profile 연결 5개가 더해진 범위이며 설치 integration gate는
+앞서 기록한 별도 실행이다. 검사 전후 HEAD와 전체 tracked/untracked 상태가 같았다.
+
+같은 job에서 lineage `--check-current`, 독립 RDF/SHACL과 부정 변조 **29개**,
+worktree/development/engineering/portable current pin, 문서·archive 검사가 PASS했다.
+lineage snapshot은 199 commits·834 artifacts·1,629 resources·3,018 links·40,131 RDF
+triples를 포함한다. 문서 92개·archive hash 23개, broken/absolute filesystem link 0이다.
+전체 job은 1,000초 상한·RAM 4 GiB·disk 1 GiB·private tmpfs 64 MiB에서 649.37초에
+종료했다. 이번 profile/통합 단계 4개 managed 실행의 누계는 **846.22초**이고,
+이전 CP10 구현/설치 단계와 합친 누계는 **2,297.83초**다. 환경 실패도 누계에서 빼지 않았다.
+이후 변경은 이 결과와 최신 lineage projection을 연결하는 기록이며 제품 코드는 바꾸지 않는다.
+이 결과는 CP11·OS/실기기·운영 owner·전체 표준의 미완료를 완료로 바꾸지 않는다.
 
 ## 2026-11-09 Lean 안정화·B4 Linux 코어 인수 완료
 
