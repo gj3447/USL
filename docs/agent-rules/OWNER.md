@@ -5,6 +5,31 @@
 - 변경에 필요한 검증을 수행하고 결과를 보고한다. 미해결 검증 실패가 있으면 커밋과 보고에 명시한다. 변경이 없는 조회 작업에는 빈 커밋을 만들지 않는다.
 - 기존 사용자 변경을 임의로 버리거나 덮어쓰지 않는다. 전체 변경의 커밋을 요청받은 경우 그 범위를 포함한다.
 
+## Local verification selection
+
+Apply this section when selecting or running checks. It is routed by `task:test`.
+
+- Derive active tasks and paths from the current bounded work unit. Recompute them
+  at a phase change; do not accumulate every earlier task tag or target path.
+- Start with the changed behavior and its actual dependency boundary on one supported
+  runtime. Use the existing source closure and relevant fixtures. A passing local
+  check ends that validation step unless a failure or unresolved requirement calls
+  for another check.
+- Before adding a suite or runtime, name the changed boundary or concrete failure
+  it addresses. A documentation, receipt or package metadata diff alone does not
+  justify all suites. Inspect which manifest fields changed and which consumers use
+  them. A stale byte pin is not itself a demonstrated behavioral regression.
+- Keep stale evidence visible until its relevant integration checkpoint; never
+  relabel old results or rewrite pins as if tests ran. Batch dependent record and
+  projection refreshes at that checkpoint instead of replaying them after each edit.
+- Run the full Node matrix in CI/release verification or at a justified integration
+  checkpoint for cross-cutting changes. Test one fixed candidate, and reuse that
+  result when its execution inputs have not changed. Do not expand every local
+  commit or record refresh into `test/*.test.ts`.
+- An infrastructure failure stops the affected check. Retry only with evidence or
+  a change that addresses the observed cause, within the original cumulative budget.
+  Unrelated regressions, larger timeouts and new job labels do not resolve that cause.
+
 <!-- usl-workspace-linking:begin -->
 ## USL workspace linking
 

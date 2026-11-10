@@ -1,5 +1,36 @@
 # 검증 기록
 
+## 2026-11-10 국소 활성화와 검증 범위 적대적 검토
+
+사용자의 검증 과잉 지적에 따라 **현재 에이전트의 규칙 선택·검사 실행 루프**를 검토했다.
+제품 하네스의 activation 기능 전체를 검사했다는 뜻은 아니다. 1,097개는 기존 1,067개에
+CP18/registry 30개를 더한 전체 회귀 수다. 이 수량만으로 국소 활성화 결함이 증명되지는 않는다.
+
+| 판정 | 관측 근거와 조치 |
+|---|---|
+| P1 · 공통 manifest pin이 검사 범위를 확대 | `7e2286d`→`03158c5`에서 native(110 pins), development(82), worktree(69), engineering(55), portable(15)의 변경된 실행 source pin은 모두 `package.json` 하나였다. 바뀐 항목은 exports/build script이며 dependencies·lockfile은 그대로다. 기존 기록기는 이를 stale로 거부한다. 그 상태를 즉시 해소하려고 다섯 묶음을 재실행한 것은 에이전트의 과도한 통합 선택이다. pin을 조작하지 않고 해당 통합 시점까지 stale로 분리해야 한다. |
+| P1 · 전체 회귀 선택에 변경 영향 조건이 없음 | 실제 호출한 로컬 full runner는 `test/*.test.ts` 전체를 열거한다(관리형 `5c1f5e5a109044088a3e62b20a66555c`의 보존된 runner.py). CI의 전체 검사는 의도된 것이지만 이를 국소 수정마다 선택할 근거가 되지는 않는다. 규칙/소스 closure와 실제 검사 선택은 별개이며, 제가 범위 확장을 결정했다. |
+| P2 · 재시도 근거가 관측한 원인과 맞지 않음 | 설치 gate의 관측은 bulk 파일 집계 ENTRY_CHURN·pause였다. 32개 npm cache key 존재는 이 문제의 해결 근거가 아니다. offline 재시도 `d15f39768c1c4c5681376e64023b21ab`도 집계 중 사라진 dependency 파일로 `du` exit 1, runner exit 125로 중단됐다. 새 제품 실패로 집계하거나 추가 회귀를 실행하지 않는다. 설치 gate는 미완료다. |
+| 비결함 · 라우터의 작업별 분기 | 수정 전 docs-only/local-code는 각 4개 source, harness+loop 검토는 6개 source를 선택했다. docs-only에 harness/loop 규칙이 자동 활성화되지는 않았다. 이전 phase의 task/path를 누적한 호출자 판단과 실제 규칙 준수가 문제이며 라우터 고장으로 단정하지 않는다. |
+
+[OWNER의 검사 선택 절](../docs/agent-rules/OWNER.md#local-verification-selection)을
+[task:test 경로](../docs/agent-rules/routes.json)에만 연결했다. 현재 작업 단위의 task/path를
+다시 계산하고, 기본은 관련 경계·한 runtime 검사이며 추가 suite/runtime에는 영향 근거가
+필요하다. 전체 matrix·종속 기록/graph 갱신은 CI/release 또는 근거 있는 통합 시점에 묶는다.
+기존 CI, 테스트/assertion, owner 권한, shared runner 한도와 과거 증거는 변경하지 않았다.
+
+이 변경의 검증은 **라우팅 선택 7개, 비선택 source 읽기 거부, 잘못된 source hash 거부,
+CLI fallback 일치**로 한정했다. 현재 Codex MCP에서 새 source의 실제 read가 complete=true였고,
+문서 링크·diff 검사도 PASS했다. 별도 모델 호출이나 전체 TS 회귀는 수행하지 않았다.
+이는 규칙 선택/읽기와 이번 작업의 범위 축소 근거이며, 미래 에이전트 준수나 비용 개선의
+독립 실측 증거는 아니다. 전체 projection의 재수집도 다음 필요한 통합 시점으로 미뤘다.
+
+사용자 지적 전에 완료된 고정 후보 `03158c58e7dd8fbfa903893bc1d846e65c52bb8d`의 검증은
+보존한다: Node 22/24 각각 **1,097 PASS**, 실패·skip·cancel 0, 132개 test 파일.
+관리형 `5c1f5e5a109044088a3e62b20a66555c`는 현재 source·RDF 반례 29개·기존 기록 검사까지
+9단계 PASS였다. 이후 local-rule/doc 변경을 이유로 이 전체 검사를 반복하지 않는다.
+
+
 ## 2026-11-09 미완료 작업 루프 — 진행 기록
 
 사용자 요청에 따라 현행 작업 ID의 수용조건을 유지하며 **구현 → 집중 검증 → 수정 →
@@ -26,7 +57,7 @@ scratch 1 GiB 이내의 관리형 runner를 사용한다. 같은 가설에서 �
 | CP12 revision DAG | resource/revision/representation 분리, actor incarnation/operation 충돌 보존, 명시적 선택·typed set merge 구현. Node 22/24 각각 21 PASS, 타입·declaration PASS. in-memory 계약이며 실제 장치·durable CAS·peer 인증은 별도다. |
 | CP13 retention | Ed25519 peer ack·monotonic 보존 기간·archive read-back·payload GC·epoch 재가입·restore-as-new 구현. CP12/CP13 합계 Node 22/24 각각 47 PASS, 타입·declaration PASS. 실제 장치/production archive/durable owner CAS와 구별한다. |
 | CP14 owner reconciliation | 불변 history·versioned owner profile·exact operation/state 대조·query 예약·dry conditional plan과 기존 recovery bridge 구현. Node 22/24 각각 계약 31개, 실제 receipt IO 2개, 실제 managed-run owner 조회 2개 PASS. 실제 business owner 적용·분산 exactly-once는 주장하지 않는다. |
-| 최신 전체 회귀 | `935c7cbc2954f73e739734b9f59de7a0f7eb27e3`에서 Node 22/24 각각 **1,067 PASS**. CP11·profile 연결·current-source 갱신을 포함한 고정 후보다. 이전 961/921/882개 기준선과 실패 기록은 아래에 보존했다. |
+| 최신 전체 회귀 | `03158c58e7dd8fbfa903893bc1d846e65c52bb8d`에서 Node 22/24 각각 **1,097 PASS**. CP18·registry 연결·current-source 갱신을 포함한 고정 후보다. 이후 국소 규칙/doc 변경으로 전체 검사를 다시 수행하지 않았으며, 설치 gate는 별도 미완료다. 이전 1,067/961/921/882개 기준선과 실패는 보존한다. |
 | 새 addon SDK | 기존 9개 subpath에 `usl/git-workspace`를 추가했다. Node 22/24 실제 설치 후 공개 경로와 예상 symbol을 import하고 새 CLI schema로 원본 삭제 후 복원했다. |
 | 다음 단계 | owner graph-engine adapter(CP18)와 나머지 native/owner 연결을 이어간다. 직접 backend의 준비 관측은 adapter 완료가 아니다. 일반 Annotation·HTML/media selector와 OS/장치·owner 운영 자료 인수는 해당 별도 조건을 확인해야 한다. |
 

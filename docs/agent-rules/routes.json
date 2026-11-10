@@ -6,7 +6,9 @@
     "original_sha256": "0a9447fee285e9017d3000bcc1f7aa693531fab5422043e70269ceb031956668",
     "original_commit": "02a25ed46d9b71ed298c54865d1c6bfc3c79e9b5",
     "markdown_link_rebases": [],
-    "deliberate_changes": []
+    "deliberate_changes": [
+      "2026-11-10: Add task:test-scoped local verification selection after the user's adversarial review request; preserve owner and workspace authorization rules."
+    ]
   },
   "nodes": [
     {
@@ -24,6 +26,13 @@
       "content_role": "owner-instruction"
     },
     {
+      "id": "owner:test-selection",
+      "type": "Source",
+      "path": "docs/agent-rules/OWNER.md",
+      "section": "local-verification-selection/@intro",
+      "content_role": "owner-instruction"
+    },
+    {
       "id": "owner:usage",
       "type": "Source",
       "path": "README.md",
@@ -31,6 +40,11 @@
     }
   ],
   "edges": [
+    {
+      "from": "task:test",
+      "type": "REQUIRES",
+      "to": "owner:test-selection"
+    },
     {
       "from": "task:edit",
       "type": "REQUIRES",
