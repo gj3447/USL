@@ -1,0 +1,23 @@
+{
+  "description": "Intentional false oracle: S14 violation must not pass as conforming",
+  "prompts": [
+    "{{input}}"
+  ],
+  "providers": [
+    "file://provider.cjs"
+  ],
+  "tests": [
+    {
+      "description": "same-language preferred labels violate S14",
+      "vars": {
+        "input": "{\"dataset\":{\"schema\":\"usl-rdf-dataset/v1\",\"quads\":[{\"subject\":{\"termType\":\"NamedNode\",\"value\":\"urn:concept\"},\"predicate\":{\"termType\":\"NamedNode\",\"value\":\"http://www.w3.org/2004/02/skos/core#prefLabel\"},\"object\":{\"termType\":\"Literal\",\"value\":\"love\",\"datatype\":\"http://www.w3.org/1999/02/22-rdf-syntax-ns#langString\",\"language\":\"en\"},\"graph\":{\"termType\":\"DefaultGraph\",\"value\":\"\"}},{\"subject\":{\"termType\":\"NamedNode\",\"value\":\"urn:concept\"},\"predicate\":{\"termType\":\"NamedNode\",\"value\":\"http://www.w3.org/2004/02/skos/core#prefLabel\"},\"object\":{\"termType\":\"Literal\",\"value\":\"adoration\",\"datatype\":\"http://www.w3.org/1999/02/22-rdf-syntax-ns#langString\",\"language\":\"en\"},\"graph\":{\"termType\":\"DefaultGraph\",\"value\":\"\"}}],\"graphs\":[{\"termType\":\"DefaultGraph\",\"value\":\"\"}],\"blankNodeScopes\":[]},\"options\":{}}"
+      },
+      "assert": [
+        {
+          "type": "equals",
+          "value": "{\"status\":\"CHECKED\",\"conforms\":true,\"conditions\":[],\"checkedLabels\":2,\"authority\":\"NOT_GRANTED\"}"
+        }
+      ]
+    }
+  ]
+}

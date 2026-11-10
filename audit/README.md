@@ -1,5 +1,35 @@
 # 검증 기록
 
+## 2026-11-10 실제 loop CLI 연결과 CP19 첫 구현 단위
+
+사용자의 실제 루프 도구 사용 요청에 따라 현재 설치를 확인했다. `loop-tools doctor`와
+실행 help/version에서 mini-SWE-agent 2.4.6, Aider 0.86.2, promptfoo 0.124.1이 동작했다.
+현재 MCP 목록에는 별도 loop 도구가 없지만 `loop-mini`/`loop-aider`/`loop-eval` CLI는
+연결돼 있다. 이전 작업에서는 스킬 절차를 적용했으며 이 CLI들을 호출하지 않았다.
+모델 추론 준비나 유료 계정 상태는 이 설치 확인으로 증명되지 않는다. 기존 자동 goal의
+`usageLimited` 상태와 CLI 설치를 구별하며 API key/유료 provider로 우회하지 않았다.
+
+CP19의 [첫 adapter](../src/addons/standard-profile-adapters.ts)는 한 그래프의
+언어 태그 있는 SKOS 라벨에 S13/S14를 적용한다. named graph·blank scope·언어 변형을
+합치지 않고, 입력/위반 수 한도와 미지원 라벨을 구별한다. 모든 SKOS 조건이나 CP19
+완료를 주장하지 않는다. [사용법](../docs/STANDARD_PROFILE_ADAPTERS.md)에 범위를 적었다.
+
+`loop-eval`의 [local provider](../test/fixtures/standard-profile-adapters/provider.cjs)를
+실제 SDK에 연결했다. 모델 호출 없이 고정 7사례와 false-oracle 음성 대조를 수행하도록
+구성했다. CI의 Node 진입점도 같은 7사례를 읽으며 별도 정답을 중복 작성하지 않았다. 실행 계획은 echo 정상/오류 확인 → 변경 소스 strict 타입 검사 → SDK 사례 →
+틀린 기대값의 실패 확인이며, 동시성 1·전체 실행 240초·각 subprocess 60초 이내다.
+
+관리형 요청 `f38c1b05952e42608c98689a7d053f67`은 memory-reserve 상태에서 180초 대기
+후 exit 125로 거부됐다. **평가 명령은 시작되지 않았다.** 따라서 echo/SDK/음성 대조·
+타입 검사·build는 NOT_RUN이며 새 구현은 검증 대기다. 후속 관측도 가용 메모리 약
+9.0 GB로 기존 admission 기준 12 GiB 미만이었다. 같은 조건에서 재시도하거나 다른
+label·큰 한도로 우회하지 않았다. docs/diff 검사만 PASS다. 전체 회귀·다른 기록 묶음·
+profile registry 갱신은 이번 단위에서 실행하지 않았다.
+
+재개는 자원 admission 조건이 바뀐 뒤 기존 국소 evaluator를 실행하고 실제 결과로
+계속/수정/중단을 정하는 것이다. 도구 설치, provider 연결 코드, 실제 평가 완료는 별도다.
+
+
 ## 2026-11-10 국소 활성화와 검증 범위 적대적 검토
 
 사용자의 검증 과잉 지적에 따라 **현재 에이전트의 규칙 선택·검사 실행 루프**를 검토했다.

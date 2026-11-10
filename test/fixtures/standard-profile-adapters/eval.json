@@ -1,0 +1,95 @@
+{
+  "description": "CP19 actual SDK tagged-label profile; no model/API; one pass per fixture",
+  "prompts": [
+    "{{input}}"
+  ],
+  "providers": [
+    "file://provider.cjs"
+  ],
+  "tests": [
+    {
+      "description": "distinct language tags, alternative-only labels and hierarchy cycles remain valid",
+      "vars": {
+        "input": "{\"dataset\":{\"schema\":\"usl-rdf-dataset/v1\",\"quads\":[{\"subject\":{\"termType\":\"NamedNode\",\"value\":\"urn:concept\"},\"predicate\":{\"termType\":\"NamedNode\",\"value\":\"http://www.w3.org/2004/02/skos/core#prefLabel\"},\"object\":{\"termType\":\"Literal\",\"value\":\"color\",\"datatype\":\"http://www.w3.org/1999/02/22-rdf-syntax-ns#langString\",\"language\":\"en\"},\"graph\":{\"termType\":\"DefaultGraph\",\"value\":\"\"}},{\"subject\":{\"termType\":\"NamedNode\",\"value\":\"urn:concept\"},\"predicate\":{\"termType\":\"NamedNode\",\"value\":\"http://www.w3.org/2004/02/skos/core#prefLabel\"},\"object\":{\"termType\":\"Literal\",\"value\":\"colour\",\"datatype\":\"http://www.w3.org/1999/02/22-rdf-syntax-ns#langString\",\"language\":\"en-gb\"},\"graph\":{\"termType\":\"DefaultGraph\",\"value\":\"\"}},{\"subject\":{\"termType\":\"NamedNode\",\"value\":\"urn:concept\"},\"predicate\":{\"termType\":\"NamedNode\",\"value\":\"http://www.w3.org/2004/02/skos/core#altLabel\"},\"object\":{\"termType\":\"Literal\",\"value\":\"hue\",\"datatype\":\"http://www.w3.org/1999/02/22-rdf-syntax-ns#langString\",\"language\":\"en\"},\"graph\":{\"termType\":\"DefaultGraph\",\"value\":\"\"}},{\"subject\":{\"termType\":\"NamedNode\",\"value\":\"urn:alternative\"},\"predicate\":{\"termType\":\"NamedNode\",\"value\":\"http://www.w3.org/2004/02/skos/core#altLabel\"},\"object\":{\"termType\":\"Literal\",\"value\":\"only alternative\",\"datatype\":\"http://www.w3.org/1999/02/22-rdf-syntax-ns#langString\",\"language\":\"en\"},\"graph\":{\"termType\":\"DefaultGraph\",\"value\":\"\"}},{\"subject\":{\"termType\":\"NamedNode\",\"value\":\"urn:concept\"},\"predicate\":{\"termType\":\"NamedNode\",\"value\":\"http://www.w3.org/2004/02/skos/core#broader\"},\"object\":{\"termType\":\"NamedNode\",\"value\":\"urn:concept\"},\"graph\":{\"termType\":\"DefaultGraph\",\"value\":\"\"}}],\"graphs\":[{\"termType\":\"DefaultGraph\",\"value\":\"\"}],\"blankNodeScopes\":[]},\"options\":{}}"
+      },
+      "assert": [
+        {
+          "type": "equals",
+          "value": "{\"status\":\"CHECKED\",\"conforms\":true,\"conditions\":[],\"checkedLabels\":4,\"authority\":\"NOT_GRANTED\"}"
+        }
+      ]
+    },
+    {
+      "description": "same-language preferred labels violate S14",
+      "vars": {
+        "input": "{\"dataset\":{\"schema\":\"usl-rdf-dataset/v1\",\"quads\":[{\"subject\":{\"termType\":\"NamedNode\",\"value\":\"urn:concept\"},\"predicate\":{\"termType\":\"NamedNode\",\"value\":\"http://www.w3.org/2004/02/skos/core#prefLabel\"},\"object\":{\"termType\":\"Literal\",\"value\":\"love\",\"datatype\":\"http://www.w3.org/1999/02/22-rdf-syntax-ns#langString\",\"language\":\"en\"},\"graph\":{\"termType\":\"DefaultGraph\",\"value\":\"\"}},{\"subject\":{\"termType\":\"NamedNode\",\"value\":\"urn:concept\"},\"predicate\":{\"termType\":\"NamedNode\",\"value\":\"http://www.w3.org/2004/02/skos/core#prefLabel\"},\"object\":{\"termType\":\"Literal\",\"value\":\"adoration\",\"datatype\":\"http://www.w3.org/1999/02/22-rdf-syntax-ns#langString\",\"language\":\"en\"},\"graph\":{\"termType\":\"DefaultGraph\",\"value\":\"\"}}],\"graphs\":[{\"termType\":\"DefaultGraph\",\"value\":\"\"}],\"blankNodeScopes\":[]},\"options\":{}}"
+      },
+      "assert": [
+        {
+          "type": "equals",
+          "value": "{\"status\":\"CHECKED\",\"conforms\":false,\"conditions\":[\"S14\"],\"checkedLabels\":2,\"authority\":\"NOT_GRANTED\"}"
+        }
+      ]
+    },
+    {
+      "description": "preferred and alternative overlap violates S13",
+      "vars": {
+        "input": "{\"dataset\":{\"schema\":\"usl-rdf-dataset/v1\",\"quads\":[{\"subject\":{\"termType\":\"NamedNode\",\"value\":\"urn:concept\"},\"predicate\":{\"termType\":\"NamedNode\",\"value\":\"http://www.w3.org/2004/02/skos/core#prefLabel\"},\"object\":{\"termType\":\"Literal\",\"value\":\"love\",\"datatype\":\"http://www.w3.org/1999/02/22-rdf-syntax-ns#langString\",\"language\":\"en\"},\"graph\":{\"termType\":\"DefaultGraph\",\"value\":\"\"}},{\"subject\":{\"termType\":\"NamedNode\",\"value\":\"urn:concept\"},\"predicate\":{\"termType\":\"NamedNode\",\"value\":\"http://www.w3.org/2004/02/skos/core#altLabel\"},\"object\":{\"termType\":\"Literal\",\"value\":\"love\",\"datatype\":\"http://www.w3.org/1999/02/22-rdf-syntax-ns#langString\",\"language\":\"en\"},\"graph\":{\"termType\":\"DefaultGraph\",\"value\":\"\"}}],\"graphs\":[{\"termType\":\"DefaultGraph\",\"value\":\"\"}],\"blankNodeScopes\":[]},\"options\":{}}"
+      },
+      "assert": [
+        {
+          "type": "equals",
+          "value": "{\"status\":\"CHECKED\",\"conforms\":false,\"conditions\":[\"S13\"],\"checkedLabels\":2,\"authority\":\"NOT_GRANTED\"}"
+        }
+      ]
+    },
+    {
+      "description": "named graphs are not implicitly merged",
+      "vars": {
+        "input": "{\"dataset\":{\"schema\":\"usl-rdf-dataset/v1\",\"quads\":[{\"subject\":{\"termType\":\"NamedNode\",\"value\":\"urn:concept\"},\"predicate\":{\"termType\":\"NamedNode\",\"value\":\"http://www.w3.org/2004/02/skos/core#prefLabel\"},\"object\":{\"termType\":\"Literal\",\"value\":\"first\",\"datatype\":\"http://www.w3.org/1999/02/22-rdf-syntax-ns#langString\",\"language\":\"en\"},\"graph\":{\"termType\":\"DefaultGraph\",\"value\":\"\"}},{\"subject\":{\"termType\":\"NamedNode\",\"value\":\"urn:concept\"},\"predicate\":{\"termType\":\"NamedNode\",\"value\":\"http://www.w3.org/2004/02/skos/core#prefLabel\"},\"object\":{\"termType\":\"Literal\",\"value\":\"second\",\"datatype\":\"http://www.w3.org/1999/02/22-rdf-syntax-ns#langString\",\"language\":\"en\"},\"graph\":{\"termType\":\"NamedNode\",\"value\":\"urn:g\"}}],\"graphs\":[{\"termType\":\"DefaultGraph\",\"value\":\"\"},{\"termType\":\"NamedNode\",\"value\":\"urn:g\"}],\"blankNodeScopes\":[]},\"options\":{\"graph\":{\"termType\":\"NamedNode\",\"value\":\"urn:g\"}}}"
+      },
+      "assert": [
+        {
+          "type": "equals",
+          "value": "{\"status\":\"CHECKED\",\"conforms\":true,\"conditions\":[],\"checkedLabels\":1,\"authority\":\"NOT_GRANTED\"}"
+        }
+      ]
+    },
+    {
+      "description": "same blank label in different scopes is not one resource",
+      "vars": {
+        "input": "{\"dataset\":{\"schema\":\"usl-rdf-dataset/v1\",\"quads\":[{\"subject\":{\"termType\":\"BlankNode\",\"scope\":\"urn:a\",\"value\":\"b\"},\"predicate\":{\"termType\":\"NamedNode\",\"value\":\"http://www.w3.org/2004/02/skos/core#prefLabel\"},\"object\":{\"termType\":\"Literal\",\"value\":\"first\",\"datatype\":\"http://www.w3.org/1999/02/22-rdf-syntax-ns#langString\",\"language\":\"en\"},\"graph\":{\"termType\":\"DefaultGraph\",\"value\":\"\"}},{\"subject\":{\"termType\":\"BlankNode\",\"scope\":\"urn:b\",\"value\":\"b\"},\"predicate\":{\"termType\":\"NamedNode\",\"value\":\"http://www.w3.org/2004/02/skos/core#prefLabel\"},\"object\":{\"termType\":\"Literal\",\"value\":\"second\",\"datatype\":\"http://www.w3.org/1999/02/22-rdf-syntax-ns#langString\",\"language\":\"en\"},\"graph\":{\"termType\":\"DefaultGraph\",\"value\":\"\"}}],\"graphs\":[{\"termType\":\"DefaultGraph\",\"value\":\"\"}],\"blankNodeScopes\":[{\"scope\":\"urn:a\",\"sourceDigest\":\"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"},{\"scope\":\"urn:b\",\"sourceDigest\":\"sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}]},\"options\":{}}"
+      },
+      "assert": [
+        {
+          "type": "equals",
+          "value": "{\"status\":\"CHECKED\",\"conforms\":true,\"conditions\":[],\"checkedLabels\":2,\"authority\":\"NOT_GRANTED\"}"
+        }
+      ]
+    },
+    {
+      "description": "untagged label is outside this selected profile",
+      "vars": {
+        "input": "{\"dataset\":{\"schema\":\"usl-rdf-dataset/v1\",\"quads\":[{\"subject\":{\"termType\":\"NamedNode\",\"value\":\"urn:concept\"},\"predicate\":{\"termType\":\"NamedNode\",\"value\":\"http://www.w3.org/2004/02/skos/core#prefLabel\"},\"object\":{\"termType\":\"Literal\",\"value\":\"label\",\"datatype\":\"http://www.w3.org/2001/XMLSchema#string\",\"language\":\"\"},\"graph\":{\"termType\":\"DefaultGraph\",\"value\":\"\"}}],\"graphs\":[{\"termType\":\"DefaultGraph\",\"value\":\"\"}],\"blankNodeScopes\":[]},\"options\":{}}"
+      },
+      "assert": [
+        {
+          "type": "equals",
+          "value": "{\"status\":\"REJECTED\",\"code\":\"LABEL_OUTSIDE_TAGGED_PROFILE\"}"
+        }
+      ]
+    },
+    {
+      "description": "oversized source is rejected before evaluation",
+      "vars": {
+        "input": "{\"dataset\":{\"schema\":\"usl-rdf-dataset/v1\",\"quads\":[{\"subject\":{\"termType\":\"NamedNode\",\"value\":\"urn:concept\"},\"predicate\":{\"termType\":\"NamedNode\",\"value\":\"http://www.w3.org/2004/02/skos/core#prefLabel\"},\"object\":{\"termType\":\"Literal\",\"value\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"datatype\":\"http://www.w3.org/1999/02/22-rdf-syntax-ns#langString\",\"language\":\"en\"},\"graph\":{\"termType\":\"DefaultGraph\",\"value\":\"\"}}],\"graphs\":[{\"termType\":\"DefaultGraph\",\"value\":\"\"}],\"blankNodeScopes\":[]},\"options\":{\"maxInputBytes\":1024}}"
+      },
+      "assert": [
+        {
+          "type": "equals",
+          "value": "{\"status\":\"REJECTED\",\"code\":\"INPUT_LIMIT\"}"
+        }
+      ]
+    }
+  ]
+}
