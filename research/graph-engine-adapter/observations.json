@@ -1,0 +1,154 @@
+{
+  "schema": "usl-graph-engine-probe/v1",
+  "claim": "DIRECT_BACKEND_OBSERVATIONS_ONLY",
+  "ownerAdapter": "NOT_IMPLEMENTED",
+  "liveEndpointAccess": "NOT_ATTEMPTED",
+  "recordedAt": "2026-11-10T03:46:10.437140+00:00",
+  "versions": {
+    "rdflib": "7.6.0",
+    "pyshacl": "0.40.1",
+    "owlrl": "7.6.2"
+  },
+  "settings": {
+    "normalizeLiterals": false,
+    "defaultUnion": false,
+    "defaultGraph": "separate private blank node",
+    "shaclJs": false,
+    "shaclImports": false
+  },
+  "sourcePins": {
+    "research/graph-engine-adapter/probe.py": "sha256:39d683d3d9da77045a657db416f7f1826d533a08e54523e2a31649bc4f09ca0b",
+    "scripts/requirements-standards.txt": "sha256:1b924ff99027d0a5309ee58f5d23a8e6b864eabaeb170efffbf4f27588b1c68c"
+  },
+  "checks": [
+    {
+      "name": "default literal normalization changes lexical form",
+      "observed": "1",
+      "expected": "1",
+      "status": "PASS"
+    },
+    {
+      "name": "explicit lexical policy preserves literal",
+      "observed": "01",
+      "expected": "01",
+      "status": "PASS"
+    },
+    {
+      "name": "SELECT preserves typed literal lexical form",
+      "observed": [
+        "01"
+      ],
+      "expected": [
+        "01"
+      ],
+      "status": "PASS"
+    },
+    {
+      "name": "sameTerm query literals follow lexical policy",
+      "observed": true,
+      "expected": true,
+      "status": "PASS"
+    },
+    {
+      "name": "named graph matching default sentinel remains distinct",
+      "observed": [
+        "named"
+      ],
+      "expected": [
+        "named"
+      ],
+      "status": "PASS"
+    },
+    {
+      "name": "CONSTRUCT preserves lexical values",
+      "observed": [
+        "01"
+      ],
+      "expected": [
+        "01"
+      ],
+      "status": "PASS"
+    },
+    {
+      "name": "SERVICE literal is not a service operation",
+      "observed": false,
+      "expected": false,
+      "status": "PASS"
+    },
+    {
+      "name": "actual SERVICE is visible to the parser without executing it",
+      "observed": true,
+      "expected": true,
+      "status": "PASS"
+    },
+    {
+      "name": "LOAD is distinguishable without performing its effect",
+      "observed": true,
+      "expected": true,
+      "status": "PASS"
+    },
+    {
+      "name": "SHACL warning severity is retained",
+      "observed": [
+        "http://www.w3.org/ns/shacl#Warning"
+      ],
+      "expected": [
+        "http://www.w3.org/ns/shacl#Warning"
+      ],
+      "status": "PASS"
+    },
+    {
+      "name": "SHACL default warning policy affects conforms",
+      "observed": false,
+      "expected": false,
+      "status": "PASS"
+    },
+    {
+      "name": "SHACL allow_warnings changes conforms but keeps report",
+      "observed": [
+        true,
+        [
+          "http://www.w3.org/ns/shacl#Warning"
+        ]
+      ],
+      "expected": [
+        true,
+        [
+          "http://www.w3.org/ns/shacl#Warning"
+        ]
+      ],
+      "status": "PASS"
+    },
+    {
+      "name": "selected RDFS regime derives subclass type",
+      "observed": true,
+      "expected": true,
+      "status": "PASS"
+    },
+    {
+      "name": "selected OWL-RL regime derives transitivity",
+      "observed": true,
+      "expected": true,
+      "status": "PASS"
+    },
+    {
+      "name": "in-memory direct update effect",
+      "observed": [
+        [
+          "urn:s",
+          "urn:effect",
+          "fixture-only"
+        ]
+      ],
+      "expected": [
+        [
+          "urn:s",
+          "urn:effect",
+          "fixture-only"
+        ]
+      ],
+      "status": "PASS"
+    }
+  ],
+  "seconds": 0.06931782886385918
+}

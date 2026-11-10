@@ -18,7 +18,7 @@ scratch 1 GiB 이내의 관리형 runner를 사용한다. 같은 가설에서 �
 | CP04 재귀·LFS 패키지 | 명시적 repository binding으로 재귀 이력과 실제 LFS bytes를 묶었다. 관리형 admission이 열린 뒤 Git fixture 13개가 Node 22/24 각각 PASS했다. 타입·declaration도 PASS. dirty/sparse 통합은 별도다. |
 | CP04 선택 workspace | 재귀 dirty·여러 worktree·sparse/split index·충돌/resolve-undo·symlink·LFS의 선택 상태를 독립 복원하는 별도 profile 구현. 새 31개와 기존 33개를 합쳐 Node 22/24 각각 64 PASS, 실제 설치 CLI/SDK gate PASS. 원자 snapshot·stash/reflog·진행 중 명령 재개·새 native owner 활성화는 별도다. |
 | P07 GitHub adapter | 독립 adapter의 mock 경계 18개에 profile/dispatch/agent 연결 14개를 추가했다. Node 22/24 각각 native 묶음 131개와 실제 공개 API/profile 검사 3개 PASS. SDK 설치와 현재 native projection 연결도 PASS. private/Enterprise·운영 owner 인수는 별도다. |
-| CP09 표준 profile registry | 기존 74개 ID/원문·CP08 이력·CP10 v2를 보존하고 CP10 v3와 CP11 v2를 추가했다. revision 6에 정의 92개·active ID 74개다. 새 이력/blob 재생·변경 파일 strict 타입 검사는 PASS이며, 통합 registry 27개 실행은 자원 admission 대기에서 시작되지 않았다. 과거 21 PASS와 구별한다. |
+| CP09 표준 profile registry | 기존 74개 ID/원문·CP08 이력·CP10 v2를 보존하고 CP10 v3와 CP11 v2를 추가했다. revision 6에 정의 92개·active ID 74개다. 새 이력/blob 재생·변경 파일 strict 타입 검사와 Node 22/24 각각 통합 registry 27개가 PASS했다. 이전 admission 미실행 기록도 보존한다. |
 | CP08 fragment | 독립 source/revision/byte pin과 exact/prefix/suffix, code-point/grapheme 경계 기반 검색·명시적 읽기 구현. 수정 후 Node 22/24 각각 관련 51 PASS와 설치 gate PASS. annotation/S37 v1·v2를 보존하고 실제 시간 상한을 보완한 v3를 선택했다. 불완전 검색은 HOLD이며 자동 alias/owner 변경은 없다. |
 | CP10 실제 domain 교환 | RDF 1.1 네 문법·JSON-LD 1.1 다섯 연산·namespace를 갖는 LPG의 domain 변환 구현. Node 22/24 각각 기능 35 PASS·profile 관련 21 PASS, typecheck/build·실제 설치 gate PASS. 6개 profile v2 연결과 기존 current-source 기록도 갱신했다. 전체 회귀는 고정 후보에서 별도로 검사한다. |
 | CP11 canonical digest | raw UTF-8 bytes·기존 contractDigest·RDFC-1.0 dataset digest를 분리하는 SDK 구현. 공식 86개 전체 manifest를 포함해 CP10/11 관련 Node 22/24 각각 135 PASS, typecheck/build·실제 설치 gate PASS. 새 profile/source 연결과 전체 회귀는 아직 별도다. |
@@ -903,6 +903,28 @@ RAM 예약만 검사 규모에 맞춰 줄였으며 host slot/메모리 정책을
 (`.usl/local/checks/rdfc-registry-types-e77c1cd2176d41eda12bf9005ed2a20f`). 이 검사들은
 processor 실행 검사를 우회한 것이 아니며 runtime/conformance PASS로 집계하지 않는다.
 새 27개 Node 22/24 실행, dependent current-source receipt 갱신과 전체 회귀가 남아 있다.
+
+다음 continuation에서도 request `e75baa0ac7e3489aa8010af8e28cb1df`의 300초 대기가
+만료되어 27개 검사는 NOT_STARTED였다. read-only scheduler 관측에서 가용 메모리
+12,078,161,920 bytes가 최소 여유 기준 12,884,901,888 bytes보다 작았고, 앞선 eligible
+요청의 supervisor가 실제 LIVE process임을 확인했다. 오래된 상태 파일로 추정해
+다른 요청을 지우거나 host 기준을 낮추지 않았다.
+
+독립 CP18 준비에서는 [직접 backend probe](../research/graph-engine-adapter/probe.py)와
+[관측](../research/graph-engine-adapter/observations.json)을 추가했다. 작은 메모리 fixture에서
+RDFLib 7.6.0·pySHACL 0.40.1·owlrl 7.6.2의 literal normalization, default/named graph
+분리, ASK/SELECT/CONSTRUCT, parser의 SERVICE/LOAD 구분, SHACL severity 옵션,
+RDFS/OWL-RL 선택 규칙 및 fixture-only update 효과를 실제 확인했다. 이 짧은 read-only
+probe는 관리형 실행 검사를 대신하지 않으며 owner adapter와 live endpoint 접근은
+NOT_IMPLEMENTED/NOT_ATTEMPTED다. 전체 CP18 범위와 후속 계약은
+[연동 준비 문서](../docs/GRAPH_ENGINE_ADAPTER.md)에 남겼다.
+
+host headroom이 회복된 뒤 `b0b4a98dd21b4542b31862b8e93600c8`에서 변경 파일 strict
+typecheck와 같은 registry **27개가 Node 24/22 각각 PASS**했다(fail/cancel/skip/todo 0).
+검사 범위는 줄이지 않았고 1 GiB RAM·disk 1 GiB·private tmpfs 64 MiB·240초 job 한도로
+88.34초에 종료했다. 입장 허용 전의 요청을 PASS로 바꾸지 않고 이 후속 실행을 별도로
+기록한다. CP18의 direct backend probe는 15개 관측 PASS이며 owner adapter 구현·
+direct-versus-USL 인수 완료를 뜻하지 않는다. 다음은 current-source 기록과 전체 회귀다.
 
 ## 2026-11-09 Lean 안정화·B4 Linux 코어 인수 완료
 
