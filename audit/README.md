@@ -1,5 +1,26 @@
 # 검증 기록
 
+## 2026-11-10 루프 CLI 사용 상황의 그래프 조회 도구
+
+`loop-guide`를 현재 사용자 CLI로 연결했다. [사용법](../docs/LOOP_TOOL_GUIDE.md)의
+list/show/select/graph/check가 기존 HOW_TO_LOOP_ENGINEERING의 고정 Tool·Step·Command·
+Owner·Source·Evidence를 읽는다. [선택 catalog](../connections/loop-tools/catalog.json)는
+이 CLI가 상황·입출력·준비·예산을 판단하기 위해 소비하는 작은 적용안이며 원 자료의
+새 정본이 아니다. 원본 4개 파일 hash가 달라지면 자동 보정 없이 HOLD다.
+개인 source root·launcher 경로는 로컬에만 두고 원 설치·공유 서비스는 수정하지 않았다.
+
+국소 반례 5개 PASS, 다른 cwd의 실제 launcher 조회 PASS. 세 도구의 JSON-LD를 RDFLib로
+읽어 원 owner graph의 선택 triple **95/108/129개**와 각각 정확히 대조했고, 원 owner
+`ontology/howto.shapes.ttl`로 모두 CONFORMS였다. owner 관계 제거 반례는 거부됐다.
+초기 SHACL 명령은 파일명을 `howto.shacl.ttl`로 잘못 지정해 실패했으며 실제 경로로
+수정한 위 결과와 구분한다. 현재 model/API 실행은 하지 않았다.
+
+라우팅은 새 `loop-tools` task일 때만 사용 안내를 선택하며, 일반 `loop`와 docs-only는
+선택하지 않는 3개 조건을 확인했다. Codex MCP에서 선택된 안내를 실제로 끝까지 읽었다.
+전체 TS 회귀·설치 gate·다른 receipt/projection 갱신은 실행하지 않았다. 기존 CP19 SKOS
+구현의 평가 대기와 CP18 설치 검사의 미완료 상태는 이 읽기 도구 결과로 바꾸지 않는다.
+
+
 ## 2026-11-10 실제 loop CLI 연결과 CP19 첫 구현 단위
 
 사용자의 실제 루프 도구 사용 요청에 따라 현재 설치를 확인했다. `loop-tools doctor`와

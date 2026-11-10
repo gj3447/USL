@@ -7,10 +7,23 @@
     "original_commit": "02a25ed46d9b71ed298c54865d1c6bfc3c79e9b5",
     "markdown_link_rebases": [],
     "deliberate_changes": [
-      "2026-11-10: Add task:test-scoped local verification selection after the user's adversarial review request; preserve owner and workspace authorization rules."
+      "2026-11-10: Add task:test-scoped local verification selection after the user's adversarial review request; preserve owner and workspace authorization rules.",
+      "2026-11-10: Add explicit loop-tools discovery task; ordinary loop work does not activate the CLI usage guide."
     ]
   },
   "nodes": [
+    {
+      "id": "task:loop-tools",
+      "type": "Task",
+      "when": "Discover/select/read loop-mini, loop-aider or loop-eval usage by situation; not ordinary feedback loops"
+    },
+    {
+      "id": "owner:loop-tools",
+      "type": "Source",
+      "path": "docs/LOOP_TOOL_GUIDE.md",
+      "section": "@body",
+      "content_role": "owner-instruction"
+    },
     {
       "id": "owner:1",
       "type": "Source",
@@ -40,6 +53,21 @@
     }
   ],
   "edges": [
+    {
+      "from": "task:loop-tools",
+      "type": "EXTENDS",
+      "to": "task:loop"
+    },
+    {
+      "from": "task:loop-tools",
+      "type": "EXTENDS",
+      "to": "task:cli"
+    },
+    {
+      "from": "task:loop-tools",
+      "type": "REQUIRES",
+      "to": "owner:loop-tools"
+    },
     {
       "from": "task:test",
       "type": "REQUIRES",

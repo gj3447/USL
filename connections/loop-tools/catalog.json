@@ -1,0 +1,104 @@
+{
+  "schema": "usl-loop-guide/v1",
+  "authority": "SECONDARY_AI_LOCAL_APPLICATION",
+  "source": {
+    "repository": "https://github.com/airobotics-ailab/HOW_TO_LOOP_ENGINEERING",
+    "revision": "5c7fc37d9efef28247f21db038876b1199bb8ac0",
+    "revisionBasis": "OWNER_INSTALLATION_REFERENCE_AND_LOCAL_HEAD_OBSERVATION",
+    "files": {
+      "catalog/howto.json": "sha256:43eb8107f15476047dbb91a05123596627134dfec819cde7cd08b61ca2d60573",
+      "catalog/howto-sources.json": "sha256:1d0515a314e215af6a9e42edd17ad031f651243747147d57895606df892bc94f",
+      "catalog/cli.json": "sha256:67d46022941e76dd6218cc7a83a4f1883b062ad07d113b857b1d0ccbe56ce904",
+      "docs/CLI_USAGE.md": "sha256:ee8ebadf9066313699d9829a2feb0d8d046b5e3b783da3e2ebbc140380a06043"
+    }
+  },
+  "profiles": [
+    {
+      "id": "urn:usl:loop-guide:mini",
+      "command": "loop-mini",
+      "cli": "mini",
+      "tool": "tool:howto:mini",
+      "step": "step:h-mini",
+      "intents": [
+        "execute"
+      ],
+      "inputs": [
+        "범위가 정해진 한 과제",
+        "기존 모델명과 자격 연결",
+        "허용된 작업 디렉터리와 도구"
+      ],
+      "outputs": [
+        "실행·관측 궤적",
+        "Submitted 또는 예산/오류 종료 상태"
+      ],
+      "preconditions": [
+        "해당 작업·명령의 owner 권한",
+        "모델 및 비용 한도 확인",
+        "횟수·시간·부모 누계 유지"
+      ],
+      "budget": [
+        "원 소유 예제: 8단계·120초·보고 비용 상한 0.25 USD",
+        "예제값은 자동 승인 예산이 아니며 cost-limit 0은 제한 해제",
+        "보고 비용은 계정 청구 검증이 아님"
+      ]
+    },
+    {
+      "id": "urn:usl:loop-guide:aider",
+      "command": "loop-aider",
+      "cli": "aider",
+      "tool": "tool:howto:aider",
+      "step": "step:h-aider",
+      "intents": [
+        "edit"
+      ],
+      "inputs": [
+        "편집할 파일·한 결함 또는 기능",
+        "기존 모델명과 자격 연결",
+        "변경 경계에 맞는 실제 시험 명령"
+      ],
+      "outputs": [
+        "코드 diff",
+        "lint/시험 피드백"
+      ],
+      "preconditions": [
+        "대상 파일 편집 권한",
+        "시험 삭제·완화 없이 결과 확인",
+        "자동 commit 비활성화가 파일 쓰기 금지는 아님"
+      ],
+      "budget": [
+        "한 편집 과제와 관련 시험부터 선택",
+        "일반 예제의 unittest 명령을 대상 저장소 명령으로 교체",
+        "모델·부모 시간/비용 예산은 호출자가 별도 명시"
+      ]
+    },
+    {
+      "id": "urn:usl:loop-guide:eval",
+      "command": "loop-eval",
+      "cli": "promptfoo",
+      "tool": "tool:howto:eval",
+      "step": "step:h-eval",
+      "intents": [
+        "evaluate"
+      ],
+      "inputs": [
+        "고정 입력·후보/provider 설정",
+        "독립 기대값 또는 단언",
+        "필요한 정상·오류 대조"
+      ],
+      "outputs": [
+        "사례별 성공·실패·오류",
+        "원인과 다음 변경을 판단할 평가 결과"
+      ],
+      "preconditions": [
+        "echo/local provider는 모델 없이 사용 가능",
+        "모델/provider/grader에 따라 별도 자격·호출 비용 발생 가능",
+        "합성 성공을 모델 정확도·학습 효능으로 승격하지 않음"
+      ],
+      "budget": [
+        "대상 사례·반복 횟수·동시성을 명시",
+        "국소 검증은 동시성 1·반복 1부터",
+        "기대한 음성 대조 exit 100과 기반 도구 오류를 구별"
+      ]
+    }
+  ]
+}

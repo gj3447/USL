@@ -33,6 +33,7 @@ Copyright © 2026 **Ra Gyeongjun (라경준)**. **MetaHumotonic License 1.2**로
 - [2026-10-24 현재 구현 적대적 검증·재현 반례·관련 연구](docs/ADVERSARIAL_REVIEW_2026-10-24.md)
 - [감사 결함 수정·HSWM 에이전트 담당 범위·문맥 색인·메시지 연구와 로컬 계약](docs/AGENT_CONTEXT_RESEARCH_2026-10-24.md) — `usl/agent-context`, 연구 근거 그래프와 재현 CLI
 - [AI용 기능 발견·사전검사: SDK·CLI·MCP](docs/CAPABILITY_CATALOG.md)
+- [루프 CLI 상황별 선택·사용법·근거 그래프](docs/LOOP_TOOL_GUIDE.md) — `loop-guide list/show/select/graph`
 - [Native profile·P09 dispatcher·P10 harness](docs/NATIVE_PROFILE.md) · [P10 HTTP model boundary](docs/NATIVE_AGENT.md)
 - [경로 이동·여러 표현·그래프에서 CLI 실행](docs/CLI_GRAPH_ARCHITECTURE.md) · [portable resource bindings](docs/RESOURCE_BINDINGS.md)
 - [사용자 매뉴얼](docs/USER_MANUAL.md) · [빠른 시작](docs/GETTING_STARTED.md) · [CLI](docs/CLI.md) · [MCP](docs/MCP.md)
