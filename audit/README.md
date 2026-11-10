@@ -22,6 +22,7 @@ scratch 1 GiB 이내의 관리형 runner를 사용한다. 같은 가설에서 �
 | CP08 fragment | 독립 source/revision/byte pin과 exact/prefix/suffix, code-point/grapheme 경계 기반 검색·명시적 읽기 구현. 수정 후 Node 22/24 각각 관련 51 PASS와 설치 gate PASS. annotation/S37 v1·v2를 보존하고 실제 시간 상한을 보완한 v3를 선택했다. 불완전 검색은 HOLD이며 자동 alias/owner 변경은 없다. |
 | CP10 실제 domain 교환 | RDF 1.1 네 문법·JSON-LD 1.1 다섯 연산·namespace를 갖는 LPG의 domain 변환 구현. Node 22/24 각각 기능 35 PASS·profile 관련 21 PASS, typecheck/build·실제 설치 gate PASS. 6개 profile v2 연결과 기존 current-source 기록도 갱신했다. 전체 회귀는 고정 후보에서 별도로 검사한다. |
 | CP11 canonical digest | raw UTF-8 bytes·기존 contractDigest·RDFC-1.0 dataset digest를 분리하는 SDK 구현. 공식 86개 전체 manifest를 포함한 관련 135개·registry 27개가 Node 22/24 각각 PASS했고 설치 gate·source 연결·새 전체 회귀도 완료했다. 이 결과는 전체 표준/운영 owner 인수 완료가 아니다. |
+| CP18 owner graph engine | owner descriptor·snapshot pin·읽기/쓰기 권한·typed result·cache·CAS/UNKNOWN reconciliation SDK와 Linux RDFLib/pySHACL/owlrl backend를 구현했다. 실제 backend 비교와 경계 검사를 진행했으며 아래 실행별 결과를 보존한다. GQL 실제 엔진·전체 표준 적합성·운영 owner 인수는 별도다. |
 | CP12 revision DAG | resource/revision/representation 분리, actor incarnation/operation 충돌 보존, 명시적 선택·typed set merge 구현. Node 22/24 각각 21 PASS, 타입·declaration PASS. in-memory 계약이며 실제 장치·durable CAS·peer 인증은 별도다. |
 | CP13 retention | Ed25519 peer ack·monotonic 보존 기간·archive read-back·payload GC·epoch 재가입·restore-as-new 구현. CP12/CP13 합계 Node 22/24 각각 47 PASS, 타입·declaration PASS. 실제 장치/production archive/durable owner CAS와 구별한다. |
 | CP14 owner reconciliation | 불변 history·versioned owner profile·exact operation/state 대조·query 예약·dry conditional plan과 기존 recovery bridge 구현. Node 22/24 각각 계약 31개, 실제 receipt IO 2개, 실제 managed-run owner 조회 2개 PASS. 실제 business owner 적용·분산 exactly-once는 주장하지 않는다. |
@@ -950,6 +951,51 @@ archive hash 23개, broken/absolute filesystem link 0도 확인했다.
 구현/설치 job까지 합친 실행 누계는 **3,026.63초**다. admission 미실행/대기는 앞의
 별도 기록대로 유지한다. 이후 변경은 결과 기록과 lineage projection이며 제품 코드는
 변경하지 않는다. CP18 실제 owner adapter와 다른 미완료 항목은 계속 남아 있다.
+
+## 2026-11-10 CP18 owner graph-engine 구현·검증
+
+[SDK와 backend 계약](../docs/GRAPH_ENGINE_ADAPTER.md)을 구현했다.
+등록 owner가 snapshot 읽기·전달·갱신을 각각 승인하고, RDFLib worker는 UPDATE에서도
+owner 저장소를 직접 바꾸지 않고 proposal만 만든다. 실제 fixture owner의 원자 CAS와
+operation ID를 대조하며, commit 시작 뒤 응답 유실은 UNKNOWN으로 보존한다.
+명시적인 owner record 조회 전에는 같은 dataset의 다음 쓰기를 허용하지 않는다.
+
+ASK/SELECT/CONSTRUCT/DESCRIBE·SHACL report/severity·선택 RDFS/OWL-RL·UPDATE를
+직접 엔진과 USL 경유 실행으로 대조했다. typed literal의 `01`, 원본 blank scope,
+기본/명명 그래프, 빈 명명 그래프를 보존한다. SERVICE SILENT·LOAD·미등록 FROM과
+shape import/JS/외부 SPARQL은 실행 전에 거부한다. 실제 localhost endpoint의 호출은
+0이었다. 이 비교는 선택 backend와 adapter의 일치 검사이며 독립 표준 suite가 아니다.
+
+실행은 parent `7e2286d9d1fbc58fabc3eadc98e851bb3bba41d4`에 대한 작업 소스로 시작했다.
+각 관리형 run은 실행 전 소스 사본·SHA-256·parent와 TAP/타입 로그를 보존한다.
+공통 label은 `usl-loop-pending-checks`이며 아래 ID의 managed artifact와 receipt가 근거다.
+실패한 실행을 후속 PASS로 덮어쓰지 않는다.
+
+| Run ID | 관측 및 수정 |
+|---|---|
+| `db8e1b40cf87494da5a250e781cea016` | 계약 9 PASS, TypeScript narrowing 실패. never-returning helper 선언을 수정했다. |
+| `cdcdf93d77d347a19f4e5a21d8cc5096` | 계약 10 PASS, 실제 backend 8 FAIL (`SPAWN_ERROR`). 임시 uv 환경에서 얻은 Python 경로를 환경 종료 뒤 사용했다. 환경 holder를 두어 수명을 검사 전체와 맞췄다. |
+| `1af5580715404f199a34f7d7c8f48f57` | 11 PASS / 7 FAIL. 남은 CPU 예산의 소수점 때문에 `INVALID_LIMITS`, SPARQL default graph union 때문에 UPDATE `ENGINE_ERROR`가 발생했다. 남은 CPU는 내림하고 query/update의 기본 그래프 정책을 명시했다. |
+| `f7f36d8117e444e3a6bc583d74a79e73` | 16 PASS / 2 FAIL. RDFLib graphs/contexts가 주입한 빈 sentinel graph 때문에 canonical 비교가 거부됐다. 실제 store context를 열거하는 private dataset을 적용했다. |
+| `4b07f79bd01f4f4499ea07882f7641c5` | Node 24: 25 PASS, 타입 PASS. 실제 backend·자원 제한·갱신 유실/충돌·빈 그래프 보존과 계약 반례를 포함한다. |
+| `56ebb01b984346a3bfaad4c88f3b05f2` | Node 22: 같은 25 PASS, 타입·배포 build PASS. owlrl도 requirements에 명시적으로 고정했다. |
+| `6adf02c7925e4253b9a4377b271c830c` | 타입·Node 24 확장 26 PASS. 실제 설치 gate는 `npm ci` 단계와 반복 ENTRY_CHURN 일시 정지 뒤 360초 test timeout(최종 TAP 약 490초), 1 cancelled·0 PASS. 중단 여부 확인 시 이미 종료돼 별도 signal은 보내지 않았다. 이 실행 중 발견한 worker 파일 읽기 상한과 잔여 deadline 보완은 다음 소스로 분리한다. |
+| `10904dfa811c4b5680e6bfa2d361bf36` | 최종 소스: Node 22/24 각각 **26 PASS**, 실패·skip·cancel 0. 타입·build·실제 tarball 생성 후 worker 원본 바이트와 모든 export JS/declaration 포함 검사 PASS. 실제 tarball 설치 gate를 대신하는 결과는 아니다. |
+
+LPG/GQL 경로는 별도로 등록한 engine의 typed table/graph/update **계약 fixture**를
+검사한다. 실제 GQL parser/processor를 구현하거나 전체 GQL 지원을 주장하지 않는다.
+Worker CPU는 Linux RLIMIT_CPU와 정확한 사후 측정, 주소 공간은 RLIMIT_AS,
+시간·출력·취소는 부모 process transport로 제한한다. Python audit hook은 OS sandbox가
+아니며, 신뢰한 callback의 동기 CPU를 JavaScript timeout으로 강제 중단할 수 있다는
+주장도 하지 않는다. 원격/운영 owner·다른 OS 검증과 CP20 독립 suite는 아직 별도다.
+
+이번 source의 실제 설치 gate·CP18 registry 연결·current-source receipt 갱신과 전체
+회귀는 아직 완료하지 않았다. 앞의 1,067개 전체 PASS는 명시된 이전 후보의 근거다.
+설치 시간 상한을 늘려 성공으로 바꾸거나 반복 pause를 무시하지 않았다. 다음 단계는
+독립적으로 가능한 CP18 source/profile 연결 후, 새 진전 근거가 있을 때 설치 검사를
+재개하는 것이다. CI에는 명시한 Python 환경을 넘기고 worker 변경/64 KiB 초과 거부를
+설치 소비자 검사에 추가했지만, 그 새 설치 경계 검사는 아직 NOT_RUN이다.
+
 
 ## 2026-11-09 Lean 안정화·B4 Linux 코어 인수 완료
 

@@ -10,6 +10,7 @@ import { promisify } from "node:util"
 import { createHash } from "node:crypto"
 import { Client } from "@modelcontextprotocol/client"
 import { StdioClientTransport } from "@modelcontextprotocol/client/stdio"
+import { holdPythonEngineRuntime } from "./python-engine-runtime-fixture.js"
 
 const run = promisify(execFile)
 const root = fileURLToPath(new URL("..", import.meta.url))
@@ -31,6 +32,8 @@ test("packed package runs installed CLI, every SDK export and MCP outside its so
     name: string; version: string; dependencies: Record<string, string>; bin: Record<string, string>; engines: Record<string, string>; exports: Record<string, { import: string; types: string }>
   }
   const optionalSdk = {
+    "graph-engine-adapter": "createGraphEngineAdapter",
+    "graph-engine-rdflib": "createRdfLibGraphEngine",
     "rdf-canonical-digest": "createRdfCanonicalizer",
     "standard-interchange": "createStandardInterchange",
     "fragment-bindings": "createFragmentResolver", "fragment-local": "createLocalFragmentReader",
@@ -50,6 +53,7 @@ test("packed package runs installed CLI, every SDK export and MCP outside its so
   const [archive] = JSON.parse(packed.stdout) as Array<{ filename: string; integrity: string; files: Array<{ path: string }> }>
   assert.ok(archive)
   assert.ok(archive.files.some(f => f.path === "licenses/rdf-canonize-BSD-3-Clause.txt"), "canonicalization adapter license must be shipped")
+  assert.ok(archive.files.some(f => f.path === "dist/src/addons/graph-engine-rdflib.py"), "graph-engine worker must be shipped")
   for (const item of Object.values(manifest.exports)) {
     assert.ok(archive.files.some(f => f.path === item.import.replace(/^\.\//, "")), `missing export ${item.import}`)
     assert.ok(archive.files.some(f => f.path === item.types.replace(/^\.\//, "")), `missing declarations ${item.types}`)
@@ -105,6 +109,35 @@ assert.equal(ca.datasetDigest.algorithm,'RDFC-1.0'); assert(ca.value.runtime.hea
 `)
   await run(process.execPath, ["--max-old-space-size=512", interchangeProbe], { cwd: elsewhere, env, timeout: 20_000 })
   if (process.platform === "linux") {
+    const python = await holdPythonEngineRuntime()
+    const graphProbe = join(consumer, "graph-engine.mjs")
+    try {
+      await writeFile(graphProbe, `import assert from 'node:assert/strict';
+import { readFile, writeFile } from 'node:fs/promises';
+import { createGraphEngineAdapter, graphOwnerDescriptor, graphSnapshotDigest } from 'usl/graph-engine-adapter';
+import { createRdfLibGraphEngine } from 'usl/graph-engine-rdflib';
+import { contractDigest } from 'usl';
+const engine = await createRdfLibGraphEngine({pythonExecutable:process.argv[2]});
+const dataset = {schema:'usl-rdf-dataset/v1',graphs:[{termType:'DefaultGraph',value:''}],blankNodeScopes:[],quads:[]};
+const descriptor = graphOwnerDescriptor({schema:'usl-graph-owner/v1',id:'urn:installed:owner',namespace:'urn:installed:scope',version:'1',scopeDigest:contractDigest({scope:'fixture'}),operations:['ASK'],durability:'PROCESS_LOCAL',updateContract:'NONE'});
+const ownerDigest=contractDigest(descriptor), pin={ownerNamespace:descriptor.namespace,datasetId:'urn:installed:dataset',revision:'1',stateDigest:graphSnapshotDigest(dataset)};
+const owner={descriptor,authorize:async call=>({allowed:true,ownerDigest,bindingDigest:call.bindingDigest}),read:async()=>({ownerDigest,pin,data:dataset})};
+const adapter=createGraphEngineAdapter(engine,owner);
+const request={schema:'usl-graph-engine-request/v1',id:'urn:installed:ask',engineDigest:adapter.engineDigest,ownerDigest,dataset:pin,operation:'ASK',query:'ASK { ?s ?p ?o }'};
+const result=await adapter.execute(request);
+assert.equal(result.status,'OK',JSON.stringify(result)); assert.deepEqual(result.value,{kind:'BOOLEAN',value:false}); assert.equal(result.effect,'NONE');
+const worker=new URL('graph-engine-rdflib.py',import.meta.resolve('usl/graph-engine-rdflib'));
+const original=await readFile(worker);
+try {
+  await writeFile(worker,Buffer.concat([original,Buffer.from('\\n# changed installed worker\\n')]));
+  assert.equal((await adapter.execute({...request,id:'urn:installed:changed'})).code,'ENGINE_SOURCE_CHANGED');
+  await writeFile(worker,Buffer.alloc(65537,32));
+  assert.equal((await adapter.execute({...request,id:'urn:installed:grown'})).code,'ENGINE_SOURCE_UNAVAILABLE');
+  await assert.rejects(createRdfLibGraphEngine({pythonExecutable:process.argv[2]}));
+} finally { await writeFile(worker,original); }
+`)
+      await run(process.execPath, [graphProbe, python.executable], { cwd: elsewhere, env, timeout: 20_000 })
+    } finally { await python.close() }
     const fragmentProbe = join(consumer, "fragments.mjs")
     await writeFile(fragmentProbe, `import assert from 'node:assert/strict';
 import { writeFile } from 'node:fs/promises';

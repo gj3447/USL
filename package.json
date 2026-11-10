@@ -13,6 +13,14 @@
     "usl-git-state": "./dist/src/git-state-cli.js"
   },
   "exports": {
+    "./graph-engine-adapter": {
+      "types": "./dist/src/addons/graph-engine-adapter.d.ts",
+      "import": "./dist/src/addons/graph-engine-adapter.js"
+    },
+    "./graph-engine-rdflib": {
+      "types": "./dist/src/addons/graph-engine-rdflib.d.ts",
+      "import": "./dist/src/addons/graph-engine-rdflib.js"
+    },
     "./rdf-canonical-digest": {
       "types": "./dist/src/addons/rdf-canonical-digest.d.ts",
       "import": "./dist/src/addons/rdf-canonical-digest.js"
@@ -262,7 +270,7 @@
     "rule-policy:build": "node --import tsx scripts/build-rule-policy.ts",
     "rule-policy:check": "node --import tsx scripts/build-rule-policy.ts --check",
     "rule-policy:standards": "python3 scripts/validate-rule-policy.py",
-    "build": "tsc -p tsconfig.build.json",
+    "build": "tsc -p tsconfig.build.json && node scripts/copy-runtime-assets.mjs",
     "example:code": "node --import tsx examples/code-embedded.ts",
     "example:engineering": "node --import tsx examples/engineering-workflow.ts",
     "example:adapter": "node --import tsx examples/adapter-workflow.ts",

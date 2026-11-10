@@ -36,6 +36,8 @@ jobs:
 
       - run: npm ci
       - run: python3 -m pip install --requirement scripts/requirements-standards.txt
+      - name: Bind graph-engine tests to the installed Python environment
+        run: python3 -c 'import sys; print("USL_GRAPH_ENGINE_PYTHON=" + sys.executable)' >> "$GITHUB_ENV"
 
       # lean-action reads lean/lean-toolchain, which pins Lean itself.
       - uses: leanprover/lean-action@v1
