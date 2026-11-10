@@ -96,9 +96,9 @@ test("owner conflict and delivery revocation retain effect outcomes without expo
 })
 
 test("timeouts, CPU/output limits and revocation keep reservations and expose no partial results", async () => {
-  const e = fakeEngine(), o = memoryOwner(), a = createGraphEngineAdapter({ ...e.port, inspect: async () => new Promise(() => {}) }, o.owner, { timeoutMs: 20, maxRequests: 1 })
+  const e = fakeEngine(), o = memoryOwner(), a = createGraphEngineAdapter({ ...e.port, inspect: async () => new Promise(() => {}) }, o.owner, { timeoutMs: 500, maxRequests: 1 })
   assert.equal((await a.execute(request(e.port, o))).code, "TIMEOUT")
-  assert.equal(a.usage().requests, 1); assert.equal(a.usage().reservedTimeMs, 20)
+  assert.equal(a.usage().requests, 1); assert.equal(a.usage().reservedTimeMs, 500)
   assert.equal((await a.execute(request(e.port, o, "urn:next"))).code, "BUSY")
   const cpu = createGraphEngineAdapter(e.port, o.owner, { maxCpuMs: 100 }); e.state.cpuMs = 101
   assert.equal((await cpu.execute(request(e.port, o, "urn:cpu"))).code, "CPU_LIMIT")
@@ -124,15 +124,19 @@ test("an engine cannot mutate the retained source snapshot to legitimize a forei
 
 test("an unsettled reconciliation cannot authorize another write while commit remains pending", async () => {
   const e = fakeEngine(), o = memoryOwner()
-  let release!: () => void
+  let release!: () => void, began!: () => void
   const held = new Promise<void>(resolve => { release = resolve })
+  const started = new Promise<void>(resolve => { began = resolve })
   const a = createGraphEngineAdapter(e.port, { ...o.owner,
-    async commit() { await held; throw new Error("late unavailable reply") },
+    async commit() { began(); await held; throw new Error("late unavailable reply") },
     async reconcile(call) { return { status: "NOT_APPLIED", ownerDigest: call.ownerDigest, operationId: call.request.id, requestDigest: call.requestDigest, before: call.request.dataset, settled: false } },
-  }, { timeoutMs: 20 })
+  })
   const r = request(e.port, o, "urn:pending-effect", "UPDATE")
   try {
-    assert.equal((await a.execute(r)).status, "UNKNOWN")
+    const controller = new AbortController(), execution = a.execute(r, controller.signal)
+    await Promise.race([started, execution.then(result => assert.fail("commit did not start: " + JSON.stringify(result)))])
+    controller.abort()
+    assert.equal((await execution).status, "UNKNOWN")
     const observed = await a.reconcile(r.id)
     assert.equal(observed.status, "UNKNOWN"); assert.equal(observed.code, "OWNER_EFFECT_NOT_SETTLED")
     assert.equal((await a.execute(request(e.port, o, "urn:next-effect", "UPDATE"))).code, "BUSY")

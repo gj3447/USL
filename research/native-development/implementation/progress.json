@@ -35,7 +35,7 @@
       "count": 162,
       "pins": {
         "package-lock.json": "sha256:8e5799ba25d44778a301c76b9c9fd431ee1d022903b0516bf0dfe23ef9e0ac1e",
-        "package.json": "sha256:b8f786754672bb8b22c50e569269da46a20ff41aa7ba60ac24c3bc722d4e0cfc",
+        "package.json": "sha256:b5739e5eb17168463b7afba795a8b29c537f641d33867a0029a5201fdb4da0de",
         "scripts/build-native-implementation.py": "sha256:b031fa04d43ef86d0fedcb7216566cb4d43c9b6e2400bfcf4f64338eaa6c3bb1",
         "scripts/source-closure.ts": "sha256:590824e41e69026e4671be256731d9d8888d75d358308f80a4d43a66491a45a6",
         "src/adapters.ts": "sha256:1144e97842f5b990083da61fe089f5bd3d852a26cc845c7659fb556577bbcb79",
@@ -145,16 +145,16 @@
         "test/portable-transfer-git-workspace.test.ts": "sha256:f1b6e6b175aa642a470f9baf33f601fef612a95cd45d9b51cef7d11b8beb31d1",
         "tsconfig.json": "sha256:30ca9a93e51148cb6791dfe5b757267a0b4455d08ce525c20fe24366c9c023c3"
       },
-      "recordedAt": "2026-11-10T03:52:45.069944+00:00",
+      "recordedAt": "2026-11-10T05:25:37.116568+00:00",
       "output": {
         "path": "research/native-development/implementation/test-output.tap",
-        "sha256": "sha256:bcadf1cca996eaf56a2ad289c4f2252548b1a9d47c4808c413b231441833bf38"
+        "sha256": "sha256:390060e9c7451715693cf2ef68af32bb928a1ac6ab9233ee4f1a0fbe5a5b31b4"
       }
     }
   ],
   "pins": {
     "package-lock.json": "sha256:8e5799ba25d44778a301c76b9c9fd431ee1d022903b0516bf0dfe23ef9e0ac1e",
-    "package.json": "sha256:b8f786754672bb8b22c50e569269da46a20ff41aa7ba60ac24c3bc722d4e0cfc",
+    "package.json": "sha256:b5739e5eb17168463b7afba795a8b29c537f641d33867a0029a5201fdb4da0de",
     "scripts/build-native-implementation.py": "sha256:b031fa04d43ef86d0fedcb7216566cb4d43c9b6e2400bfcf4f64338eaa6c3bb1",
     "scripts/source-closure.ts": "sha256:590824e41e69026e4671be256731d9d8888d75d358308f80a4d43a66491a45a6",
     "src/adapters.ts": "sha256:1144e97842f5b990083da61fe089f5bd3d852a26cc845c7659fb556577bbcb79",

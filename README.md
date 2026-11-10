@@ -106,7 +106,13 @@ Git·URL·환경 이동·필수 읽기·HSWM W·입운구 연결의 후속 개�
 
 후속 구현의 [native profile SDK](docs/NATIVE_PROFILE.md)는 프로필 계약·owner 저장소·Git/파일/HTTP 관측·환경 전환·필수 원문 전달·owner CLI 단일 실행 dispatcher와 [에이전트/HTTP 모델 연결](docs/NATIVE_AGENT.md)을 제공한다. P04의 raw regular Git 복원→owner profile CAS도 로컬 범위에서 제공한다. [구현 진행 그래프](docs/NATIVE_IMPLEMENTATION.md)는 코드와 테스트의 실제 byte pin을 기존 작업 ID에 연결한다. DGX 합성 도구 호출과 선택된 생태계·입운구·저장공간 이동 경로의 후속 검증은 [종단 근거](docs/ECOSYSTEM_INTEGRATION.md)에 있다. Native P07/P11/P12 등 남은 계획과 각 실행의 제한 범위는 [통합 이력](docs/DEVELOPMENT_LINEAGE.md)에서 구분한다.
 
+전체 테스트는 Linux의 [owner graph-engine backend](docs/GRAPH_ENGINE_ADAPTER.md) 검사도
+포함한다. 선택한 Python 가상환경에 아래 의존성을 설치하고 그 실행 파일을 명시한다.
+CI도 같은 환경을 사용한다. 명시하지 않은 로컬 검사는 `uv`의 offline 환경을 요구한다.
+
 ```sh
+python3 -m pip install -r scripts/requirements-standards.txt
+export USL_GRAPH_ENGINE_PYTHON="$(python3 -c 'import sys; print(sys.executable)')"
 npm run typecheck
 npm test
 npm run build

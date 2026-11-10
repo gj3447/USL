@@ -599,7 +599,7 @@
       "metadata": {
         "role": "CODE",
         "path": "package.json",
-        "sha256": "sha256:b8f786754672bb8b22c50e569269da46a20ff41aa7ba60ac24c3bc722d4e0cfc",
+        "sha256": "sha256:b5739e5eb17168463b7afba795a8b29c537f641d33867a0029a5201fdb4da0de",
         "authorityClass": "SECONDARY_AI"
       }
     },
@@ -883,7 +883,7 @@
       "locator": "file://usl-root/research/native-development/implementation/graph.json"
     },
     {
-      "id": "urn:usl:native-implementation:check:3de5dd4179ec55cb560f57242e71cd0b2732b0734b3edc9403136791ebbe752d",
+      "id": "urn:usl:native-implementation:check:0fe3a721178b621c742b08d4bd27e6bcda429ee3c3ad7b014af91c58c48eaf10",
       "types": [
         "urn:usl:native-implementation:ObservedCheck"
       ],
@@ -922,7 +922,7 @@
         "count": 162,
         "pins": {
           "package-lock.json": "sha256:8e5799ba25d44778a301c76b9c9fd431ee1d022903b0516bf0dfe23ef9e0ac1e",
-          "package.json": "sha256:b8f786754672bb8b22c50e569269da46a20ff41aa7ba60ac24c3bc722d4e0cfc",
+          "package.json": "sha256:b5739e5eb17168463b7afba795a8b29c537f641d33867a0029a5201fdb4da0de",
           "scripts/build-native-implementation.py": "sha256:b031fa04d43ef86d0fedcb7216566cb4d43c9b6e2400bfcf4f64338eaa6c3bb1",
           "scripts/source-closure.ts": "sha256:590824e41e69026e4671be256731d9d8888d75d358308f80a4d43a66491a45a6",
           "src/adapters.ts": "sha256:1144e97842f5b990083da61fe089f5bd3d852a26cc845c7659fb556577bbcb79",
@@ -1032,10 +1032,10 @@
           "test/portable-transfer-git-workspace.test.ts": "sha256:f1b6e6b175aa642a470f9baf33f601fef612a95cd45d9b51cef7d11b8beb31d1",
           "tsconfig.json": "sha256:30ca9a93e51148cb6791dfe5b757267a0b4455d08ce525c20fe24366c9c023c3"
         },
-        "recordedAt": "2026-11-10T03:52:45.069944+00:00",
+        "recordedAt": "2026-11-10T05:25:37.116568+00:00",
         "output": {
           "path": "research/native-development/implementation/test-output.tap",
-          "sha256": "sha256:bcadf1cca996eaf56a2ad289c4f2252548b1a9d47c4808c413b231441833bf38"
+          "sha256": "sha256:390060e9c7451715693cf2ef68af32bb928a1ac6ab9233ee4f1a0fbe5a5b31b4"
         },
         "evidenceRole": "RECORDED_LOCAL_RUN_NOT_SIGNED_ATTESTATION",
         "authorityClass": "SECONDARY_AI"
@@ -2430,7 +2430,7 @@
       ]
     },
     {
-      "id": "urn:usl:native-implementation:link:5d4eb89131c0d95761119e8fcf3b871f8d0bd2e86a325e48fcfbe1fb0c183db6",
+      "id": "urn:usl:native-implementation:link:217c7337bf9890569ba2b490677de91edd698ba4bd23a3493b5273ae93695924",
       "meaning": "observedBy",
       "participants": [
         {
@@ -2439,12 +2439,12 @@
         },
         {
           "role": "check",
-          "resource": "urn:usl:native-implementation:check:3de5dd4179ec55cb560f57242e71cd0b2732b0734b3edc9403136791ebbe752d"
+          "resource": "urn:usl:native-implementation:check:0fe3a721178b621c742b08d4bd27e6bcda429ee3c3ad7b014af91c58c48eaf10"
         }
       ]
     },
     {
-      "id": "urn:usl:native-implementation:link:76cf4cc4557e4d09fbc826e5aa1e450881081401102e1f5f5584c6a802487f3c",
+      "id": "urn:usl:native-implementation:link:bd4adc1a077f4aa9e6b8646e473a5017769844a3aa9323549d5a8f13fcbd6612",
       "meaning": "observedBy",
       "participants": [
         {
@@ -2453,12 +2453,12 @@
         },
         {
           "role": "check",
-          "resource": "urn:usl:native-implementation:check:3de5dd4179ec55cb560f57242e71cd0b2732b0734b3edc9403136791ebbe752d"
+          "resource": "urn:usl:native-implementation:check:0fe3a721178b621c742b08d4bd27e6bcda429ee3c3ad7b014af91c58c48eaf10"
         }
       ]
     },
     {
-      "id": "urn:usl:native-implementation:link:28d28e5bbcbce78300be520b54473283590059d085d9e16272284c87b1c218f4",
+      "id": "urn:usl:native-implementation:link:da97afa324ed4dc2813bbc463dfc9a714703b904538857062f7eb78d753d5492",
       "meaning": "observedBy",
       "participants": [
         {
@@ -2467,12 +2467,12 @@
         },
         {
           "role": "check",
-          "resource": "urn:usl:native-implementation:check:3de5dd4179ec55cb560f57242e71cd0b2732b0734b3edc9403136791ebbe752d"
+          "resource": "urn:usl:native-implementation:check:0fe3a721178b621c742b08d4bd27e6bcda429ee3c3ad7b014af91c58c48eaf10"
         }
       ]
     },
     {
-      "id": "urn:usl:native-implementation:link:623582ee20ca22033e9e358b254e3db332d3cc5fe12cde9e841a389a7d17072e",
+      "id": "urn:usl:native-implementation:link:c669b2d89cd4632ba060478f492d3f811e9306551809bb0ccd6287f1419b72a3",
       "meaning": "observedBy",
       "participants": [
         {
@@ -2481,12 +2481,12 @@
         },
         {
           "role": "check",
-          "resource": "urn:usl:native-implementation:check:3de5dd4179ec55cb560f57242e71cd0b2732b0734b3edc9403136791ebbe752d"
+          "resource": "urn:usl:native-implementation:check:0fe3a721178b621c742b08d4bd27e6bcda429ee3c3ad7b014af91c58c48eaf10"
         }
       ]
     },
     {
-      "id": "urn:usl:native-implementation:link:97aaaf960ac19b4f7a646df171dc6f4064ef422142025ed1a8f12c3182f775cd",
+      "id": "urn:usl:native-implementation:link:ee91abdd48181ecbcd74b12e3a9d278a4252a472f204d2990bf02df0fb6b6249",
       "meaning": "observedBy",
       "participants": [
         {
@@ -2495,12 +2495,12 @@
         },
         {
           "role": "check",
-          "resource": "urn:usl:native-implementation:check:3de5dd4179ec55cb560f57242e71cd0b2732b0734b3edc9403136791ebbe752d"
+          "resource": "urn:usl:native-implementation:check:0fe3a721178b621c742b08d4bd27e6bcda429ee3c3ad7b014af91c58c48eaf10"
         }
       ]
     },
     {
-      "id": "urn:usl:native-implementation:link:16b434a4618bfc07d5fb17af60fd49c8739e280e0626b45c4d3b6036bf62a68b",
+      "id": "urn:usl:native-implementation:link:400d8b9a94943a487f4f2a5679c2124e79ccfb01bf882ce72fd8598b9243f9ee",
       "meaning": "observedBy",
       "participants": [
         {
@@ -2509,12 +2509,12 @@
         },
         {
           "role": "check",
-          "resource": "urn:usl:native-implementation:check:3de5dd4179ec55cb560f57242e71cd0b2732b0734b3edc9403136791ebbe752d"
+          "resource": "urn:usl:native-implementation:check:0fe3a721178b621c742b08d4bd27e6bcda429ee3c3ad7b014af91c58c48eaf10"
         }
       ]
     },
     {
-      "id": "urn:usl:native-implementation:link:37cbf3e447388033899da1b34c244a263eba6f1e0fb47c42201d5c8454bdb459",
+      "id": "urn:usl:native-implementation:link:661e2104b8c41ae4af9d3647f5ea4ae1b627e4f05e233dd207056330a7f3baaf",
       "meaning": "observedBy",
       "participants": [
         {
@@ -2523,12 +2523,12 @@
         },
         {
           "role": "check",
-          "resource": "urn:usl:native-implementation:check:3de5dd4179ec55cb560f57242e71cd0b2732b0734b3edc9403136791ebbe752d"
+          "resource": "urn:usl:native-implementation:check:0fe3a721178b621c742b08d4bd27e6bcda429ee3c3ad7b014af91c58c48eaf10"
         }
       ]
     },
     {
-      "id": "urn:usl:native-implementation:link:38ae96aa94f84dc35562f64c78e56dfc426a8fc92069fa6dfcedea0a64c33cc2",
+      "id": "urn:usl:native-implementation:link:a6342128e7cbebb9e1f1fde4db6171a6b09cf3793612de3be7f102f285dd40e6",
       "meaning": "observedBy",
       "participants": [
         {
@@ -2537,12 +2537,12 @@
         },
         {
           "role": "check",
-          "resource": "urn:usl:native-implementation:check:3de5dd4179ec55cb560f57242e71cd0b2732b0734b3edc9403136791ebbe752d"
+          "resource": "urn:usl:native-implementation:check:0fe3a721178b621c742b08d4bd27e6bcda429ee3c3ad7b014af91c58c48eaf10"
         }
       ]
     },
     {
-      "id": "urn:usl:native-implementation:link:218ae8846c6d16ce156df1a9fa06e8f082c1bbd73a999ab3fd42a7c6bbd3f59a",
+      "id": "urn:usl:native-implementation:link:81ca48092ae4a43ba1ab7006b6d7d03ec6e94dcaef72fdea739698565c564601",
       "meaning": "observedBy",
       "participants": [
         {
@@ -2551,12 +2551,12 @@
         },
         {
           "role": "check",
-          "resource": "urn:usl:native-implementation:check:3de5dd4179ec55cb560f57242e71cd0b2732b0734b3edc9403136791ebbe752d"
+          "resource": "urn:usl:native-implementation:check:0fe3a721178b621c742b08d4bd27e6bcda429ee3c3ad7b014af91c58c48eaf10"
         }
       ]
     },
     {
-      "id": "urn:usl:native-implementation:link:9d34011c4e22967856d8393945e50cb508e787399ae4dc28339baeb4bbc41dad",
+      "id": "urn:usl:native-implementation:link:1b1ab811e8f9968928c80dcb83baad631f871ef3ab490d71fbd38241862a697a",
       "meaning": "observedBy",
       "participants": [
         {
@@ -2565,7 +2565,7 @@
         },
         {
           "role": "check",
-          "resource": "urn:usl:native-implementation:check:3de5dd4179ec55cb560f57242e71cd0b2732b0734b3edc9403136791ebbe752d"
+          "resource": "urn:usl:native-implementation:check:0fe3a721178b621c742b08d4bd27e6bcda429ee3c3ad7b014af91c58c48eaf10"
         }
       ]
     },

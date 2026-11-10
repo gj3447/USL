@@ -1009,6 +1009,22 @@ CP08/10/11 이력까지 포함한 registry **31개가 Node 24/22 각각 PASS**�
 무권한 선언 확대, migration 재생/덮어쓰기 거부를 확인했다. 새 registry는 revision 7,
 정의 99개다. 이 단계는 실제 backend 실행이나 설치 gate 재검사를 수행하지 않았다.
 
+현재 소스 기록은 `c5e0acc4f5918caf22f49ddcf190d30bf3d0f58f`에서 관리형
+`7ee3e52f589c456aaf7558433f5241d6`으로 실제 재실행해 갱신했다. admission은 선행 요청과
+CPU 부하로 120초 대기했으며 실행된 14단계는 PASS했다: 전체 타입·build, native 162개,
+projection 3개·RDF 반례 10개, engineering 25개, portable 12개, 작업트리 51개,
+개발 진행 83개와 RDF/SHACL·binding/doc 검사다. 묶음의 중복을 합산하지 않는다.
+
+그 뒤 commit 대기 fixture가 20ms 안에 commit을 시작한다고 가정하던 부분을 없애고,
+실제 commit 진입을 관측한 뒤 abort하도록 변경했다. 순수 timeout fixture에는 500ms를
+주어 검사 시작 전 스케줄 지연과 미해결 callback 자체를 구별한다. 이는 제품 한도를
+늘린 변경이 아니다. 이 **후속 fixture의 재검사** 요청 `353d551085fc4bfabca160ab305ecffe`는
+공유 슬롯 포화로 180초 admission deadline에 거부(exit 125)됐으며 명령은 시작되지 않았다.
+따라서 이 변경에 대한 새 PASS를 기록하지 않는다. Linux 전체 검사의 명시적 Python
+환경 설정도 README에 추가했다. 현재 source 이력 projection을 갱신한 뒤 고정 후보의
+전체 Node 22/24 회귀에서 fixture까지 확인해야 한다. 설치 gate timeout은 계속 미해결이다.
+
+
 
 
 ## 2026-11-09 Lean 안정화·B4 Linux 코어 인수 완료
