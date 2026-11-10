@@ -19,6 +19,7 @@ registry는 표준 processor, 실행 권한 또는 적합성 인증서가 아니
 |---|---|
 | `IMPLEMENTED_BOUNDED` | pin한 USL 소스의 명시된 기능 범위. upstream 제품 전체나 표준 전체의 구현이 아님 |
 | `DELEGATED_TEST_TOOLING` | 고정 repository fixture에 쓰는 RDFLib/pySHACL 등. 일반 runtime engine으로 사용할 수 없음 |
+| `DELEGATED_OWNER_RUNTIME` | pin한 adapter를 통해 별도로 등록한 owner engine에 위임할 범위. 선언 일치가 owner 등록·접근·실행을 대신하지 않음 |
 | `UNSUPPORTED` | 요청을 거부하고 후속 package·담당을 남김 |
 | `RESEARCH_REQUIRED` | edition·규범 접근·adapter 범위의 추가 확인이 필요하며 요청을 거부함 |
 
@@ -54,7 +55,7 @@ source commit은 `b87146693867c2f81f172db2969b7af421afc3b5`이고, revision 5는
 `node --import tsx scripts/record-interchange-profile.ts --check --migration research/standard-profiles/interchange-unicode-migration.json`
 으로 대조한다. 최초 v2와 그 migration은 그대로 남으며 최신 구현으로 바꿔 쓰지 않는다.
 
-CP11은 `assessment:rdfc`와 `technology:S39`의 v2로 연결했다. 현재 revision 6은 정의
+CP11은 `assessment:rdfc`와 `technology:S39`의 v2로 연결했다. 당시 revision 6은 정의
 92개·active ID 74개이며 기존 정의를 모두 보존한다. source commit
 `813dc3f2b361930921e1613d1aaea2bb381fd384`는 canonicalizer·Unicode ordering adapter·
 process/Worker·CP10 입력 경로와 package/lock을 함께 고정한다.
@@ -70,6 +71,31 @@ corpus manifest digest가 공식 원문/예상 결과/license 152개를 간접 �
 RDFC dataset digest를 바꿔 쓰지 않는다. 상세 입력·자원·언어 태그·권한 한계는
 [canonical digest 계약](RDF_CANONICAL_DIGEST.md)을 따른다. registry 자체는 검사 실행이나
 전체 표준 준수 인증이 아니므로 execution/conformance의 미확립 상태를 유지한다.
+
+CP18은 `assessment:rdfs`, `assessment:owl`, `assessment:shacl`,
+`assessment:sparql-query`, `assessment:sparql-update`, `assessment:sparql-results`,
+`technology:S10`의 v2를 추가했다. revision 7은 기존 92개를 보존한 **99개 정의·74개 active
+ID**를 갖는다. [CP18 migration](../research/standard-profiles/graph-engine-migration.json)은
+`node --import tsx scripts/record-graph-engine-profile.ts --check`로 재생한다.
+source `82a17e2e5febe0c9010d20b5479f872ed7d0583e`에 TypeScript adapter, Python worker,
+process/파일 읽기 helper, 패키지 설정과 Python requirements를 함께 pin했다.
+
+새 disposition `DELEGATED_OWNER_RUNTIME`은 `REGISTERED_OWNER_ENGINE` 종류를 요구한다.
+이는 repository 테스트 도구 위임과 구별되며, 일반 runtime 요청에도 일치 결과는
+`DELEGATION_REQUIRED`다. 새 종류를 모르는 기존 reader는 HOLD/거부해야 한다.
+USL 자체의 표준 엔진 구현으로 재표시하거나 engine/source pin을 없애면 거부한다.
+실제 [owner graph-engine SDK](GRAPH_ENGINE_ADAPTER.md)가 별도 등록·현재 권한·dataset
+revision·engine 설정·예산·commit CAS를 검사하며, registry는 그 실행을 하지 않는다.
+
+`ASK`/`SELECT`/`CONSTRUCT`/`DESCRIBE`/`VALIDATE`/`RDFS`/`OWL_RL`/`UPDATE`는
+각 선택 profile의 SDK operation discriminator다. `usl-graph-engine-result/v1`은
+`GraphEngineResult` TypeScript 결과 형식의 선언 별칭이며 새 wire protocol이 아니다.
+추론은 `RDFLIB_RDFS_CLOSURE_NO_AXIOMS`와 `OWLRL_CLOSURE_NO_AXIOMS`로 한정한다.
+`assessment:sparql-results`는 typed USL 결과만 가리키며 SPARQL Results
+JSON/XML/CSV/TSV 직렬화 지원이 아니다. 실제 GQL 엔진은 여전히 UNSUPPORTED다.
+선택 구현의 집중 검사는 audit에 있고, 설치 gate timeout·독립 전체 표준 적합성·운영 owner
+인수는 미완료로 유지한다. 새 선언의 `executionForRegistryVersion: NOT_RUN`과
+`conformance: NOT_ESTABLISHED_BY_REGISTRY`는 실행 결과로 덮어쓰지 않는다.
 
 각 profile은 원래 source record와 그 digest, edition 출처, term·입출력 syntax·operation
 방향, entailment·context 정책, loss report, 자원 allowance, engine/검사 정의 pin,
@@ -161,7 +187,11 @@ builder는 초기 기록을 만들고, 이후에는 그 기록이 그대로 보�
 다른 내용으로 덮어쓰지 않는다. 후속 registry는 이전 profile을 유지하고 새 버전·명시적
 migration plan을 추가해야 한다. builder의 baseline 보존 검사는 runtime/conformance 검사가 아니다.
 
-현재 Node 22.23.4/24.20.0에서 계약 검사 **12개씩 통과**했다. 원래 74개 ID/record,
+초기 Node 22.23.4/24.20.0 계약 검사 **12개씩 통과** 기록을 보존한다. 원래 74개 ID/record,
 손실·방향·scope·예산·규범 접근, source/버전/역할 변조 및 migration 반례를 확인했다.
 새 모듈의 엄격한 타입 검사도 통과했다. 기록과 실행 범위는 [audit](../audit/README.md)에
 보존하며, 이 결과를 74개 표준/제품의 runtime 구현 완료로 합치지 않는다.
+
+CP18 연결 후 기존 migration을 포함한 통합 registry 검사 **31개가 Node 22/24 각각 PASS**했다.
+변경 파일 strict 타입 검사와 역사적 Git blob 대조도 PASS했다. 이 검사는 선언·이력·거부
+조건의 증거이며 실제 설치 gate나 전체 표준 적합성 결과가 아니다.

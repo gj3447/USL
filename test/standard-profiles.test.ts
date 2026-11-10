@@ -63,9 +63,14 @@ test("CP09: independent registry/profile pins and exact versions prevent silent 
 })
 
 test("CP09: fixture SHACL delegation is not a runtime standard engine", () => {
-  const rejected = evaluateStandardProfile(registry, request("assessment:shacl"))
+  // Keep testing the preserved v1 fixture-only contract after later runtime profiles.
+  const old = profile("assessment:shacl"), historical = clone()
+  const selected = { coverageId: old.coverageId, profileId: old.id, version: old.version, profileDigest: old.digest }
+  historical.active[historical.active.findIndex((s: any) => s.coverageId === old.coverageId)] = selected
+  const r = { ...request(old.coverageId), ...selected, registryDigest: contractDigest(historical) }
+  const rejected = evaluateStandardProfile(historical, r)
   assert.ok(rejected.reasons.includes("TEST_TOOLING_IS_NOT_A_RUNTIME_ENGINE"))
-  const declared = evaluateStandardProfile(registry, request("assessment:shacl", { executionContext: "REPOSITORY_FIXTURE" }))
+  const declared = evaluateStandardProfile(historical, { ...r, executionContext: "REPOSITORY_FIXTURE" })
   assert.equal(declared.status, "DELEGATION_REQUIRED"); assert.equal(declared.actualExecution, "NOT_PERFORMED")
 })
 

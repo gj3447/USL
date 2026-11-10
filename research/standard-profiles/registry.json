@@ -1,7 +1,7 @@
 {
   "schema": "usl-standard-profile-registry/v1",
   "id": "urn:usl:standard-profiles:baseline-74",
-  "revision": 6,
+  "revision": 7,
   "authority": "SECONDARY_AI",
   "overallVerdict": "NOT_A_STANDARDS_SUPERSET",
   "inputs": [
@@ -172,6 +172,34 @@
     {
       "path": "licenses/rdf-canonize-BSD-3-Clause.txt",
       "digest": "sha256:ce809f30d8416b87c46a5affa6e5f8cdad868df31045986ea510bed856b397aa"
+    },
+    {
+      "path": "docs/GRAPH_ENGINE_ADAPTER.md",
+      "digest": "sha256:232313937fe785720faee3eedb546ec78bbe661e65b9b4133ff4279dd33193b0"
+    },
+    {
+      "path": "test/graph-engine-adapter.test.ts",
+      "digest": "sha256:0345676524f966cb0e2eedc9260d00f1c006cf26b395cded2c547f7311edd594"
+    },
+    {
+      "path": "test/graph-engine-rdflib.test.ts",
+      "digest": "sha256:f7d0bc3c4fcb5acbaa921d99ed6e3f91307fc072bf5e3c31a8a58e8faa53ae34"
+    },
+    {
+      "path": "test/graph-engine-fixture.ts",
+      "digest": "sha256:730e538fdc1ee1a52e996425ee5aa723467d0c5db0fcd365f0c8f93d7d299a35"
+    },
+    {
+      "path": "test/python-engine-runtime-fixture.ts",
+      "digest": "sha256:c2569c476fc91f711f1234a046c0e1e147771fd7d03b0283d527f4887e4383f7"
+    },
+    {
+      "path": "test/cli-package-bin.integration.ts",
+      "digest": "sha256:f192ebd4926827344b58f14b8ce9107998c644ab8a2a6c691b313db3521ff8f0"
+    },
+    {
+      "path": ".github/workflows/verify.yml",
+      "digest": "sha256:48795104bfbbab9236013ae414211adf3685b5541c7c2793157800b89c18ced4"
     }
   ],
   "implementationBaseline": "62fb18613ef32136117314aabb36604705413859",
@@ -17248,6 +17276,1996 @@
       },
       "fullRequirementCompletion": "NOT_ESTABLISHED",
       "digest": "sha256:f213bb20e96eec58f95df70bce0aaddd1cdded63f86ffba8513c64e98de3f54a"
+    },
+    {
+      "id": "urn:usl:standard-profile:assessment%3Ardfs",
+      "version": 2,
+      "coverageId": "assessment:rdfs",
+      "kind": "ASSESSMENT",
+      "title": "RDF/RDFS semantics / subclass / domain / range",
+      "origin": {
+        "sourcePath": "research/standards-coverage/coverage.json",
+        "sourceDigest": "sha256:ae16473f590aaf4c70402fba2c21ef23d67aa66734247b2cfeac6e8c569a7f19",
+        "record": {
+          "id": "assessment:rdfs",
+          "title": "RDF/RDFS semantics / subclass / domain / range",
+          "sourceIds": [
+            "source:rdf-semantics",
+            "source:rdfs"
+          ],
+          "localSourceIds": [
+            "local:src/domain-profile.ts",
+            "local:src/integrations/resource-graph.ts"
+          ],
+          "observationIds": [
+            "observation:standards-profile-subset"
+          ],
+          "checkIds": [
+            "check:rdfs"
+          ],
+          "stepId": "step:S2",
+          "coverage": "NOT_IMPLEMENTED",
+          "scope": "DomainProfile은 선언된 role/type IRI와 metadata의 정확한 일치를 검사한다.",
+          "limitation": "RDFS entailment closure를 수행하지 않는다는 명시적 코드 계약이다. metadata 검사 probe는 RDFS 규범 테스트가 아니다.",
+          "authority": "SECONDARY_AI"
+        },
+        "recordDigest": "sha256:8543bb6e014928ccd8d2c59ad3d961872cf8c7b7e2b56860a5cc616e39986300",
+        "status": "HISTORICAL_RECORD_PRESERVED"
+      },
+      "disposition": "DELEGATED_OWNER_RUNTIME",
+      "scope": "RDFS_Semantics closure on the explicitly selected graph; subclass/type fixture compared with direct owlrl execution. Operation names correspond to createGraphEngineAdapter.execute request discriminators; syntax names identify the SDK argument/result types.",
+      "limitation": "No axiomatic triples or datatype axioms; no complete independent RDFS conformance claim. Only the pinned Linux RDFLib/pySHACL/owlrl backend is declared. A separately registered owner and runtime engine descriptor must enforce current permissions and budgets; JS callbacks cannot be preempted for synchronous CPU use.",
+      "editions": [
+        {
+          "sourceId": "source:rdf-semantics",
+          "sourceRecord": {
+            "id": "source:rdf-semantics",
+            "title": "RDF 1.1 Semantics",
+            "url": "https://www.w3.org/TR/rdf11-mt/",
+            "publicationStatus": "W3C_RECOMMENDATION_2014-02-25",
+            "checkedOn": "2026-10-03",
+            "fact": "RDF와 RDFS 해석 및 entailment를 정의한다. 그래프 직렬화 성공과 추론 적합성은 별개다.",
+            "limit": "선택한 명세 범위의 설명이며 USL 구현 적합성을 인증하지 않는다.",
+            "access": "PUBLIC_SPEC_SECTIONS"
+          },
+          "sourceDigest": "sha256:4b4201e9971c54d6753b129f0d309942b312a30d383724892599f7f8eb6c70f2",
+          "publicationClass": "RECOMMENDATION",
+          "normativeAccess": "PUBLIC_SECTIONS",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:rdfs",
+          "sourceRecord": {
+            "id": "source:rdfs",
+            "title": "RDF Schema 1.1",
+            "url": "https://www.w3.org/TR/rdf-schema/",
+            "publicationStatus": "W3C_RECOMMENDATION_2014-02-25",
+            "checkedOn": "2026-10-03",
+            "fact": "class·property·subClassOf·domain·range 어휘와 의미를 제공한다.",
+            "limit": "선택한 명세 범위의 설명이며 USL 구현 적합성을 인증하지 않는다.",
+            "access": "PUBLIC_SPEC_SECTIONS"
+          },
+          "sourceDigest": "sha256:33f707b794ee10ea336efd311a86b46a65364506b58b4facdcee89a73e271093",
+          "publicationClass": "RECOMMENDATION",
+          "normativeAccess": "PUBLIC_SECTIONS",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:usl-graph-engine-profile:v1",
+          "sourceRecord": {
+            "id": "source:usl-graph-engine-profile:v1",
+            "title": "USL registered owner graph-engine selected contract v1",
+            "path": "docs/GRAPH_ENGINE_ADAPTER.md",
+            "sourceCommit": "82a17e2e5febe0c9010d20b5479f872ed7d0583e",
+            "publicationStatus": "LOCAL_CONTRACT",
+            "checkedOn": "2026-11-10",
+            "access": "LOCAL_SOURCE",
+            "fact": "Pinned owner snapshot, separate read/write authority, typed RDF query/validation/inference results, conditional update and UNKNOWN reconciliation through a bounded Linux RDFLib process.",
+            "limit": "Registry selection grants no access and runs no engine. Installed package acceptance, independent standards conformance, real durable owner and non-Linux containment remain separate."
+          },
+          "sourceDigest": "sha256:ebd7e307525c31d7d51d404673a59251f1ad660c6f4598e2edbfb6e97d49b08d",
+          "publicationClass": "LOCAL_CONTRACT",
+          "normativeAccess": "LOCAL_SOURCE",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        }
+      ],
+      "relatedControls": [],
+      "support": {
+        "terms": [
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+          "http://www.w3.org/2000/01/rdf-schema#subClassOf"
+        ],
+        "termSemantics": "EXPLICIT_PROCESSOR_PROFILE",
+        "syntaxes": [
+          "usl-graph-engine-request/v1",
+          "usl-graph-engine-result/v1"
+        ],
+        "operations": [
+          "RDFS"
+        ],
+        "entailments": [
+          "RDFLIB_RDFS_CLOSURE_NO_AXIOMS"
+        ],
+        "routes": [
+          {
+            "operation": "RDFS",
+            "inputSyntax": "usl-graph-engine-request/v1",
+            "outputSyntax": "usl-graph-engine-result/v1"
+          }
+        ],
+        "context": {
+          "mode": "NO_CONTEXT_PROCESSOR",
+          "remoteLoading": "FORBIDDEN",
+          "imports": "NO_AUTO_IMPORTS"
+        }
+      },
+      "engine": {
+        "kind": "REGISTERED_OWNER_ENGINE",
+        "id": "urn:usl:graph-engine:rdflib-inline-v1",
+        "versionPin": "git:82a17e2e5febe0c9010d20b5479f872ed7d0583e;rdflib=7.6.0;pyshacl=0.40.1;owlrl=7.6.2",
+        "sourceCommit": "82a17e2e5febe0c9010d20b5479f872ed7d0583e",
+        "codePins": [
+          {
+            "path": "package-lock.json",
+            "digest": "sha256:8e5799ba25d44778a301c76b9c9fd431ee1d022903b0516bf0dfe23ef9e0ac1e"
+          },
+          {
+            "path": "package.json",
+            "digest": "sha256:b5739e5eb17168463b7afba795a8b29c537f641d33867a0029a5201fdb4da0de"
+          },
+          {
+            "path": "scripts/copy-runtime-assets.mjs",
+            "digest": "sha256:5f1c39dafe814f5ee65b0928cd2f81931042d295a0a3f4a37e50fdd0312467f2"
+          },
+          {
+            "path": "scripts/requirements-standards.txt",
+            "digest": "sha256:8224b4df0e69230aaf879d99ce17c119aac5fd1c37464dfc948f13d6f864aaa6"
+          },
+          {
+            "path": "src/addons/graph-engine-adapter.ts",
+            "digest": "sha256:548605b8a0ed996852ebd98faff5120b1a4349b0cb6fa7f4a36901dc1cffb80d"
+          },
+          {
+            "path": "src/addons/graph-engine-model.ts",
+            "digest": "sha256:a06088d6f09f41b943664ed55ee9941038a2a5bafe528717fe3312fa3a6aee15"
+          },
+          {
+            "path": "src/addons/graph-engine-rdflib.py",
+            "digest": "sha256:037816b1a19eb487bc451b872e1718d8d10f47483fd259c55155b240da22315e"
+          },
+          {
+            "path": "src/addons/graph-engine-rdflib.ts",
+            "digest": "sha256:0b9441714128318d2fe59a3be5b57b137165300accebc8c7a85a004c239174a5"
+          },
+          {
+            "path": "src/addons/standard-interchange-lpg.ts",
+            "digest": "sha256:56b9ff02aac3760f7a08e8b84fb8b84789f0732d6b563d6fd09181e6ff3a966b"
+          },
+          {
+            "path": "src/addons/standard-interchange-model.ts",
+            "digest": "sha256:4f44210b6e5217af3a13e03d0443a6f07351881b2630351f4bcce05d9f24a96a"
+          },
+          {
+            "path": "src/bounded-read.ts",
+            "digest": "sha256:0c80a00c84b4bf7db9be2cf1c399c6911628192e7ef94f9de09fec695f081ce2"
+          },
+          {
+            "path": "src/cli-process.ts",
+            "digest": "sha256:ca8cc9f5fa025a2ef7242e1b9e10c639e61ac76a5240a14fcabfcbf8128bc2cc"
+          },
+          {
+            "path": "src/contract-core.ts",
+            "digest": "sha256:dfa9a3d5387dc9f77afa90c4247b1b0afe2decf824b3f70cca328b5e4891e322"
+          },
+          {
+            "path": "src/json-data.ts",
+            "digest": "sha256:bfd430f5dde0b1d1917acda4d54a80f833989e765e4329ecffe48a5072a2ad8a"
+          },
+          {
+            "path": "src/process-locks.ts",
+            "digest": "sha256:2d2d6fbdca3a3e6939294eb386896f263dc3c76daae79781c2d547debd426a2b"
+          },
+          {
+            "path": "tsconfig.build.json",
+            "digest": "sha256:b4ecd0e74f924ac3b1eb3f74d3e5f6116f2f2abaac06d43c5547c7be6edfe00f"
+          },
+          {
+            "path": "tsconfig.json",
+            "digest": "sha256:30ca9a93e51148cb6791dfe5b757267a0b4455d08ce525c20fe24366c9c023c3"
+          }
+        ]
+      },
+      "suite": {
+        "scope": "REPOSITORY_FIXTURE_ONLY",
+        "definitions": [
+          "test/graph-engine-adapter.test.ts",
+          "test/graph-engine-rdflib.test.ts",
+          "test/cli-package-bin.integration.ts"
+        ],
+        "executionForRegistryVersion": "NOT_RUN",
+        "conformance": "NOT_ESTABLISHED_BY_REGISTRY"
+      },
+      "lossReport": {
+        "mode": "LOSSLESS_WITHIN_PROFILE",
+        "preserved": [
+          "Returned lexical literal/datatype/language, input blank-node scope and new result scope",
+          "Default versus named graph roles, including valid sentinel IRI and empty named graph preservation",
+          "Validation severity/report and distinct error, conflict, committed and unknown effect outcomes"
+        ],
+        "lost": [],
+        "unproven": [
+          "Query projection is the declared operation, not reversible serialization of the original complete dataset",
+          "Full SPARQL/OWL/SHACL/GQL support and external protocols are not established",
+          "Installed package gate timed out; real owner acceptance, OS sandbox isolation and cross-process effect deduplication are not established"
+        ],
+        "evidencePins": [
+          {
+            "path": "docs/GRAPH_ENGINE_ADAPTER.md",
+            "digest": "sha256:232313937fe785720faee3eedb546ec78bbe661e65b9b4133ff4279dd33193b0"
+          },
+          {
+            "path": "test/graph-engine-adapter.test.ts",
+            "digest": "sha256:0345676524f966cb0e2eedc9260d00f1c006cf26b395cded2c547f7311edd594"
+          },
+          {
+            "path": "test/graph-engine-rdflib.test.ts",
+            "digest": "sha256:f7d0bc3c4fcb5acbaa921d99ed6e3f91307fc072bf5e3c31a8a58e8faa53ae34"
+          },
+          {
+            "path": "test/graph-engine-fixture.ts",
+            "digest": "sha256:730e538fdc1ee1a52e996425ee5aa723467d0c5db0fcd365f0c8f93d7d299a35"
+          },
+          {
+            "path": "test/python-engine-runtime-fixture.ts",
+            "digest": "sha256:c2569c476fc91f711f1234a046c0e1e147771fd7d03b0283d527f4887e4383f7"
+          },
+          {
+            "path": "test/cli-package-bin.integration.ts",
+            "digest": "sha256:f192ebd4926827344b58f14b8ce9107998c644ab8a2a6c691b313db3521ff8f0"
+          },
+          {
+            "path": ".github/workflows/verify.yml",
+            "digest": "sha256:48795104bfbbab9236013ae414211adf3685b5541c7c2793157800b89c18ced4"
+          }
+        ]
+      },
+      "budgets": {
+        "maxInputBytes": 4194304,
+        "maxOutputBytes": 8388608,
+        "maxItems": 20000,
+        "maxDurationMs": 30000,
+        "basis": "REQUEST_ALLOWANCE_NOT_RUNTIME_MEASUREMENT"
+      },
+      "migration": {
+        "mode": "EXPLICIT_VERSIONED_PLAN_REQUIRED",
+        "sourcePreservation": "REQUIRED",
+        "unknownVersion": "HOLD"
+      },
+      "followup": {
+        "owner": "USL_PROFILE_OWNER",
+        "packageIds": [
+          "package:CP18",
+          "package:CP19",
+          "package:CP20",
+          "package:CP23"
+        ],
+        "required": "Complete installed-package/current-source integration, independent conformance and scoped owner acceptance. These declarations neither activate a runtime nor grant dataset/endpoint access."
+      },
+      "fullRequirementCompletion": "NOT_ESTABLISHED",
+      "digest": "sha256:2de76c2c0324151825ba519383b4c34f152f9cb293e801238b908e5fda2c3ce0"
+    },
+    {
+      "id": "urn:usl:standard-profile:assessment%3Aowl",
+      "version": 2,
+      "coverageId": "assessment:owl",
+      "kind": "ASSESSMENT",
+      "title": "OWL 2 profiles / reasoning",
+      "origin": {
+        "sourcePath": "research/standards-coverage/coverage.json",
+        "sourceDigest": "sha256:ae16473f590aaf4c70402fba2c21ef23d67aa66734247b2cfeac6e8c569a7f19",
+        "record": {
+          "id": "assessment:owl",
+          "title": "OWL 2 profiles / reasoning",
+          "sourceIds": [
+            "source:owl"
+          ],
+          "localSourceIds": [
+            "local:src/integrations/resource-graph.ts",
+            "local:src/domain-profile.ts",
+            "local:package.json"
+          ],
+          "observationIds": [],
+          "checkIds": [
+            "check:owl"
+          ],
+          "stepId": "step:S2",
+          "coverage": "NOT_IMPLEMENTED",
+          "scope": "USL은 type IRI를 보존할 수 있다.",
+          "limitation": "OWL 언어 처리·일관성 검사·EL/QL/RL reasoning을 제공하지 않는다.",
+          "authority": "SECONDARY_AI"
+        },
+        "recordDigest": "sha256:470d3ee169a95cbacf17448753a00d22cffbf065c206aa4817dd7ba6dfa41fda",
+        "status": "HISTORICAL_RECORD_PRESERVED"
+      },
+      "disposition": "DELEGATED_OWNER_RUNTIME",
+      "scope": "OWLRL_Semantics closure on the explicitly selected graph; transitive-property fixture compared with direct owlrl execution. Operation names correspond to createGraphEngineAdapter.execute request discriminators; syntax names identify the SDK argument/result types.",
+      "limitation": "No unrestricted OWL/DL/EL/QL claim, axiomatic triples, datatype axioms or import fetching. Only the pinned Linux RDFLib/pySHACL/owlrl backend is declared. A separately registered owner and runtime engine descriptor must enforce current permissions and budgets; JS callbacks cannot be preempted for synchronous CPU use.",
+      "editions": [
+        {
+          "sourceId": "source:owl",
+          "sourceRecord": {
+            "id": "source:owl",
+            "title": "OWL 2 Profiles, Second Edition",
+            "url": "https://www.w3.org/TR/owl2-profiles/",
+            "publicationStatus": "W3C_RECOMMENDATION_2012-12-11",
+            "checkedOn": "2026-10-03",
+            "fact": "OWL 2 EL·QL·RL은 서로 다른 언어 제한과 계산 특성을 갖는다.",
+            "limit": "OWL 표기·ontology 로드·특정 entailment regime의 reasoning은 각각 다른 지원 범위다.",
+            "access": "PUBLIC_SPEC_SECTIONS"
+          },
+          "sourceDigest": "sha256:3ff9f7999223c340e4573273c6a0cd9c3df3f77e76bffb360fda38af40fb92de",
+          "publicationClass": "RECOMMENDATION",
+          "normativeAccess": "PUBLIC_SECTIONS",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:usl-graph-engine-profile:v1",
+          "sourceRecord": {
+            "id": "source:usl-graph-engine-profile:v1",
+            "title": "USL registered owner graph-engine selected contract v1",
+            "path": "docs/GRAPH_ENGINE_ADAPTER.md",
+            "sourceCommit": "82a17e2e5febe0c9010d20b5479f872ed7d0583e",
+            "publicationStatus": "LOCAL_CONTRACT",
+            "checkedOn": "2026-11-10",
+            "access": "LOCAL_SOURCE",
+            "fact": "Pinned owner snapshot, separate read/write authority, typed RDF query/validation/inference results, conditional update and UNKNOWN reconciliation through a bounded Linux RDFLib process.",
+            "limit": "Registry selection grants no access and runs no engine. Installed package acceptance, independent standards conformance, real durable owner and non-Linux containment remain separate."
+          },
+          "sourceDigest": "sha256:ebd7e307525c31d7d51d404673a59251f1ad660c6f4598e2edbfb6e97d49b08d",
+          "publicationClass": "LOCAL_CONTRACT",
+          "normativeAccess": "LOCAL_SOURCE",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        }
+      ],
+      "relatedControls": [],
+      "support": {
+        "terms": [
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+          "http://www.w3.org/2002/07/owl#TransitiveProperty"
+        ],
+        "termSemantics": "EXPLICIT_PROCESSOR_PROFILE",
+        "syntaxes": [
+          "usl-graph-engine-request/v1",
+          "usl-graph-engine-result/v1"
+        ],
+        "operations": [
+          "OWL_RL"
+        ],
+        "entailments": [
+          "OWLRL_CLOSURE_NO_AXIOMS"
+        ],
+        "routes": [
+          {
+            "operation": "OWL_RL",
+            "inputSyntax": "usl-graph-engine-request/v1",
+            "outputSyntax": "usl-graph-engine-result/v1"
+          }
+        ],
+        "context": {
+          "mode": "NO_CONTEXT_PROCESSOR",
+          "remoteLoading": "FORBIDDEN",
+          "imports": "NO_AUTO_IMPORTS"
+        }
+      },
+      "engine": {
+        "kind": "REGISTERED_OWNER_ENGINE",
+        "id": "urn:usl:graph-engine:rdflib-inline-v1",
+        "versionPin": "git:82a17e2e5febe0c9010d20b5479f872ed7d0583e;rdflib=7.6.0;pyshacl=0.40.1;owlrl=7.6.2",
+        "sourceCommit": "82a17e2e5febe0c9010d20b5479f872ed7d0583e",
+        "codePins": [
+          {
+            "path": "package-lock.json",
+            "digest": "sha256:8e5799ba25d44778a301c76b9c9fd431ee1d022903b0516bf0dfe23ef9e0ac1e"
+          },
+          {
+            "path": "package.json",
+            "digest": "sha256:b5739e5eb17168463b7afba795a8b29c537f641d33867a0029a5201fdb4da0de"
+          },
+          {
+            "path": "scripts/copy-runtime-assets.mjs",
+            "digest": "sha256:5f1c39dafe814f5ee65b0928cd2f81931042d295a0a3f4a37e50fdd0312467f2"
+          },
+          {
+            "path": "scripts/requirements-standards.txt",
+            "digest": "sha256:8224b4df0e69230aaf879d99ce17c119aac5fd1c37464dfc948f13d6f864aaa6"
+          },
+          {
+            "path": "src/addons/graph-engine-adapter.ts",
+            "digest": "sha256:548605b8a0ed996852ebd98faff5120b1a4349b0cb6fa7f4a36901dc1cffb80d"
+          },
+          {
+            "path": "src/addons/graph-engine-model.ts",
+            "digest": "sha256:a06088d6f09f41b943664ed55ee9941038a2a5bafe528717fe3312fa3a6aee15"
+          },
+          {
+            "path": "src/addons/graph-engine-rdflib.py",
+            "digest": "sha256:037816b1a19eb487bc451b872e1718d8d10f47483fd259c55155b240da22315e"
+          },
+          {
+            "path": "src/addons/graph-engine-rdflib.ts",
+            "digest": "sha256:0b9441714128318d2fe59a3be5b57b137165300accebc8c7a85a004c239174a5"
+          },
+          {
+            "path": "src/addons/standard-interchange-lpg.ts",
+            "digest": "sha256:56b9ff02aac3760f7a08e8b84fb8b84789f0732d6b563d6fd09181e6ff3a966b"
+          },
+          {
+            "path": "src/addons/standard-interchange-model.ts",
+            "digest": "sha256:4f44210b6e5217af3a13e03d0443a6f07351881b2630351f4bcce05d9f24a96a"
+          },
+          {
+            "path": "src/bounded-read.ts",
+            "digest": "sha256:0c80a00c84b4bf7db9be2cf1c399c6911628192e7ef94f9de09fec695f081ce2"
+          },
+          {
+            "path": "src/cli-process.ts",
+            "digest": "sha256:ca8cc9f5fa025a2ef7242e1b9e10c639e61ac76a5240a14fcabfcbf8128bc2cc"
+          },
+          {
+            "path": "src/contract-core.ts",
+            "digest": "sha256:dfa9a3d5387dc9f77afa90c4247b1b0afe2decf824b3f70cca328b5e4891e322"
+          },
+          {
+            "path": "src/json-data.ts",
+            "digest": "sha256:bfd430f5dde0b1d1917acda4d54a80f833989e765e4329ecffe48a5072a2ad8a"
+          },
+          {
+            "path": "src/process-locks.ts",
+            "digest": "sha256:2d2d6fbdca3a3e6939294eb386896f263dc3c76daae79781c2d547debd426a2b"
+          },
+          {
+            "path": "tsconfig.build.json",
+            "digest": "sha256:b4ecd0e74f924ac3b1eb3f74d3e5f6116f2f2abaac06d43c5547c7be6edfe00f"
+          },
+          {
+            "path": "tsconfig.json",
+            "digest": "sha256:30ca9a93e51148cb6791dfe5b757267a0b4455d08ce525c20fe24366c9c023c3"
+          }
+        ]
+      },
+      "suite": {
+        "scope": "REPOSITORY_FIXTURE_ONLY",
+        "definitions": [
+          "test/graph-engine-adapter.test.ts",
+          "test/graph-engine-rdflib.test.ts",
+          "test/cli-package-bin.integration.ts"
+        ],
+        "executionForRegistryVersion": "NOT_RUN",
+        "conformance": "NOT_ESTABLISHED_BY_REGISTRY"
+      },
+      "lossReport": {
+        "mode": "LOSSLESS_WITHIN_PROFILE",
+        "preserved": [
+          "Returned lexical literal/datatype/language, input blank-node scope and new result scope",
+          "Default versus named graph roles, including valid sentinel IRI and empty named graph preservation",
+          "Validation severity/report and distinct error, conflict, committed and unknown effect outcomes"
+        ],
+        "lost": [],
+        "unproven": [
+          "Query projection is the declared operation, not reversible serialization of the original complete dataset",
+          "Full SPARQL/OWL/SHACL/GQL support and external protocols are not established",
+          "Installed package gate timed out; real owner acceptance, OS sandbox isolation and cross-process effect deduplication are not established"
+        ],
+        "evidencePins": [
+          {
+            "path": "docs/GRAPH_ENGINE_ADAPTER.md",
+            "digest": "sha256:232313937fe785720faee3eedb546ec78bbe661e65b9b4133ff4279dd33193b0"
+          },
+          {
+            "path": "test/graph-engine-adapter.test.ts",
+            "digest": "sha256:0345676524f966cb0e2eedc9260d00f1c006cf26b395cded2c547f7311edd594"
+          },
+          {
+            "path": "test/graph-engine-rdflib.test.ts",
+            "digest": "sha256:f7d0bc3c4fcb5acbaa921d99ed6e3f91307fc072bf5e3c31a8a58e8faa53ae34"
+          },
+          {
+            "path": "test/graph-engine-fixture.ts",
+            "digest": "sha256:730e538fdc1ee1a52e996425ee5aa723467d0c5db0fcd365f0c8f93d7d299a35"
+          },
+          {
+            "path": "test/python-engine-runtime-fixture.ts",
+            "digest": "sha256:c2569c476fc91f711f1234a046c0e1e147771fd7d03b0283d527f4887e4383f7"
+          },
+          {
+            "path": "test/cli-package-bin.integration.ts",
+            "digest": "sha256:f192ebd4926827344b58f14b8ce9107998c644ab8a2a6c691b313db3521ff8f0"
+          },
+          {
+            "path": ".github/workflows/verify.yml",
+            "digest": "sha256:48795104bfbbab9236013ae414211adf3685b5541c7c2793157800b89c18ced4"
+          }
+        ]
+      },
+      "budgets": {
+        "maxInputBytes": 4194304,
+        "maxOutputBytes": 8388608,
+        "maxItems": 20000,
+        "maxDurationMs": 30000,
+        "basis": "REQUEST_ALLOWANCE_NOT_RUNTIME_MEASUREMENT"
+      },
+      "migration": {
+        "mode": "EXPLICIT_VERSIONED_PLAN_REQUIRED",
+        "sourcePreservation": "REQUIRED",
+        "unknownVersion": "HOLD"
+      },
+      "followup": {
+        "owner": "USL_PROFILE_OWNER",
+        "packageIds": [
+          "package:CP18",
+          "package:CP19",
+          "package:CP20",
+          "package:CP23"
+        ],
+        "required": "Complete installed-package/current-source integration, independent conformance and scoped owner acceptance. These declarations neither activate a runtime nor grant dataset/endpoint access."
+      },
+      "fullRequirementCompletion": "NOT_ESTABLISHED",
+      "digest": "sha256:fe777b3dba6d218bcc567d9c97d616a7bbf838b58fcfc70cd25aba5df06b0799"
+    },
+    {
+      "id": "urn:usl:standard-profile:assessment%3Ashacl",
+      "version": 2,
+      "coverageId": "assessment:shacl",
+      "kind": "ASSESSMENT",
+      "title": "SHACL shape validation",
+      "origin": {
+        "sourcePath": "research/standards-coverage/coverage.json",
+        "sourceDigest": "sha256:ae16473f590aaf4c70402fba2c21ef23d67aa66734247b2cfeac6e8c569a7f19",
+        "record": {
+          "id": "assessment:shacl",
+          "title": "SHACL shape validation",
+          "sourceIds": [
+            "source:shacl"
+          ],
+          "localSourceIds": [
+            "local:scripts/validate-rdf.py",
+            "local:schemas/resource-graph.shacl.ttl",
+            "local:src/domain-profile.ts"
+          ],
+          "observationIds": [
+            "observation:standards-profile-subset"
+          ],
+          "checkIds": [
+            "check:shacl"
+          ],
+          "stepId": "step:S2",
+          "coverage": "EXTERNAL_TEST_TOOLING",
+          "scope": "rdflib와 pySHACL이 repository fixture와 USL shapes를 실제 검증한다.",
+          "limitation": "이 검증 도구 사용은 USL runtime의 범용 SHACL engine 지원을 뜻하지 않는다. DomainProfile도 SHACL 전체가 아니다.",
+          "authority": "SECONDARY_AI"
+        },
+        "recordDigest": "sha256:4ff27cea9fe44f7d190ea20df9e4b4722a7e655cadc092c7c206e1ec2bbf60ae",
+        "status": "HISTORICAL_RECORD_PRESERVED"
+      },
+      "disposition": "DELEGATED_OWNER_RUNTIME",
+      "scope": "Registered pySHACL validation with typed report, result severity and pinned Warning/Info policy; default-graph-only shapes and an explicitly selected data graph. Operation names correspond to createGraphEngineAdapter.execute request discriminators; syntax names identify the SDK argument/result types.",
+      "limitation": "No JS, imports or external SERVICE/dataset clauses in SPARQL constraints; full SHACL conformance remains unestablished. Only the pinned Linux RDFLib/pySHACL/owlrl backend is declared. A separately registered owner and runtime engine descriptor must enforce current permissions and budgets; JS callbacks cannot be preempted for synchronous CPU use.",
+      "editions": [
+        {
+          "sourceId": "source:shacl",
+          "sourceRecord": {
+            "id": "source:shacl",
+            "title": "SHACL",
+            "url": "https://www.w3.org/TR/2017/REC-shacl-20170720/",
+            "publicationStatus": "W3C_RECOMMENDATION_2017-07-20",
+            "checkedOn": "2026-10-03",
+            "fact": "RDF data graph를 shapes graph에 대조하고 validation report를 만든다.",
+            "limit": "일부 shapes 검사 성공은 SHACL 전체 기능 지원이나 데이터의 현실적 참을 뜻하지 않는다.",
+            "access": "PUBLIC_SPEC_SECTIONS"
+          },
+          "sourceDigest": "sha256:bed2ceae6d9b42ac44d4cfa77b3cb09acd75eabb3c3aa9f275e9f19cc7e18b21",
+          "publicationClass": "RECOMMENDATION",
+          "normativeAccess": "PUBLIC_SECTIONS",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:usl-graph-engine-profile:v1",
+          "sourceRecord": {
+            "id": "source:usl-graph-engine-profile:v1",
+            "title": "USL registered owner graph-engine selected contract v1",
+            "path": "docs/GRAPH_ENGINE_ADAPTER.md",
+            "sourceCommit": "82a17e2e5febe0c9010d20b5479f872ed7d0583e",
+            "publicationStatus": "LOCAL_CONTRACT",
+            "checkedOn": "2026-11-10",
+            "access": "LOCAL_SOURCE",
+            "fact": "Pinned owner snapshot, separate read/write authority, typed RDF query/validation/inference results, conditional update and UNKNOWN reconciliation through a bounded Linux RDFLib process.",
+            "limit": "Registry selection grants no access and runs no engine. Installed package acceptance, independent standards conformance, real durable owner and non-Linux containment remain separate."
+          },
+          "sourceDigest": "sha256:ebd7e307525c31d7d51d404673a59251f1ad660c6f4598e2edbfb6e97d49b08d",
+          "publicationClass": "LOCAL_CONTRACT",
+          "normativeAccess": "LOCAL_SOURCE",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        }
+      ],
+      "relatedControls": [],
+      "support": {
+        "terms": [
+          "http://www.w3.org/ns/shacl#NodeShape",
+          "http://www.w3.org/ns/shacl#targetNode",
+          "http://www.w3.org/ns/shacl#property",
+          "http://www.w3.org/ns/shacl#path",
+          "http://www.w3.org/ns/shacl#minCount",
+          "http://www.w3.org/ns/shacl#severity",
+          "http://www.w3.org/ns/shacl#Warning",
+          "http://www.w3.org/ns/shacl#Info",
+          "http://www.w3.org/ns/shacl#Violation",
+          "http://www.w3.org/ns/shacl#ValidationReport",
+          "http://www.w3.org/ns/shacl#ValidationResult",
+          "http://www.w3.org/ns/shacl#conforms"
+        ],
+        "termSemantics": "EXPLICIT_PROCESSOR_PROFILE",
+        "syntaxes": [
+          "usl-graph-engine-request/v1",
+          "usl-graph-engine-result/v1"
+        ],
+        "operations": [
+          "VALIDATE"
+        ],
+        "entailments": [
+          "NONE"
+        ],
+        "routes": [
+          {
+            "operation": "VALIDATE",
+            "inputSyntax": "usl-graph-engine-request/v1",
+            "outputSyntax": "usl-graph-engine-result/v1"
+          }
+        ],
+        "context": {
+          "mode": "NO_CONTEXT_PROCESSOR",
+          "remoteLoading": "FORBIDDEN",
+          "imports": "NO_AUTO_IMPORTS"
+        }
+      },
+      "engine": {
+        "kind": "REGISTERED_OWNER_ENGINE",
+        "id": "urn:usl:graph-engine:rdflib-inline-v1",
+        "versionPin": "git:82a17e2e5febe0c9010d20b5479f872ed7d0583e;rdflib=7.6.0;pyshacl=0.40.1;owlrl=7.6.2",
+        "sourceCommit": "82a17e2e5febe0c9010d20b5479f872ed7d0583e",
+        "codePins": [
+          {
+            "path": "package-lock.json",
+            "digest": "sha256:8e5799ba25d44778a301c76b9c9fd431ee1d022903b0516bf0dfe23ef9e0ac1e"
+          },
+          {
+            "path": "package.json",
+            "digest": "sha256:b5739e5eb17168463b7afba795a8b29c537f641d33867a0029a5201fdb4da0de"
+          },
+          {
+            "path": "scripts/copy-runtime-assets.mjs",
+            "digest": "sha256:5f1c39dafe814f5ee65b0928cd2f81931042d295a0a3f4a37e50fdd0312467f2"
+          },
+          {
+            "path": "scripts/requirements-standards.txt",
+            "digest": "sha256:8224b4df0e69230aaf879d99ce17c119aac5fd1c37464dfc948f13d6f864aaa6"
+          },
+          {
+            "path": "src/addons/graph-engine-adapter.ts",
+            "digest": "sha256:548605b8a0ed996852ebd98faff5120b1a4349b0cb6fa7f4a36901dc1cffb80d"
+          },
+          {
+            "path": "src/addons/graph-engine-model.ts",
+            "digest": "sha256:a06088d6f09f41b943664ed55ee9941038a2a5bafe528717fe3312fa3a6aee15"
+          },
+          {
+            "path": "src/addons/graph-engine-rdflib.py",
+            "digest": "sha256:037816b1a19eb487bc451b872e1718d8d10f47483fd259c55155b240da22315e"
+          },
+          {
+            "path": "src/addons/graph-engine-rdflib.ts",
+            "digest": "sha256:0b9441714128318d2fe59a3be5b57b137165300accebc8c7a85a004c239174a5"
+          },
+          {
+            "path": "src/addons/standard-interchange-lpg.ts",
+            "digest": "sha256:56b9ff02aac3760f7a08e8b84fb8b84789f0732d6b563d6fd09181e6ff3a966b"
+          },
+          {
+            "path": "src/addons/standard-interchange-model.ts",
+            "digest": "sha256:4f44210b6e5217af3a13e03d0443a6f07351881b2630351f4bcce05d9f24a96a"
+          },
+          {
+            "path": "src/bounded-read.ts",
+            "digest": "sha256:0c80a00c84b4bf7db9be2cf1c399c6911628192e7ef94f9de09fec695f081ce2"
+          },
+          {
+            "path": "src/cli-process.ts",
+            "digest": "sha256:ca8cc9f5fa025a2ef7242e1b9e10c639e61ac76a5240a14fcabfcbf8128bc2cc"
+          },
+          {
+            "path": "src/contract-core.ts",
+            "digest": "sha256:dfa9a3d5387dc9f77afa90c4247b1b0afe2decf824b3f70cca328b5e4891e322"
+          },
+          {
+            "path": "src/json-data.ts",
+            "digest": "sha256:bfd430f5dde0b1d1917acda4d54a80f833989e765e4329ecffe48a5072a2ad8a"
+          },
+          {
+            "path": "src/process-locks.ts",
+            "digest": "sha256:2d2d6fbdca3a3e6939294eb386896f263dc3c76daae79781c2d547debd426a2b"
+          },
+          {
+            "path": "tsconfig.build.json",
+            "digest": "sha256:b4ecd0e74f924ac3b1eb3f74d3e5f6116f2f2abaac06d43c5547c7be6edfe00f"
+          },
+          {
+            "path": "tsconfig.json",
+            "digest": "sha256:30ca9a93e51148cb6791dfe5b757267a0b4455d08ce525c20fe24366c9c023c3"
+          }
+        ]
+      },
+      "suite": {
+        "scope": "REPOSITORY_FIXTURE_ONLY",
+        "definitions": [
+          "test/graph-engine-adapter.test.ts",
+          "test/graph-engine-rdflib.test.ts",
+          "test/cli-package-bin.integration.ts"
+        ],
+        "executionForRegistryVersion": "NOT_RUN",
+        "conformance": "NOT_ESTABLISHED_BY_REGISTRY"
+      },
+      "lossReport": {
+        "mode": "LOSSLESS_WITHIN_PROFILE",
+        "preserved": [
+          "Returned lexical literal/datatype/language, input blank-node scope and new result scope",
+          "Default versus named graph roles, including valid sentinel IRI and empty named graph preservation",
+          "Validation severity/report and distinct error, conflict, committed and unknown effect outcomes"
+        ],
+        "lost": [],
+        "unproven": [
+          "Query projection is the declared operation, not reversible serialization of the original complete dataset",
+          "Full SPARQL/OWL/SHACL/GQL support and external protocols are not established",
+          "Installed package gate timed out; real owner acceptance, OS sandbox isolation and cross-process effect deduplication are not established"
+        ],
+        "evidencePins": [
+          {
+            "path": "docs/GRAPH_ENGINE_ADAPTER.md",
+            "digest": "sha256:232313937fe785720faee3eedb546ec78bbe661e65b9b4133ff4279dd33193b0"
+          },
+          {
+            "path": "test/graph-engine-adapter.test.ts",
+            "digest": "sha256:0345676524f966cb0e2eedc9260d00f1c006cf26b395cded2c547f7311edd594"
+          },
+          {
+            "path": "test/graph-engine-rdflib.test.ts",
+            "digest": "sha256:f7d0bc3c4fcb5acbaa921d99ed6e3f91307fc072bf5e3c31a8a58e8faa53ae34"
+          },
+          {
+            "path": "test/graph-engine-fixture.ts",
+            "digest": "sha256:730e538fdc1ee1a52e996425ee5aa723467d0c5db0fcd365f0c8f93d7d299a35"
+          },
+          {
+            "path": "test/python-engine-runtime-fixture.ts",
+            "digest": "sha256:c2569c476fc91f711f1234a046c0e1e147771fd7d03b0283d527f4887e4383f7"
+          },
+          {
+            "path": "test/cli-package-bin.integration.ts",
+            "digest": "sha256:f192ebd4926827344b58f14b8ce9107998c644ab8a2a6c691b313db3521ff8f0"
+          },
+          {
+            "path": ".github/workflows/verify.yml",
+            "digest": "sha256:48795104bfbbab9236013ae414211adf3685b5541c7c2793157800b89c18ced4"
+          }
+        ]
+      },
+      "budgets": {
+        "maxInputBytes": 4194304,
+        "maxOutputBytes": 8388608,
+        "maxItems": 20000,
+        "maxDurationMs": 30000,
+        "basis": "REQUEST_ALLOWANCE_NOT_RUNTIME_MEASUREMENT"
+      },
+      "migration": {
+        "mode": "EXPLICIT_VERSIONED_PLAN_REQUIRED",
+        "sourcePreservation": "REQUIRED",
+        "unknownVersion": "HOLD"
+      },
+      "followup": {
+        "owner": "USL_PROFILE_OWNER",
+        "packageIds": [
+          "package:CP18",
+          "package:CP19",
+          "package:CP20",
+          "package:CP23"
+        ],
+        "required": "Complete installed-package/current-source integration, independent conformance and scoped owner acceptance. These declarations neither activate a runtime nor grant dataset/endpoint access."
+      },
+      "fullRequirementCompletion": "NOT_ESTABLISHED",
+      "digest": "sha256:7393a7509614303fce64f53d12aeb2baf94df790828bdb5324947c14d1056a5e"
+    },
+    {
+      "id": "urn:usl:standard-profile:assessment%3Asparql-query",
+      "version": 2,
+      "coverageId": "assessment:sparql-query",
+      "kind": "ASSESSMENT",
+      "title": "SPARQL 1.1 Query",
+      "origin": {
+        "sourcePath": "research/standards-coverage/coverage.json",
+        "sourceDigest": "sha256:ae16473f590aaf4c70402fba2c21ef23d67aa66734247b2cfeac6e8c569a7f19",
+        "record": {
+          "id": "assessment:sparql-query",
+          "title": "SPARQL 1.1 Query",
+          "sourceIds": [
+            "source:sparql-query"
+          ],
+          "localSourceIds": [
+            "local:scripts/validate-engineering-rdf.py",
+            "local:package.json"
+          ],
+          "observationIds": [],
+          "checkIds": [
+            "check:sparql-query"
+          ],
+          "stepId": "step:S2",
+          "coverage": "EXTERNAL_TEST_TOOLING",
+          "scope": "Python 검증기가 generated trace에 실제 SELECT/ASK 질의를 수행한다.",
+          "limitation": "USL SDK의 범용 SPARQL query API나 endpoint가 아니다. 제한된 competency queries만 실행한다.",
+          "authority": "SECONDARY_AI"
+        },
+        "recordDigest": "sha256:a5e3817470f63c5f0e14fc8a1619b360265ffd551b39367af6c88a18241135f1",
+        "status": "HISTORICAL_RECORD_PRESERVED"
+      },
+      "disposition": "DELEGATED_OWNER_RUNTIME",
+      "scope": "Registered RDFLib query execution on an owner-pinned snapshot, preserving lexical literals, unbound variables and scoped blank identities. Operation names correspond to createGraphEngineAdapter.execute request discriminators; syntax names identify the SDK argument/result types.",
+      "limitation": "No SERVICE, external FROM, protocol endpoint or complete SPARQL conformance claim. Only the pinned Linux RDFLib/pySHACL/owlrl backend is declared. A separately registered owner and runtime engine descriptor must enforce current permissions and budgets; JS callbacks cannot be preempted for synchronous CPU use.",
+      "editions": [
+        {
+          "sourceId": "source:sparql-query",
+          "sourceRecord": {
+            "id": "source:sparql-query",
+            "title": "SPARQL 1.1 Query",
+            "url": "https://www.w3.org/TR/sparql11-query/",
+            "publicationStatus": "W3C_RECOMMENDATION_2013-03-21",
+            "checkedOn": "2026-10-03",
+            "fact": "RDF dataset 질의의 syntax와 결과 의미를 정의한다.",
+            "limit": "선택한 명세 범위의 설명이며 USL 구현 적합성을 인증하지 않는다.",
+            "access": "PUBLIC_SPEC_SECTIONS"
+          },
+          "sourceDigest": "sha256:0b2ff1df79f0f65f9197d47bd8da5579a3b84efbf07d2fcc913a38c012afed43",
+          "publicationClass": "RECOMMENDATION",
+          "normativeAccess": "PUBLIC_SECTIONS",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:usl-graph-engine-profile:v1",
+          "sourceRecord": {
+            "id": "source:usl-graph-engine-profile:v1",
+            "title": "USL registered owner graph-engine selected contract v1",
+            "path": "docs/GRAPH_ENGINE_ADAPTER.md",
+            "sourceCommit": "82a17e2e5febe0c9010d20b5479f872ed7d0583e",
+            "publicationStatus": "LOCAL_CONTRACT",
+            "checkedOn": "2026-11-10",
+            "access": "LOCAL_SOURCE",
+            "fact": "Pinned owner snapshot, separate read/write authority, typed RDF query/validation/inference results, conditional update and UNKNOWN reconciliation through a bounded Linux RDFLib process.",
+            "limit": "Registry selection grants no access and runs no engine. Installed package acceptance, independent standards conformance, real durable owner and non-Linux containment remain separate."
+          },
+          "sourceDigest": "sha256:ebd7e307525c31d7d51d404673a59251f1ad660c6f4598e2edbfb6e97d49b08d",
+          "publicationClass": "LOCAL_CONTRACT",
+          "normativeAccess": "LOCAL_SOURCE",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        }
+      ],
+      "relatedControls": [],
+      "support": {
+        "terms": [],
+        "termSemantics": "VOCABULARY_OR_PRESERVATION_ONLY",
+        "syntaxes": [
+          "usl-graph-engine-request/v1",
+          "usl-graph-engine-result/v1"
+        ],
+        "operations": [
+          "ASK",
+          "SELECT",
+          "CONSTRUCT",
+          "DESCRIBE"
+        ],
+        "entailments": [
+          "NONE"
+        ],
+        "routes": [
+          {
+            "operation": "ASK",
+            "inputSyntax": "usl-graph-engine-request/v1",
+            "outputSyntax": "usl-graph-engine-result/v1"
+          },
+          {
+            "operation": "SELECT",
+            "inputSyntax": "usl-graph-engine-request/v1",
+            "outputSyntax": "usl-graph-engine-result/v1"
+          },
+          {
+            "operation": "CONSTRUCT",
+            "inputSyntax": "usl-graph-engine-request/v1",
+            "outputSyntax": "usl-graph-engine-result/v1"
+          },
+          {
+            "operation": "DESCRIBE",
+            "inputSyntax": "usl-graph-engine-request/v1",
+            "outputSyntax": "usl-graph-engine-result/v1"
+          }
+        ],
+        "context": {
+          "mode": "NO_CONTEXT_PROCESSOR",
+          "remoteLoading": "FORBIDDEN",
+          "imports": "NO_AUTO_IMPORTS"
+        }
+      },
+      "engine": {
+        "kind": "REGISTERED_OWNER_ENGINE",
+        "id": "urn:usl:graph-engine:rdflib-inline-v1",
+        "versionPin": "git:82a17e2e5febe0c9010d20b5479f872ed7d0583e;rdflib=7.6.0;pyshacl=0.40.1;owlrl=7.6.2",
+        "sourceCommit": "82a17e2e5febe0c9010d20b5479f872ed7d0583e",
+        "codePins": [
+          {
+            "path": "package-lock.json",
+            "digest": "sha256:8e5799ba25d44778a301c76b9c9fd431ee1d022903b0516bf0dfe23ef9e0ac1e"
+          },
+          {
+            "path": "package.json",
+            "digest": "sha256:b5739e5eb17168463b7afba795a8b29c537f641d33867a0029a5201fdb4da0de"
+          },
+          {
+            "path": "scripts/copy-runtime-assets.mjs",
+            "digest": "sha256:5f1c39dafe814f5ee65b0928cd2f81931042d295a0a3f4a37e50fdd0312467f2"
+          },
+          {
+            "path": "scripts/requirements-standards.txt",
+            "digest": "sha256:8224b4df0e69230aaf879d99ce17c119aac5fd1c37464dfc948f13d6f864aaa6"
+          },
+          {
+            "path": "src/addons/graph-engine-adapter.ts",
+            "digest": "sha256:548605b8a0ed996852ebd98faff5120b1a4349b0cb6fa7f4a36901dc1cffb80d"
+          },
+          {
+            "path": "src/addons/graph-engine-model.ts",
+            "digest": "sha256:a06088d6f09f41b943664ed55ee9941038a2a5bafe528717fe3312fa3a6aee15"
+          },
+          {
+            "path": "src/addons/graph-engine-rdflib.py",
+            "digest": "sha256:037816b1a19eb487bc451b872e1718d8d10f47483fd259c55155b240da22315e"
+          },
+          {
+            "path": "src/addons/graph-engine-rdflib.ts",
+            "digest": "sha256:0b9441714128318d2fe59a3be5b57b137165300accebc8c7a85a004c239174a5"
+          },
+          {
+            "path": "src/addons/standard-interchange-lpg.ts",
+            "digest": "sha256:56b9ff02aac3760f7a08e8b84fb8b84789f0732d6b563d6fd09181e6ff3a966b"
+          },
+          {
+            "path": "src/addons/standard-interchange-model.ts",
+            "digest": "sha256:4f44210b6e5217af3a13e03d0443a6f07351881b2630351f4bcce05d9f24a96a"
+          },
+          {
+            "path": "src/bounded-read.ts",
+            "digest": "sha256:0c80a00c84b4bf7db9be2cf1c399c6911628192e7ef94f9de09fec695f081ce2"
+          },
+          {
+            "path": "src/cli-process.ts",
+            "digest": "sha256:ca8cc9f5fa025a2ef7242e1b9e10c639e61ac76a5240a14fcabfcbf8128bc2cc"
+          },
+          {
+            "path": "src/contract-core.ts",
+            "digest": "sha256:dfa9a3d5387dc9f77afa90c4247b1b0afe2decf824b3f70cca328b5e4891e322"
+          },
+          {
+            "path": "src/json-data.ts",
+            "digest": "sha256:bfd430f5dde0b1d1917acda4d54a80f833989e765e4329ecffe48a5072a2ad8a"
+          },
+          {
+            "path": "src/process-locks.ts",
+            "digest": "sha256:2d2d6fbdca3a3e6939294eb386896f263dc3c76daae79781c2d547debd426a2b"
+          },
+          {
+            "path": "tsconfig.build.json",
+            "digest": "sha256:b4ecd0e74f924ac3b1eb3f74d3e5f6116f2f2abaac06d43c5547c7be6edfe00f"
+          },
+          {
+            "path": "tsconfig.json",
+            "digest": "sha256:30ca9a93e51148cb6791dfe5b757267a0b4455d08ce525c20fe24366c9c023c3"
+          }
+        ]
+      },
+      "suite": {
+        "scope": "REPOSITORY_FIXTURE_ONLY",
+        "definitions": [
+          "test/graph-engine-adapter.test.ts",
+          "test/graph-engine-rdflib.test.ts",
+          "test/cli-package-bin.integration.ts"
+        ],
+        "executionForRegistryVersion": "NOT_RUN",
+        "conformance": "NOT_ESTABLISHED_BY_REGISTRY"
+      },
+      "lossReport": {
+        "mode": "LOSSLESS_WITHIN_PROFILE",
+        "preserved": [
+          "Returned lexical literal/datatype/language, input blank-node scope and new result scope",
+          "Default versus named graph roles, including valid sentinel IRI and empty named graph preservation",
+          "Validation severity/report and distinct error, conflict, committed and unknown effect outcomes"
+        ],
+        "lost": [],
+        "unproven": [
+          "Query projection is the declared operation, not reversible serialization of the original complete dataset",
+          "Full SPARQL/OWL/SHACL/GQL support and external protocols are not established",
+          "Installed package gate timed out; real owner acceptance, OS sandbox isolation and cross-process effect deduplication are not established"
+        ],
+        "evidencePins": [
+          {
+            "path": "docs/GRAPH_ENGINE_ADAPTER.md",
+            "digest": "sha256:232313937fe785720faee3eedb546ec78bbe661e65b9b4133ff4279dd33193b0"
+          },
+          {
+            "path": "test/graph-engine-adapter.test.ts",
+            "digest": "sha256:0345676524f966cb0e2eedc9260d00f1c006cf26b395cded2c547f7311edd594"
+          },
+          {
+            "path": "test/graph-engine-rdflib.test.ts",
+            "digest": "sha256:f7d0bc3c4fcb5acbaa921d99ed6e3f91307fc072bf5e3c31a8a58e8faa53ae34"
+          },
+          {
+            "path": "test/graph-engine-fixture.ts",
+            "digest": "sha256:730e538fdc1ee1a52e996425ee5aa723467d0c5db0fcd365f0c8f93d7d299a35"
+          },
+          {
+            "path": "test/python-engine-runtime-fixture.ts",
+            "digest": "sha256:c2569c476fc91f711f1234a046c0e1e147771fd7d03b0283d527f4887e4383f7"
+          },
+          {
+            "path": "test/cli-package-bin.integration.ts",
+            "digest": "sha256:f192ebd4926827344b58f14b8ce9107998c644ab8a2a6c691b313db3521ff8f0"
+          },
+          {
+            "path": ".github/workflows/verify.yml",
+            "digest": "sha256:48795104bfbbab9236013ae414211adf3685b5541c7c2793157800b89c18ced4"
+          }
+        ]
+      },
+      "budgets": {
+        "maxInputBytes": 4194304,
+        "maxOutputBytes": 8388608,
+        "maxItems": 20000,
+        "maxDurationMs": 30000,
+        "basis": "REQUEST_ALLOWANCE_NOT_RUNTIME_MEASUREMENT"
+      },
+      "migration": {
+        "mode": "EXPLICIT_VERSIONED_PLAN_REQUIRED",
+        "sourcePreservation": "REQUIRED",
+        "unknownVersion": "HOLD"
+      },
+      "followup": {
+        "owner": "USL_PROFILE_OWNER",
+        "packageIds": [
+          "package:CP18",
+          "package:CP19",
+          "package:CP20",
+          "package:CP23"
+        ],
+        "required": "Complete installed-package/current-source integration, independent conformance and scoped owner acceptance. These declarations neither activate a runtime nor grant dataset/endpoint access."
+      },
+      "fullRequirementCompletion": "NOT_ESTABLISHED",
+      "digest": "sha256:78d23063ff630bc4942df386034b4dd13e65bc20c936570195a679eff7d95007"
+    },
+    {
+      "id": "urn:usl:standard-profile:assessment%3Asparql-update",
+      "version": 2,
+      "coverageId": "assessment:sparql-update",
+      "kind": "ASSESSMENT",
+      "title": "SPARQL Update / Protocol / Graph Store",
+      "origin": {
+        "sourcePath": "research/standards-coverage/coverage.json",
+        "sourceDigest": "sha256:ae16473f590aaf4c70402fba2c21ef23d67aa66734247b2cfeac6e8c569a7f19",
+        "record": {
+          "id": "assessment:sparql-update",
+          "title": "SPARQL Update / Protocol / Graph Store",
+          "sourceIds": [
+            "source:sparql-update",
+            "source:sparql-protocol",
+            "source:graph-store"
+          ],
+          "localSourceIds": [
+            "local:package.json",
+            "local:src/capabilities.ts"
+          ],
+          "observationIds": [],
+          "checkIds": [
+            "check:sparql-update"
+          ],
+          "stepId": "step:S2",
+          "coverage": "NOT_IMPLEMENTED",
+          "scope": "USL link 선언 또는 host callback 연결과 별개인 protocol 영역이다.",
+          "limitation": "SPARQL update/service 또는 Graph Store HTTP를 구현한 USL driver는 없다.",
+          "authority": "SECONDARY_AI"
+        },
+        "recordDigest": "sha256:cfc2d79cc62edc2f2e7621bb147f5acfc983430adf5510bf21a05da477fd1782",
+        "status": "HISTORICAL_RECORD_PRESERVED"
+      },
+      "disposition": "DELEGATED_OWNER_RUNTIME",
+      "scope": "In-memory update proposal followed by separately authorized owner revision/state CAS and operation-ID verification; explicit UNKNOWN reconciliation. Operation names correspond to createGraphEngineAdapter.execute request discriminators; syntax names identify the SDK argument/result types.",
+      "limitation": "No LOAD, remote protocol/Graph Store, automatic retry, durable owner implementation or cross-owner exactly-once guarantee. Only the pinned Linux RDFLib/pySHACL/owlrl backend is declared. A separately registered owner and runtime engine descriptor must enforce current permissions and budgets; JS callbacks cannot be preempted for synchronous CPU use.",
+      "editions": [
+        {
+          "sourceId": "source:sparql-update",
+          "sourceRecord": {
+            "id": "source:sparql-update",
+            "title": "SPARQL 1.1 Update",
+            "url": "https://www.w3.org/TR/sparql11-update/",
+            "publicationStatus": "W3C_RECOMMENDATION_2013-03-21",
+            "checkedOn": "2026-10-03",
+            "fact": "RDF graph 및 dataset 변경 작업의 의미를 정의한다.",
+            "limit": "선택한 명세 범위의 설명이며 USL 구현 적합성을 인증하지 않는다.",
+            "access": "PUBLIC_SPEC_SECTIONS"
+          },
+          "sourceDigest": "sha256:6bf5a7e413f0fc34404108e306ba438819f13d1fa499a93e97db6a12a6d0a683",
+          "publicationClass": "RECOMMENDATION",
+          "normativeAccess": "PUBLIC_SECTIONS",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:sparql-protocol",
+          "sourceRecord": {
+            "id": "source:sparql-protocol",
+            "title": "SPARQL 1.1 Protocol",
+            "url": "https://www.w3.org/TR/sparql11-protocol/",
+            "publicationStatus": "W3C_RECOMMENDATION_2013-03-21",
+            "checkedOn": "2026-10-03",
+            "fact": "query와 update를 전달하는 HTTP protocol 동작을 정의한다.",
+            "limit": "선택한 명세 범위의 설명이며 USL 구현 적합성을 인증하지 않는다.",
+            "access": "PUBLIC_SPEC_SECTIONS"
+          },
+          "sourceDigest": "sha256:dc37af966bbf15ca7fb108bdcea2575f83c6e4e31e78ecd5705eac82d7ac8619",
+          "publicationClass": "RECOMMENDATION",
+          "normativeAccess": "PUBLIC_SECTIONS",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:graph-store",
+          "sourceRecord": {
+            "id": "source:graph-store",
+            "title": "SPARQL 1.1 Graph Store HTTP Protocol",
+            "url": "https://www.w3.org/TR/sparql11-http-rdf-update/",
+            "publicationStatus": "W3C_RECOMMENDATION_2013-03-21",
+            "checkedOn": "2026-10-03",
+            "fact": "HTTP로 RDF graph store를 관리하는 protocol이다.",
+            "limit": "선택한 명세 범위의 설명이며 USL 구현 적합성을 인증하지 않는다.",
+            "access": "PUBLIC_SPEC_SECTIONS"
+          },
+          "sourceDigest": "sha256:2f71a5fd25db220f0d10cbbabf5aa9dc57d687562dc20ad083d1a2d3311df13b",
+          "publicationClass": "RECOMMENDATION",
+          "normativeAccess": "PUBLIC_SECTIONS",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:usl-graph-engine-profile:v1",
+          "sourceRecord": {
+            "id": "source:usl-graph-engine-profile:v1",
+            "title": "USL registered owner graph-engine selected contract v1",
+            "path": "docs/GRAPH_ENGINE_ADAPTER.md",
+            "sourceCommit": "82a17e2e5febe0c9010d20b5479f872ed7d0583e",
+            "publicationStatus": "LOCAL_CONTRACT",
+            "checkedOn": "2026-11-10",
+            "access": "LOCAL_SOURCE",
+            "fact": "Pinned owner snapshot, separate read/write authority, typed RDF query/validation/inference results, conditional update and UNKNOWN reconciliation through a bounded Linux RDFLib process.",
+            "limit": "Registry selection grants no access and runs no engine. Installed package acceptance, independent standards conformance, real durable owner and non-Linux containment remain separate."
+          },
+          "sourceDigest": "sha256:ebd7e307525c31d7d51d404673a59251f1ad660c6f4598e2edbfb6e97d49b08d",
+          "publicationClass": "LOCAL_CONTRACT",
+          "normativeAccess": "LOCAL_SOURCE",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        }
+      ],
+      "relatedControls": [],
+      "support": {
+        "terms": [],
+        "termSemantics": "VOCABULARY_OR_PRESERVATION_ONLY",
+        "syntaxes": [
+          "usl-graph-engine-request/v1",
+          "usl-graph-engine-result/v1"
+        ],
+        "operations": [
+          "UPDATE"
+        ],
+        "entailments": [
+          "NONE"
+        ],
+        "routes": [
+          {
+            "operation": "UPDATE",
+            "inputSyntax": "usl-graph-engine-request/v1",
+            "outputSyntax": "usl-graph-engine-result/v1"
+          }
+        ],
+        "context": {
+          "mode": "NO_CONTEXT_PROCESSOR",
+          "remoteLoading": "FORBIDDEN",
+          "imports": "NO_AUTO_IMPORTS"
+        }
+      },
+      "engine": {
+        "kind": "REGISTERED_OWNER_ENGINE",
+        "id": "urn:usl:graph-engine:rdflib-inline-v1",
+        "versionPin": "git:82a17e2e5febe0c9010d20b5479f872ed7d0583e;rdflib=7.6.0;pyshacl=0.40.1;owlrl=7.6.2",
+        "sourceCommit": "82a17e2e5febe0c9010d20b5479f872ed7d0583e",
+        "codePins": [
+          {
+            "path": "package-lock.json",
+            "digest": "sha256:8e5799ba25d44778a301c76b9c9fd431ee1d022903b0516bf0dfe23ef9e0ac1e"
+          },
+          {
+            "path": "package.json",
+            "digest": "sha256:b5739e5eb17168463b7afba795a8b29c537f641d33867a0029a5201fdb4da0de"
+          },
+          {
+            "path": "scripts/copy-runtime-assets.mjs",
+            "digest": "sha256:5f1c39dafe814f5ee65b0928cd2f81931042d295a0a3f4a37e50fdd0312467f2"
+          },
+          {
+            "path": "scripts/requirements-standards.txt",
+            "digest": "sha256:8224b4df0e69230aaf879d99ce17c119aac5fd1c37464dfc948f13d6f864aaa6"
+          },
+          {
+            "path": "src/addons/graph-engine-adapter.ts",
+            "digest": "sha256:548605b8a0ed996852ebd98faff5120b1a4349b0cb6fa7f4a36901dc1cffb80d"
+          },
+          {
+            "path": "src/addons/graph-engine-model.ts",
+            "digest": "sha256:a06088d6f09f41b943664ed55ee9941038a2a5bafe528717fe3312fa3a6aee15"
+          },
+          {
+            "path": "src/addons/graph-engine-rdflib.py",
+            "digest": "sha256:037816b1a19eb487bc451b872e1718d8d10f47483fd259c55155b240da22315e"
+          },
+          {
+            "path": "src/addons/graph-engine-rdflib.ts",
+            "digest": "sha256:0b9441714128318d2fe59a3be5b57b137165300accebc8c7a85a004c239174a5"
+          },
+          {
+            "path": "src/addons/standard-interchange-lpg.ts",
+            "digest": "sha256:56b9ff02aac3760f7a08e8b84fb8b84789f0732d6b563d6fd09181e6ff3a966b"
+          },
+          {
+            "path": "src/addons/standard-interchange-model.ts",
+            "digest": "sha256:4f44210b6e5217af3a13e03d0443a6f07351881b2630351f4bcce05d9f24a96a"
+          },
+          {
+            "path": "src/bounded-read.ts",
+            "digest": "sha256:0c80a00c84b4bf7db9be2cf1c399c6911628192e7ef94f9de09fec695f081ce2"
+          },
+          {
+            "path": "src/cli-process.ts",
+            "digest": "sha256:ca8cc9f5fa025a2ef7242e1b9e10c639e61ac76a5240a14fcabfcbf8128bc2cc"
+          },
+          {
+            "path": "src/contract-core.ts",
+            "digest": "sha256:dfa9a3d5387dc9f77afa90c4247b1b0afe2decf824b3f70cca328b5e4891e322"
+          },
+          {
+            "path": "src/json-data.ts",
+            "digest": "sha256:bfd430f5dde0b1d1917acda4d54a80f833989e765e4329ecffe48a5072a2ad8a"
+          },
+          {
+            "path": "src/process-locks.ts",
+            "digest": "sha256:2d2d6fbdca3a3e6939294eb386896f263dc3c76daae79781c2d547debd426a2b"
+          },
+          {
+            "path": "tsconfig.build.json",
+            "digest": "sha256:b4ecd0e74f924ac3b1eb3f74d3e5f6116f2f2abaac06d43c5547c7be6edfe00f"
+          },
+          {
+            "path": "tsconfig.json",
+            "digest": "sha256:30ca9a93e51148cb6791dfe5b757267a0b4455d08ce525c20fe24366c9c023c3"
+          }
+        ]
+      },
+      "suite": {
+        "scope": "REPOSITORY_FIXTURE_ONLY",
+        "definitions": [
+          "test/graph-engine-adapter.test.ts",
+          "test/graph-engine-rdflib.test.ts",
+          "test/cli-package-bin.integration.ts"
+        ],
+        "executionForRegistryVersion": "NOT_RUN",
+        "conformance": "NOT_ESTABLISHED_BY_REGISTRY"
+      },
+      "lossReport": {
+        "mode": "LOSSLESS_WITHIN_PROFILE",
+        "preserved": [
+          "Returned lexical literal/datatype/language, input blank-node scope and new result scope",
+          "Default versus named graph roles, including valid sentinel IRI and empty named graph preservation",
+          "Validation severity/report and distinct error, conflict, committed and unknown effect outcomes"
+        ],
+        "lost": [],
+        "unproven": [
+          "Query projection is the declared operation, not reversible serialization of the original complete dataset",
+          "Full SPARQL/OWL/SHACL/GQL support and external protocols are not established",
+          "Installed package gate timed out; real owner acceptance, OS sandbox isolation and cross-process effect deduplication are not established"
+        ],
+        "evidencePins": [
+          {
+            "path": "docs/GRAPH_ENGINE_ADAPTER.md",
+            "digest": "sha256:232313937fe785720faee3eedb546ec78bbe661e65b9b4133ff4279dd33193b0"
+          },
+          {
+            "path": "test/graph-engine-adapter.test.ts",
+            "digest": "sha256:0345676524f966cb0e2eedc9260d00f1c006cf26b395cded2c547f7311edd594"
+          },
+          {
+            "path": "test/graph-engine-rdflib.test.ts",
+            "digest": "sha256:f7d0bc3c4fcb5acbaa921d99ed6e3f91307fc072bf5e3c31a8a58e8faa53ae34"
+          },
+          {
+            "path": "test/graph-engine-fixture.ts",
+            "digest": "sha256:730e538fdc1ee1a52e996425ee5aa723467d0c5db0fcd365f0c8f93d7d299a35"
+          },
+          {
+            "path": "test/python-engine-runtime-fixture.ts",
+            "digest": "sha256:c2569c476fc91f711f1234a046c0e1e147771fd7d03b0283d527f4887e4383f7"
+          },
+          {
+            "path": "test/cli-package-bin.integration.ts",
+            "digest": "sha256:f192ebd4926827344b58f14b8ce9107998c644ab8a2a6c691b313db3521ff8f0"
+          },
+          {
+            "path": ".github/workflows/verify.yml",
+            "digest": "sha256:48795104bfbbab9236013ae414211adf3685b5541c7c2793157800b89c18ced4"
+          }
+        ]
+      },
+      "budgets": {
+        "maxInputBytes": 4194304,
+        "maxOutputBytes": 8388608,
+        "maxItems": 20000,
+        "maxDurationMs": 30000,
+        "basis": "REQUEST_ALLOWANCE_NOT_RUNTIME_MEASUREMENT"
+      },
+      "migration": {
+        "mode": "EXPLICIT_VERSIONED_PLAN_REQUIRED",
+        "sourcePreservation": "REQUIRED",
+        "unknownVersion": "HOLD"
+      },
+      "followup": {
+        "owner": "USL_PROFILE_OWNER",
+        "packageIds": [
+          "package:CP18",
+          "package:CP19",
+          "package:CP20",
+          "package:CP23"
+        ],
+        "required": "Complete installed-package/current-source integration, independent conformance and scoped owner acceptance. These declarations neither activate a runtime nor grant dataset/endpoint access."
+      },
+      "fullRequirementCompletion": "NOT_ESTABLISHED",
+      "digest": "sha256:13c6194da37a41c0a1eef04df7783614aa76fa198b9a2403d5a0e5bdec092dd3"
+    },
+    {
+      "id": "urn:usl:standard-profile:assessment%3Asparql-results",
+      "version": 2,
+      "coverageId": "assessment:sparql-results",
+      "kind": "ASSESSMENT",
+      "title": "SPARQL JSON/XML/CSV/TSV results / entailment regimes",
+      "origin": {
+        "sourcePath": "research/standards-coverage/coverage.json",
+        "sourceDigest": "sha256:ae16473f590aaf4c70402fba2c21ef23d67aa66734247b2cfeac6e8c569a7f19",
+        "record": {
+          "id": "assessment:sparql-results",
+          "title": "SPARQL JSON/XML/CSV/TSV results / entailment regimes",
+          "sourceIds": [
+            "source:sparql-results",
+            "source:sparql-entailment",
+            "source:sparql-results-xml",
+            "source:sparql-results-csv"
+          ],
+          "localSourceIds": [
+            "local:package.json",
+            "local:scripts/validate-engineering-rdf.py"
+          ],
+          "observationIds": [],
+          "checkIds": [
+            "check:sparql-results"
+          ],
+          "stepId": "step:S2",
+          "coverage": "NOT_IMPLEMENTED",
+          "scope": "로컬 RDF 질의 결과를 연구 검증에 사용한다.",
+          "limitation": "USL public contract에 표준 query result interchange나 선택 가능한 entailment regime이 없다.",
+          "authority": "SECONDARY_AI"
+        },
+        "recordDigest": "sha256:aec94353c17fdf992679540feaede14477c399099b6071c60135a5075c855fcc",
+        "status": "HISTORICAL_RECORD_PRESERVED"
+      },
+      "disposition": "DELEGATED_OWNER_RUNTIME",
+      "scope": "USL typed BOOLEAN/BINDINGS/GRAPH result contracts, with absent unbound values and explicit term identities; these are the adapter result types. Operation names correspond to createGraphEngineAdapter.execute request discriminators; syntax names identify the SDK argument/result types.",
+      "limitation": "This does not implement standard SPARQL Results JSON/XML/CSV/TSV serializers or entailment protocols. Only the pinned Linux RDFLib/pySHACL/owlrl backend is declared. A separately registered owner and runtime engine descriptor must enforce current permissions and budgets; JS callbacks cannot be preempted for synchronous CPU use.",
+      "editions": [
+        {
+          "sourceId": "source:sparql-results",
+          "sourceRecord": {
+            "id": "source:sparql-results",
+            "title": "SPARQL 1.1 Query Results JSON Format",
+            "url": "https://www.w3.org/TR/sparql11-results-json/",
+            "publicationStatus": "W3C_RECOMMENDATION_2013-03-21",
+            "checkedOn": "2026-10-03",
+            "fact": "SELECT 변수 binding과 ASK 결과를 JSON으로 교환하는 형식을 정의한다.",
+            "limit": "JSON·XML·CSV·TSV는 별도의 결과 형식이다. 각 형식의 term 및 정보 손실 범위를 명시해야 한다.",
+            "access": "PUBLIC_SPEC_SECTIONS"
+          },
+          "sourceDigest": "sha256:91c450c6f642d6c6a5490b841ecf7d77d6c12dcbfa0247720704f40d561e9fbb",
+          "publicationClass": "RECOMMENDATION",
+          "normativeAccess": "PUBLIC_SECTIONS",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:sparql-entailment",
+          "sourceRecord": {
+            "id": "source:sparql-entailment",
+            "title": "SPARQL 1.1 Entailment Regimes",
+            "url": "https://www.w3.org/TR/sparql11-entailment/",
+            "publicationStatus": "W3C_RECOMMENDATION_2013-03-21",
+            "checkedOn": "2026-10-03",
+            "fact": "명시한 RDF·RDFS·OWL 등의 entailment regime에서 query 평가를 설명한다.",
+            "limit": "선택한 명세 범위의 설명이며 USL 구현 적합성을 인증하지 않는다.",
+            "access": "PUBLIC_SPEC_SECTIONS"
+          },
+          "sourceDigest": "sha256:042fd43914c8e3e2fe06f2031408e5f4201c74b53a0550e5dc53518c0f12b52a",
+          "publicationClass": "RECOMMENDATION",
+          "normativeAccess": "PUBLIC_SECTIONS",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:sparql-results-xml",
+          "sourceRecord": {
+            "id": "source:sparql-results-xml",
+            "title": "SPARQL Query Results XML Format, Second Edition",
+            "url": "https://www.w3.org/TR/sparql11-results-xml/",
+            "publicationStatus": "W3C_RECOMMENDATION_2013-03-21",
+            "checkedOn": "2026-10-03",
+            "fact": "SPARQL query result를 XML로 교환한다.",
+            "limit": "표준 상태와 명시한 범위만 확인했다. USL 적합성 인증이 아니다.",
+            "access": "PUBLIC_SPEC_SECTIONS"
+          },
+          "sourceDigest": "sha256:9dd6da0d29c26bfd83aa0787ee7d5d8d6529962b364897c9adf8eea4df18fa7b",
+          "publicationClass": "RECOMMENDATION",
+          "normativeAccess": "PUBLIC_SECTIONS",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:sparql-results-csv",
+          "sourceRecord": {
+            "id": "source:sparql-results-csv",
+            "title": "SPARQL 1.1 Query Results CSV and TSV Formats",
+            "url": "https://www.w3.org/TR/sparql11-results-csv-tsv/",
+            "publicationStatus": "W3C_RECOMMENDATION_2013-03-21",
+            "checkedOn": "2026-10-03",
+            "fact": "SPARQL query result를 CSV 또는 TSV로 교환하며 형식별 정보 보존 범위가 다르다.",
+            "limit": "표준 상태와 명시한 범위만 확인했다. USL 적합성 인증이 아니다.",
+            "access": "PUBLIC_SPEC_SECTIONS"
+          },
+          "sourceDigest": "sha256:0d92f15eb651add37860981cd86afd46334fffb655c2cf8e2d69fe417b2bb598",
+          "publicationClass": "RECOMMENDATION",
+          "normativeAccess": "PUBLIC_SECTIONS",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:usl-graph-engine-profile:v1",
+          "sourceRecord": {
+            "id": "source:usl-graph-engine-profile:v1",
+            "title": "USL registered owner graph-engine selected contract v1",
+            "path": "docs/GRAPH_ENGINE_ADAPTER.md",
+            "sourceCommit": "82a17e2e5febe0c9010d20b5479f872ed7d0583e",
+            "publicationStatus": "LOCAL_CONTRACT",
+            "checkedOn": "2026-11-10",
+            "access": "LOCAL_SOURCE",
+            "fact": "Pinned owner snapshot, separate read/write authority, typed RDF query/validation/inference results, conditional update and UNKNOWN reconciliation through a bounded Linux RDFLib process.",
+            "limit": "Registry selection grants no access and runs no engine. Installed package acceptance, independent standards conformance, real durable owner and non-Linux containment remain separate."
+          },
+          "sourceDigest": "sha256:ebd7e307525c31d7d51d404673a59251f1ad660c6f4598e2edbfb6e97d49b08d",
+          "publicationClass": "LOCAL_CONTRACT",
+          "normativeAccess": "LOCAL_SOURCE",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        }
+      ],
+      "relatedControls": [],
+      "support": {
+        "terms": [],
+        "termSemantics": "VOCABULARY_OR_PRESERVATION_ONLY",
+        "syntaxes": [
+          "usl-graph-engine-request/v1",
+          "usl-graph-engine-result/v1"
+        ],
+        "operations": [
+          "ASK",
+          "SELECT",
+          "CONSTRUCT",
+          "DESCRIBE"
+        ],
+        "entailments": [
+          "NONE"
+        ],
+        "routes": [
+          {
+            "operation": "ASK",
+            "inputSyntax": "usl-graph-engine-request/v1",
+            "outputSyntax": "usl-graph-engine-result/v1"
+          },
+          {
+            "operation": "SELECT",
+            "inputSyntax": "usl-graph-engine-request/v1",
+            "outputSyntax": "usl-graph-engine-result/v1"
+          },
+          {
+            "operation": "CONSTRUCT",
+            "inputSyntax": "usl-graph-engine-request/v1",
+            "outputSyntax": "usl-graph-engine-result/v1"
+          },
+          {
+            "operation": "DESCRIBE",
+            "inputSyntax": "usl-graph-engine-request/v1",
+            "outputSyntax": "usl-graph-engine-result/v1"
+          }
+        ],
+        "context": {
+          "mode": "NO_CONTEXT_PROCESSOR",
+          "remoteLoading": "FORBIDDEN",
+          "imports": "NO_AUTO_IMPORTS"
+        }
+      },
+      "engine": {
+        "kind": "REGISTERED_OWNER_ENGINE",
+        "id": "urn:usl:graph-engine:rdflib-inline-v1",
+        "versionPin": "git:82a17e2e5febe0c9010d20b5479f872ed7d0583e;rdflib=7.6.0;pyshacl=0.40.1;owlrl=7.6.2",
+        "sourceCommit": "82a17e2e5febe0c9010d20b5479f872ed7d0583e",
+        "codePins": [
+          {
+            "path": "package-lock.json",
+            "digest": "sha256:8e5799ba25d44778a301c76b9c9fd431ee1d022903b0516bf0dfe23ef9e0ac1e"
+          },
+          {
+            "path": "package.json",
+            "digest": "sha256:b5739e5eb17168463b7afba795a8b29c537f641d33867a0029a5201fdb4da0de"
+          },
+          {
+            "path": "scripts/copy-runtime-assets.mjs",
+            "digest": "sha256:5f1c39dafe814f5ee65b0928cd2f81931042d295a0a3f4a37e50fdd0312467f2"
+          },
+          {
+            "path": "scripts/requirements-standards.txt",
+            "digest": "sha256:8224b4df0e69230aaf879d99ce17c119aac5fd1c37464dfc948f13d6f864aaa6"
+          },
+          {
+            "path": "src/addons/graph-engine-adapter.ts",
+            "digest": "sha256:548605b8a0ed996852ebd98faff5120b1a4349b0cb6fa7f4a36901dc1cffb80d"
+          },
+          {
+            "path": "src/addons/graph-engine-model.ts",
+            "digest": "sha256:a06088d6f09f41b943664ed55ee9941038a2a5bafe528717fe3312fa3a6aee15"
+          },
+          {
+            "path": "src/addons/graph-engine-rdflib.py",
+            "digest": "sha256:037816b1a19eb487bc451b872e1718d8d10f47483fd259c55155b240da22315e"
+          },
+          {
+            "path": "src/addons/graph-engine-rdflib.ts",
+            "digest": "sha256:0b9441714128318d2fe59a3be5b57b137165300accebc8c7a85a004c239174a5"
+          },
+          {
+            "path": "src/addons/standard-interchange-lpg.ts",
+            "digest": "sha256:56b9ff02aac3760f7a08e8b84fb8b84789f0732d6b563d6fd09181e6ff3a966b"
+          },
+          {
+            "path": "src/addons/standard-interchange-model.ts",
+            "digest": "sha256:4f44210b6e5217af3a13e03d0443a6f07351881b2630351f4bcce05d9f24a96a"
+          },
+          {
+            "path": "src/bounded-read.ts",
+            "digest": "sha256:0c80a00c84b4bf7db9be2cf1c399c6911628192e7ef94f9de09fec695f081ce2"
+          },
+          {
+            "path": "src/cli-process.ts",
+            "digest": "sha256:ca8cc9f5fa025a2ef7242e1b9e10c639e61ac76a5240a14fcabfcbf8128bc2cc"
+          },
+          {
+            "path": "src/contract-core.ts",
+            "digest": "sha256:dfa9a3d5387dc9f77afa90c4247b1b0afe2decf824b3f70cca328b5e4891e322"
+          },
+          {
+            "path": "src/json-data.ts",
+            "digest": "sha256:bfd430f5dde0b1d1917acda4d54a80f833989e765e4329ecffe48a5072a2ad8a"
+          },
+          {
+            "path": "src/process-locks.ts",
+            "digest": "sha256:2d2d6fbdca3a3e6939294eb386896f263dc3c76daae79781c2d547debd426a2b"
+          },
+          {
+            "path": "tsconfig.build.json",
+            "digest": "sha256:b4ecd0e74f924ac3b1eb3f74d3e5f6116f2f2abaac06d43c5547c7be6edfe00f"
+          },
+          {
+            "path": "tsconfig.json",
+            "digest": "sha256:30ca9a93e51148cb6791dfe5b757267a0b4455d08ce525c20fe24366c9c023c3"
+          }
+        ]
+      },
+      "suite": {
+        "scope": "REPOSITORY_FIXTURE_ONLY",
+        "definitions": [
+          "test/graph-engine-adapter.test.ts",
+          "test/graph-engine-rdflib.test.ts",
+          "test/cli-package-bin.integration.ts"
+        ],
+        "executionForRegistryVersion": "NOT_RUN",
+        "conformance": "NOT_ESTABLISHED_BY_REGISTRY"
+      },
+      "lossReport": {
+        "mode": "LOSSLESS_WITHIN_PROFILE",
+        "preserved": [
+          "Returned lexical literal/datatype/language, input blank-node scope and new result scope",
+          "Default versus named graph roles, including valid sentinel IRI and empty named graph preservation",
+          "Validation severity/report and distinct error, conflict, committed and unknown effect outcomes"
+        ],
+        "lost": [],
+        "unproven": [
+          "Query projection is the declared operation, not reversible serialization of the original complete dataset",
+          "Full SPARQL/OWL/SHACL/GQL support and external protocols are not established",
+          "Installed package gate timed out; real owner acceptance, OS sandbox isolation and cross-process effect deduplication are not established"
+        ],
+        "evidencePins": [
+          {
+            "path": "docs/GRAPH_ENGINE_ADAPTER.md",
+            "digest": "sha256:232313937fe785720faee3eedb546ec78bbe661e65b9b4133ff4279dd33193b0"
+          },
+          {
+            "path": "test/graph-engine-adapter.test.ts",
+            "digest": "sha256:0345676524f966cb0e2eedc9260d00f1c006cf26b395cded2c547f7311edd594"
+          },
+          {
+            "path": "test/graph-engine-rdflib.test.ts",
+            "digest": "sha256:f7d0bc3c4fcb5acbaa921d99ed6e3f91307fc072bf5e3c31a8a58e8faa53ae34"
+          },
+          {
+            "path": "test/graph-engine-fixture.ts",
+            "digest": "sha256:730e538fdc1ee1a52e996425ee5aa723467d0c5db0fcd365f0c8f93d7d299a35"
+          },
+          {
+            "path": "test/python-engine-runtime-fixture.ts",
+            "digest": "sha256:c2569c476fc91f711f1234a046c0e1e147771fd7d03b0283d527f4887e4383f7"
+          },
+          {
+            "path": "test/cli-package-bin.integration.ts",
+            "digest": "sha256:f192ebd4926827344b58f14b8ce9107998c644ab8a2a6c691b313db3521ff8f0"
+          },
+          {
+            "path": ".github/workflows/verify.yml",
+            "digest": "sha256:48795104bfbbab9236013ae414211adf3685b5541c7c2793157800b89c18ced4"
+          }
+        ]
+      },
+      "budgets": {
+        "maxInputBytes": 4194304,
+        "maxOutputBytes": 8388608,
+        "maxItems": 20000,
+        "maxDurationMs": 30000,
+        "basis": "REQUEST_ALLOWANCE_NOT_RUNTIME_MEASUREMENT"
+      },
+      "migration": {
+        "mode": "EXPLICIT_VERSIONED_PLAN_REQUIRED",
+        "sourcePreservation": "REQUIRED",
+        "unknownVersion": "HOLD"
+      },
+      "followup": {
+        "owner": "USL_PROFILE_OWNER",
+        "packageIds": [
+          "package:CP18",
+          "package:CP19",
+          "package:CP20",
+          "package:CP23"
+        ],
+        "required": "Complete installed-package/current-source integration, independent conformance and scoped owner acceptance. These declarations neither activate a runtime nor grant dataset/endpoint access."
+      },
+      "fullRequirementCompletion": "NOT_ESTABLISHED",
+      "digest": "sha256:4b6636a16f148bb26aad4e634a1d0b74c5f895c54e450c211e0e72a89458da51"
+    },
+    {
+      "id": "urn:usl:standard-profile:technology%3AS10",
+      "version": 2,
+      "coverageId": "technology:S10",
+      "kind": "TECHNOLOGY",
+      "title": "SHACL",
+      "origin": {
+        "sourcePath": "research/standards-coverage/coverage.json",
+        "sourceDigest": "sha256:ae16473f590aaf4c70402fba2c21ef23d67aa66734247b2cfeac6e8c569a7f19",
+        "record": {
+          "id": "technology:S10",
+          "title": "SHACL",
+          "sources": [
+            "https://www.w3.org/TR/shacl/"
+          ],
+          "upstreamCapability": "RDF 그래프의 shape 제약 검사",
+          "classification": "SCOPE_BOUNDARY",
+          "limitation": "shape 적합성은 shape로 표현하지 않은 현실 관계의 참을 보장하지 않는다.",
+          "requirement": "검사 대상 profile과 의미 미평가 상태를 명시한다.",
+          "attack": "shape 검사가 통과한 선언을 외부 사실이 검증된 결과로 해석한다.",
+          "expected": "검사 성공과 semanticTruth=NOT_EVALUATED를 동시에 보존한다.",
+          "controls": [
+            "C01",
+            "C10"
+          ],
+          "residual": "SHACL 대신 USL이 모든 제약 언어를 처리한다는 뜻은 아니다.",
+          "nativeId": "S10",
+          "controlIds": [
+            "control:C01",
+            "control:C10"
+          ],
+          "sourceCatalog": "research/engineering/catalog.json",
+          "upstreamExecution": "NOT_TESTED",
+          "freshness": "INHERITED_NOT_RECHECKED",
+          "reviewedAt": "2026-09-22"
+        },
+        "recordDigest": "sha256:6b7ca2837c59d9e880706c2edaf14154becff40652a4aac9d1f541dfa7b869e6",
+        "status": "HISTORICAL_RECORD_PRESERVED"
+      },
+      "disposition": "DELEGATED_OWNER_RUNTIME",
+      "scope": "The SHACL catalog requirement is delegated to the same explicitly registered pySHACL profile as assessment:shacl. Operation names correspond to createGraphEngineAdapter.execute request discriminators; syntax names identify the SDK argument/result types.",
+      "limitation": "Repository fixture comparison is not complete SHACL certification or acceptance of an arbitrary owner runtime. Only the pinned Linux RDFLib/pySHACL/owlrl backend is declared. A separately registered owner and runtime engine descriptor must enforce current permissions and budgets; JS callbacks cannot be preempted for synchronous CPU use.",
+      "editions": [
+        {
+          "sourceId": "source:technology:S10:0",
+          "sourceRecord": {
+            "id": "source:technology:S10:0",
+            "title": "SHACL",
+            "url": "https://www.w3.org/TR/shacl/",
+            "publicationStatus": "NOT_PINNED",
+            "access": "URL_ONLY",
+            "checkedOn": "2026-09-22",
+            "fact": "Historical catalog reference only; no current upstream edition or implementation verification.",
+            "limit": "SHACL 대신 USL이 모든 제약 언어를 처리한다는 뜻은 아니다."
+          },
+          "sourceDigest": "sha256:77efba7349578b279ef69d0abdb4727494164ce40b72af1ff2db9756b5e2a5b2",
+          "publicationClass": "UNKNOWN",
+          "normativeAccess": "NOT_REVIEWED",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:usl-graph-engine-profile:v1",
+          "sourceRecord": {
+            "id": "source:usl-graph-engine-profile:v1",
+            "title": "USL registered owner graph-engine selected contract v1",
+            "path": "docs/GRAPH_ENGINE_ADAPTER.md",
+            "sourceCommit": "82a17e2e5febe0c9010d20b5479f872ed7d0583e",
+            "publicationStatus": "LOCAL_CONTRACT",
+            "checkedOn": "2026-11-10",
+            "access": "LOCAL_SOURCE",
+            "fact": "Pinned owner snapshot, separate read/write authority, typed RDF query/validation/inference results, conditional update and UNKNOWN reconciliation through a bounded Linux RDFLib process.",
+            "limit": "Registry selection grants no access and runs no engine. Installed package acceptance, independent standards conformance, real durable owner and non-Linux containment remain separate."
+          },
+          "sourceDigest": "sha256:ebd7e307525c31d7d51d404673a59251f1ad660c6f4598e2edbfb6e97d49b08d",
+          "publicationClass": "LOCAL_CONTRACT",
+          "normativeAccess": "LOCAL_SOURCE",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        }
+      ],
+      "relatedControls": [
+        "control:C01",
+        "control:C10"
+      ],
+      "support": {
+        "terms": [
+          "http://www.w3.org/ns/shacl#NodeShape",
+          "http://www.w3.org/ns/shacl#targetNode",
+          "http://www.w3.org/ns/shacl#property",
+          "http://www.w3.org/ns/shacl#path",
+          "http://www.w3.org/ns/shacl#minCount",
+          "http://www.w3.org/ns/shacl#severity",
+          "http://www.w3.org/ns/shacl#Warning",
+          "http://www.w3.org/ns/shacl#Info",
+          "http://www.w3.org/ns/shacl#Violation",
+          "http://www.w3.org/ns/shacl#ValidationReport",
+          "http://www.w3.org/ns/shacl#ValidationResult",
+          "http://www.w3.org/ns/shacl#conforms"
+        ],
+        "termSemantics": "EXPLICIT_PROCESSOR_PROFILE",
+        "syntaxes": [
+          "usl-graph-engine-request/v1",
+          "usl-graph-engine-result/v1"
+        ],
+        "operations": [
+          "VALIDATE"
+        ],
+        "entailments": [
+          "NONE"
+        ],
+        "routes": [
+          {
+            "operation": "VALIDATE",
+            "inputSyntax": "usl-graph-engine-request/v1",
+            "outputSyntax": "usl-graph-engine-result/v1"
+          }
+        ],
+        "context": {
+          "mode": "NO_CONTEXT_PROCESSOR",
+          "remoteLoading": "FORBIDDEN",
+          "imports": "NO_AUTO_IMPORTS"
+        }
+      },
+      "engine": {
+        "kind": "REGISTERED_OWNER_ENGINE",
+        "id": "urn:usl:graph-engine:rdflib-inline-v1",
+        "versionPin": "git:82a17e2e5febe0c9010d20b5479f872ed7d0583e;rdflib=7.6.0;pyshacl=0.40.1;owlrl=7.6.2",
+        "sourceCommit": "82a17e2e5febe0c9010d20b5479f872ed7d0583e",
+        "codePins": [
+          {
+            "path": "package-lock.json",
+            "digest": "sha256:8e5799ba25d44778a301c76b9c9fd431ee1d022903b0516bf0dfe23ef9e0ac1e"
+          },
+          {
+            "path": "package.json",
+            "digest": "sha256:b5739e5eb17168463b7afba795a8b29c537f641d33867a0029a5201fdb4da0de"
+          },
+          {
+            "path": "scripts/copy-runtime-assets.mjs",
+            "digest": "sha256:5f1c39dafe814f5ee65b0928cd2f81931042d295a0a3f4a37e50fdd0312467f2"
+          },
+          {
+            "path": "scripts/requirements-standards.txt",
+            "digest": "sha256:8224b4df0e69230aaf879d99ce17c119aac5fd1c37464dfc948f13d6f864aaa6"
+          },
+          {
+            "path": "src/addons/graph-engine-adapter.ts",
+            "digest": "sha256:548605b8a0ed996852ebd98faff5120b1a4349b0cb6fa7f4a36901dc1cffb80d"
+          },
+          {
+            "path": "src/addons/graph-engine-model.ts",
+            "digest": "sha256:a06088d6f09f41b943664ed55ee9941038a2a5bafe528717fe3312fa3a6aee15"
+          },
+          {
+            "path": "src/addons/graph-engine-rdflib.py",
+            "digest": "sha256:037816b1a19eb487bc451b872e1718d8d10f47483fd259c55155b240da22315e"
+          },
+          {
+            "path": "src/addons/graph-engine-rdflib.ts",
+            "digest": "sha256:0b9441714128318d2fe59a3be5b57b137165300accebc8c7a85a004c239174a5"
+          },
+          {
+            "path": "src/addons/standard-interchange-lpg.ts",
+            "digest": "sha256:56b9ff02aac3760f7a08e8b84fb8b84789f0732d6b563d6fd09181e6ff3a966b"
+          },
+          {
+            "path": "src/addons/standard-interchange-model.ts",
+            "digest": "sha256:4f44210b6e5217af3a13e03d0443a6f07351881b2630351f4bcce05d9f24a96a"
+          },
+          {
+            "path": "src/bounded-read.ts",
+            "digest": "sha256:0c80a00c84b4bf7db9be2cf1c399c6911628192e7ef94f9de09fec695f081ce2"
+          },
+          {
+            "path": "src/cli-process.ts",
+            "digest": "sha256:ca8cc9f5fa025a2ef7242e1b9e10c639e61ac76a5240a14fcabfcbf8128bc2cc"
+          },
+          {
+            "path": "src/contract-core.ts",
+            "digest": "sha256:dfa9a3d5387dc9f77afa90c4247b1b0afe2decf824b3f70cca328b5e4891e322"
+          },
+          {
+            "path": "src/json-data.ts",
+            "digest": "sha256:bfd430f5dde0b1d1917acda4d54a80f833989e765e4329ecffe48a5072a2ad8a"
+          },
+          {
+            "path": "src/process-locks.ts",
+            "digest": "sha256:2d2d6fbdca3a3e6939294eb386896f263dc3c76daae79781c2d547debd426a2b"
+          },
+          {
+            "path": "tsconfig.build.json",
+            "digest": "sha256:b4ecd0e74f924ac3b1eb3f74d3e5f6116f2f2abaac06d43c5547c7be6edfe00f"
+          },
+          {
+            "path": "tsconfig.json",
+            "digest": "sha256:30ca9a93e51148cb6791dfe5b757267a0b4455d08ce525c20fe24366c9c023c3"
+          }
+        ]
+      },
+      "suite": {
+        "scope": "REPOSITORY_FIXTURE_ONLY",
+        "definitions": [
+          "test/graph-engine-adapter.test.ts",
+          "test/graph-engine-rdflib.test.ts",
+          "test/cli-package-bin.integration.ts"
+        ],
+        "executionForRegistryVersion": "NOT_RUN",
+        "conformance": "NOT_ESTABLISHED_BY_REGISTRY"
+      },
+      "lossReport": {
+        "mode": "LOSSLESS_WITHIN_PROFILE",
+        "preserved": [
+          "Returned lexical literal/datatype/language, input blank-node scope and new result scope",
+          "Default versus named graph roles, including valid sentinel IRI and empty named graph preservation",
+          "Validation severity/report and distinct error, conflict, committed and unknown effect outcomes"
+        ],
+        "lost": [],
+        "unproven": [
+          "Query projection is the declared operation, not reversible serialization of the original complete dataset",
+          "Full SPARQL/OWL/SHACL/GQL support and external protocols are not established",
+          "Installed package gate timed out; real owner acceptance, OS sandbox isolation and cross-process effect deduplication are not established"
+        ],
+        "evidencePins": [
+          {
+            "path": "docs/GRAPH_ENGINE_ADAPTER.md",
+            "digest": "sha256:232313937fe785720faee3eedb546ec78bbe661e65b9b4133ff4279dd33193b0"
+          },
+          {
+            "path": "test/graph-engine-adapter.test.ts",
+            "digest": "sha256:0345676524f966cb0e2eedc9260d00f1c006cf26b395cded2c547f7311edd594"
+          },
+          {
+            "path": "test/graph-engine-rdflib.test.ts",
+            "digest": "sha256:f7d0bc3c4fcb5acbaa921d99ed6e3f91307fc072bf5e3c31a8a58e8faa53ae34"
+          },
+          {
+            "path": "test/graph-engine-fixture.ts",
+            "digest": "sha256:730e538fdc1ee1a52e996425ee5aa723467d0c5db0fcd365f0c8f93d7d299a35"
+          },
+          {
+            "path": "test/python-engine-runtime-fixture.ts",
+            "digest": "sha256:c2569c476fc91f711f1234a046c0e1e147771fd7d03b0283d527f4887e4383f7"
+          },
+          {
+            "path": "test/cli-package-bin.integration.ts",
+            "digest": "sha256:f192ebd4926827344b58f14b8ce9107998c644ab8a2a6c691b313db3521ff8f0"
+          },
+          {
+            "path": ".github/workflows/verify.yml",
+            "digest": "sha256:48795104bfbbab9236013ae414211adf3685b5541c7c2793157800b89c18ced4"
+          }
+        ]
+      },
+      "budgets": {
+        "maxInputBytes": 4194304,
+        "maxOutputBytes": 8388608,
+        "maxItems": 20000,
+        "maxDurationMs": 30000,
+        "basis": "REQUEST_ALLOWANCE_NOT_RUNTIME_MEASUREMENT"
+      },
+      "migration": {
+        "mode": "EXPLICIT_VERSIONED_PLAN_REQUIRED",
+        "sourcePreservation": "REQUIRED",
+        "unknownVersion": "HOLD"
+      },
+      "followup": {
+        "owner": "USL_PROFILE_OWNER",
+        "packageIds": [
+          "package:CP18",
+          "package:CP19",
+          "package:CP20",
+          "package:CP23"
+        ],
+        "required": "Complete installed-package/current-source integration, independent conformance and scoped owner acceptance. These declarations neither activate a runtime nor grant dataset/endpoint access."
+      },
+      "fullRequirementCompletion": "NOT_ESTABLISHED",
+      "digest": "sha256:e9d8f6caf45906818c68b6d46f9413ef71d46e6f287a559fb0a51f92189fad7e"
     }
   ],
   "active": [
@@ -17284,38 +19302,38 @@
     {
       "coverageId": "assessment:rdfs",
       "profileId": "urn:usl:standard-profile:assessment%3Ardfs",
-      "version": 1,
-      "profileDigest": "sha256:845c556503b9c26b79af757ca6c8c0ecca88a694b530bb24d996ea62a4ed8403"
+      "version": 2,
+      "profileDigest": "sha256:2de76c2c0324151825ba519383b4c34f152f9cb293e801238b908e5fda2c3ce0"
     },
     {
       "coverageId": "assessment:owl",
       "profileId": "urn:usl:standard-profile:assessment%3Aowl",
-      "version": 1,
-      "profileDigest": "sha256:baaf8f50257fe0bb58efa64513efff52ffc6ab5063e45fe0b9b56a104265132b"
+      "version": 2,
+      "profileDigest": "sha256:fe777b3dba6d218bcc567d9c97d616a7bbf838b58fcfc70cd25aba5df06b0799"
     },
     {
       "coverageId": "assessment:shacl",
       "profileId": "urn:usl:standard-profile:assessment%3Ashacl",
-      "version": 1,
-      "profileDigest": "sha256:9758297ed2cb607399a5a24b35a7e62c5869de51c72e2e32b5f2dc1cbfef6249"
+      "version": 2,
+      "profileDigest": "sha256:7393a7509614303fce64f53d12aeb2baf94df790828bdb5324947c14d1056a5e"
     },
     {
       "coverageId": "assessment:sparql-query",
       "profileId": "urn:usl:standard-profile:assessment%3Asparql-query",
-      "version": 1,
-      "profileDigest": "sha256:30431faa3e1e1a5d18336612a76de49a4da573f79695aac00e3aac930e07f7f7"
+      "version": 2,
+      "profileDigest": "sha256:78d23063ff630bc4942df386034b4dd13e65bc20c936570195a679eff7d95007"
     },
     {
       "coverageId": "assessment:sparql-update",
       "profileId": "urn:usl:standard-profile:assessment%3Asparql-update",
-      "version": 1,
-      "profileDigest": "sha256:fd753e73b615fc2033ecc20bf02f49b1f3da33c426b0b5699b352b8f9ad6a9a7"
+      "version": 2,
+      "profileDigest": "sha256:13c6194da37a41c0a1eef04df7783614aa76fa198b9a2403d5a0e5bdec092dd3"
     },
     {
       "coverageId": "assessment:sparql-results",
       "profileId": "urn:usl:standard-profile:assessment%3Asparql-results",
-      "version": 1,
-      "profileDigest": "sha256:d4a54089d812a5e7bbd3bb870f1a6d303ca96acd13ffb8cafbdd530b6c9159bf"
+      "version": 2,
+      "profileDigest": "sha256:4b6636a16f148bb26aad4e634a1d0b74c5f895c54e450c211e0e72a89458da51"
     },
     {
       "coverageId": "assessment:lpg",
@@ -17440,8 +19458,8 @@
     {
       "coverageId": "technology:S10",
       "profileId": "urn:usl:standard-profile:technology%3AS10",
-      "version": 1,
-      "profileDigest": "sha256:de264a203f6959c7b51ff39f9650f0d75a7edf721b103257a4e76e974c0abe30"
+      "version": 2,
+      "profileDigest": "sha256:e9d8f6caf45906818c68b6d46f9413ef71d46e6f287a559fb0a51f92189fad7e"
     },
     {
       "coverageId": "technology:S11",

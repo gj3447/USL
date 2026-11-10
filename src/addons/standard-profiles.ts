@@ -24,7 +24,7 @@ const budgetSchema = z.strictObject({ maxInputBytes: z.number().int().min(1).max
   maxItems: z.number().int().min(1).max(1_000_000), maxDurationMs: z.number().int().min(1).max(300_000), basis: z.literal("REQUEST_ALLOWANCE_NOT_RUNTIME_MEASUREMENT") })
 const bodySchema = z.strictObject({ id: contractIri, version: revision, coverageId, kind: z.enum(["ASSESSMENT", "TECHNOLOGY", "CONTROL"]), title: text,
   origin: z.strictObject({ sourcePath: path, sourceDigest: hash, record: record, recordDigest: hash, status: z.literal("HISTORICAL_RECORD_PRESERVED") }),
-  disposition: z.enum(["IMPLEMENTED_BOUNDED", "DELEGATED_TEST_TOOLING", "UNSUPPORTED", "RESEARCH_REQUIRED"]), scope: text, limitation: text,
+  disposition: z.enum(["IMPLEMENTED_BOUNDED", "DELEGATED_TEST_TOOLING", "DELEGATED_OWNER_RUNTIME", "UNSUPPORTED", "RESEARCH_REQUIRED"]), scope: text, limitation: text,
   editions: z.array(edition).min(1).max(32), relatedControls: z.array(coverageId).max(12),
   support: z.strictObject({ terms: z.array(contractIri).max(256), termSemantics: z.enum(["VOCABULARY_OR_PRESERVATION_ONLY", "EXPLICIT_PROCESSOR_PROFILE", "NONE"]),
     syntaxes: z.array(text).max(64), operations: z.array(text).max(64), entailments: z.array(text).max(16),
@@ -32,7 +32,7 @@ const bodySchema = z.strictObject({ id: contractIri, version: revision, coverage
     context: z.strictObject({ mode: z.enum(["FIXED_DECLARATION_CONTEXT", "LOCAL_FIXTURE_ONLY", "NO_CONTEXT_PROCESSOR", "PINNED_CONTEXT_PROCESSOR"]),
       remoteLoading: z.literal("FORBIDDEN"), imports: z.enum(["NO_AUTO_IMPORTS", "PINNED_CONTEXT_ONLY"]),
       operations: z.array(text).min(1).max(64).optional() }) }),
-  engine: z.strictObject({ kind: z.enum(["USL_NATIVE", "EXTERNAL_TEST_TOOLING", "NONE"]), id: contractIri.nullable(), versionPin: text.nullable(),
+  engine: z.strictObject({ kind: z.enum(["USL_NATIVE", "EXTERNAL_TEST_TOOLING", "REGISTERED_OWNER_ENGINE", "NONE"]), id: contractIri.nullable(), versionPin: text.nullable(),
     sourceCommit: z.string().regex(/^[a-f0-9]{40}$/u).nullable(), codePins: z.array(pin).max(64) }),
   suite: z.strictObject({ scope: z.enum(["LOCAL_CONTROL_DEFINITIONS", "REPOSITORY_FIXTURE_ONLY", "NO_IMPLEMENTED_SUITE"]), definitions: z.array(text).max(64),
     executionForRegistryVersion: z.literal("NOT_RUN"), conformance: z.literal("NOT_ESTABLISHED_BY_REGISTRY") }),
@@ -94,6 +94,7 @@ function checkBody(p: z.infer<typeof bodySchema>) {
   } else ensure(context.imports === "NO_AUTO_IMPORTS" && context.operations === undefined, "legacy context declaration cannot enable pinned imports")
   if (p.disposition === "IMPLEMENTED_BOUNDED") ensure(p.engine.kind === "USL_NATIVE" && p.engine.codePins.length > 0 && p.support.operations.length > 0, "bounded implementation lacks source/operation declaration")
   else if (p.disposition === "DELEGATED_TEST_TOOLING") ensure(p.engine.kind === "EXTERNAL_TEST_TOOLING" && p.engine.codePins.length > 0 && p.support.operations.length > 0 && p.suite.scope === "REPOSITORY_FIXTURE_ONLY", "delegation is not pinned repository test tooling")
+  else if (p.disposition === "DELEGATED_OWNER_RUNTIME") ensure(p.engine.kind === "REGISTERED_OWNER_ENGINE" && p.engine.codePins.length > 0 && p.support.operations.length > 0, "runtime delegation lacks its registered owner engine contract")
   else ensure(p.engine.kind === "NONE" && !p.engine.codePins.length && !p.support.operations.length && !p.support.syntaxes.length && !p.support.terms.length, "unsupported/research profile claims an implementation")
   ensure(p.engine.kind === "NONE" ? p.engine.id === null && p.engine.versionPin === null && p.engine.sourceCommit === null : p.engine.id !== null && p.engine.versionPin !== null && p.engine.sourceCommit !== null, "engine pin completeness mismatch")
   if (p.lossReport.mode === "NO_TRANSFORM") ensure(!p.lossReport.lost.length, "non-transforming profile declares dropped data")
@@ -156,7 +157,7 @@ export function evaluateStandardProfile(registryInput: unknown, requestInput: un
     if (d.inputBytes > b.maxInputBytes || d.outputBytes > b.maxOutputBytes || d.items > b.maxItems || d.durationMs > b.maxDurationMs) reasons.push("DECLARED_RESOURCE_BUDGET_EXCEEDED")
   }
   return freezeContract({ schema: "usl-standard-profile-selection/v1" as const,
-    status: reasons.length ? "HOLD" as const : p!.disposition === "DELEGATED_TEST_TOOLING" ? "DELEGATION_REQUIRED" as const : "DECLARATION_MATCH" as const,
+    status: reasons.length ? "HOLD" as const : ["DELEGATED_TEST_TOOLING", "DELEGATED_OWNER_RUNTIME"].includes(p!.disposition) ? "DELEGATION_REQUIRED" as const : "DECLARATION_MATCH" as const,
     reasons, registryDigest: contractDigest(registry), selection: { coverageId: r.coverageId, profileId: r.profileId, version: r.version, profileDigest: r.profileDigest },
     lossReportDigest: p ? contractDigest(p.lossReport) : null, engine: p?.engine ?? null,
     actualExecution: "NOT_PERFORMED" as const, actualResources: "NOT_MEASURED" as const, authority: "NOT_GRANTED" as const, semanticTruth: "NOT_EVALUATED" as const })

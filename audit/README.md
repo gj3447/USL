@@ -18,7 +18,7 @@ scratch 1 GiB 이내의 관리형 runner를 사용한다. 같은 가설에서 �
 | CP04 재귀·LFS 패키지 | 명시적 repository binding으로 재귀 이력과 실제 LFS bytes를 묶었다. 관리형 admission이 열린 뒤 Git fixture 13개가 Node 22/24 각각 PASS했다. 타입·declaration도 PASS. dirty/sparse 통합은 별도다. |
 | CP04 선택 workspace | 재귀 dirty·여러 worktree·sparse/split index·충돌/resolve-undo·symlink·LFS의 선택 상태를 독립 복원하는 별도 profile 구현. 새 31개와 기존 33개를 합쳐 Node 22/24 각각 64 PASS, 실제 설치 CLI/SDK gate PASS. 원자 snapshot·stash/reflog·진행 중 명령 재개·새 native owner 활성화는 별도다. |
 | P07 GitHub adapter | 독립 adapter의 mock 경계 18개에 profile/dispatch/agent 연결 14개를 추가했다. Node 22/24 각각 native 묶음 131개와 실제 공개 API/profile 검사 3개 PASS. SDK 설치와 현재 native projection 연결도 PASS. private/Enterprise·운영 owner 인수는 별도다. |
-| CP09 표준 profile registry | 기존 74개 ID/원문·CP08 이력·CP10 v2를 보존하고 CP10 v3와 CP11 v2를 추가했다. revision 6에 정의 92개·active ID 74개다. 새 이력/blob 재생·변경 파일 strict 타입 검사와 Node 22/24 각각 통합 registry 27개가 PASS했다. 이전 admission 미실행 기록도 보존한다. |
+| CP09 표준 profile registry | 기존 74개 ID/원문과 CP08·CP10·CP11 이력을 보존하고 CP18 owner-runtime 7개 v2를 추가했다. revision 7에 정의 99개·active ID 74개다. 별도 runtime 위임 분류·이력/blob 재생·변경 파일 strict 타입 검사와 Node 22/24 각각 통합 registry 31개가 PASS했다. 선언은 실행/권한이 아니며 설치 timeout도 보존한다. |
 | CP08 fragment | 독립 source/revision/byte pin과 exact/prefix/suffix, code-point/grapheme 경계 기반 검색·명시적 읽기 구현. 수정 후 Node 22/24 각각 관련 51 PASS와 설치 gate PASS. annotation/S37 v1·v2를 보존하고 실제 시간 상한을 보완한 v3를 선택했다. 불완전 검색은 HOLD이며 자동 alias/owner 변경은 없다. |
 | CP10 실제 domain 교환 | RDF 1.1 네 문법·JSON-LD 1.1 다섯 연산·namespace를 갖는 LPG의 domain 변환 구현. Node 22/24 각각 기능 35 PASS·profile 관련 21 PASS, typecheck/build·실제 설치 gate PASS. 6개 profile v2 연결과 기존 current-source 기록도 갱신했다. 전체 회귀는 고정 후보에서 별도로 검사한다. |
 | CP11 canonical digest | raw UTF-8 bytes·기존 contractDigest·RDFC-1.0 dataset digest를 분리하는 SDK 구현. 공식 86개 전체 manifest를 포함한 관련 135개·registry 27개가 Node 22/24 각각 PASS했고 설치 gate·source 연결·새 전체 회귀도 완료했다. 이 결과는 전체 표준/운영 owner 인수 완료가 아니다. |
@@ -989,12 +989,26 @@ Worker CPU는 Linux RLIMIT_CPU와 정확한 사후 측정, 주소 공간은 RLIM
 아니며, 신뢰한 callback의 동기 CPU를 JavaScript timeout으로 강제 중단할 수 있다는
 주장도 하지 않는다. 원격/운영 owner·다른 OS 검증과 CP20 독립 suite는 아직 별도다.
 
-이번 source의 실제 설치 gate·CP18 registry 연결·current-source receipt 갱신과 전체
-회귀는 아직 완료하지 않았다. 앞의 1,067개 전체 PASS는 명시된 이전 후보의 근거다.
+`82a17e2` 구현 단위를 마칠 때 실제 설치 gate·CP18 registry 연결·current-source receipt
+갱신과 전체 회귀는 아직 완료하지 않았다. 앞의 1,067개 전체 PASS는 명시된 이전 후보의 근거다.
 설치 시간 상한을 늘려 성공으로 바꾸거나 반복 pause를 무시하지 않았다. 다음 단계는
 독립적으로 가능한 CP18 source/profile 연결 후, 새 진전 근거가 있을 때 설치 검사를
 재개하는 것이다. CI에는 명시한 Python 환경을 넘기고 worker 변경/64 KiB 초과 거부를
 설치 소비자 검사에 추가했지만, 그 새 설치 경계 검사는 아직 NOT_RUN이다.
+
+후속 CP18 registry 연결은 `82a17e2e5febe0c9010d20b5479f872ed7d0583e`의 runtime source를
+고정한 7개 v2로 추가했다. `DELEGATED_OWNER_RUNTIME`/`REGISTERED_OWNER_ENGINE`을
+별도로 선언하고 일치 결과는 `DELEGATION_REQUIRED`, 권한은 `NOT_GRANTED`로 유지한다.
+기존 fixture-only v1은 바꾸지 않고 그 runtime 거부 반례도 역사적 선택으로 계속 검사한다.
+`assessment:sparql-results`의 범위는 typed USL 결과이며 표준 Results JSON/XML/CSV/TSV
+직렬화가 아니다. GQL 실제 엔진은 UNSUPPORTED로 남는다.
+
+관리형 `6210bfc92f01485c890b22e58f286fa7`에서 변경 파일 strict 타입 검사와 기존
+CP08/10/11 이력까지 포함한 registry **31개가 Node 24/22 각각 PASS**했다. 과거 92개
+정의·74개 active ID 보존, runtime/source/evidence Git blob pin, 잘못된 native 분류,
+무권한 선언 확대, migration 재생/덮어쓰기 거부를 확인했다. 새 registry는 revision 7,
+정의 99개다. 이 단계는 실제 backend 실행이나 설치 gate 재검사를 수행하지 않았다.
+
 
 
 ## 2026-11-09 Lean 안정화·B4 Linux 코어 인수 완료
