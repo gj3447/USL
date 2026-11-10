@@ -1,0 +1,86 @@
+{
+  "schema": "usl-rdf-canonical-profile-migration/v1",
+  "authority": "SECONDARY_AI",
+  "sourceCommit": "813dc3f2b361930921e1613d1aaea2bb381fd384",
+  "runtimePaths": [
+    "package-lock.json",
+    "package.json",
+    "src/addons/rdf-canonical-digest.ts",
+    "src/addons/rdf-canonical-model.ts",
+    "src/addons/rdf-canonical-order.ts",
+    "src/addons/rdf-canonical-process.ts",
+    "src/addons/rdf-canonical-worker.ts",
+    "src/addons/standard-interchange-lpg.ts",
+    "src/addons/standard-interchange-model.ts",
+    "src/addons/standard-interchange-process.ts",
+    "src/addons/standard-interchange-worker.ts",
+    "src/addons/standard-interchange.ts",
+    "src/cli-process.ts",
+    "src/contract-core.ts",
+    "src/json-data.ts",
+    "src/process-locks.ts",
+    "tsconfig.build.json",
+    "tsconfig.json"
+  ],
+  "before": {
+    "revision": 5,
+    "path": "research/standard-profiles/registry.json",
+    "byteDigest": "sha256:690dc4d9641c7f291dde2888a76226805cb0816e8750e67faf23917a61d064a4",
+    "digest": "sha256:3a1eb4e515d494f79632c38978b6c2f4d63211f83ec098aca34acea8d8dbc9f8"
+  },
+  "after": {
+    "revision": 6,
+    "digest": "sha256:204d0f180f9a851807848d8755f40ab2154bbef1c9a0cdddac2dd6be2e404bc6"
+  },
+  "plans": [
+    {
+      "schema": "usl-standard-profile-migration/v1",
+      "coverageId": "assessment:rdfc",
+      "from": {
+        "coverageId": "assessment:rdfc",
+        "profileId": "urn:usl:standard-profile:assessment%3Ardfc",
+        "version": 1,
+        "profileDigest": "sha256:03e952f0917603d0febd71365fd517e4895cca13636d288903c2215fbe2f5c5a"
+      },
+      "to": {
+        "coverageId": "assessment:rdfc",
+        "profileId": "urn:usl:standard-profile:assessment%3Ardfc",
+        "version": 2,
+        "profileDigest": "sha256:c1658b90237d19be44f8b7651dadeafd7e689c9930cd2b02719cc2dff6df62ee"
+      },
+      "sourcePreservation": "REQUIRED",
+      "targetLossReportDigest": "sha256:d7c4a0826fca4582ddb5a5d08a1c75d7cf97285aaa9aa7f9eb64504ebb6eb888"
+    },
+    {
+      "schema": "usl-standard-profile-migration/v1",
+      "coverageId": "technology:S39",
+      "from": {
+        "coverageId": "technology:S39",
+        "profileId": "urn:usl:standard-profile:technology%3AS39",
+        "version": 1,
+        "profileDigest": "sha256:43ee0ad35a11c4fb67f5f5e75c4785760572a924c9faecc3ed21168a7b470bc5"
+      },
+      "to": {
+        "coverageId": "technology:S39",
+        "profileId": "urn:usl:standard-profile:technology%3AS39",
+        "version": 2,
+        "profileDigest": "sha256:f213bb20e96eec58f95df70bce0aaddd1cdded63f86ffba8513c64e98de3f54a"
+      },
+      "sourcePreservation": "REQUIRED",
+      "targetLossReportDigest": "sha256:d7c4a0826fca4582ddb5a5d08a1c75d7cf97285aaa9aa7f9eb64504ebb6eb888"
+    }
+  ],
+  "reviewed": {
+    "status": "DECLARATION_TRANSITION_REVIEWED",
+    "changed": [
+      "assessment:rdfc",
+      "technology:S39"
+    ],
+    "from": "sha256:3a1eb4e515d494f79632c38978b6c2f4d63211f83ec098aca34acea8d8dbc9f8",
+    "to": "sha256:204d0f180f9a851807848d8755f40ab2154bbef1c9a0cdddac2dd6be2e404bc6",
+    "sourcePreservation": "REQUIRED",
+    "actualMigration": "NOT_PERFORMED",
+    "authority": "NOT_GRANTED"
+  },
+  "actualProcessorExecution": "NOT_PERFORMED_BY_THIS_SCRIPT"
+}

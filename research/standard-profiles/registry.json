@@ -1,7 +1,7 @@
 {
   "schema": "usl-standard-profile-registry/v1",
   "id": "urn:usl:standard-profiles:baseline-74",
-  "revision": 5,
+  "revision": 6,
   "authority": "SECONDARY_AI",
   "overallVerdict": "NOT_A_STANDARDS_SUPERSET",
   "inputs": [
@@ -148,6 +148,30 @@
     {
       "path": "test/cli-package-bin.integration.ts",
       "digest": "sha256:51b2a53ba435df870a859644ad552da82dce1c4c0e079306bc091c841d5d466c"
+    },
+    {
+      "path": "docs/RDF_CANONICAL_DIGEST.md",
+      "digest": "sha256:589b08252607c00d23e5a19935ac09b45cca254aac2572a2658ff93d6bcce697"
+    },
+    {
+      "path": "test/rdf-canonical-digest.test.ts",
+      "digest": "sha256:7b5b8cbed620908287ddb8c1f917932b97d023c3394cfd467df7e64ded771b9b"
+    },
+    {
+      "path": "research/rdf-canonicalization/corpus.json",
+      "digest": "sha256:a0d2ffd80b47192963a2aa31f81111c3c75983f8137e1420dfb7073b2e1298b6"
+    },
+    {
+      "path": "research/rdf-canonicalization/fixtures/tests/manifest.jsonld",
+      "digest": "sha256:e9a2fe7bfc793225b848fce2bfe23dc0a4233a1910535d8ccce69633d41b3c8c"
+    },
+    {
+      "path": "research/rdf-canonicalization/fixtures/LICENSE.md",
+      "digest": "sha256:232da9c6c2b9f7e19e5d85cc7cf43760d80b7c4174406ac6404fa2c1b51d531b"
+    },
+    {
+      "path": "licenses/rdf-canonize-BSD-3-Clause.txt",
+      "digest": "sha256:ce809f30d8416b87c46a5affa6e5f8cdad868df31045986ea510bed856b397aa"
     }
   ],
   "implementationBaseline": "62fb18613ef32136117314aabb36604705413859",
@@ -16646,6 +16670,584 @@
       },
       "fullRequirementCompletion": "NOT_ESTABLISHED",
       "digest": "sha256:03f1fdfd8c35bd62503b7e270b8928e7d4a5b934059563d464c23fc24f8fa920"
+    },
+    {
+      "id": "urn:usl:standard-profile:assessment%3Ardfc",
+      "version": 2,
+      "coverageId": "assessment:rdfc",
+      "kind": "ASSESSMENT",
+      "title": "RDFC-1.0 canonicalization",
+      "origin": {
+        "sourcePath": "research/standards-coverage/coverage.json",
+        "sourceDigest": "sha256:ae16473f590aaf4c70402fba2c21ef23d67aa66734247b2cfeac6e8c569a7f19",
+        "record": {
+          "id": "assessment:rdfc",
+          "title": "RDFC-1.0 canonicalization",
+          "sourceIds": [
+            "source:rdfc"
+          ],
+          "localSourceIds": [
+            "local:src/contract-core.ts",
+            "local:src/addons/portable-transfer.ts"
+          ],
+          "observationIds": [],
+          "checkIds": [
+            "check:rdfc"
+          ],
+          "stepId": "step:S1",
+          "coverage": "NOT_IMPLEMENTED",
+          "scope": "raw bytes SHA-256 및 USL JSON contract digest가 존재한다.",
+          "limitation": "정렬한 JSON의 hash는 blank node relabeling을 처리하는 RDFC 구현이 아니다. 의미적 동치 증명도 아니다.",
+          "authority": "SECONDARY_AI"
+        },
+        "recordDigest": "sha256:acf5bfa718dcd97f22c30e0532c268b23601b96eb34b8e40214a9a392d5b3ba5",
+        "status": "HISTORICAL_RECORD_PRESERVED"
+      },
+      "disposition": "IMPLEMENTED_BOUNDED",
+      "scope": "createRdfCanonicalizer.canonicalize for direct N-Quads, scoped CP10 datasets and pinned JSON-LD input. Operation names are declaration aliases for the format discriminator. The result separates raw UTF-8, unchanged USL contractDigest and canonical dataset digest, with the issued blank-node map.",
+      "limitation": "RDFC-1.0 only, internal SHA256/SHA384 and external SHA256; no deprecated algorithm alias, RDF-star/1.2, empty named graph loss, framing, entailment, resource identity or permission grant. Language representation follows the declared input processor. Source text is capped at 2MiB, request envelope 4MiB, 10000 blank nodes, 100000 deep iterations and 128..256MiB old generation per child isolate; host RSS is separate.",
+      "editions": [
+        {
+          "sourceId": "source:rdfc",
+          "sourceRecord": {
+            "id": "source:rdfc",
+            "title": "RDF Dataset Canonicalization 1.0",
+            "url": "https://www.w3.org/TR/rdf-canon/",
+            "publicationStatus": "W3C_RECOMMENDATION_2024-05-21",
+            "checkedOn": "2026-10-03",
+            "fact": "blank node를 포함한 dataset의 canonical representation을 계산한다.",
+            "limit": "RDF dataset 동형성에 관한 정규화이며 의미적 동치·출처 신뢰·권한을 보장하지 않는다.",
+            "access": "PUBLIC_SPEC_SECTIONS"
+          },
+          "sourceDigest": "sha256:b49a1de91d141a3edbb1990cf56db142ce7a85524b6ed97cf0aea40eb30e0ac4",
+          "publicationClass": "RECOMMENDATION",
+          "normativeAccess": "PUBLIC_SECTIONS",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:usl-rdf-canonical-profile:v1",
+          "sourceRecord": {
+            "id": "source:usl-rdf-canonical-profile:v1",
+            "title": "USL RDFC dataset digest selected contract v1",
+            "path": "docs/RDF_CANONICAL_DIGEST.md",
+            "sourceCommit": "813dc3f2b361930921e1613d1aaea2bb381fd384",
+            "publicationStatus": "LOCAL_CONTRACT",
+            "checkedOn": "2026-11-10",
+            "access": "LOCAL_SOURCE",
+            "fact": "RDFC-1.0 canonical N-Quads and issued maps; distinct raw/contract/dataset digests, pinned JSON-LD contexts, Unicode code-point ordering and bounded isolated execution.",
+            "limit": "Dataset representation only; no OWL/RDFS inference, resource identity, signature validation, access grant or host-wide RSS guarantee."
+          },
+          "sourceDigest": "sha256:2e367e3ef3af3ac272c60c0d3ed786eb20e1fbb93e8989b7181432edaa1fdfce",
+          "publicationClass": "LOCAL_CONTRACT",
+          "normativeAccess": "LOCAL_SOURCE",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        }
+      ],
+      "relatedControls": [],
+      "support": {
+        "terms": [
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString",
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#first",
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest",
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"
+        ],
+        "termSemantics": "VOCABULARY_OR_PRESERVATION_ONLY",
+        "syntaxes": [
+          "application/ld+json;profile=usl-jsonld11/v1",
+          "application/n-quads;profile=usl-rdfc-preserve-language/v1",
+          "usl-rdf-canonical-result/v1",
+          "usl-rdf-dataset/v1"
+        ],
+        "operations": [
+          "canonicalize.nquads",
+          "canonicalize.dataset",
+          "canonicalize.jsonld"
+        ],
+        "entailments": [
+          "NONE"
+        ],
+        "routes": [
+          {
+            "operation": "canonicalize.nquads",
+            "inputSyntax": "application/n-quads;profile=usl-rdfc-preserve-language/v1",
+            "outputSyntax": "usl-rdf-canonical-result/v1"
+          },
+          {
+            "operation": "canonicalize.dataset",
+            "inputSyntax": "usl-rdf-dataset/v1",
+            "outputSyntax": "usl-rdf-canonical-result/v1"
+          },
+          {
+            "operation": "canonicalize.jsonld",
+            "inputSyntax": "application/ld+json;profile=usl-jsonld11/v1",
+            "outputSyntax": "usl-rdf-canonical-result/v1"
+          }
+        ],
+        "context": {
+          "mode": "PINNED_CONTEXT_PROCESSOR",
+          "remoteLoading": "FORBIDDEN",
+          "imports": "PINNED_CONTEXT_ONLY",
+          "operations": [
+            "canonicalize.jsonld"
+          ]
+        }
+      },
+      "engine": {
+        "kind": "USL_NATIVE",
+        "id": "urn:usl:rdf-canonical-digest:v1",
+        "versionPin": "git:813dc3f2b361930921e1613d1aaea2bb381fd384;rdf-canonize=5.0.0+usl-codepoint-order-v1",
+        "sourceCommit": "813dc3f2b361930921e1613d1aaea2bb381fd384",
+        "codePins": [
+          {
+            "path": "package-lock.json",
+            "digest": "sha256:8e5799ba25d44778a301c76b9c9fd431ee1d022903b0516bf0dfe23ef9e0ac1e"
+          },
+          {
+            "path": "package.json",
+            "digest": "sha256:b8f786754672bb8b22c50e569269da46a20ff41aa7ba60ac24c3bc722d4e0cfc"
+          },
+          {
+            "path": "src/addons/rdf-canonical-digest.ts",
+            "digest": "sha256:da2f166faef4fc7fd42a9545f9eec01c536874305283616f4582f2942ac2f2c8"
+          },
+          {
+            "path": "src/addons/rdf-canonical-model.ts",
+            "digest": "sha256:1ba931603b0f0b777d7d8f8e759d564471c57d322483572ca348450c74864fd3"
+          },
+          {
+            "path": "src/addons/rdf-canonical-order.ts",
+            "digest": "sha256:5f7f5afe2aee5da4178fefe2ee6929491df861a4a686bbfaa633c05890995e76"
+          },
+          {
+            "path": "src/addons/rdf-canonical-process.ts",
+            "digest": "sha256:829edca002be9dd7d588665905a6ebe5b396a74d75e19576ea74d4250a32b4d9"
+          },
+          {
+            "path": "src/addons/rdf-canonical-worker.ts",
+            "digest": "sha256:b5ae5dd85055c9e8cb7c281b3b91e8551aade08a309e5d27ea7703ccc2f6b0e0"
+          },
+          {
+            "path": "src/addons/standard-interchange-lpg.ts",
+            "digest": "sha256:56b9ff02aac3760f7a08e8b84fb8b84789f0732d6b563d6fd09181e6ff3a966b"
+          },
+          {
+            "path": "src/addons/standard-interchange-model.ts",
+            "digest": "sha256:4f44210b6e5217af3a13e03d0443a6f07351881b2630351f4bcce05d9f24a96a"
+          },
+          {
+            "path": "src/addons/standard-interchange-process.ts",
+            "digest": "sha256:34723cdf4c9c97312bf08e783b4bbebbbf70d5edd4debee4f24ae53bcb69ee6d"
+          },
+          {
+            "path": "src/addons/standard-interchange-worker.ts",
+            "digest": "sha256:557cbb6832aaa698bf5bc4c1358d14ebdaf118a9f6855deaa9bb54e27c7d6244"
+          },
+          {
+            "path": "src/addons/standard-interchange.ts",
+            "digest": "sha256:8229f51b6c5cd81efdc92ae9d1fc98b35d720435a491f1ce582a95d73fda72d5"
+          },
+          {
+            "path": "src/cli-process.ts",
+            "digest": "sha256:ca8cc9f5fa025a2ef7242e1b9e10c639e61ac76a5240a14fcabfcbf8128bc2cc"
+          },
+          {
+            "path": "src/contract-core.ts",
+            "digest": "sha256:dfa9a3d5387dc9f77afa90c4247b1b0afe2decf824b3f70cca328b5e4891e322"
+          },
+          {
+            "path": "src/json-data.ts",
+            "digest": "sha256:bfd430f5dde0b1d1917acda4d54a80f833989e765e4329ecffe48a5072a2ad8a"
+          },
+          {
+            "path": "src/process-locks.ts",
+            "digest": "sha256:2d2d6fbdca3a3e6939294eb386896f263dc3c76daae79781c2d547debd426a2b"
+          },
+          {
+            "path": "tsconfig.build.json",
+            "digest": "sha256:b4ecd0e74f924ac3b1eb3f74d3e5f6116f2f2abaac06d43c5547c7be6edfe00f"
+          },
+          {
+            "path": "tsconfig.json",
+            "digest": "sha256:30ca9a93e51148cb6791dfe5b757267a0b4455d08ce525c20fe24366c9c023c3"
+          }
+        ]
+      },
+      "suite": {
+        "scope": "REPOSITORY_FIXTURE_ONLY",
+        "definitions": [
+          "test/rdf-canonical-digest.test.ts",
+          "test/cli-package-bin.integration.ts",
+          "research/rdf-canonicalization/corpus.json"
+        ],
+        "executionForRegistryVersion": "NOT_RUN",
+        "conformance": "NOT_ESTABLISHED_BY_REGISTRY"
+      },
+      "lossReport": {
+        "mode": "LOSSLESS_WITHIN_PROFILE",
+        "preserved": [
+          "Accepted RDF dataset quads and literal lexical forms; blank-node isomorphism with an explicit issued-identifier map",
+          "Separate exact source-byte and input-contract digests; context policy pin and original blank scopes",
+          "All 86 pinned official corpus cases, including high-complexity positives, map tests, SHA384 variation and negative clique, plus Unicode ordering counterexamples"
+        ],
+        "lost": [],
+        "unproven": [
+          "Original serialization/layout is not reconstructed; callers retain source bytes separately",
+          "Dataset equality is not OWL/RDFS semantic equality, real-world resource identity or owner authority",
+          "Entire standards conformance, host RSS quota and untested OS containment; a registry declaration does not execute its suite"
+        ],
+        "evidencePins": [
+          {
+            "path": "docs/RDF_CANONICAL_DIGEST.md",
+            "digest": "sha256:589b08252607c00d23e5a19935ac09b45cca254aac2572a2658ff93d6bcce697"
+          },
+          {
+            "path": "test/rdf-canonical-digest.test.ts",
+            "digest": "sha256:7b5b8cbed620908287ddb8c1f917932b97d023c3394cfd467df7e64ded771b9b"
+          },
+          {
+            "path": "test/cli-package-bin.integration.ts",
+            "digest": "sha256:51b2a53ba435df870a859644ad552da82dce1c4c0e079306bc091c841d5d466c"
+          },
+          {
+            "path": "research/rdf-canonicalization/corpus.json",
+            "digest": "sha256:a0d2ffd80b47192963a2aa31f81111c3c75983f8137e1420dfb7073b2e1298b6"
+          },
+          {
+            "path": "research/rdf-canonicalization/fixtures/tests/manifest.jsonld",
+            "digest": "sha256:e9a2fe7bfc793225b848fce2bfe23dc0a4233a1910535d8ccce69633d41b3c8c"
+          },
+          {
+            "path": "research/rdf-canonicalization/fixtures/LICENSE.md",
+            "digest": "sha256:232da9c6c2b9f7e19e5d85cc7cf43760d80b7c4174406ac6404fa2c1b51d531b"
+          },
+          {
+            "path": "licenses/rdf-canonize-BSD-3-Clause.txt",
+            "digest": "sha256:ce809f30d8416b87c46a5affa6e5f8cdad868df31045986ea510bed856b397aa"
+          }
+        ]
+      },
+      "budgets": {
+        "maxInputBytes": 4194304,
+        "maxOutputBytes": 8388608,
+        "maxItems": 20000,
+        "maxDurationMs": 30000,
+        "basis": "REQUEST_ALLOWANCE_NOT_RUNTIME_MEASUREMENT"
+      },
+      "migration": {
+        "mode": "EXPLICIT_VERSIONED_PLAN_REQUIRED",
+        "sourcePreservation": "REQUIRED",
+        "unknownVersion": "HOLD"
+      },
+      "followup": {
+        "owner": "USL_PROFILE_OWNER",
+        "packageIds": [
+          "package:CP18",
+          "package:CP19",
+          "package:CP20",
+          "package:CP23"
+        ],
+        "required": "Owner engine/extended profiles, independent integrated conformance and release evidence remain separate. These source pins do not attest to an arbitrary installed binary or grant access."
+      },
+      "fullRequirementCompletion": "NOT_ESTABLISHED",
+      "digest": "sha256:c1658b90237d19be44f8b7651dadeafd7e689c9930cd2b02719cc2dff6df62ee"
+    },
+    {
+      "id": "urn:usl:standard-profile:technology%3AS39",
+      "version": 2,
+      "coverageId": "technology:S39",
+      "kind": "TECHNOLOGY",
+      "title": "RDF Dataset Canonicalization",
+      "origin": {
+        "sourcePath": "research/standards-coverage/coverage.json",
+        "sourceDigest": "sha256:ae16473f590aaf4c70402fba2c21ef23d67aa66734247b2cfeac6e8c569a7f19",
+        "record": {
+          "id": "technology:S39",
+          "title": "RDF Dataset Canonicalization",
+          "sources": [
+            "https://www.w3.org/TR/rdf-canon/"
+          ],
+          "upstreamCapability": "동형 RDF dataset의 정규 표현",
+          "classification": "SCOPE_BOUNDARY",
+          "limitation": "RDF dataset 동형성과 도메인 의미의 동치는 다르다.",
+          "requirement": "표현 digest와 의미의 참을 분리한다.",
+          "attack": "digest가 같다는 이유로 모든 외부 의미 및 권한까지 동일하다고 간주한다.",
+          "expected": "USL checksum을 의미 증명이나 권한으로 사용하지 않는다.",
+          "controls": [
+            "C05",
+            "C10"
+          ],
+          "residual": "RDFC-1.0 알고리즘을 USL contractDigest로 대체하지 않으며 직접 구현도 아니다.",
+          "nativeId": "S39",
+          "controlIds": [
+            "control:C05",
+            "control:C10"
+          ],
+          "sourceCatalog": "research/engineering/catalog.json",
+          "upstreamExecution": "NOT_TESTED",
+          "freshness": "INHERITED_NOT_RECHECKED",
+          "reviewedAt": "2026-09-22"
+        },
+        "recordDigest": "sha256:e882471b6343621e0c3c71bea01bded6157d9455769fb31850c156b30066d04b",
+        "status": "HISTORICAL_RECORD_PRESERVED"
+      },
+      "disposition": "IMPLEMENTED_BOUNDED",
+      "scope": "createRdfCanonicalizer.canonicalize for direct N-Quads, scoped CP10 datasets and pinned JSON-LD input. Operation names are declaration aliases for the format discriminator. The result separates raw UTF-8, unchanged USL contractDigest and canonical dataset digest, with the issued blank-node map.",
+      "limitation": "RDFC-1.0 only, internal SHA256/SHA384 and external SHA256; no deprecated algorithm alias, RDF-star/1.2, empty named graph loss, framing, entailment, resource identity or permission grant. Language representation follows the declared input processor. Source text is capped at 2MiB, request envelope 4MiB, 10000 blank nodes, 100000 deep iterations and 128..256MiB old generation per child isolate; host RSS is separate.",
+      "editions": [
+        {
+          "sourceId": "source:rdfc",
+          "sourceRecord": {
+            "id": "source:rdfc",
+            "title": "RDF Dataset Canonicalization 1.0",
+            "url": "https://www.w3.org/TR/rdf-canon/",
+            "publicationStatus": "W3C_RECOMMENDATION_2024-05-21",
+            "checkedOn": "2026-10-03",
+            "fact": "blank node를 포함한 dataset의 canonical representation을 계산한다.",
+            "limit": "RDF dataset 동형성에 관한 정규화이며 의미적 동치·출처 신뢰·권한을 보장하지 않는다.",
+            "access": "PUBLIC_SPEC_SECTIONS"
+          },
+          "sourceDigest": "sha256:b49a1de91d141a3edbb1990cf56db142ce7a85524b6ed97cf0aea40eb30e0ac4",
+          "publicationClass": "RECOMMENDATION",
+          "normativeAccess": "PUBLIC_SECTIONS",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:usl-rdf-canonical-profile:v1",
+          "sourceRecord": {
+            "id": "source:usl-rdf-canonical-profile:v1",
+            "title": "USL RDFC dataset digest selected contract v1",
+            "path": "docs/RDF_CANONICAL_DIGEST.md",
+            "sourceCommit": "813dc3f2b361930921e1613d1aaea2bb381fd384",
+            "publicationStatus": "LOCAL_CONTRACT",
+            "checkedOn": "2026-11-10",
+            "access": "LOCAL_SOURCE",
+            "fact": "RDFC-1.0 canonical N-Quads and issued maps; distinct raw/contract/dataset digests, pinned JSON-LD contexts, Unicode code-point ordering and bounded isolated execution.",
+            "limit": "Dataset representation only; no OWL/RDFS inference, resource identity, signature validation, access grant or host-wide RSS guarantee."
+          },
+          "sourceDigest": "sha256:2e367e3ef3af3ac272c60c0d3ed786eb20e1fbb93e8989b7181432edaa1fdfce",
+          "publicationClass": "LOCAL_CONTRACT",
+          "normativeAccess": "LOCAL_SOURCE",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        }
+      ],
+      "relatedControls": [
+        "control:C05",
+        "control:C10"
+      ],
+      "support": {
+        "terms": [
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString",
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#first",
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest",
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"
+        ],
+        "termSemantics": "VOCABULARY_OR_PRESERVATION_ONLY",
+        "syntaxes": [
+          "application/ld+json;profile=usl-jsonld11/v1",
+          "application/n-quads;profile=usl-rdfc-preserve-language/v1",
+          "usl-rdf-canonical-result/v1",
+          "usl-rdf-dataset/v1"
+        ],
+        "operations": [
+          "canonicalize.nquads",
+          "canonicalize.dataset",
+          "canonicalize.jsonld"
+        ],
+        "entailments": [
+          "NONE"
+        ],
+        "routes": [
+          {
+            "operation": "canonicalize.nquads",
+            "inputSyntax": "application/n-quads;profile=usl-rdfc-preserve-language/v1",
+            "outputSyntax": "usl-rdf-canonical-result/v1"
+          },
+          {
+            "operation": "canonicalize.dataset",
+            "inputSyntax": "usl-rdf-dataset/v1",
+            "outputSyntax": "usl-rdf-canonical-result/v1"
+          },
+          {
+            "operation": "canonicalize.jsonld",
+            "inputSyntax": "application/ld+json;profile=usl-jsonld11/v1",
+            "outputSyntax": "usl-rdf-canonical-result/v1"
+          }
+        ],
+        "context": {
+          "mode": "PINNED_CONTEXT_PROCESSOR",
+          "remoteLoading": "FORBIDDEN",
+          "imports": "PINNED_CONTEXT_ONLY",
+          "operations": [
+            "canonicalize.jsonld"
+          ]
+        }
+      },
+      "engine": {
+        "kind": "USL_NATIVE",
+        "id": "urn:usl:rdf-canonical-digest:v1",
+        "versionPin": "git:813dc3f2b361930921e1613d1aaea2bb381fd384;rdf-canonize=5.0.0+usl-codepoint-order-v1",
+        "sourceCommit": "813dc3f2b361930921e1613d1aaea2bb381fd384",
+        "codePins": [
+          {
+            "path": "package-lock.json",
+            "digest": "sha256:8e5799ba25d44778a301c76b9c9fd431ee1d022903b0516bf0dfe23ef9e0ac1e"
+          },
+          {
+            "path": "package.json",
+            "digest": "sha256:b8f786754672bb8b22c50e569269da46a20ff41aa7ba60ac24c3bc722d4e0cfc"
+          },
+          {
+            "path": "src/addons/rdf-canonical-digest.ts",
+            "digest": "sha256:da2f166faef4fc7fd42a9545f9eec01c536874305283616f4582f2942ac2f2c8"
+          },
+          {
+            "path": "src/addons/rdf-canonical-model.ts",
+            "digest": "sha256:1ba931603b0f0b777d7d8f8e759d564471c57d322483572ca348450c74864fd3"
+          },
+          {
+            "path": "src/addons/rdf-canonical-order.ts",
+            "digest": "sha256:5f7f5afe2aee5da4178fefe2ee6929491df861a4a686bbfaa633c05890995e76"
+          },
+          {
+            "path": "src/addons/rdf-canonical-process.ts",
+            "digest": "sha256:829edca002be9dd7d588665905a6ebe5b396a74d75e19576ea74d4250a32b4d9"
+          },
+          {
+            "path": "src/addons/rdf-canonical-worker.ts",
+            "digest": "sha256:b5ae5dd85055c9e8cb7c281b3b91e8551aade08a309e5d27ea7703ccc2f6b0e0"
+          },
+          {
+            "path": "src/addons/standard-interchange-lpg.ts",
+            "digest": "sha256:56b9ff02aac3760f7a08e8b84fb8b84789f0732d6b563d6fd09181e6ff3a966b"
+          },
+          {
+            "path": "src/addons/standard-interchange-model.ts",
+            "digest": "sha256:4f44210b6e5217af3a13e03d0443a6f07351881b2630351f4bcce05d9f24a96a"
+          },
+          {
+            "path": "src/addons/standard-interchange-process.ts",
+            "digest": "sha256:34723cdf4c9c97312bf08e783b4bbebbbf70d5edd4debee4f24ae53bcb69ee6d"
+          },
+          {
+            "path": "src/addons/standard-interchange-worker.ts",
+            "digest": "sha256:557cbb6832aaa698bf5bc4c1358d14ebdaf118a9f6855deaa9bb54e27c7d6244"
+          },
+          {
+            "path": "src/addons/standard-interchange.ts",
+            "digest": "sha256:8229f51b6c5cd81efdc92ae9d1fc98b35d720435a491f1ce582a95d73fda72d5"
+          },
+          {
+            "path": "src/cli-process.ts",
+            "digest": "sha256:ca8cc9f5fa025a2ef7242e1b9e10c639e61ac76a5240a14fcabfcbf8128bc2cc"
+          },
+          {
+            "path": "src/contract-core.ts",
+            "digest": "sha256:dfa9a3d5387dc9f77afa90c4247b1b0afe2decf824b3f70cca328b5e4891e322"
+          },
+          {
+            "path": "src/json-data.ts",
+            "digest": "sha256:bfd430f5dde0b1d1917acda4d54a80f833989e765e4329ecffe48a5072a2ad8a"
+          },
+          {
+            "path": "src/process-locks.ts",
+            "digest": "sha256:2d2d6fbdca3a3e6939294eb386896f263dc3c76daae79781c2d547debd426a2b"
+          },
+          {
+            "path": "tsconfig.build.json",
+            "digest": "sha256:b4ecd0e74f924ac3b1eb3f74d3e5f6116f2f2abaac06d43c5547c7be6edfe00f"
+          },
+          {
+            "path": "tsconfig.json",
+            "digest": "sha256:30ca9a93e51148cb6791dfe5b757267a0b4455d08ce525c20fe24366c9c023c3"
+          }
+        ]
+      },
+      "suite": {
+        "scope": "REPOSITORY_FIXTURE_ONLY",
+        "definitions": [
+          "test/rdf-canonical-digest.test.ts",
+          "test/cli-package-bin.integration.ts",
+          "research/rdf-canonicalization/corpus.json"
+        ],
+        "executionForRegistryVersion": "NOT_RUN",
+        "conformance": "NOT_ESTABLISHED_BY_REGISTRY"
+      },
+      "lossReport": {
+        "mode": "LOSSLESS_WITHIN_PROFILE",
+        "preserved": [
+          "Accepted RDF dataset quads and literal lexical forms; blank-node isomorphism with an explicit issued-identifier map",
+          "Separate exact source-byte and input-contract digests; context policy pin and original blank scopes",
+          "All 86 pinned official corpus cases, including high-complexity positives, map tests, SHA384 variation and negative clique, plus Unicode ordering counterexamples"
+        ],
+        "lost": [],
+        "unproven": [
+          "Original serialization/layout is not reconstructed; callers retain source bytes separately",
+          "Dataset equality is not OWL/RDFS semantic equality, real-world resource identity or owner authority",
+          "Entire standards conformance, host RSS quota and untested OS containment; a registry declaration does not execute its suite"
+        ],
+        "evidencePins": [
+          {
+            "path": "docs/RDF_CANONICAL_DIGEST.md",
+            "digest": "sha256:589b08252607c00d23e5a19935ac09b45cca254aac2572a2658ff93d6bcce697"
+          },
+          {
+            "path": "test/rdf-canonical-digest.test.ts",
+            "digest": "sha256:7b5b8cbed620908287ddb8c1f917932b97d023c3394cfd467df7e64ded771b9b"
+          },
+          {
+            "path": "test/cli-package-bin.integration.ts",
+            "digest": "sha256:51b2a53ba435df870a859644ad552da82dce1c4c0e079306bc091c841d5d466c"
+          },
+          {
+            "path": "research/rdf-canonicalization/corpus.json",
+            "digest": "sha256:a0d2ffd80b47192963a2aa31f81111c3c75983f8137e1420dfb7073b2e1298b6"
+          },
+          {
+            "path": "research/rdf-canonicalization/fixtures/tests/manifest.jsonld",
+            "digest": "sha256:e9a2fe7bfc793225b848fce2bfe23dc0a4233a1910535d8ccce69633d41b3c8c"
+          },
+          {
+            "path": "research/rdf-canonicalization/fixtures/LICENSE.md",
+            "digest": "sha256:232da9c6c2b9f7e19e5d85cc7cf43760d80b7c4174406ac6404fa2c1b51d531b"
+          },
+          {
+            "path": "licenses/rdf-canonize-BSD-3-Clause.txt",
+            "digest": "sha256:ce809f30d8416b87c46a5affa6e5f8cdad868df31045986ea510bed856b397aa"
+          }
+        ]
+      },
+      "budgets": {
+        "maxInputBytes": 4194304,
+        "maxOutputBytes": 8388608,
+        "maxItems": 20000,
+        "maxDurationMs": 30000,
+        "basis": "REQUEST_ALLOWANCE_NOT_RUNTIME_MEASUREMENT"
+      },
+      "migration": {
+        "mode": "EXPLICIT_VERSIONED_PLAN_REQUIRED",
+        "sourcePreservation": "REQUIRED",
+        "unknownVersion": "HOLD"
+      },
+      "followup": {
+        "owner": "USL_PROFILE_OWNER",
+        "packageIds": [
+          "package:CP18",
+          "package:CP19",
+          "package:CP20",
+          "package:CP23"
+        ],
+        "required": "Owner engine/extended profiles, independent integrated conformance and release evidence remain separate. These source pins do not attest to an arbitrary installed binary or grant access."
+      },
+      "fullRequirementCompletion": "NOT_ESTABLISHED",
+      "digest": "sha256:f213bb20e96eec58f95df70bce0aaddd1cdded63f86ffba8513c64e98de3f54a"
     }
   ],
   "active": [
@@ -16676,8 +17278,8 @@
     {
       "coverageId": "assessment:rdfc",
       "profileId": "urn:usl:standard-profile:assessment%3Ardfc",
-      "version": 1,
-      "profileDigest": "sha256:03e952f0917603d0febd71365fd517e4895cca13636d288903c2215fbe2f5c5a"
+      "version": 2,
+      "profileDigest": "sha256:c1658b90237d19be44f8b7651dadeafd7e689c9930cd2b02719cc2dff6df62ee"
     },
     {
       "coverageId": "assessment:rdfs",
@@ -17012,8 +17614,8 @@
     {
       "coverageId": "technology:S39",
       "profileId": "urn:usl:standard-profile:technology%3AS39",
-      "version": 1,
-      "profileDigest": "sha256:43ee0ad35a11c4fb67f5f5e75c4785760572a924c9faecc3ed21168a7b470bc5"
+      "version": 2,
+      "profileDigest": "sha256:f213bb20e96eec58f95df70bce0aaddd1cdded63f86ffba8513c64e98de3f54a"
     },
     {
       "coverageId": "technology:S40",

@@ -18,7 +18,7 @@ scratch 1 GiB 이내의 관리형 runner를 사용한다. 같은 가설에서 �
 | CP04 재귀·LFS 패키지 | 명시적 repository binding으로 재귀 이력과 실제 LFS bytes를 묶었다. 관리형 admission이 열린 뒤 Git fixture 13개가 Node 22/24 각각 PASS했다. 타입·declaration도 PASS. dirty/sparse 통합은 별도다. |
 | CP04 선택 workspace | 재귀 dirty·여러 worktree·sparse/split index·충돌/resolve-undo·symlink·LFS의 선택 상태를 독립 복원하는 별도 profile 구현. 새 31개와 기존 33개를 합쳐 Node 22/24 각각 64 PASS, 실제 설치 CLI/SDK gate PASS. 원자 snapshot·stash/reflog·진행 중 명령 재개·새 native owner 활성화는 별도다. |
 | P07 GitHub adapter | 독립 adapter의 mock 경계 18개에 profile/dispatch/agent 연결 14개를 추가했다. Node 22/24 각각 native 묶음 131개와 실제 공개 API/profile 검사 3개 PASS. SDK 설치와 현재 native projection 연결도 PASS. private/Enterprise·운영 owner 인수는 별도다. |
-| CP09 표준 profile registry | 기존 74개 ID/원문과 CP08 v2/v3를 보존하고 CP10의 6개 v2를 추가했다. revision 4에 정의 84개·active ID 74개다. Node 22/24 각각 관련 21 PASS, 타입·build·compiled SDK 선택 검사 PASS. 표준/제품 전체 구현 완료가 아니다. |
+| CP09 표준 profile registry | 기존 74개 ID/원문·CP08 이력·CP10 v2를 보존하고 CP10 v3와 CP11 v2를 추가했다. revision 6에 정의 92개·active ID 74개다. 새 이력/blob 재생·변경 파일 strict 타입 검사는 PASS이며, 통합 registry 27개 실행은 자원 admission 대기에서 시작되지 않았다. 과거 21 PASS와 구별한다. |
 | CP08 fragment | 독립 source/revision/byte pin과 exact/prefix/suffix, code-point/grapheme 경계 기반 검색·명시적 읽기 구현. 수정 후 Node 22/24 각각 관련 51 PASS와 설치 gate PASS. annotation/S37 v1·v2를 보존하고 실제 시간 상한을 보완한 v3를 선택했다. 불완전 검색은 HOLD이며 자동 alias/owner 변경은 없다. |
 | CP10 실제 domain 교환 | RDF 1.1 네 문법·JSON-LD 1.1 다섯 연산·namespace를 갖는 LPG의 domain 변환 구현. Node 22/24 각각 기능 35 PASS·profile 관련 21 PASS, typecheck/build·실제 설치 gate PASS. 6개 profile v2 연결과 기존 current-source 기록도 갱신했다. 전체 회귀는 고정 후보에서 별도로 검사한다. |
 | CP11 canonical digest | raw UTF-8 bytes·기존 contractDigest·RDFC-1.0 dataset digest를 분리하는 SDK 구현. 공식 86개 전체 manifest를 포함해 CP10/11 관련 Node 22/24 각각 135 PASS, typecheck/build·실제 설치 gate PASS. 새 profile/source 연결과 전체 회귀는 아직 별도다. |
@@ -879,6 +879,30 @@ active ID 74개가 있고 기존 84개 정의를 유지한다. 실행
 PASS했다. recorder는 현재 runtime이 바뀐 뒤에도 기존 migration을 덮어쓰려는 요청을
 가장 먼저 거부한다. Node 22 및 CP11 새 profile을 포함한 전체 registry 검사는 뒤에서
 합쳐 수행하며, 이 초기 검사 결과를 그 실행으로 대신하지 않는다.
+
+CP11은 `assessment:rdfc`와 `technology:S39`의 v2, source
+`813dc3f2b361930921e1613d1aaea2bb381fd384`로 연결했다. revision 6은 이전 정의 90개를
+모두 보존한 정의 92개·active ID 74개다. 공식 corpus의 input/result/license 152개를
+manifest를 통해 pin하고, recorder가 전체 포함 여부·regular Git blob·각 bytes를
+확인한다. 선언 선택은 실행/권한/의미 추론을 부여하지 않으며 JSON-LD에만 고정
+context 연산을 허용한다. source/contract/dataset digest 역할을 바꾸지 않는다.
+
+새 통합 registry 묶음(기존 22개 + CP11 5개)은 아래 admission에서 **실행되지 않았다**.
+세 번 모두 300초 대기가 만료됐고 명령이 시작되지 않았다. 동일 검사를 유지하면서
+RAM 예약만 검사 규모에 맞춰 줄였으며 host slot/메모리 정책을 바꾸지 않았다.
+
+| request | 요청 RAM | 결과 |
+|---|---:|---|
+| `d2f200809fe04f88b72ec9045b1b43fe` | 4 GiB | memory-reserve/cpu-load 대기, NOT_STARTED |
+| `7a838e2643df431c997fefc16be0028f` | 2 GiB | 앞선 eligible 요청 대기, NOT_STARTED |
+| `0450788dd6bc442fa46444404befccf6` | 1 GiB | 앞선 eligible 요청 대기, NOT_STARTED |
+
+작은 read-only 이력 검사에서는 CP10 v3·CP11 migration 재생과 원래 74개 baseline
+보존을 확인했다(`.usl/local/checks/rdfc-history-b293d7704d0d43d9a4062712d725f663`).
+변경된 recorder 2개와 registry test 2개의 strict/noEmit 타입 검사도 PASS다
+(`.usl/local/checks/rdfc-registry-types-e77c1cd2176d41eda12bf9005ed2a20f`). 이 검사들은
+processor 실행 검사를 우회한 것이 아니며 runtime/conformance PASS로 집계하지 않는다.
+새 27개 Node 22/24 실행, dependent current-source receipt 갱신과 전체 회귀가 남아 있다.
 
 ## 2026-11-09 Lean 안정화·B4 Linux 코어 인수 완료
 

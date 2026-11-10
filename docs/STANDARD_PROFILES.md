@@ -54,6 +54,23 @@ source commit은 `b87146693867c2f81f172db2969b7af421afc3b5`이고, revision 5는
 `node --import tsx scripts/record-interchange-profile.ts --check --migration research/standard-profiles/interchange-unicode-migration.json`
 으로 대조한다. 최초 v2와 그 migration은 그대로 남으며 최신 구현으로 바꿔 쓰지 않는다.
 
+CP11은 `assessment:rdfc`와 `technology:S39`의 v2로 연결했다. 현재 revision 6은 정의
+92개·active ID 74개이며 기존 정의를 모두 보존한다. source commit
+`813dc3f2b361930921e1613d1aaea2bb381fd384`는 canonicalizer·Unicode ordering adapter·
+process/Worker·CP10 입력 경로와 package/lock을 함께 고정한다.
+[CP11 migration](../research/standard-profiles/rdf-canonical-migration.json)은
+`node --import tsx scripts/record-rdf-canonical-profile.ts --check`로 재검사한다.
+corpus manifest digest가 공식 원문/예상 결과/license 152개를 간접 고정하며 recorder는
+공식 86개 항목의 모든 파일 포함 여부와 각 Git blob의 mode·bytes를 실제 대조한다.
+
+`canonicalize.nquads`, `canonicalize.dataset`, `canonicalize.jsonld`는 SDK의
+`createRdfCanonicalizer().canonicalize`에 넘기는 `format`별 선언 별칭이다. 별도의
+자동 호출 wrapper가 아니다. JSON-LD 경로에만 `contextLoading: PINNED`가 맞으며,
+임의 네트워크 로딩이나 OWL/RDFS 의미 추론 요청은 계속 HOLD다. 원래 contractDigest와
+RDFC dataset digest를 바꿔 쓰지 않는다. 상세 입력·자원·언어 태그·권한 한계는
+[canonical digest 계약](RDF_CANONICAL_DIGEST.md)을 따른다. registry 자체는 검사 실행이나
+전체 표준 준수 인증이 아니므로 execution/conformance의 미확립 상태를 유지한다.
+
 각 profile은 원래 source record와 그 digest, edition 출처, term·입출력 syntax·operation
 방향, entailment·context 정책, loss report, 자원 allowance, engine/검사 정의 pin,
 version migration 및 후속 책임을 담는다. `origin.record`는 원문 기록이며 나머지 지원
