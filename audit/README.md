@@ -20,7 +20,7 @@ scratch 1 GiB 이내의 관리형 runner를 사용한다. 같은 가설에서 �
 | P07 GitHub adapter | 독립 adapter의 mock 경계 18개에 profile/dispatch/agent 연결 14개를 추가했다. Node 22/24 각각 native 묶음 131개와 실제 공개 API/profile 검사 3개 PASS. SDK 설치와 현재 native projection 연결도 PASS. private/Enterprise·운영 owner 인수는 별도다. |
 | CP09 표준 profile registry | 기존 74개 ID/원문과 CP08 v2/v3를 보존하고 CP10의 6개 v2를 추가했다. revision 4에 정의 84개·active ID 74개다. Node 22/24 각각 관련 21 PASS, 타입·build·compiled SDK 선택 검사 PASS. 표준/제품 전체 구현 완료가 아니다. |
 | CP08 fragment | 독립 source/revision/byte pin과 exact/prefix/suffix, code-point/grapheme 경계 기반 검색·명시적 읽기 구현. 수정 후 Node 22/24 각각 관련 51 PASS와 설치 gate PASS. annotation/S37 v1·v2를 보존하고 실제 시간 상한을 보완한 v3를 선택했다. 불완전 검색은 HOLD이며 자동 alias/owner 변경은 없다. |
-| CP10 실제 domain 교환 | RDF 1.1 네 문법·JSON-LD 1.1 다섯 연산·namespace를 갖는 LPG의 domain 변환 구현. 최종 기능 검사 Node 22/24 각각 35 PASS, typecheck/build·실제 설치 SDK/CLI/MCP gate PASS. 중간 tmpfs/bulk 중단은 아래에 보존한다. profile version 연결과 전체 회귀 갱신은 별도다. |
+| CP10 실제 domain 교환 | RDF 1.1 네 문법·JSON-LD 1.1 다섯 연산·namespace를 갖는 LPG의 domain 변환 구현. Node 22/24 각각 기능 35 PASS·profile 관련 21 PASS, typecheck/build·실제 설치 gate PASS. 6개 profile v2 연결과 기존 current-source 기록도 갱신했다. 전체 회귀는 고정 후보에서 별도로 검사한다. |
 | CP12 revision DAG | resource/revision/representation 분리, actor incarnation/operation 충돌 보존, 명시적 선택·typed set merge 구현. Node 22/24 각각 21 PASS, 타입·declaration PASS. in-memory 계약이며 실제 장치·durable CAS·peer 인증은 별도다. |
 | CP13 retention | Ed25519 peer ack·monotonic 보존 기간·archive read-back·payload GC·epoch 재가입·restore-as-new 구현. CP12/CP13 합계 Node 22/24 각각 47 PASS, 타입·declaration PASS. 실제 장치/production archive/durable owner CAS와 구별한다. |
 | CP14 owner reconciliation | 불변 history·versioned owner profile·exact operation/state 대조·query 예약·dry conditional plan과 기존 recovery bridge 구현. Node 22/24 각각 계약 31개, 실제 receipt IO 2개, 실제 managed-run owner 조회 2개 PASS. 실제 business owner 적용·분산 exactly-once는 주장하지 않는다. |
@@ -772,6 +772,20 @@ Node 24.20.0/22.23.4 각각 PINNED 선택 일치·REMOTE HOLD·authority NOT_GRA
 이 변경으로 package/code를 소비하는 기존 native/engineering/portable/lineage의 current
 pin 갱신과 새 전체 회귀가 필요하다. 이전 921 PASS는 CP08 고정 후보의 역사적 결과이며
 이번 변경의 전체 회귀로 옮기지 않는다. CP11 및 나머지 미완료 작업은 계속 남아 있다.
+
+후속 통합 준비는 source commit `396b1d1cf3a3d9776df5b29903ac9df8293e26a1`에서 실행했다.
+`d64155ea4195442d9c281c9b1fed5e8a`의 native **162 PASS**, projection **3 PASS**,
+native RDF/SHACL·부정 **10개**, engineering **25 PASS**, portable **12 PASS**를
+현재 receipt에 연결했다. worktree **51개**도 실제 통과했지만 뒤의 RDF 단계에서
+시스템 Python의 `rdflib` 부재로 job이 실패했다. 그 실패와 원시 TAP는 보존했다.
+
+`49a4f8971d68469db9cf3b432a1da8af`에서는 고정 requirements의 offline uv 환경으로
+이미 생성한 worktree receipt/trace를 검사해 PASS했다. 같은 51개 테스트를 불필요하게
+다시 실행하지 않았다. 이어 development **83 PASS**, engineering RDF/SHACL·부정
+3개, portable competency 8개·부정 11개, binding current pin과 문서 검사가 통과했다.
+이 숫자들은 겹치므로 합산하지 않는다. 원래 portability·futureChecks·P11/P12의
+미완료 범위와 historical source/계획 상태는 유지한다. 전체 회귀 후보는 이 갱신을
+커밋하고 lineage를 다시 고정한 뒤 선정한다.
 
 ## 2026-11-09 Lean 안정화·B4 Linux 코어 인수 완료
 
