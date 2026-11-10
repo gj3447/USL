@@ -1,5 +1,25 @@
 # 검증 기록
 
+## 2026-11-10 CP18/CP19/loop-guide 적대적 검토와 결함 그래프
+
+사용자 요청으로 `7971f71`의 그래프 엔진·SKOS adapter·loop-guide를 반례로 검토했다.
+결함·근거·해결 후보는 [결함 그래프](../research/graph-engine-adapter/defect-graph.json)에
+있다(문제 6, 후보 9, 외부 출처 10). 판정과 후보는 SECONDARY_AI이며 결정이 아니다.
+
+- **재현(실제 RDFLib 7.6.0 worker와 adapter 경로):** P1 `xsd:string` 리터럴이 질의의
+  `"a"`와 매칭되지 않아 ASK false·SELECT 0행, `DELETE DATA`가 삭제 없이 `COMMITTED`,
+  기존 값 `INSERT DATA`는 중복 quad로 HOLD. P2 `INSERT DATA { _:source_0 ... }`가 기존
+  blank node에 붙어 커밋됨. P3 `maxCpuMs: 400`의 단순 ASK가 `CPU_LIMIT`. P5 무변화 제안 커밋.
+- **코드 읽기만:** P4 예산 소진 뒤 reconcile 불가, P6 같은 백엔드를 정답으로 쓰는 시험.
+- **깨지지 않음:** `FROM <g>` 범위, 대문자 언어 태그 거부, SKOS S13/S14 반례,
+  loop-guide 선택 범위. CP19 Node 시험 7/7, loop-guide 단위 5/5와 `check` PASS.
+- **미실행:** `loop-eval` 평가와 음성 대조, strict 타입 검사, 전체 회귀, 설치 gate,
+  profile registry 검토. 수정은 아직 하지 않았다.
+
+P1의 decode 한쪽만 고치면 `"a"^^xsd:string` 질의가 반대로 실패하는 것을 확인했다.
+공유 KG는 DB 연결 거부로 조회·게시하지 못해 로컬 그래프만 만들었다. 그래프는
+`usl adapt --format resource-graph`로 검증했다. probe 스크립트는 커밋하지 않았다.
+
 ## 2026-11-10 루프 CLI 사용 상황의 그래프 조회 도구
 
 `loop-guide`를 현재 사용자 CLI로 연결했다. [사용법](../docs/LOOP_TOOL_GUIDE.md)의

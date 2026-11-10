@@ -1,0 +1,927 @@
+{
+ "schema": "usl-resource-graph/v1",
+ "resources": [
+  {
+   "id": "component:rdflib-worker",
+   "types": [
+    "urn:usl:defect-review:Component"
+   ],
+   "locator": "file://usl-root/src/addons/graph-engine-rdflib.py",
+   "metadata": {
+    "commit": "7971f71"
+   }
+  },
+  {
+   "id": "component:adapter",
+   "types": [
+    "urn:usl:defect-review:Component"
+   ],
+   "locator": "file://usl-root/src/addons/graph-engine-adapter.ts",
+   "metadata": {
+    "commit": "7971f71"
+   }
+  },
+  {
+   "id": "component:limits",
+   "types": [
+    "urn:usl:defect-review:Component"
+   ],
+   "locator": "file://usl-root/src/addons/graph-engine-model.ts",
+   "metadata": {
+    "commit": "7971f71"
+   }
+  },
+  {
+   "id": "claim:no-empty-success",
+   "types": [
+    "urn:usl:defect-review:DocumentedClaim"
+   ],
+   "locator": "file://usl-root/docs/GRAPH_ENGINE_ADAPTER.md",
+   "metadata": {
+    "commit": "7971f71",
+    "text": "Result validation does not turn backend errors into successful empty rows or graphs."
+   }
+  },
+  {
+   "id": "claim:fresh-blank-scope",
+   "types": [
+    "urn:usl:defect-review:DocumentedClaim"
+   ],
+   "locator": "file://usl-root/docs/GRAPH_ENGINE_ADAPTER.md",
+   "metadata": {
+    "commit": "7971f71",
+    "text": "New blank nodes carry the execution request's result scope."
+   }
+  },
+  {
+   "id": "problem:P1-string-literal-identity",
+   "types": [
+    "urn:usl:defect-review:Problem"
+   ],
+   "locator": "file://usl-root/src/addons/graph-engine-rdflib.py#L115-L115",
+   "metadata": {
+    "severity": "HIGH",
+    "status": "REPRODUCED",
+    "observedAt": "2026-11-10",
+    "authority": "SECONDARY_AI",
+    "summary": "decode() builds xsd:string literals with an explicit datatype; RDFLib treats them as a different term from a query constant \"a\".",
+    "observed": [
+     "ASK { <urn:s> <urn:p> \"a\" } -> OK false",
+     "SELECT with \"a\" in a triple pattern -> 0 rows",
+     "DELETE DATA \"a\" -> OK/COMMITTED, quad kept, revision bumped",
+     "INSERT DATA of existing \"a\" -> duplicate quad -> HOLD INVALID_OR_UNAVAILABLE"
+    ],
+    "control": "\"a\"^^xsd:string and FILTER(?o = \"a\") match"
+   }
+  },
+  {
+   "id": "problem:P2-blank-node-capture",
+   "types": [
+    "urn:usl:defect-review:Problem"
+   ],
+   "locator": "file://usl-root/src/addons/graph-engine-rdflib.py#L113-L113",
+   "metadata": {
+    "severity": "MEDIUM",
+    "status": "REPRODUCED",
+    "observedAt": "2026-11-10",
+    "authority": "SECONDARY_AI",
+    "summary": "Source blank nodes become BNode(\"source_N\"); RDFLib maps _:source_N in INSERT DATA to that same node.",
+    "observed": [
+     "INSERT DATA { _:source_0 <urn:q> <urn:captured> } attached to existing b0 and COMMITTED"
+    ]
+   }
+  },
+  {
+   "id": "problem:P3-cpu-floor",
+   "types": [
+    "urn:usl:defect-review:Problem"
+   ],
+   "locator": "file://usl-root/src/addons/graph-engine-model.ts#L30-L30",
+   "metadata": {
+    "severity": "LOW",
+    "status": "REPRODUCED",
+    "observedAt": "2026-11-10",
+    "authority": "SECONDARY_AI",
+    "summary": "Library import costs about 240 ms CPU per phase and inspect+evaluate are summed; maxCpuMs 400 fails a trivial ASK with CPU_LIMIT while the schema accepts 100."
+   }
+  },
+  {
+   "id": "problem:P4-reconcile-budget",
+   "types": [
+    "urn:usl:defect-review:Problem"
+   ],
+   "locator": "file://usl-root/src/addons/graph-engine-adapter.ts#L236-L236",
+   "metadata": {
+    "severity": "LOW",
+    "status": "CODE_READING_ONLY",
+    "observedAt": "2026-11-10",
+    "authority": "SECONDARY_AI",
+    "summary": "reconcile() calls reserve(); after lifetime budget exhaustion an UNKNOWN effect cannot be settled through this adapter and the dataset stays write-blocked."
+   }
+  },
+  {
+   "id": "problem:P5-noop-commit",
+   "types": [
+    "urn:usl:defect-review:Problem"
+   ],
+   "locator": "file://usl-root/src/addons/graph-engine-adapter.ts#L204-L204",
+   "metadata": {
+    "severity": "LOW",
+    "status": "REPRODUCED",
+    "observedAt": "2026-11-10",
+    "authority": "SECONDARY_AI",
+    "summary": "An UPDATE proposal identical to the snapshot is committed and reported COMMITTED with a new revision."
+   }
+  },
+  {
+   "id": "problem:P6-same-backend-oracle",
+   "types": [
+    "urn:usl:defect-review:Problem"
+   ],
+   "locator": "file://usl-root/test/graph-engine-rdflib.test.ts",
+   "metadata": {
+    "severity": "MEDIUM",
+    "status": "CODE_READING_ONLY",
+    "observedAt": "2026-11-10",
+    "authority": "SECONDARY_AI",
+    "summary": "Backend tests compare the adapter with direct execution on the same RDFLib, and the default fixture literal is xsd:integer; shared backend errors such as P1 cannot be detected."
+   }
+  },
+  {
+   "id": "source:rdf11-concepts",
+   "types": [
+    "urn:usl:defect-review:ExternalSource"
+   ],
+   "locator": "https://www.w3.org/TR/rdf11-concepts/",
+   "metadata": {
+    "kind": "W3C_REC",
+    "section": "3.3",
+    "readAt": "2026-11-10",
+    "quote": "Simple literals are syntactic sugar for abstract syntax literals with the datatype IRI http://www.w3.org/2001/XMLSchema#string"
+   }
+  },
+  {
+   "id": "source:sparql11-update",
+   "types": [
+    "urn:usl:defect-review:ExternalSource"
+   ],
+   "locator": "https://www.w3.org/TR/sparql11-update/",
+   "metadata": {
+    "kind": "W3C_REC",
+    "section": "3.1.1",
+    "readAt": "2026-11-10",
+    "quote": "Blank nodes in QuadDatas are assumed to be disjoint from the blank nodes in the Graph Store ... will be inserted with \"fresh\" blank nodes."
+   }
+  },
+  {
+   "id": "source:rdflib-2123",
+   "types": [
+    "urn:usl:defect-review:ExternalSource"
+   ],
+   "locator": "https://github.com/RDFLib/rdflib/issues/2123",
+   "metadata": {
+    "kind": "UPSTREAM_ISSUE",
+    "readAt": "2026-11-10",
+    "note": "Literal equality fails for datatypes None and XSD.string; opened 2022-09. Status and details from a search summary, page not read directly."
+   }
+  },
+  {
+   "id": "source:rdflib-2460",
+   "types": [
+    "urn:usl:defect-review:ExternalSource"
+   ],
+   "locator": "https://github.com/RDFLib/rdflib/pull/2460",
+   "metadata": {
+    "kind": "UPSTREAM_PR",
+    "readAt": "2026-11-10",
+    "note": "Standards-compliant literal rework, reported as draft and breaking. Search summary only."
+   }
+  },
+  {
+   "id": "source:ascs-rdflib-5",
+   "types": [
+    "urn:usl:defect-review:ExternalSource"
+   ],
+   "locator": "https://github.com/ASCS-eV/rdflib/issues/5",
+   "metadata": {
+    "kind": "THIRD_PARTY_TRACKING_ISSUE",
+    "readAt": "2026-11-10",
+    "note": "Reports the same 0-row behaviour on rdflib 7.6.0 for triple patterns and sameTerm. Search summary only."
+   }
+  },
+  {
+   "id": "source:pyshacl-335",
+   "types": [
+    "urn:usl:defect-review:ExternalSource"
+   ],
+   "locator": "https://github.com/RDFLib/pySHACL/pull/335",
+   "metadata": {
+    "kind": "OPEN_SOURCE_PR",
+    "readAt": "2026-11-10",
+    "note": "Maps xsd:string back to plain RDFLib literals for Oxigraph-backed graphs; sh:in / sh:hasValue false violations. Search summary only."
+   }
+  },
+  {
+   "id": "source:rdflib-892",
+   "types": [
+    "urn:usl:defect-review:ExternalSource"
+   ],
+   "locator": "https://github.com/RDFLib/rdflib/issues/892",
+   "metadata": {
+    "kind": "UPSTREAM_ISSUE",
+    "readAt": "2026-11-10",
+    "note": "Blank node context mixed in SPARQL update; open since 2019-01-08, no PR; page read."
+   }
+  },
+  {
+   "id": "source:oxigraph",
+   "types": [
+    "urn:usl:defect-review:ExternalSource"
+   ],
+   "locator": "https://github.com/oxigraph/oxigraph",
+   "metadata": {
+    "kind": "OPEN_SOURCE_PROJECT",
+    "readAt": "2026-11-10",
+    "note": "pyoxigraph and oxrdflib exist; old docs say simple literals have datatype xsd:string. Current term equality NOT verified."
+   }
+  },
+  {
+   "id": "source:rd2",
+   "types": [
+    "urn:usl:defect-review:ExternalSource"
+   ],
+   "locator": "https://wsdou.github.io/papers/2023-icse-rd2.pdf",
+   "metadata": {
+    "kind": "PAPER",
+    "readAt": "2026-11-10",
+    "note": "Yang et al., Randomized Differential Testing of RDF Stores, ICSE 2023 demo. Search summary only."
+   }
+  },
+  {
+   "id": "source:hogan-blank-nodes",
+   "types": [
+    "urn:usl:defect-review:ExternalSource"
+   ],
+   "locator": "https://aidanhogan.com/docs/blank_nodes_jws.pdf",
+   "metadata": {
+    "kind": "PAPER",
+    "readAt": "2026-11-10",
+    "note": "Hogan, Arenas, Mallea, Polleres, Everything you always wanted to know about blank nodes, JWS 27 (2014). Search summary only."
+   }
+  },
+  {
+   "id": "source:hogan-skolem",
+   "types": [
+    "urn:usl:defect-review:ExternalSource"
+   ],
+   "locator": "https://upapers.dcc.uchile.cl/index/publications/view/303338",
+   "metadata": {
+    "kind": "PAPER",
+    "readAt": "2026-11-10",
+    "note": "Hogan, Skolemising Blank Nodes while Preserving Isomorphism, WWW 2015. Search summary only."
+   }
+  },
+  {
+   "id": "candidate:S1a-normalize-both-sides",
+   "types": [
+    "urn:usl:defect-review:SolutionCandidate"
+   ],
+   "locator": "file://usl-root/src/addons/graph-engine-rdflib.py#L115-L115",
+   "metadata": {
+    "status": "PARTIALLY_TESTED",
+    "authority": "SECONDARY_AI",
+    "summary": "Decode xsd:string as a datatype-less Literal and rewrite xsd:string-typed constants in the parsed query/update to the same form before evaluation.",
+    "tested": "Decode half only: fixes all four P1 observations but then \"a\"^^xsd:string stops matching, so the query-side rewrite is required."
+   }
+  },
+  {
+   "id": "candidate:S1b-rdf11-backend",
+   "types": [
+    "urn:usl:defect-review:SolutionCandidate"
+   ],
+   "locator": "https://github.com/oxigraph/oxigraph",
+   "metadata": {
+    "status": "UNTESTED",
+    "authority": "SECONDARY_AI",
+    "summary": "Register an engine whose term model follows RDF 1.1 (e.g. pyoxigraph) for query/update, or use it as an independent oracle; SHACL/OWL-RL still need RDFLib and the pySHACL literal mapping."
+   }
+  },
+  {
+   "id": "candidate:S1c-track-upstream",
+   "types": [
+    "urn:usl:defect-review:SolutionCandidate"
+   ],
+   "locator": "https://github.com/RDFLib/rdflib/pull/2460",
+   "metadata": {
+    "status": "NOT_AVAILABLE_YET",
+    "authority": "SECONDARY_AI",
+    "summary": "Wait for the upstream literal rework; draft and breaking, so not a near-term fix for the pinned 7.6.0 profile."
+   }
+  },
+  {
+   "id": "candidate:S2a-fresh-labels",
+   "types": [
+    "urn:usl:defect-review:SolutionCandidate"
+   ],
+   "locator": "file://usl-root/src/addons/graph-engine-rdflib.py#L74-L74",
+   "metadata": {
+    "status": "UNTESTED",
+    "authority": "SECONDARY_AI",
+    "summary": "In inspect_query, replace every blank node label in INSERT DATA quads with a fresh BNode per request, as the Update spec requires."
+   }
+  },
+  {
+   "id": "candidate:S2b-unpredictable-internal-ids",
+   "types": [
+    "urn:usl:defect-review:SolutionCandidate"
+   ],
+   "locator": "file://usl-root/src/addons/graph-engine-rdflib.py#L113-L113",
+   "metadata": {
+    "status": "UNTESTED",
+    "authority": "SECONDARY_AI",
+    "summary": "Give internal source blank nodes a per-process random prefix and reject query labels that equal an internal id; defence in depth, not a substitute for S2a."
+   }
+  },
+  {
+   "id": "candidate:S3-cpu-accounting",
+   "types": [
+    "urn:usl:defect-review:SolutionCandidate"
+   ],
+   "locator": "file://usl-root/src/addons/graph-engine-model.ts#L30-L30",
+   "metadata": {
+    "status": "UNTESTED",
+    "authority": "SECONDARY_AI",
+    "summary": "Raise the schema minimum above the measured two-phase import floor or exclude fixed import cost from the request allowance; no external source consulted."
+   }
+  },
+  {
+   "id": "candidate:S4-reconcile-reserve",
+   "types": [
+    "urn:usl:defect-review:SolutionCandidate"
+   ],
+   "locator": "file://usl-root/src/addons/graph-engine-adapter.ts#L236-L236",
+   "metadata": {
+    "status": "UNTESTED",
+    "authority": "SECONDARY_AI",
+    "summary": "Keep a separate bounded allowance for reconciliation so an UNKNOWN effect stays settleable; no external source consulted."
+   }
+  },
+  {
+   "id": "candidate:S5-noop-detection",
+   "types": [
+    "urn:usl:defect-review:SolutionCandidate"
+   ],
+   "locator": "file://usl-root/src/addons/graph-engine-adapter.ts#L204-L204",
+   "metadata": {
+    "status": "UNTESTED",
+    "authority": "SECONDARY_AI",
+    "summary": "When the proposal digest equals the snapshot digest, return a no-change result without calling commit; needs an owner decision on the result code."
+   }
+  },
+  {
+   "id": "candidate:S6-independent-oracle",
+   "types": [
+    "urn:usl:defect-review:SolutionCandidate"
+   ],
+   "locator": "https://github.com/w3c/rdf-tests",
+   "metadata": {
+    "status": "UNTESTED",
+    "authority": "SECONDARY_AI",
+    "summary": "Add plain-string fixtures and expected values written from the spec, selected W3C SPARQL 1.1 tests, and differential runs against a second engine in the style of RD2."
+   }
+  },
+  {
+   "id": "review:agent",
+   "types": [
+    "urn:usl:defect-review:Agent"
+   ],
+   "locator": "file://usl-root/research/graph-engine-adapter/defect-graph.json",
+   "metadata": {
+    "model": "claude-fable-5-2"
+   }
+  },
+  {
+   "id": "review:run",
+   "types": [
+    "urn:usl:defect-review:Activity"
+   ],
+   "locator": "file://usl-root/research/graph-engine-adapter/defect-graph.json",
+   "metadata": {
+    "reproduce": "uv run --offline --no-project --with-requirements scripts/requirements-standards.txt python3 <probe>; probe scripts were session-local and are not committed"
+   }
+  }
+ ],
+ "meanings": [
+  {
+   "id": "urn:usl:defect-review:observed_in",
+   "description": "A reviewer observed the problem in this component at the pinned commit."
+  },
+  {
+   "id": "urn:usl:defect-review:contradicts",
+   "description": "The observed behaviour differs from this documented claim or specification text."
+  },
+  {
+   "id": "urn:usl:defect-review:documented_by",
+   "description": "An external source describes the same behaviour or its cause. It does not prove the local defect."
+  },
+  {
+   "id": "urn:usl:defect-review:candidate_for",
+   "description": "A proposed, unratified way to address the problem. Not a decision."
+  },
+  {
+   "id": "urn:usl:defect-review:informed_by",
+   "description": "The candidate draws on this source. No endorsement or tested efficacy is implied."
+  },
+  {
+   "id": "urn:usl:defect-review:hides",
+   "description": "This problem prevents existing checks from detecting the other problem."
+  }
+ ],
+ "links": [
+  {
+   "id": "observed_in:problem:P1-string-literal-identity:component:rdflib-worker",
+   "meaning": "urn:usl:defect-review:observed_in",
+   "participants": [
+    {
+     "role": "problem",
+     "resource": "problem:P1-string-literal-identity"
+    },
+    {
+     "role": "component",
+     "resource": "component:rdflib-worker"
+    }
+   ]
+  },
+  {
+   "id": "observed_in:problem:P2-blank-node-capture:component:rdflib-worker",
+   "meaning": "urn:usl:defect-review:observed_in",
+   "participants": [
+    {
+     "role": "problem",
+     "resource": "problem:P2-blank-node-capture"
+    },
+    {
+     "role": "component",
+     "resource": "component:rdflib-worker"
+    }
+   ]
+  },
+  {
+   "id": "observed_in:problem:P3-cpu-floor:component:limits",
+   "meaning": "urn:usl:defect-review:observed_in",
+   "participants": [
+    {
+     "role": "problem",
+     "resource": "problem:P3-cpu-floor"
+    },
+    {
+     "role": "component",
+     "resource": "component:limits"
+    }
+   ]
+  },
+  {
+   "id": "observed_in:problem:P3-cpu-floor:component:rdflib-worker",
+   "meaning": "urn:usl:defect-review:observed_in",
+   "participants": [
+    {
+     "role": "problem",
+     "resource": "problem:P3-cpu-floor"
+    },
+    {
+     "role": "component",
+     "resource": "component:rdflib-worker"
+    }
+   ]
+  },
+  {
+   "id": "observed_in:problem:P4-reconcile-budget:component:adapter",
+   "meaning": "urn:usl:defect-review:observed_in",
+   "participants": [
+    {
+     "role": "problem",
+     "resource": "problem:P4-reconcile-budget"
+    },
+    {
+     "role": "component",
+     "resource": "component:adapter"
+    }
+   ]
+  },
+  {
+   "id": "observed_in:problem:P5-noop-commit:component:adapter",
+   "meaning": "urn:usl:defect-review:observed_in",
+   "participants": [
+    {
+     "role": "problem",
+     "resource": "problem:P5-noop-commit"
+    },
+    {
+     "role": "component",
+     "resource": "component:adapter"
+    }
+   ]
+  },
+  {
+   "id": "observed_in:problem:P6-same-backend-oracle:component:rdflib-worker",
+   "meaning": "urn:usl:defect-review:observed_in",
+   "participants": [
+    {
+     "role": "problem",
+     "resource": "problem:P6-same-backend-oracle"
+    },
+    {
+     "role": "component",
+     "resource": "component:rdflib-worker"
+    }
+   ]
+  },
+  {
+   "id": "contradicts:problem:P1-string-literal-identity:claim:no-empty-success",
+   "meaning": "urn:usl:defect-review:contradicts",
+   "participants": [
+    {
+     "role": "problem",
+     "resource": "problem:P1-string-literal-identity"
+    },
+    {
+     "role": "statement",
+     "resource": "claim:no-empty-success"
+    }
+   ]
+  },
+  {
+   "id": "contradicts:problem:P1-string-literal-identity:source:rdf11-concepts",
+   "meaning": "urn:usl:defect-review:contradicts",
+   "participants": [
+    {
+     "role": "problem",
+     "resource": "problem:P1-string-literal-identity"
+    },
+    {
+     "role": "statement",
+     "resource": "source:rdf11-concepts"
+    }
+   ]
+  },
+  {
+   "id": "contradicts:problem:P2-blank-node-capture:claim:fresh-blank-scope",
+   "meaning": "urn:usl:defect-review:contradicts",
+   "participants": [
+    {
+     "role": "problem",
+     "resource": "problem:P2-blank-node-capture"
+    },
+    {
+     "role": "statement",
+     "resource": "claim:fresh-blank-scope"
+    }
+   ]
+  },
+  {
+   "id": "contradicts:problem:P2-blank-node-capture:source:sparql11-update",
+   "meaning": "urn:usl:defect-review:contradicts",
+   "participants": [
+    {
+     "role": "problem",
+     "resource": "problem:P2-blank-node-capture"
+    },
+    {
+     "role": "statement",
+     "resource": "source:sparql11-update"
+    }
+   ]
+  },
+  {
+   "id": "documented_by:problem:P1-string-literal-identity:source:rdflib-2123",
+   "meaning": "urn:usl:defect-review:documented_by",
+   "participants": [
+    {
+     "role": "problem",
+     "resource": "problem:P1-string-literal-identity"
+    },
+    {
+     "role": "source",
+     "resource": "source:rdflib-2123"
+    }
+   ]
+  },
+  {
+   "id": "documented_by:problem:P1-string-literal-identity:source:ascs-rdflib-5",
+   "meaning": "urn:usl:defect-review:documented_by",
+   "participants": [
+    {
+     "role": "problem",
+     "resource": "problem:P1-string-literal-identity"
+    },
+    {
+     "role": "source",
+     "resource": "source:ascs-rdflib-5"
+    }
+   ]
+  },
+  {
+   "id": "documented_by:problem:P2-blank-node-capture:source:rdflib-892",
+   "meaning": "urn:usl:defect-review:documented_by",
+   "participants": [
+    {
+     "role": "problem",
+     "resource": "problem:P2-blank-node-capture"
+    },
+    {
+     "role": "source",
+     "resource": "source:rdflib-892"
+    }
+   ]
+  },
+  {
+   "id": "documented_by:problem:P2-blank-node-capture:source:hogan-blank-nodes",
+   "meaning": "urn:usl:defect-review:documented_by",
+   "participants": [
+    {
+     "role": "problem",
+     "resource": "problem:P2-blank-node-capture"
+    },
+    {
+     "role": "source",
+     "resource": "source:hogan-blank-nodes"
+    }
+   ]
+  },
+  {
+   "id": "candidate_for:candidate:S1a-normalize-both-sides:problem:P1-string-literal-identity",
+   "meaning": "urn:usl:defect-review:candidate_for",
+   "participants": [
+    {
+     "role": "candidate",
+     "resource": "candidate:S1a-normalize-both-sides"
+    },
+    {
+     "role": "problem",
+     "resource": "problem:P1-string-literal-identity"
+    }
+   ]
+  },
+  {
+   "id": "candidate_for:candidate:S1b-rdf11-backend:problem:P1-string-literal-identity",
+   "meaning": "urn:usl:defect-review:candidate_for",
+   "participants": [
+    {
+     "role": "candidate",
+     "resource": "candidate:S1b-rdf11-backend"
+    },
+    {
+     "role": "problem",
+     "resource": "problem:P1-string-literal-identity"
+    }
+   ]
+  },
+  {
+   "id": "candidate_for:candidate:S1c-track-upstream:problem:P1-string-literal-identity",
+   "meaning": "urn:usl:defect-review:candidate_for",
+   "participants": [
+    {
+     "role": "candidate",
+     "resource": "candidate:S1c-track-upstream"
+    },
+    {
+     "role": "problem",
+     "resource": "problem:P1-string-literal-identity"
+    }
+   ]
+  },
+  {
+   "id": "candidate_for:candidate:S2a-fresh-labels:problem:P2-blank-node-capture",
+   "meaning": "urn:usl:defect-review:candidate_for",
+   "participants": [
+    {
+     "role": "candidate",
+     "resource": "candidate:S2a-fresh-labels"
+    },
+    {
+     "role": "problem",
+     "resource": "problem:P2-blank-node-capture"
+    }
+   ]
+  },
+  {
+   "id": "candidate_for:candidate:S2b-unpredictable-internal-ids:problem:P2-blank-node-capture",
+   "meaning": "urn:usl:defect-review:candidate_for",
+   "participants": [
+    {
+     "role": "candidate",
+     "resource": "candidate:S2b-unpredictable-internal-ids"
+    },
+    {
+     "role": "problem",
+     "resource": "problem:P2-blank-node-capture"
+    }
+   ]
+  },
+  {
+   "id": "candidate_for:candidate:S3-cpu-accounting:problem:P3-cpu-floor",
+   "meaning": "urn:usl:defect-review:candidate_for",
+   "participants": [
+    {
+     "role": "candidate",
+     "resource": "candidate:S3-cpu-accounting"
+    },
+    {
+     "role": "problem",
+     "resource": "problem:P3-cpu-floor"
+    }
+   ]
+  },
+  {
+   "id": "candidate_for:candidate:S4-reconcile-reserve:problem:P4-reconcile-budget",
+   "meaning": "urn:usl:defect-review:candidate_for",
+   "participants": [
+    {
+     "role": "candidate",
+     "resource": "candidate:S4-reconcile-reserve"
+    },
+    {
+     "role": "problem",
+     "resource": "problem:P4-reconcile-budget"
+    }
+   ]
+  },
+  {
+   "id": "candidate_for:candidate:S5-noop-detection:problem:P5-noop-commit",
+   "meaning": "urn:usl:defect-review:candidate_for",
+   "participants": [
+    {
+     "role": "candidate",
+     "resource": "candidate:S5-noop-detection"
+    },
+    {
+     "role": "problem",
+     "resource": "problem:P5-noop-commit"
+    }
+   ]
+  },
+  {
+   "id": "candidate_for:candidate:S6-independent-oracle:problem:P6-same-backend-oracle",
+   "meaning": "urn:usl:defect-review:candidate_for",
+   "participants": [
+    {
+     "role": "candidate",
+     "resource": "candidate:S6-independent-oracle"
+    },
+    {
+     "role": "problem",
+     "resource": "problem:P6-same-backend-oracle"
+    }
+   ]
+  },
+  {
+   "id": "candidate_for:candidate:S1b-rdf11-backend:problem:P6-same-backend-oracle",
+   "meaning": "urn:usl:defect-review:candidate_for",
+   "participants": [
+    {
+     "role": "candidate",
+     "resource": "candidate:S1b-rdf11-backend"
+    },
+    {
+     "role": "problem",
+     "resource": "problem:P6-same-backend-oracle"
+    }
+   ]
+  },
+  {
+   "id": "informed_by:candidate:S1a-normalize-both-sides:source:pyshacl-335",
+   "meaning": "urn:usl:defect-review:informed_by",
+   "participants": [
+    {
+     "role": "candidate",
+     "resource": "candidate:S1a-normalize-both-sides"
+    },
+    {
+     "role": "source",
+     "resource": "source:pyshacl-335"
+    }
+   ]
+  },
+  {
+   "id": "informed_by:candidate:S1a-normalize-both-sides:source:rdf11-concepts",
+   "meaning": "urn:usl:defect-review:informed_by",
+   "participants": [
+    {
+     "role": "candidate",
+     "resource": "candidate:S1a-normalize-both-sides"
+    },
+    {
+     "role": "source",
+     "resource": "source:rdf11-concepts"
+    }
+   ]
+  },
+  {
+   "id": "informed_by:candidate:S1b-rdf11-backend:source:oxigraph",
+   "meaning": "urn:usl:defect-review:informed_by",
+   "participants": [
+    {
+     "role": "candidate",
+     "resource": "candidate:S1b-rdf11-backend"
+    },
+    {
+     "role": "source",
+     "resource": "source:oxigraph"
+    }
+   ]
+  },
+  {
+   "id": "informed_by:candidate:S1b-rdf11-backend:source:pyshacl-335",
+   "meaning": "urn:usl:defect-review:informed_by",
+   "participants": [
+    {
+     "role": "candidate",
+     "resource": "candidate:S1b-rdf11-backend"
+    },
+    {
+     "role": "source",
+     "resource": "source:pyshacl-335"
+    }
+   ]
+  },
+  {
+   "id": "informed_by:candidate:S1c-track-upstream:source:rdflib-2460",
+   "meaning": "urn:usl:defect-review:informed_by",
+   "participants": [
+    {
+     "role": "candidate",
+     "resource": "candidate:S1c-track-upstream"
+    },
+    {
+     "role": "source",
+     "resource": "source:rdflib-2460"
+    }
+   ]
+  },
+  {
+   "id": "informed_by:candidate:S2a-fresh-labels:source:sparql11-update",
+   "meaning": "urn:usl:defect-review:informed_by",
+   "participants": [
+    {
+     "role": "candidate",
+     "resource": "candidate:S2a-fresh-labels"
+    },
+    {
+     "role": "source",
+     "resource": "source:sparql11-update"
+    }
+   ]
+  },
+  {
+   "id": "informed_by:candidate:S2b-unpredictable-internal-ids:source:hogan-skolem",
+   "meaning": "urn:usl:defect-review:informed_by",
+   "participants": [
+    {
+     "role": "candidate",
+     "resource": "candidate:S2b-unpredictable-internal-ids"
+    },
+    {
+     "role": "source",
+     "resource": "source:hogan-skolem"
+    }
+   ]
+  },
+  {
+   "id": "informed_by:candidate:S6-independent-oracle:source:rd2",
+   "meaning": "urn:usl:defect-review:informed_by",
+   "participants": [
+    {
+     "role": "candidate",
+     "resource": "candidate:S6-independent-oracle"
+    },
+    {
+     "role": "source",
+     "resource": "source:rd2"
+    }
+   ]
+  },
+  {
+   "id": "hides:problem:P6-same-backend-oracle:problem:P1-string-literal-identity",
+   "meaning": "urn:usl:defect-review:hides",
+   "participants": [
+    {
+     "role": "cause",
+     "resource": "problem:P6-same-backend-oracle"
+    },
+    {
+     "role": "hidden",
+     "resource": "problem:P1-string-literal-identity"
+    }
+   ]
+  }
+ ],
+ "provenance": {
+  "sources": [
+   "component:rdflib-worker",
+   "component:adapter",
+   "component:limits"
+  ],
+  "activity": "review:run",
+  "agent": "review:agent"
+ }
+}
