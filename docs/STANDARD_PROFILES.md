@@ -37,7 +37,7 @@ CP08 source/version pin과 선택 변경은 [초기 migration](../research/stand
 
 CP10은 `assessment:rdf-model`, `assessment:rdf-syntax`, `assessment:jsonld-processing`,
 `assessment:lpg`, `assessment:nary`, `technology:S09`의 v2를 추가한다.
-registry revision 4는 기존 78개 definition을 보존한 84개 definition과 74개 active ID를
+초기 연결의 registry revision 4는 기존 78개 definition을 보존한 84개 definition과 74개 active ID를
 갖는다. 실제 domain processor는 `83b89170a9988a7ab9b7a25ff5f8ca86f292dc4f`에 pin하며,
 private process/Worker·공통 process helper·manifest/lock·선택 공식 corpus까지 고정한다.
 기존 `assessment:jsonld-export`의 선언 wrapper는 v1로 따로 유지한다.
@@ -46,6 +46,13 @@ private process/Worker·공통 process helper·manifest/lock·선택 공식 corp
 새 registry reader의 pinned-context 선언 지원이 필요하며, 모르는 mode/version을
 기존 선언 export로 치환하지 않는다. 실제 변환 범위와 거부 조건은
 [domain 교환 계약](STANDARD_INTERCHANGE.md)에 있다.
+
+NBSP IRI와 context의 UTF-8 byte 한도 보완은 위 6개 profile의 v3로 추가했다.
+source commit은 `b87146693867c2f81f172db2969b7af421afc3b5`이고, revision 5는 이전
+84개 정의를 보존한 90개 정의를 갖는다.
+[보완 migration](../research/standard-profiles/interchange-unicode-migration.json)은
+`node --import tsx scripts/record-interchange-profile.ts --check --migration research/standard-profiles/interchange-unicode-migration.json`
+으로 대조한다. 최초 v2와 그 migration은 그대로 남으며 최신 구현으로 바꿔 쓰지 않는다.
 
 각 profile은 원래 source record와 그 digest, edition 출처, term·입출력 syntax·operation
 방향, entailment·context 정책, loss report, 자원 allowance, engine/검사 정의 pin,

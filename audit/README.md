@@ -872,6 +872,14 @@ whitespace 검사에는 원문 W3C LICENSE의 trailing space·마지막 빈 줄 
 새 CP11 profile와 공유 모델 보완을 반영한 CP10 후속 version, current-source receipt,
 새 전체 회귀는 다음 단계다. 기존 v2 정의·이전 961개 전체 회귀는 역사적 증거로 유지한다.
 
+CP10 공유 모델 보완은 source `b87146693867c2f81f172db2969b7af421afc3b5`를 가리키는
+6개 v3와 `interchange-unicode-migration.json`으로 연결했다. revision 5에는 정의 90개와
+active ID 74개가 있고 기존 84개 정의를 유지한다. 실행
+`3bb07b190e6148d398e31c49a8fc67e1`에서 project typecheck와 CP10 profile 검사 6개가
+PASS했다. recorder는 현재 runtime이 바뀐 뒤에도 기존 migration을 덮어쓰려는 요청을
+가장 먼저 거부한다. Node 22 및 CP11 새 profile을 포함한 전체 registry 검사는 뒤에서
+합쳐 수행하며, 이 초기 검사 결과를 그 실행으로 대신하지 않는다.
+
 ## 2026-11-09 Lean 안정화·B4 Linux 코어 인수 완료
 
 **판정: B4의 Linux Node 22/24 코어 인수 범위를 완료했다.** 검증한 구현 후보는

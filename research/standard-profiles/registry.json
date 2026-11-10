@@ -1,7 +1,7 @@
 {
   "schema": "usl-standard-profile-registry/v1",
   "id": "urn:usl:standard-profiles:baseline-74",
-  "revision": 4,
+  "revision": 5,
   "authority": "SECONDARY_AI",
   "overallVerdict": "NOT_A_STANDARDS_SUPERSET",
   "inputs": [
@@ -140,6 +140,14 @@
     {
       "path": "research/standard-interchange/fixtures/rdf-tests/LICENSE.md",
       "digest": "sha256:7fa36904d5d6d32848307af7b22d416b708aaa0b98f5c719b26adb5ed3594b2a"
+    },
+    {
+      "path": "test/standard-interchange.test.ts",
+      "digest": "sha256:aa25fbfa2b5552e374e79b8d671520d8aa2535ffceb609f4ad301e6f1e0ce2ce"
+    },
+    {
+      "path": "test/cli-package-bin.integration.ts",
+      "digest": "sha256:51b2a53ba435df870a859644ad552da82dce1c4c0e079306bc091c841d5d466c"
     }
   ],
   "implementationBaseline": "62fb18613ef32136117314aabb36604705413859",
@@ -14198,20 +14206,2460 @@
       },
       "fullRequirementCompletion": "NOT_ESTABLISHED",
       "digest": "sha256:9022d234824d184822973e920a046ab1edca115b931af7f5649c31c5c719ce5b"
+    },
+    {
+      "id": "urn:usl:standard-profile:assessment%3Ardf-model",
+      "version": 3,
+      "coverageId": "assessment:rdf-model",
+      "kind": "ASSESSMENT",
+      "title": "RDF 1.1 graph / dataset / term model",
+      "origin": {
+        "sourcePath": "research/standards-coverage/coverage.json",
+        "sourceDigest": "sha256:ae16473f590aaf4c70402fba2c21ef23d67aa66734247b2cfeac6e8c569a7f19",
+        "record": {
+          "id": "assessment:rdf-model",
+          "title": "RDF 1.1 graph / dataset / term model",
+          "sourceIds": [
+            "source:rdf11"
+          ],
+          "localSourceIds": [
+            "local:src/integrations/resource-graph.ts"
+          ],
+          "observationIds": [
+            "observation:standards-nary-grammar",
+            "observation:standards-jsonld-projection",
+            "observation:standards-rdf-input-boundary"
+          ],
+          "checkIds": [
+            "check:rdf-model"
+          ],
+          "stepId": "step:S1",
+          "coverage": "DECLARATION_PROJECTION",
+          "scope": "USL Resource·Meaning·Link·Participant를 RDF 자원으로 내보낸다.",
+          "limitation": "일반 RDF term/dataset import 및 named graph·blank-node scope·literal datatype/language의 무손실 왕복 계약이 없다.",
+          "authority": "SECONDARY_AI"
+        },
+        "recordDigest": "sha256:30617e33830fcbe576ef927e1e45be050ad774e97e03ff7d6e6970f2d6408d60",
+        "status": "HISTORICAL_RECORD_PRESERVED"
+      },
+      "disposition": "IMPLEMENTED_BOUNDED",
+      "scope": "Selected domain data interchange through createStandardInterchange.run; declared routes are limited to the pinned RDF/JSON-LD/LPG profile. Actual terms, lexical literals, graph identity, blank scopes and LPG identifiers/properties/roles/provenance are checked independently from USL declarations.",
+      "limitation": "Reject empty named graphs on syntax conversion, RDF/XML, RDF-star/1.2 terms, N3 rules, framing, generalized RDF, prefix/scope collisions, unknown JSON-LD keywords, lossy metadata and unmapped LPG triples. No GQL/database-specific types, inference, raw layout preservation, automatic owner access or full standard certification.",
+      "editions": [
+        {
+          "sourceId": "source:rdf11",
+          "sourceRecord": {
+            "id": "source:rdf11",
+            "title": "RDF 1.1 Concepts",
+            "url": "https://www.w3.org/TR/rdf11-concepts/",
+            "publicationStatus": "W3C_RECOMMENDATION_2014-02-25",
+            "checkedOn": "2026-10-03",
+            "fact": "RDF graph는 IRI·blank node·literal을 사용하는 triple 집합이며 dataset은 default graph와 named graph를 갖는다.",
+            "limit": "선택한 명세 범위의 설명이며 USL 구현 적합성을 인증하지 않는다.",
+            "access": "PUBLIC_SPEC_SECTIONS"
+          },
+          "sourceDigest": "sha256:3638ca1adf321c79a89d3a56c7abf0e0eee3da34e68b86eaba218eb6bf3e4d3f",
+          "publicationClass": "RECOMMENDATION",
+          "normativeAccess": "PUBLIC_SECTIONS",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:usl-interchange-profile:v1",
+          "sourceRecord": {
+            "id": "source:usl-interchange-profile:v1",
+            "title": "USL domain interchange selected profile v1",
+            "path": "docs/STANDARD_INTERCHANGE.md",
+            "sourceCommit": "83b89170a9988a7ab9b7a25ff5f8ca86f292dc4f",
+            "publicationStatus": "LOCAL_CONTRACT",
+            "checkedOn": "2026-11-10",
+            "access": "LOCAL_SOURCE",
+            "fact": "Explicit RDF 1.1, JSON-LD 1.1 and namespaced LPG mappings with first-item rejection and bounded offline processing.",
+            "limit": "A local selected contract and 14 pinned W3C cases, not full standards/ISO/GQL conformance or owner authority."
+          },
+          "sourceDigest": "sha256:2911cb5324d2631c81ab01f6744ce9c005bff7c43a285928e32a0965a09b2db8",
+          "publicationClass": "LOCAL_CONTRACT",
+          "normativeAccess": "LOCAL_SOURCE",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:usl-interchange-profile:v1",
+          "sourceRecord": {
+            "id": "source:usl-interchange-profile:v1",
+            "title": "USL domain interchange selected profile v1",
+            "path": "docs/STANDARD_INTERCHANGE.md",
+            "sourceCommit": "b87146693867c2f81f172db2969b7af421afc3b5",
+            "publicationStatus": "LOCAL_CONTRACT",
+            "checkedOn": "2026-11-10",
+            "access": "LOCAL_SOURCE",
+            "fact": "Explicit RDF 1.1, JSON-LD 1.1 and namespaced LPG mappings with first-item rejection and bounded offline processing.",
+            "limit": "A local selected contract and 14 pinned W3C cases, not full standards/ISO/GQL conformance or owner authority."
+          },
+          "sourceDigest": "sha256:f5e36b4300c255152c550b30539a3435f23da7bbc9fe66cdaa4a0bd87c0ee5b8",
+          "publicationClass": "LOCAL_CONTRACT",
+          "normativeAccess": "LOCAL_SOURCE",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        }
+      ],
+      "relatedControls": [],
+      "support": {
+        "terms": [
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString",
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#first",
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest",
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"
+        ],
+        "termSemantics": "EXPLICIT_PROCESSOR_PROFILE",
+        "syntaxes": [
+          "N-Quads",
+          "N-Triples",
+          "TriG",
+          "Turtle",
+          "usl-rdf-dataset/v1"
+        ],
+        "operations": [
+          "read-rdf",
+          "write-rdf"
+        ],
+        "entailments": [
+          "NONE"
+        ],
+        "routes": [
+          {
+            "operation": "read-rdf",
+            "inputSyntax": "N-Triples",
+            "outputSyntax": "usl-rdf-dataset/v1"
+          },
+          {
+            "operation": "write-rdf",
+            "inputSyntax": "usl-rdf-dataset/v1",
+            "outputSyntax": "N-Triples"
+          },
+          {
+            "operation": "read-rdf",
+            "inputSyntax": "N-Quads",
+            "outputSyntax": "usl-rdf-dataset/v1"
+          },
+          {
+            "operation": "write-rdf",
+            "inputSyntax": "usl-rdf-dataset/v1",
+            "outputSyntax": "N-Quads"
+          },
+          {
+            "operation": "read-rdf",
+            "inputSyntax": "Turtle",
+            "outputSyntax": "usl-rdf-dataset/v1"
+          },
+          {
+            "operation": "write-rdf",
+            "inputSyntax": "usl-rdf-dataset/v1",
+            "outputSyntax": "Turtle"
+          },
+          {
+            "operation": "read-rdf",
+            "inputSyntax": "TriG",
+            "outputSyntax": "usl-rdf-dataset/v1"
+          },
+          {
+            "operation": "write-rdf",
+            "inputSyntax": "usl-rdf-dataset/v1",
+            "outputSyntax": "TriG"
+          }
+        ],
+        "context": {
+          "mode": "NO_CONTEXT_PROCESSOR",
+          "remoteLoading": "FORBIDDEN",
+          "imports": "NO_AUTO_IMPORTS"
+        }
+      },
+      "engine": {
+        "kind": "USL_NATIVE",
+        "id": "urn:usl:standard-interchange:rdf11-jsonld11-lpg:v1",
+        "versionPin": "git:b87146693867c2f81f172db2969b7af421afc3b5;n3=2.13.12;jsonld=9.0.0",
+        "sourceCommit": "b87146693867c2f81f172db2969b7af421afc3b5",
+        "codePins": [
+          {
+            "path": "package-lock.json",
+            "digest": "sha256:8e5799ba25d44778a301c76b9c9fd431ee1d022903b0516bf0dfe23ef9e0ac1e"
+          },
+          {
+            "path": "package.json",
+            "digest": "sha256:b8f786754672bb8b22c50e569269da46a20ff41aa7ba60ac24c3bc722d4e0cfc"
+          },
+          {
+            "path": "src/addons/standard-interchange-lpg.ts",
+            "digest": "sha256:56b9ff02aac3760f7a08e8b84fb8b84789f0732d6b563d6fd09181e6ff3a966b"
+          },
+          {
+            "path": "src/addons/standard-interchange-model.ts",
+            "digest": "sha256:4f44210b6e5217af3a13e03d0443a6f07351881b2630351f4bcce05d9f24a96a"
+          },
+          {
+            "path": "src/addons/standard-interchange-process.ts",
+            "digest": "sha256:34723cdf4c9c97312bf08e783b4bbebbbf70d5edd4debee4f24ae53bcb69ee6d"
+          },
+          {
+            "path": "src/addons/standard-interchange-worker.ts",
+            "digest": "sha256:557cbb6832aaa698bf5bc4c1358d14ebdaf118a9f6855deaa9bb54e27c7d6244"
+          },
+          {
+            "path": "src/addons/standard-interchange.ts",
+            "digest": "sha256:8229f51b6c5cd81efdc92ae9d1fc98b35d720435a491f1ce582a95d73fda72d5"
+          },
+          {
+            "path": "src/cli-process.ts",
+            "digest": "sha256:ca8cc9f5fa025a2ef7242e1b9e10c639e61ac76a5240a14fcabfcbf8128bc2cc"
+          },
+          {
+            "path": "src/contract-core.ts",
+            "digest": "sha256:dfa9a3d5387dc9f77afa90c4247b1b0afe2decf824b3f70cca328b5e4891e322"
+          },
+          {
+            "path": "src/json-data.ts",
+            "digest": "sha256:bfd430f5dde0b1d1917acda4d54a80f833989e765e4329ecffe48a5072a2ad8a"
+          },
+          {
+            "path": "src/process-locks.ts",
+            "digest": "sha256:2d2d6fbdca3a3e6939294eb386896f263dc3c76daae79781c2d547debd426a2b"
+          },
+          {
+            "path": "tsconfig.build.json",
+            "digest": "sha256:b4ecd0e74f924ac3b1eb3f74d3e5f6116f2f2abaac06d43c5547c7be6edfe00f"
+          },
+          {
+            "path": "tsconfig.json",
+            "digest": "sha256:30ca9a93e51148cb6791dfe5b757267a0b4455d08ce525c20fe24366c9c023c3"
+          }
+        ]
+      },
+      "suite": {
+        "scope": "REPOSITORY_FIXTURE_ONLY",
+        "definitions": [
+          "test/standard-interchange.test.ts",
+          "test/cli-package-bin.integration.ts",
+          "research/standard-interchange/corpus.json"
+        ],
+        "executionForRegistryVersion": "NOT_RUN",
+        "conformance": "NOT_ESTABLISHED_BY_REGISTRY"
+      },
+      "lossReport": {
+        "mode": "LOSSLESS_WITHIN_PROFILE",
+        "preserved": [
+          "Accepted RDF dataset terms and lexical literals; named graph identity and separately pinned blank-node scopes",
+          "Namespaced LPG IDs, labels, JSON properties, provenance, n-ary role names/ordinals and explicit mapping facts",
+          "Unsupported or lossy domain content is rejected with a path; no partial-success result"
+        ],
+        "lost": [],
+        "unproven": [
+          "Source bytes/layout, prefix spelling and serialization-local blank labels are outside dataset fidelity; explicit export label maps are returned",
+          "JSON-LD transformations preserve the selected RDF interpretation, not raw JSON metadata/layout; to-RDF rejects @index and empty graphs",
+          "Entire RDF/JSON-LD/ISO/GQL conformance, semantic entity identity, owner access and cross-OS resource containment"
+        ],
+        "evidencePins": [
+          {
+            "path": "docs/STANDARD_INTERCHANGE.md",
+            "digest": "sha256:4dd93c5d7c2d8c31668cac0e09c2c22a8cf09b042933f03089f9e481bf891b83"
+          },
+          {
+            "path": "test/standard-interchange.test.ts",
+            "digest": "sha256:aa25fbfa2b5552e374e79b8d671520d8aa2535ffceb609f4ad301e6f1e0ce2ce"
+          },
+          {
+            "path": "test/cli-package-bin.integration.ts",
+            "digest": "sha256:51b2a53ba435df870a859644ad552da82dce1c4c0e079306bc091c841d5d466c"
+          },
+          {
+            "path": "research/standard-interchange/corpus.json",
+            "digest": "sha256:ebe29ddf69703579e212f3690bb78fe1132bdc4f7b9680aaba8a5a351734a68f"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/expand/0002-in.jsonld",
+            "digest": "sha256:29e70761e92ab4513cb6f199e45978e6910806b3d013fe2d947c1becd1bdf759"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/expand/0002-out.jsonld",
+            "digest": "sha256:d75c267c583801b530b886c2dcc72f5fa0806ebfba2d9da597855bd6f3a0b1ee"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/expand/er01-in.jsonld",
+            "digest": "sha256:eecbe3d863790f98e37213892a9a3e928b73ce5d3c95401266d232484dd1eaee"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/compact/0002-in.jsonld",
+            "digest": "sha256:01cac30568fddd48abc51986948ef5c4147e7f53aa9eaccf1733763ea4f85fb4"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/compact/0002-out.jsonld",
+            "digest": "sha256:29e70761e92ab4513cb6f199e45978e6910806b3d013fe2d947c1becd1bdf759"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/compact/0002-context.jsonld",
+            "digest": "sha256:8e5116a195a66ac1937e5b42dbd686e342055541f8df0ca30e1215d76b1f67c6"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/flatten/0002-in.jsonld",
+            "digest": "sha256:29e70761e92ab4513cb6f199e45978e6910806b3d013fe2d947c1becd1bdf759"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/flatten/0002-out.jsonld",
+            "digest": "sha256:0258e6b1cab1f5e125bb3976b16c3ead914919a27cf030c24885e9ea4873f440"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/toRdf/0001-in.jsonld",
+            "digest": "sha256:93c5c11512f2e711c6e2a5b4690a4c1279f0e498b98d0a01231292f78a21f676"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/toRdf/0001-out.nq",
+            "digest": "sha256:f8e7ec19fc3a3a0e4d82dbd02c2175fcaf278ac0c643ae3b1223c5939f82d105"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/fromRdf/0002-in.nq",
+            "digest": "sha256:5099fc14ce063c3b81ec1923cc3742912a71d9ded275dbc364eb6b76e62af7ab"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/fromRdf/0002-out.jsonld",
+            "digest": "sha256:81cbec5c88ea907a1915d85acd7b36b41eab9442984cd85d1175287f10a65793"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/LICENSE.md",
+            "digest": "sha256:232da9c6c2b9f7e19e5d85cc7cf43760d80b7c4174406ac6404fa2c1b51d531b"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-n-triples/nt-syntax-uri-01.nt",
+            "digest": "sha256:f033b5c657944fc3d258e3698a2ba6c7d149b4213449b2bdf6977ce584e81775"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-n-triples/nt-syntax-bad-uri-01.nt",
+            "digest": "sha256:e6a67a09ed674ffa339ee2288c31cd8d8dcad4abb891a13dbf4955a5da88d101"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-n-quads/nq-syntax-uri-01.nq",
+            "digest": "sha256:9fd30d11565257f62f148dc803ce5c4dcdf3ec6214d381e516f277a93aad40f9"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-n-quads/nq-syntax-bad-uri-01.nq",
+            "digest": "sha256:df0196428bc960845aafa5e071784104e165d35db9c35b0ac3bb70b23c4fd5a7"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-turtle/turtle-syntax-uri-01.ttl",
+            "digest": "sha256:78a09be1bdb7611a9a5bfa633d728b343fd2a417ff82a4021b4158a676759eac"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-turtle/turtle-syntax-bad-uri-01.ttl",
+            "digest": "sha256:4852efc4bf48380520f729aa0f662103e81e92d40bd4d4f9d79df913867726d5"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-trig/trig-syntax-uri-01.trig",
+            "digest": "sha256:54a8ddb045e6038ce71595260cf711f7c38d2fbe6436576b3c47b640187cce60"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-trig/trig-syntax-bad-uri-01.trig",
+            "digest": "sha256:efa828bcfeae168c77ee0210773978d11c90f44a3d7b5f1393c67a7f22bb3b25"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/LICENSE.md",
+            "digest": "sha256:7fa36904d5d6d32848307af7b22d416b708aaa0b98f5c719b26adb5ed3594b2a"
+          }
+        ]
+      },
+      "budgets": {
+        "maxInputBytes": 2097152,
+        "maxOutputBytes": 8388608,
+        "maxItems": 20000,
+        "maxDurationMs": 30000,
+        "basis": "REQUEST_ALLOWANCE_NOT_RUNTIME_MEASUREMENT"
+      },
+      "migration": {
+        "mode": "EXPLICIT_VERSIONED_PLAN_REQUIRED",
+        "sourcePreservation": "REQUIRED",
+        "unknownVersion": "HOLD"
+      },
+      "followup": {
+        "owner": "USL_PROFILE_OWNER",
+        "packageIds": [
+          "package:CP11",
+          "package:CP18",
+          "package:CP19",
+          "package:CP20",
+          "package:CP23"
+        ],
+        "required": "Canonical digest/official worst-case budget evidence, engine/extended profiles, independent conformance and integrated release remain separate. This declaration executes nothing and grants no access."
+      },
+      "fullRequirementCompletion": "NOT_ESTABLISHED",
+      "digest": "sha256:26137236f8599b30bd6107cf1c3d79bcf920214785ac42fdf9ab922adc15cbce"
+    },
+    {
+      "id": "urn:usl:standard-profile:assessment%3Ardf-syntax",
+      "version": 3,
+      "coverageId": "assessment:rdf-syntax",
+      "kind": "ASSESSMENT",
+      "title": "Turtle / N-Triples / N-Quads / TriG / RDF/XML",
+      "origin": {
+        "sourcePath": "research/standards-coverage/coverage.json",
+        "sourceDigest": "sha256:ae16473f590aaf4c70402fba2c21ef23d67aa66734247b2cfeac6e8c569a7f19",
+        "record": {
+          "id": "assessment:rdf-syntax",
+          "title": "Turtle / N-Triples / N-Quads / TriG / RDF/XML",
+          "sourceIds": [
+            "source:turtle",
+            "source:ntriples",
+            "source:nquads",
+            "source:trig",
+            "source:rdfxml"
+          ],
+          "localSourceIds": [
+            "local:src/integrations/resource-graph.ts",
+            "local:package.json"
+          ],
+          "observationIds": [
+            "observation:standards-rdf-input-boundary"
+          ],
+          "checkIds": [
+            "check:rdf-syntax"
+          ],
+          "stepId": "step:S1",
+          "coverage": "NOT_IMPLEMENTED",
+          "scope": "현재 입력 adapter는 usl-resource-graph/v1 JSON을 받는다.",
+          "limitation": "이 문법들의 범용 USL import/export 경로가 없다. Turtle 거부는 직접 관측했고 나머지는 공개 표면을 검토했다.",
+          "authority": "SECONDARY_AI"
+        },
+        "recordDigest": "sha256:ef054c9973154f94b390709f3bb5f2eaa7b8f88ca266dd59623d6471c022b111",
+        "status": "HISTORICAL_RECORD_PRESERVED"
+      },
+      "disposition": "IMPLEMENTED_BOUNDED",
+      "scope": "Selected domain data interchange through createStandardInterchange.run; declared routes are limited to the pinned RDF/JSON-LD/LPG profile. Actual terms, lexical literals, graph identity, blank scopes and LPG identifiers/properties/roles/provenance are checked independently from USL declarations.",
+      "limitation": "Reject empty named graphs on syntax conversion, RDF/XML, RDF-star/1.2 terms, N3 rules, framing, generalized RDF, prefix/scope collisions, unknown JSON-LD keywords, lossy metadata and unmapped LPG triples. No GQL/database-specific types, inference, raw layout preservation, automatic owner access or full standard certification.",
+      "editions": [
+        {
+          "sourceId": "source:turtle",
+          "sourceRecord": {
+            "id": "source:turtle",
+            "title": "RDF 1.1 Turtle",
+            "url": "https://www.w3.org/TR/turtle/",
+            "publicationStatus": "W3C_RECOMMENDATION_2014-02-25",
+            "checkedOn": "2026-10-03",
+            "fact": "prefix·literal·blank node·list를 포함하는 RDF graph 텍스트 문법이다.",
+            "limit": "선택한 명세 범위의 설명이며 USL 구현 적합성을 인증하지 않는다.",
+            "access": "PUBLIC_SPEC_SECTIONS"
+          },
+          "sourceDigest": "sha256:f7978f9a1dd3568a49fc9ed7c2c1a16c0e21cd39f6d05a07f61f98e35957fa0f",
+          "publicationClass": "RECOMMENDATION",
+          "normativeAccess": "PUBLIC_SECTIONS",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:ntriples",
+          "sourceRecord": {
+            "id": "source:ntriples",
+            "title": "RDF 1.1 N-Triples",
+            "url": "https://www.w3.org/TR/n-triples/",
+            "publicationStatus": "W3C_RECOMMENDATION_2014-02-25",
+            "checkedOn": "2026-10-03",
+            "fact": "RDF graph를 triple 단위로 직렬화하는 문법이다.",
+            "limit": "선택한 명세 범위의 설명이며 USL 구현 적합성을 인증하지 않는다.",
+            "access": "PUBLIC_SPEC_SECTIONS"
+          },
+          "sourceDigest": "sha256:a0afbd613f7d7eaeff69bde9461f451f764bc912f3a2e160ea3ac0e034ed3e01",
+          "publicationClass": "RECOMMENDATION",
+          "normativeAccess": "PUBLIC_SECTIONS",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:nquads",
+          "sourceRecord": {
+            "id": "source:nquads",
+            "title": "RDF 1.1 N-Quads",
+            "url": "https://www.w3.org/TR/n-quads/",
+            "publicationStatus": "W3C_RECOMMENDATION_2014-02-25",
+            "checkedOn": "2026-10-03",
+            "fact": "RDF dataset을 quad 단위로 직렬화한다.",
+            "limit": "빈 named graph는 이 직렬화로 보존할 수 없으므로 손실 계약을 별도로 명시해야 한다.",
+            "access": "PUBLIC_SPEC_SECTIONS"
+          },
+          "sourceDigest": "sha256:754c82b0b037882937fb1cc784dc38172e05a995d49f8a4d4b893c1df1b40a1d",
+          "publicationClass": "RECOMMENDATION",
+          "normativeAccess": "PUBLIC_SECTIONS",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:trig",
+          "sourceRecord": {
+            "id": "source:trig",
+            "title": "RDF 1.1 TriG",
+            "url": "https://www.w3.org/TR/trig/",
+            "publicationStatus": "W3C_RECOMMENDATION_2014-02-25",
+            "checkedOn": "2026-10-03",
+            "fact": "여러 graph와 graph 이름을 담는 RDF dataset 문법이다.",
+            "limit": "선택한 명세 범위의 설명이며 USL 구현 적합성을 인증하지 않는다.",
+            "access": "PUBLIC_SPEC_SECTIONS"
+          },
+          "sourceDigest": "sha256:6d823c41811e45246b28f3b9a64898eb2199ded7fe47fb39478a15dc03922292",
+          "publicationClass": "RECOMMENDATION",
+          "normativeAccess": "PUBLIC_SECTIONS",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:rdfxml",
+          "sourceRecord": {
+            "id": "source:rdfxml",
+            "title": "RDF 1.1 XML Syntax",
+            "url": "https://www.w3.org/TR/rdf-syntax-grammar/",
+            "publicationStatus": "W3C_RECOMMENDATION_2014-02-25",
+            "checkedOn": "2026-10-03",
+            "fact": "RDF graph의 XML 문법을 정의한다.",
+            "limit": "선택한 명세 범위의 설명이며 USL 구현 적합성을 인증하지 않는다.",
+            "access": "PUBLIC_SPEC_SECTIONS"
+          },
+          "sourceDigest": "sha256:3f9026681e49e6bcb3440f3742822d862a90e30bf0a38132e153a46902ceb971",
+          "publicationClass": "RECOMMENDATION",
+          "normativeAccess": "PUBLIC_SECTIONS",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:usl-interchange-profile:v1",
+          "sourceRecord": {
+            "id": "source:usl-interchange-profile:v1",
+            "title": "USL domain interchange selected profile v1",
+            "path": "docs/STANDARD_INTERCHANGE.md",
+            "sourceCommit": "83b89170a9988a7ab9b7a25ff5f8ca86f292dc4f",
+            "publicationStatus": "LOCAL_CONTRACT",
+            "checkedOn": "2026-11-10",
+            "access": "LOCAL_SOURCE",
+            "fact": "Explicit RDF 1.1, JSON-LD 1.1 and namespaced LPG mappings with first-item rejection and bounded offline processing.",
+            "limit": "A local selected contract and 14 pinned W3C cases, not full standards/ISO/GQL conformance or owner authority."
+          },
+          "sourceDigest": "sha256:2911cb5324d2631c81ab01f6744ce9c005bff7c43a285928e32a0965a09b2db8",
+          "publicationClass": "LOCAL_CONTRACT",
+          "normativeAccess": "LOCAL_SOURCE",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:usl-interchange-profile:v1",
+          "sourceRecord": {
+            "id": "source:usl-interchange-profile:v1",
+            "title": "USL domain interchange selected profile v1",
+            "path": "docs/STANDARD_INTERCHANGE.md",
+            "sourceCommit": "b87146693867c2f81f172db2969b7af421afc3b5",
+            "publicationStatus": "LOCAL_CONTRACT",
+            "checkedOn": "2026-11-10",
+            "access": "LOCAL_SOURCE",
+            "fact": "Explicit RDF 1.1, JSON-LD 1.1 and namespaced LPG mappings with first-item rejection and bounded offline processing.",
+            "limit": "A local selected contract and 14 pinned W3C cases, not full standards/ISO/GQL conformance or owner authority."
+          },
+          "sourceDigest": "sha256:f5e36b4300c255152c550b30539a3435f23da7bbc9fe66cdaa4a0bd87c0ee5b8",
+          "publicationClass": "LOCAL_CONTRACT",
+          "normativeAccess": "LOCAL_SOURCE",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        }
+      ],
+      "relatedControls": [],
+      "support": {
+        "terms": [
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString",
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#first",
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest",
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"
+        ],
+        "termSemantics": "EXPLICIT_PROCESSOR_PROFILE",
+        "syntaxes": [
+          "N-Quads",
+          "N-Triples",
+          "TriG",
+          "Turtle",
+          "usl-rdf-dataset/v1"
+        ],
+        "operations": [
+          "read-rdf",
+          "write-rdf"
+        ],
+        "entailments": [
+          "NONE"
+        ],
+        "routes": [
+          {
+            "operation": "read-rdf",
+            "inputSyntax": "N-Triples",
+            "outputSyntax": "usl-rdf-dataset/v1"
+          },
+          {
+            "operation": "write-rdf",
+            "inputSyntax": "usl-rdf-dataset/v1",
+            "outputSyntax": "N-Triples"
+          },
+          {
+            "operation": "read-rdf",
+            "inputSyntax": "N-Quads",
+            "outputSyntax": "usl-rdf-dataset/v1"
+          },
+          {
+            "operation": "write-rdf",
+            "inputSyntax": "usl-rdf-dataset/v1",
+            "outputSyntax": "N-Quads"
+          },
+          {
+            "operation": "read-rdf",
+            "inputSyntax": "Turtle",
+            "outputSyntax": "usl-rdf-dataset/v1"
+          },
+          {
+            "operation": "write-rdf",
+            "inputSyntax": "usl-rdf-dataset/v1",
+            "outputSyntax": "Turtle"
+          },
+          {
+            "operation": "read-rdf",
+            "inputSyntax": "TriG",
+            "outputSyntax": "usl-rdf-dataset/v1"
+          },
+          {
+            "operation": "write-rdf",
+            "inputSyntax": "usl-rdf-dataset/v1",
+            "outputSyntax": "TriG"
+          }
+        ],
+        "context": {
+          "mode": "NO_CONTEXT_PROCESSOR",
+          "remoteLoading": "FORBIDDEN",
+          "imports": "NO_AUTO_IMPORTS"
+        }
+      },
+      "engine": {
+        "kind": "USL_NATIVE",
+        "id": "urn:usl:standard-interchange:rdf11-jsonld11-lpg:v1",
+        "versionPin": "git:b87146693867c2f81f172db2969b7af421afc3b5;n3=2.13.12;jsonld=9.0.0",
+        "sourceCommit": "b87146693867c2f81f172db2969b7af421afc3b5",
+        "codePins": [
+          {
+            "path": "package-lock.json",
+            "digest": "sha256:8e5799ba25d44778a301c76b9c9fd431ee1d022903b0516bf0dfe23ef9e0ac1e"
+          },
+          {
+            "path": "package.json",
+            "digest": "sha256:b8f786754672bb8b22c50e569269da46a20ff41aa7ba60ac24c3bc722d4e0cfc"
+          },
+          {
+            "path": "src/addons/standard-interchange-lpg.ts",
+            "digest": "sha256:56b9ff02aac3760f7a08e8b84fb8b84789f0732d6b563d6fd09181e6ff3a966b"
+          },
+          {
+            "path": "src/addons/standard-interchange-model.ts",
+            "digest": "sha256:4f44210b6e5217af3a13e03d0443a6f07351881b2630351f4bcce05d9f24a96a"
+          },
+          {
+            "path": "src/addons/standard-interchange-process.ts",
+            "digest": "sha256:34723cdf4c9c97312bf08e783b4bbebbbf70d5edd4debee4f24ae53bcb69ee6d"
+          },
+          {
+            "path": "src/addons/standard-interchange-worker.ts",
+            "digest": "sha256:557cbb6832aaa698bf5bc4c1358d14ebdaf118a9f6855deaa9bb54e27c7d6244"
+          },
+          {
+            "path": "src/addons/standard-interchange.ts",
+            "digest": "sha256:8229f51b6c5cd81efdc92ae9d1fc98b35d720435a491f1ce582a95d73fda72d5"
+          },
+          {
+            "path": "src/cli-process.ts",
+            "digest": "sha256:ca8cc9f5fa025a2ef7242e1b9e10c639e61ac76a5240a14fcabfcbf8128bc2cc"
+          },
+          {
+            "path": "src/contract-core.ts",
+            "digest": "sha256:dfa9a3d5387dc9f77afa90c4247b1b0afe2decf824b3f70cca328b5e4891e322"
+          },
+          {
+            "path": "src/json-data.ts",
+            "digest": "sha256:bfd430f5dde0b1d1917acda4d54a80f833989e765e4329ecffe48a5072a2ad8a"
+          },
+          {
+            "path": "src/process-locks.ts",
+            "digest": "sha256:2d2d6fbdca3a3e6939294eb386896f263dc3c76daae79781c2d547debd426a2b"
+          },
+          {
+            "path": "tsconfig.build.json",
+            "digest": "sha256:b4ecd0e74f924ac3b1eb3f74d3e5f6116f2f2abaac06d43c5547c7be6edfe00f"
+          },
+          {
+            "path": "tsconfig.json",
+            "digest": "sha256:30ca9a93e51148cb6791dfe5b757267a0b4455d08ce525c20fe24366c9c023c3"
+          }
+        ]
+      },
+      "suite": {
+        "scope": "REPOSITORY_FIXTURE_ONLY",
+        "definitions": [
+          "test/standard-interchange.test.ts",
+          "test/cli-package-bin.integration.ts",
+          "research/standard-interchange/corpus.json"
+        ],
+        "executionForRegistryVersion": "NOT_RUN",
+        "conformance": "NOT_ESTABLISHED_BY_REGISTRY"
+      },
+      "lossReport": {
+        "mode": "LOSSLESS_WITHIN_PROFILE",
+        "preserved": [
+          "Accepted RDF dataset terms and lexical literals; named graph identity and separately pinned blank-node scopes",
+          "Namespaced LPG IDs, labels, JSON properties, provenance, n-ary role names/ordinals and explicit mapping facts",
+          "Unsupported or lossy domain content is rejected with a path; no partial-success result"
+        ],
+        "lost": [],
+        "unproven": [
+          "Source bytes/layout, prefix spelling and serialization-local blank labels are outside dataset fidelity; explicit export label maps are returned",
+          "JSON-LD transformations preserve the selected RDF interpretation, not raw JSON metadata/layout; to-RDF rejects @index and empty graphs",
+          "Entire RDF/JSON-LD/ISO/GQL conformance, semantic entity identity, owner access and cross-OS resource containment"
+        ],
+        "evidencePins": [
+          {
+            "path": "docs/STANDARD_INTERCHANGE.md",
+            "digest": "sha256:4dd93c5d7c2d8c31668cac0e09c2c22a8cf09b042933f03089f9e481bf891b83"
+          },
+          {
+            "path": "test/standard-interchange.test.ts",
+            "digest": "sha256:aa25fbfa2b5552e374e79b8d671520d8aa2535ffceb609f4ad301e6f1e0ce2ce"
+          },
+          {
+            "path": "test/cli-package-bin.integration.ts",
+            "digest": "sha256:51b2a53ba435df870a859644ad552da82dce1c4c0e079306bc091c841d5d466c"
+          },
+          {
+            "path": "research/standard-interchange/corpus.json",
+            "digest": "sha256:ebe29ddf69703579e212f3690bb78fe1132bdc4f7b9680aaba8a5a351734a68f"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/expand/0002-in.jsonld",
+            "digest": "sha256:29e70761e92ab4513cb6f199e45978e6910806b3d013fe2d947c1becd1bdf759"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/expand/0002-out.jsonld",
+            "digest": "sha256:d75c267c583801b530b886c2dcc72f5fa0806ebfba2d9da597855bd6f3a0b1ee"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/expand/er01-in.jsonld",
+            "digest": "sha256:eecbe3d863790f98e37213892a9a3e928b73ce5d3c95401266d232484dd1eaee"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/compact/0002-in.jsonld",
+            "digest": "sha256:01cac30568fddd48abc51986948ef5c4147e7f53aa9eaccf1733763ea4f85fb4"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/compact/0002-out.jsonld",
+            "digest": "sha256:29e70761e92ab4513cb6f199e45978e6910806b3d013fe2d947c1becd1bdf759"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/compact/0002-context.jsonld",
+            "digest": "sha256:8e5116a195a66ac1937e5b42dbd686e342055541f8df0ca30e1215d76b1f67c6"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/flatten/0002-in.jsonld",
+            "digest": "sha256:29e70761e92ab4513cb6f199e45978e6910806b3d013fe2d947c1becd1bdf759"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/flatten/0002-out.jsonld",
+            "digest": "sha256:0258e6b1cab1f5e125bb3976b16c3ead914919a27cf030c24885e9ea4873f440"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/toRdf/0001-in.jsonld",
+            "digest": "sha256:93c5c11512f2e711c6e2a5b4690a4c1279f0e498b98d0a01231292f78a21f676"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/toRdf/0001-out.nq",
+            "digest": "sha256:f8e7ec19fc3a3a0e4d82dbd02c2175fcaf278ac0c643ae3b1223c5939f82d105"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/fromRdf/0002-in.nq",
+            "digest": "sha256:5099fc14ce063c3b81ec1923cc3742912a71d9ded275dbc364eb6b76e62af7ab"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/fromRdf/0002-out.jsonld",
+            "digest": "sha256:81cbec5c88ea907a1915d85acd7b36b41eab9442984cd85d1175287f10a65793"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/LICENSE.md",
+            "digest": "sha256:232da9c6c2b9f7e19e5d85cc7cf43760d80b7c4174406ac6404fa2c1b51d531b"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-n-triples/nt-syntax-uri-01.nt",
+            "digest": "sha256:f033b5c657944fc3d258e3698a2ba6c7d149b4213449b2bdf6977ce584e81775"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-n-triples/nt-syntax-bad-uri-01.nt",
+            "digest": "sha256:e6a67a09ed674ffa339ee2288c31cd8d8dcad4abb891a13dbf4955a5da88d101"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-n-quads/nq-syntax-uri-01.nq",
+            "digest": "sha256:9fd30d11565257f62f148dc803ce5c4dcdf3ec6214d381e516f277a93aad40f9"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-n-quads/nq-syntax-bad-uri-01.nq",
+            "digest": "sha256:df0196428bc960845aafa5e071784104e165d35db9c35b0ac3bb70b23c4fd5a7"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-turtle/turtle-syntax-uri-01.ttl",
+            "digest": "sha256:78a09be1bdb7611a9a5bfa633d728b343fd2a417ff82a4021b4158a676759eac"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-turtle/turtle-syntax-bad-uri-01.ttl",
+            "digest": "sha256:4852efc4bf48380520f729aa0f662103e81e92d40bd4d4f9d79df913867726d5"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-trig/trig-syntax-uri-01.trig",
+            "digest": "sha256:54a8ddb045e6038ce71595260cf711f7c38d2fbe6436576b3c47b640187cce60"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-trig/trig-syntax-bad-uri-01.trig",
+            "digest": "sha256:efa828bcfeae168c77ee0210773978d11c90f44a3d7b5f1393c67a7f22bb3b25"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/LICENSE.md",
+            "digest": "sha256:7fa36904d5d6d32848307af7b22d416b708aaa0b98f5c719b26adb5ed3594b2a"
+          }
+        ]
+      },
+      "budgets": {
+        "maxInputBytes": 2097152,
+        "maxOutputBytes": 8388608,
+        "maxItems": 20000,
+        "maxDurationMs": 30000,
+        "basis": "REQUEST_ALLOWANCE_NOT_RUNTIME_MEASUREMENT"
+      },
+      "migration": {
+        "mode": "EXPLICIT_VERSIONED_PLAN_REQUIRED",
+        "sourcePreservation": "REQUIRED",
+        "unknownVersion": "HOLD"
+      },
+      "followup": {
+        "owner": "USL_PROFILE_OWNER",
+        "packageIds": [
+          "package:CP11",
+          "package:CP18",
+          "package:CP19",
+          "package:CP20",
+          "package:CP23"
+        ],
+        "required": "Canonical digest/official worst-case budget evidence, engine/extended profiles, independent conformance and integrated release remain separate. This declaration executes nothing and grants no access."
+      },
+      "fullRequirementCompletion": "NOT_ESTABLISHED",
+      "digest": "sha256:e780d2bba0809fb7fef26edd4a1aa636d3cd4863a5dd1f23e2ed10ba97009c88"
+    },
+    {
+      "id": "urn:usl:standard-profile:assessment%3Ajsonld-processing",
+      "version": 3,
+      "coverageId": "assessment:jsonld-processing",
+      "kind": "ASSESSMENT",
+      "title": "JSON-LD expansion / compaction / flattening / RDF conversion / framing",
+      "origin": {
+        "sourcePath": "research/standards-coverage/coverage.json",
+        "sourceDigest": "sha256:ae16473f590aaf4c70402fba2c21ef23d67aa66734247b2cfeac6e8c569a7f19",
+        "record": {
+          "id": "assessment:jsonld-processing",
+          "title": "JSON-LD expansion / compaction / flattening / RDF conversion / framing",
+          "sourceIds": [
+            "source:jsonld-api",
+            "source:framing"
+          ],
+          "localSourceIds": [
+            "local:src/integrations/resource-graph.ts",
+            "local:package.json"
+          ],
+          "observationIds": [
+            "observation:standards-rdf-input-boundary"
+          ],
+          "checkIds": [
+            "check:jsonld-processing"
+          ],
+          "stepId": "step:S1",
+          "coverage": "NOT_IMPLEMENTED",
+          "scope": "resourceGraphJsonLd는 특정 출력 형식을 생성하는 함수다.",
+          "limitation": "범용 JSON-LD API 또는 framing processor가 아니다. remote context 로딩 정책도 표준 processor로 제공하지 않는다.",
+          "authority": "SECONDARY_AI"
+        },
+        "recordDigest": "sha256:586d2fe0be781242de85cb7df85687581e78cc8dcc37b1e4c4812468a8755723",
+        "status": "HISTORICAL_RECORD_PRESERVED"
+      },
+      "disposition": "IMPLEMENTED_BOUNDED",
+      "scope": "Selected domain data interchange through createStandardInterchange.run; declared routes are limited to the pinned RDF/JSON-LD/LPG profile. Actual terms, lexical literals, graph identity, blank scopes and LPG identifiers/properties/roles/provenance are checked independently from USL declarations.",
+      "limitation": "Reject empty named graphs on syntax conversion, RDF/XML, RDF-star/1.2 terms, N3 rules, framing, generalized RDF, prefix/scope collisions, unknown JSON-LD keywords, lossy metadata and unmapped LPG triples. No GQL/database-specific types, inference, raw layout preservation, automatic owner access or full standard certification.",
+      "editions": [
+        {
+          "sourceId": "source:jsonld-api",
+          "sourceRecord": {
+            "id": "source:jsonld-api",
+            "title": "JSON-LD 1.1 Processing Algorithms and API",
+            "url": "https://www.w3.org/TR/json-ld11-api/",
+            "publicationStatus": "W3C_RECOMMENDATION_2020-07-16",
+            "checkedOn": "2026-10-03",
+            "fact": "expansion·compaction·flattening·RDF 변환 알고리즘과 오류 동작을 정의한다.",
+            "limit": "선택한 명세 범위의 설명이며 USL 구현 적합성을 인증하지 않는다.",
+            "access": "PUBLIC_SPEC_SECTIONS"
+          },
+          "sourceDigest": "sha256:24a2b8b1dcd342b896efb437d431f1cf8f5972cb99800586059a7f0272cd5da7",
+          "publicationClass": "RECOMMENDATION",
+          "normativeAccess": "PUBLIC_SECTIONS",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:framing",
+          "sourceRecord": {
+            "id": "source:framing",
+            "title": "JSON-LD 1.1 Framing",
+            "url": "https://www.w3.org/TR/json-ld11-framing/",
+            "publicationStatus": "W3C_RECOMMENDATION_2020-07-16",
+            "checkedOn": "2026-10-03",
+            "fact": "frame에 따라 linked data의 트리 모양을 구성한다. 정규화 해시 알고리즘은 아니다.",
+            "limit": "선택한 명세 범위의 설명이며 USL 구현 적합성을 인증하지 않는다.",
+            "access": "PUBLIC_SPEC_SECTIONS"
+          },
+          "sourceDigest": "sha256:b2d4535b4ba9984c243360f46d697dbe967780ace20aa83b1b007dd843f7d3d0",
+          "publicationClass": "RECOMMENDATION",
+          "normativeAccess": "PUBLIC_SECTIONS",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:usl-interchange-profile:v1",
+          "sourceRecord": {
+            "id": "source:usl-interchange-profile:v1",
+            "title": "USL domain interchange selected profile v1",
+            "path": "docs/STANDARD_INTERCHANGE.md",
+            "sourceCommit": "83b89170a9988a7ab9b7a25ff5f8ca86f292dc4f",
+            "publicationStatus": "LOCAL_CONTRACT",
+            "checkedOn": "2026-11-10",
+            "access": "LOCAL_SOURCE",
+            "fact": "Explicit RDF 1.1, JSON-LD 1.1 and namespaced LPG mappings with first-item rejection and bounded offline processing.",
+            "limit": "A local selected contract and 14 pinned W3C cases, not full standards/ISO/GQL conformance or owner authority."
+          },
+          "sourceDigest": "sha256:2911cb5324d2631c81ab01f6744ce9c005bff7c43a285928e32a0965a09b2db8",
+          "publicationClass": "LOCAL_CONTRACT",
+          "normativeAccess": "LOCAL_SOURCE",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:usl-interchange-profile:v1",
+          "sourceRecord": {
+            "id": "source:usl-interchange-profile:v1",
+            "title": "USL domain interchange selected profile v1",
+            "path": "docs/STANDARD_INTERCHANGE.md",
+            "sourceCommit": "b87146693867c2f81f172db2969b7af421afc3b5",
+            "publicationStatus": "LOCAL_CONTRACT",
+            "checkedOn": "2026-11-10",
+            "access": "LOCAL_SOURCE",
+            "fact": "Explicit RDF 1.1, JSON-LD 1.1 and namespaced LPG mappings with first-item rejection and bounded offline processing.",
+            "limit": "A local selected contract and 14 pinned W3C cases, not full standards/ISO/GQL conformance or owner authority."
+          },
+          "sourceDigest": "sha256:f5e36b4300c255152c550b30539a3435f23da7bbc9fe66cdaa4a0bd87c0ee5b8",
+          "publicationClass": "LOCAL_CONTRACT",
+          "normativeAccess": "LOCAL_SOURCE",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        }
+      ],
+      "relatedControls": [],
+      "support": {
+        "terms": [
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString",
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#first",
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest",
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"
+        ],
+        "termSemantics": "EXPLICIT_PROCESSOR_PROFILE",
+        "syntaxes": [
+          "application/ld+json;profile=usl-jsonld11/v1",
+          "usl-rdf-dataset/v1"
+        ],
+        "operations": [
+          "jsonld.expand",
+          "jsonld.compact",
+          "jsonld.flatten",
+          "jsonld.to-rdf",
+          "jsonld.from-rdf"
+        ],
+        "entailments": [
+          "NONE"
+        ],
+        "routes": [
+          {
+            "operation": "jsonld.expand",
+            "inputSyntax": "application/ld+json;profile=usl-jsonld11/v1",
+            "outputSyntax": "application/ld+json;profile=usl-jsonld11/v1"
+          },
+          {
+            "operation": "jsonld.compact",
+            "inputSyntax": "application/ld+json;profile=usl-jsonld11/v1",
+            "outputSyntax": "application/ld+json;profile=usl-jsonld11/v1"
+          },
+          {
+            "operation": "jsonld.flatten",
+            "inputSyntax": "application/ld+json;profile=usl-jsonld11/v1",
+            "outputSyntax": "application/ld+json;profile=usl-jsonld11/v1"
+          },
+          {
+            "operation": "jsonld.to-rdf",
+            "inputSyntax": "application/ld+json;profile=usl-jsonld11/v1",
+            "outputSyntax": "usl-rdf-dataset/v1"
+          },
+          {
+            "operation": "jsonld.from-rdf",
+            "inputSyntax": "usl-rdf-dataset/v1",
+            "outputSyntax": "application/ld+json;profile=usl-jsonld11/v1"
+          }
+        ],
+        "context": {
+          "mode": "PINNED_CONTEXT_PROCESSOR",
+          "remoteLoading": "FORBIDDEN",
+          "imports": "PINNED_CONTEXT_ONLY",
+          "operations": [
+            "jsonld.expand",
+            "jsonld.compact",
+            "jsonld.flatten",
+            "jsonld.to-rdf"
+          ]
+        }
+      },
+      "engine": {
+        "kind": "USL_NATIVE",
+        "id": "urn:usl:standard-interchange:rdf11-jsonld11-lpg:v1",
+        "versionPin": "git:b87146693867c2f81f172db2969b7af421afc3b5;n3=2.13.12;jsonld=9.0.0",
+        "sourceCommit": "b87146693867c2f81f172db2969b7af421afc3b5",
+        "codePins": [
+          {
+            "path": "package-lock.json",
+            "digest": "sha256:8e5799ba25d44778a301c76b9c9fd431ee1d022903b0516bf0dfe23ef9e0ac1e"
+          },
+          {
+            "path": "package.json",
+            "digest": "sha256:b8f786754672bb8b22c50e569269da46a20ff41aa7ba60ac24c3bc722d4e0cfc"
+          },
+          {
+            "path": "src/addons/standard-interchange-lpg.ts",
+            "digest": "sha256:56b9ff02aac3760f7a08e8b84fb8b84789f0732d6b563d6fd09181e6ff3a966b"
+          },
+          {
+            "path": "src/addons/standard-interchange-model.ts",
+            "digest": "sha256:4f44210b6e5217af3a13e03d0443a6f07351881b2630351f4bcce05d9f24a96a"
+          },
+          {
+            "path": "src/addons/standard-interchange-process.ts",
+            "digest": "sha256:34723cdf4c9c97312bf08e783b4bbebbbf70d5edd4debee4f24ae53bcb69ee6d"
+          },
+          {
+            "path": "src/addons/standard-interchange-worker.ts",
+            "digest": "sha256:557cbb6832aaa698bf5bc4c1358d14ebdaf118a9f6855deaa9bb54e27c7d6244"
+          },
+          {
+            "path": "src/addons/standard-interchange.ts",
+            "digest": "sha256:8229f51b6c5cd81efdc92ae9d1fc98b35d720435a491f1ce582a95d73fda72d5"
+          },
+          {
+            "path": "src/cli-process.ts",
+            "digest": "sha256:ca8cc9f5fa025a2ef7242e1b9e10c639e61ac76a5240a14fcabfcbf8128bc2cc"
+          },
+          {
+            "path": "src/contract-core.ts",
+            "digest": "sha256:dfa9a3d5387dc9f77afa90c4247b1b0afe2decf824b3f70cca328b5e4891e322"
+          },
+          {
+            "path": "src/json-data.ts",
+            "digest": "sha256:bfd430f5dde0b1d1917acda4d54a80f833989e765e4329ecffe48a5072a2ad8a"
+          },
+          {
+            "path": "src/process-locks.ts",
+            "digest": "sha256:2d2d6fbdca3a3e6939294eb386896f263dc3c76daae79781c2d547debd426a2b"
+          },
+          {
+            "path": "tsconfig.build.json",
+            "digest": "sha256:b4ecd0e74f924ac3b1eb3f74d3e5f6116f2f2abaac06d43c5547c7be6edfe00f"
+          },
+          {
+            "path": "tsconfig.json",
+            "digest": "sha256:30ca9a93e51148cb6791dfe5b757267a0b4455d08ce525c20fe24366c9c023c3"
+          }
+        ]
+      },
+      "suite": {
+        "scope": "REPOSITORY_FIXTURE_ONLY",
+        "definitions": [
+          "test/standard-interchange.test.ts",
+          "test/cli-package-bin.integration.ts",
+          "research/standard-interchange/corpus.json"
+        ],
+        "executionForRegistryVersion": "NOT_RUN",
+        "conformance": "NOT_ESTABLISHED_BY_REGISTRY"
+      },
+      "lossReport": {
+        "mode": "LOSSLESS_WITHIN_PROFILE",
+        "preserved": [
+          "Accepted RDF dataset terms and lexical literals; named graph identity and separately pinned blank-node scopes",
+          "Namespaced LPG IDs, labels, JSON properties, provenance, n-ary role names/ordinals and explicit mapping facts",
+          "Unsupported or lossy domain content is rejected with a path; no partial-success result"
+        ],
+        "lost": [],
+        "unproven": [
+          "Source bytes/layout, prefix spelling and serialization-local blank labels are outside dataset fidelity; explicit export label maps are returned",
+          "JSON-LD transformations preserve the selected RDF interpretation, not raw JSON metadata/layout; to-RDF rejects @index and empty graphs",
+          "Entire RDF/JSON-LD/ISO/GQL conformance, semantic entity identity, owner access and cross-OS resource containment"
+        ],
+        "evidencePins": [
+          {
+            "path": "docs/STANDARD_INTERCHANGE.md",
+            "digest": "sha256:4dd93c5d7c2d8c31668cac0e09c2c22a8cf09b042933f03089f9e481bf891b83"
+          },
+          {
+            "path": "test/standard-interchange.test.ts",
+            "digest": "sha256:aa25fbfa2b5552e374e79b8d671520d8aa2535ffceb609f4ad301e6f1e0ce2ce"
+          },
+          {
+            "path": "test/cli-package-bin.integration.ts",
+            "digest": "sha256:51b2a53ba435df870a859644ad552da82dce1c4c0e079306bc091c841d5d466c"
+          },
+          {
+            "path": "research/standard-interchange/corpus.json",
+            "digest": "sha256:ebe29ddf69703579e212f3690bb78fe1132bdc4f7b9680aaba8a5a351734a68f"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/expand/0002-in.jsonld",
+            "digest": "sha256:29e70761e92ab4513cb6f199e45978e6910806b3d013fe2d947c1becd1bdf759"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/expand/0002-out.jsonld",
+            "digest": "sha256:d75c267c583801b530b886c2dcc72f5fa0806ebfba2d9da597855bd6f3a0b1ee"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/expand/er01-in.jsonld",
+            "digest": "sha256:eecbe3d863790f98e37213892a9a3e928b73ce5d3c95401266d232484dd1eaee"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/compact/0002-in.jsonld",
+            "digest": "sha256:01cac30568fddd48abc51986948ef5c4147e7f53aa9eaccf1733763ea4f85fb4"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/compact/0002-out.jsonld",
+            "digest": "sha256:29e70761e92ab4513cb6f199e45978e6910806b3d013fe2d947c1becd1bdf759"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/compact/0002-context.jsonld",
+            "digest": "sha256:8e5116a195a66ac1937e5b42dbd686e342055541f8df0ca30e1215d76b1f67c6"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/flatten/0002-in.jsonld",
+            "digest": "sha256:29e70761e92ab4513cb6f199e45978e6910806b3d013fe2d947c1becd1bdf759"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/flatten/0002-out.jsonld",
+            "digest": "sha256:0258e6b1cab1f5e125bb3976b16c3ead914919a27cf030c24885e9ea4873f440"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/toRdf/0001-in.jsonld",
+            "digest": "sha256:93c5c11512f2e711c6e2a5b4690a4c1279f0e498b98d0a01231292f78a21f676"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/toRdf/0001-out.nq",
+            "digest": "sha256:f8e7ec19fc3a3a0e4d82dbd02c2175fcaf278ac0c643ae3b1223c5939f82d105"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/fromRdf/0002-in.nq",
+            "digest": "sha256:5099fc14ce063c3b81ec1923cc3742912a71d9ded275dbc364eb6b76e62af7ab"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/fromRdf/0002-out.jsonld",
+            "digest": "sha256:81cbec5c88ea907a1915d85acd7b36b41eab9442984cd85d1175287f10a65793"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/LICENSE.md",
+            "digest": "sha256:232da9c6c2b9f7e19e5d85cc7cf43760d80b7c4174406ac6404fa2c1b51d531b"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-n-triples/nt-syntax-uri-01.nt",
+            "digest": "sha256:f033b5c657944fc3d258e3698a2ba6c7d149b4213449b2bdf6977ce584e81775"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-n-triples/nt-syntax-bad-uri-01.nt",
+            "digest": "sha256:e6a67a09ed674ffa339ee2288c31cd8d8dcad4abb891a13dbf4955a5da88d101"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-n-quads/nq-syntax-uri-01.nq",
+            "digest": "sha256:9fd30d11565257f62f148dc803ce5c4dcdf3ec6214d381e516f277a93aad40f9"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-n-quads/nq-syntax-bad-uri-01.nq",
+            "digest": "sha256:df0196428bc960845aafa5e071784104e165d35db9c35b0ac3bb70b23c4fd5a7"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-turtle/turtle-syntax-uri-01.ttl",
+            "digest": "sha256:78a09be1bdb7611a9a5bfa633d728b343fd2a417ff82a4021b4158a676759eac"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-turtle/turtle-syntax-bad-uri-01.ttl",
+            "digest": "sha256:4852efc4bf48380520f729aa0f662103e81e92d40bd4d4f9d79df913867726d5"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-trig/trig-syntax-uri-01.trig",
+            "digest": "sha256:54a8ddb045e6038ce71595260cf711f7c38d2fbe6436576b3c47b640187cce60"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-trig/trig-syntax-bad-uri-01.trig",
+            "digest": "sha256:efa828bcfeae168c77ee0210773978d11c90f44a3d7b5f1393c67a7f22bb3b25"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/LICENSE.md",
+            "digest": "sha256:7fa36904d5d6d32848307af7b22d416b708aaa0b98f5c719b26adb5ed3594b2a"
+          }
+        ]
+      },
+      "budgets": {
+        "maxInputBytes": 2097152,
+        "maxOutputBytes": 8388608,
+        "maxItems": 20000,
+        "maxDurationMs": 30000,
+        "basis": "REQUEST_ALLOWANCE_NOT_RUNTIME_MEASUREMENT"
+      },
+      "migration": {
+        "mode": "EXPLICIT_VERSIONED_PLAN_REQUIRED",
+        "sourcePreservation": "REQUIRED",
+        "unknownVersion": "HOLD"
+      },
+      "followup": {
+        "owner": "USL_PROFILE_OWNER",
+        "packageIds": [
+          "package:CP11",
+          "package:CP18",
+          "package:CP19",
+          "package:CP20",
+          "package:CP23"
+        ],
+        "required": "Canonical digest/official worst-case budget evidence, engine/extended profiles, independent conformance and integrated release remain separate. This declaration executes nothing and grants no access."
+      },
+      "fullRequirementCompletion": "NOT_ESTABLISHED",
+      "digest": "sha256:c46c66ac4ebf40bd29249a355634e6780681bb682a825c399a1b844aa696b49b"
+    },
+    {
+      "id": "urn:usl:standard-profile:assessment%3Alpg",
+      "version": 3,
+      "coverageId": "assessment:lpg",
+      "kind": "ASSESSMENT",
+      "title": "Property graph data projection",
+      "origin": {
+        "sourcePath": "research/standards-coverage/coverage.json",
+        "sourceDigest": "sha256:ae16473f590aaf4c70402fba2c21ef23d67aa66734247b2cfeac6e8c569a7f19",
+        "record": {
+          "id": "assessment:lpg",
+          "title": "Property graph data projection",
+          "sourceIds": [
+            "source:gql",
+            "source:sql-pgq",
+            "source:gql-cor1"
+          ],
+          "localSourceIds": [
+            "local:src/integrations/property-graph.ts"
+          ],
+          "observationIds": [
+            "observation:standards-lpg-v2"
+          ],
+          "checkIds": [
+            "check:lpg"
+          ],
+          "stepId": "step:S1",
+          "coverage": "LOSSY_PROJECTION",
+          "scope": "property-graph/v2는 native edge ID·direction·type·description 및 명시한 participants를 유지한다.",
+          "limitation": "그 외 임의의 node/edge property는 adapted plan에 보존되지 않는다. source digest는 값 복원 수단이 아니다.",
+          "authority": "SECONDARY_AI"
+        },
+        "recordDigest": "sha256:cdb7fcb9486c90cb35f7eaa7697359416bc52102123226f900644d859d9f7d98",
+        "status": "HISTORICAL_RECORD_PRESERVED"
+      },
+      "disposition": "IMPLEMENTED_BOUNDED",
+      "scope": "Selected domain data interchange through createStandardInterchange.run; declared routes are limited to the pinned RDF/JSON-LD/LPG profile. Actual terms, lexical literals, graph identity, blank scopes and LPG identifiers/properties/roles/provenance are checked independently from USL declarations.",
+      "limitation": "Reject empty named graphs on syntax conversion, RDF/XML, RDF-star/1.2 terms, N3 rules, framing, generalized RDF, prefix/scope collisions, unknown JSON-LD keywords, lossy metadata and unmapped LPG triples. No GQL/database-specific types, inference, raw layout preservation, automatic owner access or full standard certification.",
+      "editions": [
+        {
+          "sourceId": "source:gql",
+          "sourceRecord": {
+            "id": "source:gql",
+            "title": "ISO/IEC 39075:2024 GQL",
+            "url": "https://www.iso.org/standard/76120.html",
+            "publicationStatus": "ISO_PUBLISHED_2024_WITH_CORRIGENDUM_2026",
+            "checkedOn": "2026-10-03",
+            "fact": "property graph의 구조와 생성·질의·변경을 위한 언어의 syntax 및 semantics를 정의한다.",
+            "limit": "공개 catalog/abstract와 Cor 1:2026 존재를 확인했다. 유료 규범 전문의 조항별 검토·인증은 수행하지 않았다.",
+            "access": "PUBLIC_CATALOG_ABSTRACT_ONLY"
+          },
+          "sourceDigest": "sha256:25f2219ece451954da275fc76dc051f07b72fbd95294b56fcbf42baebcc51b46",
+          "publicationClass": "ISO_PUBLICATION",
+          "normativeAccess": "ABSTRACT_ONLY",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:sql-pgq",
+          "sourceRecord": {
+            "id": "source:sql-pgq",
+            "title": "ISO/IEC 9075-16:2023 SQL/PGQ",
+            "url": "https://www.iso.org/standard/79473.html",
+            "publicationStatus": "ISO_PUBLISHED_2023",
+            "checkedOn": "2026-10-03",
+            "fact": "SQL에서 property graph 질의를 위한 Part 16이다.",
+            "limit": "공개 catalog 범위만 확인했다. 유료 규범 전문의 조항별 검토·인증은 수행하지 않았다.",
+            "access": "PUBLIC_CATALOG_ABSTRACT_ONLY"
+          },
+          "sourceDigest": "sha256:2d15768304af9459cfe454209215fbae70885d5bc75e0b067a2f283dac4d74f2",
+          "publicationClass": "ISO_PUBLICATION",
+          "normativeAccess": "ABSTRACT_ONLY",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:gql-cor1",
+          "sourceRecord": {
+            "id": "source:gql-cor1",
+            "title": "ISO/IEC 39075:2024/Cor 1:2026",
+            "url": "https://www.iso.org/standard/93701.html",
+            "publicationStatus": "ISO_TECHNICAL_CORRIGENDUM_PUBLISHED_2026-07",
+            "checkedOn": "2026-10-03",
+            "fact": "GQL 2024의 Technical Corrigendum 1이 2026년 7월 발행되었다.",
+            "limit": "표준 상태와 명시한 범위만 확인했다. USL 적합성 인증이 아니다.",
+            "access": "PUBLIC_CATALOG_ABSTRACT_ONLY"
+          },
+          "sourceDigest": "sha256:050aeee1416551bcc74e161dd0eb341c15bd3a4b72210e8dd988c9bb0113c74e",
+          "publicationClass": "ISO_PUBLICATION",
+          "normativeAccess": "ABSTRACT_ONLY",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:usl-interchange-profile:v1",
+          "sourceRecord": {
+            "id": "source:usl-interchange-profile:v1",
+            "title": "USL domain interchange selected profile v1",
+            "path": "docs/STANDARD_INTERCHANGE.md",
+            "sourceCommit": "83b89170a9988a7ab9b7a25ff5f8ca86f292dc4f",
+            "publicationStatus": "LOCAL_CONTRACT",
+            "checkedOn": "2026-11-10",
+            "access": "LOCAL_SOURCE",
+            "fact": "Explicit RDF 1.1, JSON-LD 1.1 and namespaced LPG mappings with first-item rejection and bounded offline processing.",
+            "limit": "A local selected contract and 14 pinned W3C cases, not full standards/ISO/GQL conformance or owner authority."
+          },
+          "sourceDigest": "sha256:2911cb5324d2631c81ab01f6744ce9c005bff7c43a285928e32a0965a09b2db8",
+          "publicationClass": "LOCAL_CONTRACT",
+          "normativeAccess": "LOCAL_SOURCE",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:usl-interchange-profile:v1",
+          "sourceRecord": {
+            "id": "source:usl-interchange-profile:v1",
+            "title": "USL domain interchange selected profile v1",
+            "path": "docs/STANDARD_INTERCHANGE.md",
+            "sourceCommit": "b87146693867c2f81f172db2969b7af421afc3b5",
+            "publicationStatus": "LOCAL_CONTRACT",
+            "checkedOn": "2026-11-10",
+            "access": "LOCAL_SOURCE",
+            "fact": "Explicit RDF 1.1, JSON-LD 1.1 and namespaced LPG mappings with first-item rejection and bounded offline processing.",
+            "limit": "A local selected contract and 14 pinned W3C cases, not full standards/ISO/GQL conformance or owner authority."
+          },
+          "sourceDigest": "sha256:f5e36b4300c255152c550b30539a3435f23da7bbc9fe66cdaa4a0bd87c0ee5b8",
+          "publicationClass": "LOCAL_CONTRACT",
+          "normativeAccess": "LOCAL_SOURCE",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        }
+      ],
+      "relatedControls": [],
+      "support": {
+        "terms": [
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON"
+        ],
+        "termSemantics": "EXPLICIT_PROCESSOR_PROFILE",
+        "syntaxes": [
+          "usl-domain-lpg/v1",
+          "usl-rdf-dataset/v1"
+        ],
+        "operations": [
+          "lpg-to-rdf",
+          "rdf-to-lpg"
+        ],
+        "entailments": [
+          "NONE"
+        ],
+        "routes": [
+          {
+            "operation": "lpg-to-rdf",
+            "inputSyntax": "usl-domain-lpg/v1",
+            "outputSyntax": "usl-rdf-dataset/v1"
+          },
+          {
+            "operation": "rdf-to-lpg",
+            "inputSyntax": "usl-rdf-dataset/v1",
+            "outputSyntax": "usl-domain-lpg/v1"
+          }
+        ],
+        "context": {
+          "mode": "NO_CONTEXT_PROCESSOR",
+          "remoteLoading": "FORBIDDEN",
+          "imports": "NO_AUTO_IMPORTS"
+        }
+      },
+      "engine": {
+        "kind": "USL_NATIVE",
+        "id": "urn:usl:standard-interchange:rdf11-jsonld11-lpg:v1",
+        "versionPin": "git:b87146693867c2f81f172db2969b7af421afc3b5;n3=2.13.12;jsonld=9.0.0",
+        "sourceCommit": "b87146693867c2f81f172db2969b7af421afc3b5",
+        "codePins": [
+          {
+            "path": "package-lock.json",
+            "digest": "sha256:8e5799ba25d44778a301c76b9c9fd431ee1d022903b0516bf0dfe23ef9e0ac1e"
+          },
+          {
+            "path": "package.json",
+            "digest": "sha256:b8f786754672bb8b22c50e569269da46a20ff41aa7ba60ac24c3bc722d4e0cfc"
+          },
+          {
+            "path": "src/addons/standard-interchange-lpg.ts",
+            "digest": "sha256:56b9ff02aac3760f7a08e8b84fb8b84789f0732d6b563d6fd09181e6ff3a966b"
+          },
+          {
+            "path": "src/addons/standard-interchange-model.ts",
+            "digest": "sha256:4f44210b6e5217af3a13e03d0443a6f07351881b2630351f4bcce05d9f24a96a"
+          },
+          {
+            "path": "src/addons/standard-interchange-process.ts",
+            "digest": "sha256:34723cdf4c9c97312bf08e783b4bbebbbf70d5edd4debee4f24ae53bcb69ee6d"
+          },
+          {
+            "path": "src/addons/standard-interchange-worker.ts",
+            "digest": "sha256:557cbb6832aaa698bf5bc4c1358d14ebdaf118a9f6855deaa9bb54e27c7d6244"
+          },
+          {
+            "path": "src/addons/standard-interchange.ts",
+            "digest": "sha256:8229f51b6c5cd81efdc92ae9d1fc98b35d720435a491f1ce582a95d73fda72d5"
+          },
+          {
+            "path": "src/cli-process.ts",
+            "digest": "sha256:ca8cc9f5fa025a2ef7242e1b9e10c639e61ac76a5240a14fcabfcbf8128bc2cc"
+          },
+          {
+            "path": "src/contract-core.ts",
+            "digest": "sha256:dfa9a3d5387dc9f77afa90c4247b1b0afe2decf824b3f70cca328b5e4891e322"
+          },
+          {
+            "path": "src/json-data.ts",
+            "digest": "sha256:bfd430f5dde0b1d1917acda4d54a80f833989e765e4329ecffe48a5072a2ad8a"
+          },
+          {
+            "path": "src/process-locks.ts",
+            "digest": "sha256:2d2d6fbdca3a3e6939294eb386896f263dc3c76daae79781c2d547debd426a2b"
+          },
+          {
+            "path": "tsconfig.build.json",
+            "digest": "sha256:b4ecd0e74f924ac3b1eb3f74d3e5f6116f2f2abaac06d43c5547c7be6edfe00f"
+          },
+          {
+            "path": "tsconfig.json",
+            "digest": "sha256:30ca9a93e51148cb6791dfe5b757267a0b4455d08ce525c20fe24366c9c023c3"
+          }
+        ]
+      },
+      "suite": {
+        "scope": "REPOSITORY_FIXTURE_ONLY",
+        "definitions": [
+          "test/standard-interchange.test.ts",
+          "test/cli-package-bin.integration.ts",
+          "research/standard-interchange/corpus.json"
+        ],
+        "executionForRegistryVersion": "NOT_RUN",
+        "conformance": "NOT_ESTABLISHED_BY_REGISTRY"
+      },
+      "lossReport": {
+        "mode": "LOSSLESS_WITHIN_PROFILE",
+        "preserved": [
+          "Accepted RDF dataset terms and lexical literals; named graph identity and separately pinned blank-node scopes",
+          "Namespaced LPG IDs, labels, JSON properties, provenance, n-ary role names/ordinals and explicit mapping facts",
+          "Unsupported or lossy domain content is rejected with a path; no partial-success result"
+        ],
+        "lost": [],
+        "unproven": [
+          "Source bytes/layout, prefix spelling and serialization-local blank labels are outside dataset fidelity; explicit export label maps are returned",
+          "JSON-LD transformations preserve the selected RDF interpretation, not raw JSON metadata/layout; to-RDF rejects @index and empty graphs",
+          "Entire RDF/JSON-LD/ISO/GQL conformance, semantic entity identity, owner access and cross-OS resource containment"
+        ],
+        "evidencePins": [
+          {
+            "path": "docs/STANDARD_INTERCHANGE.md",
+            "digest": "sha256:4dd93c5d7c2d8c31668cac0e09c2c22a8cf09b042933f03089f9e481bf891b83"
+          },
+          {
+            "path": "test/standard-interchange.test.ts",
+            "digest": "sha256:aa25fbfa2b5552e374e79b8d671520d8aa2535ffceb609f4ad301e6f1e0ce2ce"
+          },
+          {
+            "path": "test/cli-package-bin.integration.ts",
+            "digest": "sha256:51b2a53ba435df870a859644ad552da82dce1c4c0e079306bc091c841d5d466c"
+          },
+          {
+            "path": "research/standard-interchange/corpus.json",
+            "digest": "sha256:ebe29ddf69703579e212f3690bb78fe1132bdc4f7b9680aaba8a5a351734a68f"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/expand/0002-in.jsonld",
+            "digest": "sha256:29e70761e92ab4513cb6f199e45978e6910806b3d013fe2d947c1becd1bdf759"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/expand/0002-out.jsonld",
+            "digest": "sha256:d75c267c583801b530b886c2dcc72f5fa0806ebfba2d9da597855bd6f3a0b1ee"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/expand/er01-in.jsonld",
+            "digest": "sha256:eecbe3d863790f98e37213892a9a3e928b73ce5d3c95401266d232484dd1eaee"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/compact/0002-in.jsonld",
+            "digest": "sha256:01cac30568fddd48abc51986948ef5c4147e7f53aa9eaccf1733763ea4f85fb4"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/compact/0002-out.jsonld",
+            "digest": "sha256:29e70761e92ab4513cb6f199e45978e6910806b3d013fe2d947c1becd1bdf759"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/compact/0002-context.jsonld",
+            "digest": "sha256:8e5116a195a66ac1937e5b42dbd686e342055541f8df0ca30e1215d76b1f67c6"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/flatten/0002-in.jsonld",
+            "digest": "sha256:29e70761e92ab4513cb6f199e45978e6910806b3d013fe2d947c1becd1bdf759"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/flatten/0002-out.jsonld",
+            "digest": "sha256:0258e6b1cab1f5e125bb3976b16c3ead914919a27cf030c24885e9ea4873f440"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/toRdf/0001-in.jsonld",
+            "digest": "sha256:93c5c11512f2e711c6e2a5b4690a4c1279f0e498b98d0a01231292f78a21f676"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/toRdf/0001-out.nq",
+            "digest": "sha256:f8e7ec19fc3a3a0e4d82dbd02c2175fcaf278ac0c643ae3b1223c5939f82d105"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/fromRdf/0002-in.nq",
+            "digest": "sha256:5099fc14ce063c3b81ec1923cc3742912a71d9ded275dbc364eb6b76e62af7ab"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/fromRdf/0002-out.jsonld",
+            "digest": "sha256:81cbec5c88ea907a1915d85acd7b36b41eab9442984cd85d1175287f10a65793"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/LICENSE.md",
+            "digest": "sha256:232da9c6c2b9f7e19e5d85cc7cf43760d80b7c4174406ac6404fa2c1b51d531b"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-n-triples/nt-syntax-uri-01.nt",
+            "digest": "sha256:f033b5c657944fc3d258e3698a2ba6c7d149b4213449b2bdf6977ce584e81775"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-n-triples/nt-syntax-bad-uri-01.nt",
+            "digest": "sha256:e6a67a09ed674ffa339ee2288c31cd8d8dcad4abb891a13dbf4955a5da88d101"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-n-quads/nq-syntax-uri-01.nq",
+            "digest": "sha256:9fd30d11565257f62f148dc803ce5c4dcdf3ec6214d381e516f277a93aad40f9"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-n-quads/nq-syntax-bad-uri-01.nq",
+            "digest": "sha256:df0196428bc960845aafa5e071784104e165d35db9c35b0ac3bb70b23c4fd5a7"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-turtle/turtle-syntax-uri-01.ttl",
+            "digest": "sha256:78a09be1bdb7611a9a5bfa633d728b343fd2a417ff82a4021b4158a676759eac"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-turtle/turtle-syntax-bad-uri-01.ttl",
+            "digest": "sha256:4852efc4bf48380520f729aa0f662103e81e92d40bd4d4f9d79df913867726d5"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-trig/trig-syntax-uri-01.trig",
+            "digest": "sha256:54a8ddb045e6038ce71595260cf711f7c38d2fbe6436576b3c47b640187cce60"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-trig/trig-syntax-bad-uri-01.trig",
+            "digest": "sha256:efa828bcfeae168c77ee0210773978d11c90f44a3d7b5f1393c67a7f22bb3b25"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/LICENSE.md",
+            "digest": "sha256:7fa36904d5d6d32848307af7b22d416b708aaa0b98f5c719b26adb5ed3594b2a"
+          }
+        ]
+      },
+      "budgets": {
+        "maxInputBytes": 2097152,
+        "maxOutputBytes": 8388608,
+        "maxItems": 20000,
+        "maxDurationMs": 30000,
+        "basis": "REQUEST_ALLOWANCE_NOT_RUNTIME_MEASUREMENT"
+      },
+      "migration": {
+        "mode": "EXPLICIT_VERSIONED_PLAN_REQUIRED",
+        "sourcePreservation": "REQUIRED",
+        "unknownVersion": "HOLD"
+      },
+      "followup": {
+        "owner": "USL_PROFILE_OWNER",
+        "packageIds": [
+          "package:CP11",
+          "package:CP18",
+          "package:CP19",
+          "package:CP20",
+          "package:CP23"
+        ],
+        "required": "Canonical digest/official worst-case budget evidence, engine/extended profiles, independent conformance and integrated release remain separate. This declaration executes nothing and grants no access."
+      },
+      "fullRequirementCompletion": "NOT_ESTABLISHED",
+      "digest": "sha256:85c477732bbbc76fc38ab2400f7b264f3bf515a1b2492bb95d1f85ff6ff77f5e"
+    },
+    {
+      "id": "urn:usl:standard-profile:assessment%3Anary",
+      "version": 3,
+      "coverageId": "assessment:nary",
+      "kind": "ASSESSMENT",
+      "title": "n-ary role 모델링",
+      "origin": {
+        "sourcePath": "research/standards-coverage/coverage.json",
+        "sourceDigest": "sha256:ae16473f590aaf4c70402fba2c21ef23d67aa66734247b2cfeac6e8c569a7f19",
+        "record": {
+          "id": "assessment:nary",
+          "title": "n-ary role 모델링",
+          "sourceIds": [
+            "source:nary",
+            "source:rdf11"
+          ],
+          "localSourceIds": [
+            "local:src/integrations/resource-graph.ts",
+            "local:src/domain-profile.ts"
+          ],
+          "observationIds": [
+            "observation:standards-nary-grammar"
+          ],
+          "checkIds": [
+            "check:nary"
+          ],
+          "stepId": "step:S1",
+          "coverage": "BOUNDED_NATIVE_FEATURE",
+          "scope": "USL은 이름 있는 다항 역할을 직접 선언하고 검사한다.",
+          "limitation": "RDF/OWL도 relation node 방식으로 표현할 수 있어 n-ary 지원 자체가 엄격한 표현력 상위집합의 증명은 아니다.",
+          "authority": "SECONDARY_AI"
+        },
+        "recordDigest": "sha256:342ece706c044ac1993c59787e0464ba8ec9cd798ac1e64612c55e9157884820",
+        "status": "HISTORICAL_RECORD_PRESERVED"
+      },
+      "disposition": "IMPLEMENTED_BOUNDED",
+      "scope": "Selected domain data interchange through createStandardInterchange.run; declared routes are limited to the pinned RDF/JSON-LD/LPG profile. Actual terms, lexical literals, graph identity, blank scopes and LPG identifiers/properties/roles/provenance are checked independently from USL declarations.",
+      "limitation": "Reject empty named graphs on syntax conversion, RDF/XML, RDF-star/1.2 terms, N3 rules, framing, generalized RDF, prefix/scope collisions, unknown JSON-LD keywords, lossy metadata and unmapped LPG triples. No GQL/database-specific types, inference, raw layout preservation, automatic owner access or full standard certification.",
+      "editions": [
+        {
+          "sourceId": "source:nary",
+          "sourceRecord": {
+            "id": "source:nary",
+            "title": "Defining N-ary Relations on the Semantic Web",
+            "url": "https://www.w3.org/TR/swbp-n-aryRelations/",
+            "publicationStatus": "W3C_WORKING_GROUP_NOTE_2006-04-12",
+            "checkedOn": "2026-10-03",
+            "fact": "relation node와 role property 등을 통해 RDF/OWL에서도 n-ary 관계를 모델링할 수 있다.",
+            "limit": "비규범적 모델링 패턴이다. USL의 n-ary 문법만으로 RDF보다 엄격히 큰 표현력을 증명할 수 없다.",
+            "access": "PUBLIC_SPEC_SECTIONS"
+          },
+          "sourceDigest": "sha256:232a4ecb4729e32f63964e3390c99fa2651b67527c70ef35c48004146b9a3052",
+          "publicationClass": "NOTE",
+          "normativeAccess": "PUBLIC_SECTIONS",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:rdf11",
+          "sourceRecord": {
+            "id": "source:rdf11",
+            "title": "RDF 1.1 Concepts",
+            "url": "https://www.w3.org/TR/rdf11-concepts/",
+            "publicationStatus": "W3C_RECOMMENDATION_2014-02-25",
+            "checkedOn": "2026-10-03",
+            "fact": "RDF graph는 IRI·blank node·literal을 사용하는 triple 집합이며 dataset은 default graph와 named graph를 갖는다.",
+            "limit": "선택한 명세 범위의 설명이며 USL 구현 적합성을 인증하지 않는다.",
+            "access": "PUBLIC_SPEC_SECTIONS"
+          },
+          "sourceDigest": "sha256:3638ca1adf321c79a89d3a56c7abf0e0eee3da34e68b86eaba218eb6bf3e4d3f",
+          "publicationClass": "RECOMMENDATION",
+          "normativeAccess": "PUBLIC_SECTIONS",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:usl-interchange-profile:v1",
+          "sourceRecord": {
+            "id": "source:usl-interchange-profile:v1",
+            "title": "USL domain interchange selected profile v1",
+            "path": "docs/STANDARD_INTERCHANGE.md",
+            "sourceCommit": "83b89170a9988a7ab9b7a25ff5f8ca86f292dc4f",
+            "publicationStatus": "LOCAL_CONTRACT",
+            "checkedOn": "2026-11-10",
+            "access": "LOCAL_SOURCE",
+            "fact": "Explicit RDF 1.1, JSON-LD 1.1 and namespaced LPG mappings with first-item rejection and bounded offline processing.",
+            "limit": "A local selected contract and 14 pinned W3C cases, not full standards/ISO/GQL conformance or owner authority."
+          },
+          "sourceDigest": "sha256:2911cb5324d2631c81ab01f6744ce9c005bff7c43a285928e32a0965a09b2db8",
+          "publicationClass": "LOCAL_CONTRACT",
+          "normativeAccess": "LOCAL_SOURCE",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:usl-interchange-profile:v1",
+          "sourceRecord": {
+            "id": "source:usl-interchange-profile:v1",
+            "title": "USL domain interchange selected profile v1",
+            "path": "docs/STANDARD_INTERCHANGE.md",
+            "sourceCommit": "b87146693867c2f81f172db2969b7af421afc3b5",
+            "publicationStatus": "LOCAL_CONTRACT",
+            "checkedOn": "2026-11-10",
+            "access": "LOCAL_SOURCE",
+            "fact": "Explicit RDF 1.1, JSON-LD 1.1 and namespaced LPG mappings with first-item rejection and bounded offline processing.",
+            "limit": "A local selected contract and 14 pinned W3C cases, not full standards/ISO/GQL conformance or owner authority."
+          },
+          "sourceDigest": "sha256:f5e36b4300c255152c550b30539a3435f23da7bbc9fe66cdaa4a0bd87c0ee5b8",
+          "publicationClass": "LOCAL_CONTRACT",
+          "normativeAccess": "LOCAL_SOURCE",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        }
+      ],
+      "relatedControls": [],
+      "support": {
+        "terms": [
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON"
+        ],
+        "termSemantics": "EXPLICIT_PROCESSOR_PROFILE",
+        "syntaxes": [
+          "usl-domain-lpg/v1",
+          "usl-rdf-dataset/v1"
+        ],
+        "operations": [
+          "lpg-to-rdf",
+          "rdf-to-lpg"
+        ],
+        "entailments": [
+          "NONE"
+        ],
+        "routes": [
+          {
+            "operation": "lpg-to-rdf",
+            "inputSyntax": "usl-domain-lpg/v1",
+            "outputSyntax": "usl-rdf-dataset/v1"
+          },
+          {
+            "operation": "rdf-to-lpg",
+            "inputSyntax": "usl-rdf-dataset/v1",
+            "outputSyntax": "usl-domain-lpg/v1"
+          }
+        ],
+        "context": {
+          "mode": "NO_CONTEXT_PROCESSOR",
+          "remoteLoading": "FORBIDDEN",
+          "imports": "NO_AUTO_IMPORTS"
+        }
+      },
+      "engine": {
+        "kind": "USL_NATIVE",
+        "id": "urn:usl:standard-interchange:rdf11-jsonld11-lpg:v1",
+        "versionPin": "git:b87146693867c2f81f172db2969b7af421afc3b5;n3=2.13.12;jsonld=9.0.0",
+        "sourceCommit": "b87146693867c2f81f172db2969b7af421afc3b5",
+        "codePins": [
+          {
+            "path": "package-lock.json",
+            "digest": "sha256:8e5799ba25d44778a301c76b9c9fd431ee1d022903b0516bf0dfe23ef9e0ac1e"
+          },
+          {
+            "path": "package.json",
+            "digest": "sha256:b8f786754672bb8b22c50e569269da46a20ff41aa7ba60ac24c3bc722d4e0cfc"
+          },
+          {
+            "path": "src/addons/standard-interchange-lpg.ts",
+            "digest": "sha256:56b9ff02aac3760f7a08e8b84fb8b84789f0732d6b563d6fd09181e6ff3a966b"
+          },
+          {
+            "path": "src/addons/standard-interchange-model.ts",
+            "digest": "sha256:4f44210b6e5217af3a13e03d0443a6f07351881b2630351f4bcce05d9f24a96a"
+          },
+          {
+            "path": "src/addons/standard-interchange-process.ts",
+            "digest": "sha256:34723cdf4c9c97312bf08e783b4bbebbbf70d5edd4debee4f24ae53bcb69ee6d"
+          },
+          {
+            "path": "src/addons/standard-interchange-worker.ts",
+            "digest": "sha256:557cbb6832aaa698bf5bc4c1358d14ebdaf118a9f6855deaa9bb54e27c7d6244"
+          },
+          {
+            "path": "src/addons/standard-interchange.ts",
+            "digest": "sha256:8229f51b6c5cd81efdc92ae9d1fc98b35d720435a491f1ce582a95d73fda72d5"
+          },
+          {
+            "path": "src/cli-process.ts",
+            "digest": "sha256:ca8cc9f5fa025a2ef7242e1b9e10c639e61ac76a5240a14fcabfcbf8128bc2cc"
+          },
+          {
+            "path": "src/contract-core.ts",
+            "digest": "sha256:dfa9a3d5387dc9f77afa90c4247b1b0afe2decf824b3f70cca328b5e4891e322"
+          },
+          {
+            "path": "src/json-data.ts",
+            "digest": "sha256:bfd430f5dde0b1d1917acda4d54a80f833989e765e4329ecffe48a5072a2ad8a"
+          },
+          {
+            "path": "src/process-locks.ts",
+            "digest": "sha256:2d2d6fbdca3a3e6939294eb386896f263dc3c76daae79781c2d547debd426a2b"
+          },
+          {
+            "path": "tsconfig.build.json",
+            "digest": "sha256:b4ecd0e74f924ac3b1eb3f74d3e5f6116f2f2abaac06d43c5547c7be6edfe00f"
+          },
+          {
+            "path": "tsconfig.json",
+            "digest": "sha256:30ca9a93e51148cb6791dfe5b757267a0b4455d08ce525c20fe24366c9c023c3"
+          }
+        ]
+      },
+      "suite": {
+        "scope": "REPOSITORY_FIXTURE_ONLY",
+        "definitions": [
+          "test/standard-interchange.test.ts",
+          "test/cli-package-bin.integration.ts",
+          "research/standard-interchange/corpus.json"
+        ],
+        "executionForRegistryVersion": "NOT_RUN",
+        "conformance": "NOT_ESTABLISHED_BY_REGISTRY"
+      },
+      "lossReport": {
+        "mode": "LOSSLESS_WITHIN_PROFILE",
+        "preserved": [
+          "Accepted RDF dataset terms and lexical literals; named graph identity and separately pinned blank-node scopes",
+          "Namespaced LPG IDs, labels, JSON properties, provenance, n-ary role names/ordinals and explicit mapping facts",
+          "Unsupported or lossy domain content is rejected with a path; no partial-success result"
+        ],
+        "lost": [],
+        "unproven": [
+          "Source bytes/layout, prefix spelling and serialization-local blank labels are outside dataset fidelity; explicit export label maps are returned",
+          "JSON-LD transformations preserve the selected RDF interpretation, not raw JSON metadata/layout; to-RDF rejects @index and empty graphs",
+          "Entire RDF/JSON-LD/ISO/GQL conformance, semantic entity identity, owner access and cross-OS resource containment"
+        ],
+        "evidencePins": [
+          {
+            "path": "docs/STANDARD_INTERCHANGE.md",
+            "digest": "sha256:4dd93c5d7c2d8c31668cac0e09c2c22a8cf09b042933f03089f9e481bf891b83"
+          },
+          {
+            "path": "test/standard-interchange.test.ts",
+            "digest": "sha256:aa25fbfa2b5552e374e79b8d671520d8aa2535ffceb609f4ad301e6f1e0ce2ce"
+          },
+          {
+            "path": "test/cli-package-bin.integration.ts",
+            "digest": "sha256:51b2a53ba435df870a859644ad552da82dce1c4c0e079306bc091c841d5d466c"
+          },
+          {
+            "path": "research/standard-interchange/corpus.json",
+            "digest": "sha256:ebe29ddf69703579e212f3690bb78fe1132bdc4f7b9680aaba8a5a351734a68f"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/expand/0002-in.jsonld",
+            "digest": "sha256:29e70761e92ab4513cb6f199e45978e6910806b3d013fe2d947c1becd1bdf759"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/expand/0002-out.jsonld",
+            "digest": "sha256:d75c267c583801b530b886c2dcc72f5fa0806ebfba2d9da597855bd6f3a0b1ee"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/expand/er01-in.jsonld",
+            "digest": "sha256:eecbe3d863790f98e37213892a9a3e928b73ce5d3c95401266d232484dd1eaee"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/compact/0002-in.jsonld",
+            "digest": "sha256:01cac30568fddd48abc51986948ef5c4147e7f53aa9eaccf1733763ea4f85fb4"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/compact/0002-out.jsonld",
+            "digest": "sha256:29e70761e92ab4513cb6f199e45978e6910806b3d013fe2d947c1becd1bdf759"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/compact/0002-context.jsonld",
+            "digest": "sha256:8e5116a195a66ac1937e5b42dbd686e342055541f8df0ca30e1215d76b1f67c6"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/flatten/0002-in.jsonld",
+            "digest": "sha256:29e70761e92ab4513cb6f199e45978e6910806b3d013fe2d947c1becd1bdf759"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/flatten/0002-out.jsonld",
+            "digest": "sha256:0258e6b1cab1f5e125bb3976b16c3ead914919a27cf030c24885e9ea4873f440"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/toRdf/0001-in.jsonld",
+            "digest": "sha256:93c5c11512f2e711c6e2a5b4690a4c1279f0e498b98d0a01231292f78a21f676"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/toRdf/0001-out.nq",
+            "digest": "sha256:f8e7ec19fc3a3a0e4d82dbd02c2175fcaf278ac0c643ae3b1223c5939f82d105"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/fromRdf/0002-in.nq",
+            "digest": "sha256:5099fc14ce063c3b81ec1923cc3742912a71d9ded275dbc364eb6b76e62af7ab"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/fromRdf/0002-out.jsonld",
+            "digest": "sha256:81cbec5c88ea907a1915d85acd7b36b41eab9442984cd85d1175287f10a65793"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/LICENSE.md",
+            "digest": "sha256:232da9c6c2b9f7e19e5d85cc7cf43760d80b7c4174406ac6404fa2c1b51d531b"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-n-triples/nt-syntax-uri-01.nt",
+            "digest": "sha256:f033b5c657944fc3d258e3698a2ba6c7d149b4213449b2bdf6977ce584e81775"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-n-triples/nt-syntax-bad-uri-01.nt",
+            "digest": "sha256:e6a67a09ed674ffa339ee2288c31cd8d8dcad4abb891a13dbf4955a5da88d101"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-n-quads/nq-syntax-uri-01.nq",
+            "digest": "sha256:9fd30d11565257f62f148dc803ce5c4dcdf3ec6214d381e516f277a93aad40f9"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-n-quads/nq-syntax-bad-uri-01.nq",
+            "digest": "sha256:df0196428bc960845aafa5e071784104e165d35db9c35b0ac3bb70b23c4fd5a7"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-turtle/turtle-syntax-uri-01.ttl",
+            "digest": "sha256:78a09be1bdb7611a9a5bfa633d728b343fd2a417ff82a4021b4158a676759eac"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-turtle/turtle-syntax-bad-uri-01.ttl",
+            "digest": "sha256:4852efc4bf48380520f729aa0f662103e81e92d40bd4d4f9d79df913867726d5"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-trig/trig-syntax-uri-01.trig",
+            "digest": "sha256:54a8ddb045e6038ce71595260cf711f7c38d2fbe6436576b3c47b640187cce60"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-trig/trig-syntax-bad-uri-01.trig",
+            "digest": "sha256:efa828bcfeae168c77ee0210773978d11c90f44a3d7b5f1393c67a7f22bb3b25"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/LICENSE.md",
+            "digest": "sha256:7fa36904d5d6d32848307af7b22d416b708aaa0b98f5c719b26adb5ed3594b2a"
+          }
+        ]
+      },
+      "budgets": {
+        "maxInputBytes": 2097152,
+        "maxOutputBytes": 8388608,
+        "maxItems": 20000,
+        "maxDurationMs": 30000,
+        "basis": "REQUEST_ALLOWANCE_NOT_RUNTIME_MEASUREMENT"
+      },
+      "migration": {
+        "mode": "EXPLICIT_VERSIONED_PLAN_REQUIRED",
+        "sourcePreservation": "REQUIRED",
+        "unknownVersion": "HOLD"
+      },
+      "followup": {
+        "owner": "USL_PROFILE_OWNER",
+        "packageIds": [
+          "package:CP11",
+          "package:CP18",
+          "package:CP19",
+          "package:CP20",
+          "package:CP23"
+        ],
+        "required": "Canonical digest/official worst-case budget evidence, engine/extended profiles, independent conformance and integrated release remain separate. This declaration executes nothing and grants no access."
+      },
+      "fullRequirementCompletion": "NOT_ESTABLISHED",
+      "digest": "sha256:d129689cc4d9b762e501c79ecdd8efa561aed402191755e6d78479ff6e0a3a30"
+    },
+    {
+      "id": "urn:usl:standard-profile:technology%3AS09",
+      "version": 3,
+      "coverageId": "technology:S09",
+      "kind": "TECHNOLOGY",
+      "title": "RDF 1.1, JSON-LD 1.1",
+      "origin": {
+        "sourcePath": "research/standards-coverage/coverage.json",
+        "sourceDigest": "sha256:ae16473f590aaf4c70402fba2c21ef23d67aa66734247b2cfeac6e8c569a7f19",
+        "record": {
+          "id": "technology:S09",
+          "title": "RDF 1.1, JSON-LD 1.1",
+          "sources": [
+            "https://www.w3.org/TR/rdf11-concepts/",
+            "https://www.w3.org/TR/json-ld11/"
+          ],
+          "upstreamCapability": "IRI 기반 그래프 모델과 JSON 교환 표현",
+          "classification": "SCOPE_BOUNDARY",
+          "limitation": "공통 그래프 직렬화 자체는 역할 적합성이나 주장 진실성을 검사하지 않는다.",
+          "requirement": "명시적 profile과 DECLARED 상태를 표준 출력에 연결한다.",
+          "attack": "유효 JSON-LD라는 이유로 잘못된 역할 타입의 주장을 사실로 소비한다.",
+          "expected": "profile 검사를 통과하지 못하며 선언 상태를 유지한다.",
+          "controls": [
+            "C01",
+            "C10",
+            "C12"
+          ],
+          "residual": "RDF 의미론 전체와 외부 ontology 추론은 제공하지 않는다.",
+          "nativeId": "S09",
+          "controlIds": [
+            "control:C01",
+            "control:C10",
+            "control:C12"
+          ],
+          "sourceCatalog": "research/engineering/catalog.json",
+          "upstreamExecution": "NOT_TESTED",
+          "freshness": "INHERITED_NOT_RECHECKED",
+          "reviewedAt": "2026-09-22"
+        },
+        "recordDigest": "sha256:a92d17fc00593c825364b1ec71bcc48135801fdade0e51b923675f2f64cdf685",
+        "status": "HISTORICAL_RECORD_PRESERVED"
+      },
+      "disposition": "IMPLEMENTED_BOUNDED",
+      "scope": "Selected domain data interchange through createStandardInterchange.run; declared routes are limited to the pinned RDF/JSON-LD/LPG profile. Actual terms, lexical literals, graph identity, blank scopes and LPG identifiers/properties/roles/provenance are checked independently from USL declarations.",
+      "limitation": "Reject empty named graphs on syntax conversion, RDF/XML, RDF-star/1.2 terms, N3 rules, framing, generalized RDF, prefix/scope collisions, unknown JSON-LD keywords, lossy metadata and unmapped LPG triples. No GQL/database-specific types, inference, raw layout preservation, automatic owner access or full standard certification.",
+      "editions": [
+        {
+          "sourceId": "source:rdf11",
+          "sourceRecord": {
+            "id": "source:rdf11",
+            "title": "RDF 1.1 Concepts",
+            "url": "https://www.w3.org/TR/rdf11-concepts/",
+            "publicationStatus": "W3C_RECOMMENDATION_2014-02-25",
+            "checkedOn": "2026-10-03",
+            "fact": "RDF graph는 IRI·blank node·literal을 사용하는 triple 집합이며 dataset은 default graph와 named graph를 갖는다.",
+            "limit": "선택한 명세 범위의 설명이며 USL 구현 적합성을 인증하지 않는다.",
+            "access": "PUBLIC_SPEC_SECTIONS"
+          },
+          "sourceDigest": "sha256:3638ca1adf321c79a89d3a56c7abf0e0eee3da34e68b86eaba218eb6bf3e4d3f",
+          "publicationClass": "RECOMMENDATION",
+          "normativeAccess": "PUBLIC_SECTIONS",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:jsonld",
+          "sourceRecord": {
+            "id": "source:jsonld",
+            "title": "JSON-LD 1.1 Syntax",
+            "url": "https://www.w3.org/TR/json-ld11/",
+            "publicationStatus": "W3C_RECOMMENDATION_2020-07-16",
+            "checkedOn": "2026-10-03",
+            "fact": "JSON 기반 linked data 문법으로 context·IRI·typed value·language·named graph를 표현한다.",
+            "limit": "선택한 명세 범위의 설명이며 USL 구현 적합성을 인증하지 않는다.",
+            "access": "PUBLIC_SPEC_SECTIONS"
+          },
+          "sourceDigest": "sha256:e94534e328f1d4a3756f4ff7a90692f80e1d12c097a514a4f698bed3de971008",
+          "publicationClass": "RECOMMENDATION",
+          "normativeAccess": "PUBLIC_SECTIONS",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:usl-interchange-profile:v1",
+          "sourceRecord": {
+            "id": "source:usl-interchange-profile:v1",
+            "title": "USL domain interchange selected profile v1",
+            "path": "docs/STANDARD_INTERCHANGE.md",
+            "sourceCommit": "83b89170a9988a7ab9b7a25ff5f8ca86f292dc4f",
+            "publicationStatus": "LOCAL_CONTRACT",
+            "checkedOn": "2026-11-10",
+            "access": "LOCAL_SOURCE",
+            "fact": "Explicit RDF 1.1, JSON-LD 1.1 and namespaced LPG mappings with first-item rejection and bounded offline processing.",
+            "limit": "A local selected contract and 14 pinned W3C cases, not full standards/ISO/GQL conformance or owner authority."
+          },
+          "sourceDigest": "sha256:2911cb5324d2631c81ab01f6744ce9c005bff7c43a285928e32a0965a09b2db8",
+          "publicationClass": "LOCAL_CONTRACT",
+          "normativeAccess": "LOCAL_SOURCE",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:usl-interchange-profile:v1",
+          "sourceRecord": {
+            "id": "source:usl-interchange-profile:v1",
+            "title": "USL domain interchange selected profile v1",
+            "path": "docs/STANDARD_INTERCHANGE.md",
+            "sourceCommit": "b87146693867c2f81f172db2969b7af421afc3b5",
+            "publicationStatus": "LOCAL_CONTRACT",
+            "checkedOn": "2026-11-10",
+            "access": "LOCAL_SOURCE",
+            "fact": "Explicit RDF 1.1, JSON-LD 1.1 and namespaced LPG mappings with first-item rejection and bounded offline processing.",
+            "limit": "A local selected contract and 14 pinned W3C cases, not full standards/ISO/GQL conformance or owner authority."
+          },
+          "sourceDigest": "sha256:f5e36b4300c255152c550b30539a3435f23da7bbc9fe66cdaa4a0bd87c0ee5b8",
+          "publicationClass": "LOCAL_CONTRACT",
+          "normativeAccess": "LOCAL_SOURCE",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        }
+      ],
+      "relatedControls": [
+        "control:C01",
+        "control:C10",
+        "control:C12"
+      ],
+      "support": {
+        "terms": [
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString",
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#first",
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest",
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"
+        ],
+        "termSemantics": "EXPLICIT_PROCESSOR_PROFILE",
+        "syntaxes": [
+          "N-Quads",
+          "N-Triples",
+          "TriG",
+          "Turtle",
+          "application/ld+json;profile=usl-jsonld11/v1",
+          "usl-rdf-dataset/v1"
+        ],
+        "operations": [
+          "read-rdf",
+          "write-rdf",
+          "jsonld.expand",
+          "jsonld.compact",
+          "jsonld.flatten",
+          "jsonld.to-rdf",
+          "jsonld.from-rdf"
+        ],
+        "entailments": [
+          "NONE"
+        ],
+        "routes": [
+          {
+            "operation": "read-rdf",
+            "inputSyntax": "N-Triples",
+            "outputSyntax": "usl-rdf-dataset/v1"
+          },
+          {
+            "operation": "write-rdf",
+            "inputSyntax": "usl-rdf-dataset/v1",
+            "outputSyntax": "N-Triples"
+          },
+          {
+            "operation": "read-rdf",
+            "inputSyntax": "N-Quads",
+            "outputSyntax": "usl-rdf-dataset/v1"
+          },
+          {
+            "operation": "write-rdf",
+            "inputSyntax": "usl-rdf-dataset/v1",
+            "outputSyntax": "N-Quads"
+          },
+          {
+            "operation": "read-rdf",
+            "inputSyntax": "Turtle",
+            "outputSyntax": "usl-rdf-dataset/v1"
+          },
+          {
+            "operation": "write-rdf",
+            "inputSyntax": "usl-rdf-dataset/v1",
+            "outputSyntax": "Turtle"
+          },
+          {
+            "operation": "read-rdf",
+            "inputSyntax": "TriG",
+            "outputSyntax": "usl-rdf-dataset/v1"
+          },
+          {
+            "operation": "write-rdf",
+            "inputSyntax": "usl-rdf-dataset/v1",
+            "outputSyntax": "TriG"
+          },
+          {
+            "operation": "jsonld.expand",
+            "inputSyntax": "application/ld+json;profile=usl-jsonld11/v1",
+            "outputSyntax": "application/ld+json;profile=usl-jsonld11/v1"
+          },
+          {
+            "operation": "jsonld.compact",
+            "inputSyntax": "application/ld+json;profile=usl-jsonld11/v1",
+            "outputSyntax": "application/ld+json;profile=usl-jsonld11/v1"
+          },
+          {
+            "operation": "jsonld.flatten",
+            "inputSyntax": "application/ld+json;profile=usl-jsonld11/v1",
+            "outputSyntax": "application/ld+json;profile=usl-jsonld11/v1"
+          },
+          {
+            "operation": "jsonld.to-rdf",
+            "inputSyntax": "application/ld+json;profile=usl-jsonld11/v1",
+            "outputSyntax": "usl-rdf-dataset/v1"
+          },
+          {
+            "operation": "jsonld.from-rdf",
+            "inputSyntax": "usl-rdf-dataset/v1",
+            "outputSyntax": "application/ld+json;profile=usl-jsonld11/v1"
+          }
+        ],
+        "context": {
+          "mode": "PINNED_CONTEXT_PROCESSOR",
+          "remoteLoading": "FORBIDDEN",
+          "imports": "PINNED_CONTEXT_ONLY",
+          "operations": [
+            "jsonld.expand",
+            "jsonld.compact",
+            "jsonld.flatten",
+            "jsonld.to-rdf"
+          ]
+        }
+      },
+      "engine": {
+        "kind": "USL_NATIVE",
+        "id": "urn:usl:standard-interchange:rdf11-jsonld11-lpg:v1",
+        "versionPin": "git:b87146693867c2f81f172db2969b7af421afc3b5;n3=2.13.12;jsonld=9.0.0",
+        "sourceCommit": "b87146693867c2f81f172db2969b7af421afc3b5",
+        "codePins": [
+          {
+            "path": "package-lock.json",
+            "digest": "sha256:8e5799ba25d44778a301c76b9c9fd431ee1d022903b0516bf0dfe23ef9e0ac1e"
+          },
+          {
+            "path": "package.json",
+            "digest": "sha256:b8f786754672bb8b22c50e569269da46a20ff41aa7ba60ac24c3bc722d4e0cfc"
+          },
+          {
+            "path": "src/addons/standard-interchange-lpg.ts",
+            "digest": "sha256:56b9ff02aac3760f7a08e8b84fb8b84789f0732d6b563d6fd09181e6ff3a966b"
+          },
+          {
+            "path": "src/addons/standard-interchange-model.ts",
+            "digest": "sha256:4f44210b6e5217af3a13e03d0443a6f07351881b2630351f4bcce05d9f24a96a"
+          },
+          {
+            "path": "src/addons/standard-interchange-process.ts",
+            "digest": "sha256:34723cdf4c9c97312bf08e783b4bbebbbf70d5edd4debee4f24ae53bcb69ee6d"
+          },
+          {
+            "path": "src/addons/standard-interchange-worker.ts",
+            "digest": "sha256:557cbb6832aaa698bf5bc4c1358d14ebdaf118a9f6855deaa9bb54e27c7d6244"
+          },
+          {
+            "path": "src/addons/standard-interchange.ts",
+            "digest": "sha256:8229f51b6c5cd81efdc92ae9d1fc98b35d720435a491f1ce582a95d73fda72d5"
+          },
+          {
+            "path": "src/cli-process.ts",
+            "digest": "sha256:ca8cc9f5fa025a2ef7242e1b9e10c639e61ac76a5240a14fcabfcbf8128bc2cc"
+          },
+          {
+            "path": "src/contract-core.ts",
+            "digest": "sha256:dfa9a3d5387dc9f77afa90c4247b1b0afe2decf824b3f70cca328b5e4891e322"
+          },
+          {
+            "path": "src/json-data.ts",
+            "digest": "sha256:bfd430f5dde0b1d1917acda4d54a80f833989e765e4329ecffe48a5072a2ad8a"
+          },
+          {
+            "path": "src/process-locks.ts",
+            "digest": "sha256:2d2d6fbdca3a3e6939294eb386896f263dc3c76daae79781c2d547debd426a2b"
+          },
+          {
+            "path": "tsconfig.build.json",
+            "digest": "sha256:b4ecd0e74f924ac3b1eb3f74d3e5f6116f2f2abaac06d43c5547c7be6edfe00f"
+          },
+          {
+            "path": "tsconfig.json",
+            "digest": "sha256:30ca9a93e51148cb6791dfe5b757267a0b4455d08ce525c20fe24366c9c023c3"
+          }
+        ]
+      },
+      "suite": {
+        "scope": "REPOSITORY_FIXTURE_ONLY",
+        "definitions": [
+          "test/standard-interchange.test.ts",
+          "test/cli-package-bin.integration.ts",
+          "research/standard-interchange/corpus.json"
+        ],
+        "executionForRegistryVersion": "NOT_RUN",
+        "conformance": "NOT_ESTABLISHED_BY_REGISTRY"
+      },
+      "lossReport": {
+        "mode": "LOSSLESS_WITHIN_PROFILE",
+        "preserved": [
+          "Accepted RDF dataset terms and lexical literals; named graph identity and separately pinned blank-node scopes",
+          "Namespaced LPG IDs, labels, JSON properties, provenance, n-ary role names/ordinals and explicit mapping facts",
+          "Unsupported or lossy domain content is rejected with a path; no partial-success result"
+        ],
+        "lost": [],
+        "unproven": [
+          "Source bytes/layout, prefix spelling and serialization-local blank labels are outside dataset fidelity; explicit export label maps are returned",
+          "JSON-LD transformations preserve the selected RDF interpretation, not raw JSON metadata/layout; to-RDF rejects @index and empty graphs",
+          "Entire RDF/JSON-LD/ISO/GQL conformance, semantic entity identity, owner access and cross-OS resource containment"
+        ],
+        "evidencePins": [
+          {
+            "path": "docs/STANDARD_INTERCHANGE.md",
+            "digest": "sha256:4dd93c5d7c2d8c31668cac0e09c2c22a8cf09b042933f03089f9e481bf891b83"
+          },
+          {
+            "path": "test/standard-interchange.test.ts",
+            "digest": "sha256:aa25fbfa2b5552e374e79b8d671520d8aa2535ffceb609f4ad301e6f1e0ce2ce"
+          },
+          {
+            "path": "test/cli-package-bin.integration.ts",
+            "digest": "sha256:51b2a53ba435df870a859644ad552da82dce1c4c0e079306bc091c841d5d466c"
+          },
+          {
+            "path": "research/standard-interchange/corpus.json",
+            "digest": "sha256:ebe29ddf69703579e212f3690bb78fe1132bdc4f7b9680aaba8a5a351734a68f"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/expand/0002-in.jsonld",
+            "digest": "sha256:29e70761e92ab4513cb6f199e45978e6910806b3d013fe2d947c1becd1bdf759"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/expand/0002-out.jsonld",
+            "digest": "sha256:d75c267c583801b530b886c2dcc72f5fa0806ebfba2d9da597855bd6f3a0b1ee"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/expand/er01-in.jsonld",
+            "digest": "sha256:eecbe3d863790f98e37213892a9a3e928b73ce5d3c95401266d232484dd1eaee"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/compact/0002-in.jsonld",
+            "digest": "sha256:01cac30568fddd48abc51986948ef5c4147e7f53aa9eaccf1733763ea4f85fb4"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/compact/0002-out.jsonld",
+            "digest": "sha256:29e70761e92ab4513cb6f199e45978e6910806b3d013fe2d947c1becd1bdf759"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/compact/0002-context.jsonld",
+            "digest": "sha256:8e5116a195a66ac1937e5b42dbd686e342055541f8df0ca30e1215d76b1f67c6"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/flatten/0002-in.jsonld",
+            "digest": "sha256:29e70761e92ab4513cb6f199e45978e6910806b3d013fe2d947c1becd1bdf759"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/flatten/0002-out.jsonld",
+            "digest": "sha256:0258e6b1cab1f5e125bb3976b16c3ead914919a27cf030c24885e9ea4873f440"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/toRdf/0001-in.jsonld",
+            "digest": "sha256:93c5c11512f2e711c6e2a5b4690a4c1279f0e498b98d0a01231292f78a21f676"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/toRdf/0001-out.nq",
+            "digest": "sha256:f8e7ec19fc3a3a0e4d82dbd02c2175fcaf278ac0c643ae3b1223c5939f82d105"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/fromRdf/0002-in.nq",
+            "digest": "sha256:5099fc14ce063c3b81ec1923cc3742912a71d9ded275dbc364eb6b76e62af7ab"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/tests/fromRdf/0002-out.jsonld",
+            "digest": "sha256:81cbec5c88ea907a1915d85acd7b36b41eab9442984cd85d1175287f10a65793"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/json-ld-api/LICENSE.md",
+            "digest": "sha256:232da9c6c2b9f7e19e5d85cc7cf43760d80b7c4174406ac6404fa2c1b51d531b"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-n-triples/nt-syntax-uri-01.nt",
+            "digest": "sha256:f033b5c657944fc3d258e3698a2ba6c7d149b4213449b2bdf6977ce584e81775"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-n-triples/nt-syntax-bad-uri-01.nt",
+            "digest": "sha256:e6a67a09ed674ffa339ee2288c31cd8d8dcad4abb891a13dbf4955a5da88d101"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-n-quads/nq-syntax-uri-01.nq",
+            "digest": "sha256:9fd30d11565257f62f148dc803ce5c4dcdf3ec6214d381e516f277a93aad40f9"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-n-quads/nq-syntax-bad-uri-01.nq",
+            "digest": "sha256:df0196428bc960845aafa5e071784104e165d35db9c35b0ac3bb70b23c4fd5a7"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-turtle/turtle-syntax-uri-01.ttl",
+            "digest": "sha256:78a09be1bdb7611a9a5bfa633d728b343fd2a417ff82a4021b4158a676759eac"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-turtle/turtle-syntax-bad-uri-01.ttl",
+            "digest": "sha256:4852efc4bf48380520f729aa0f662103e81e92d40bd4d4f9d79df913867726d5"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-trig/trig-syntax-uri-01.trig",
+            "digest": "sha256:54a8ddb045e6038ce71595260cf711f7c38d2fbe6436576b3c47b640187cce60"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/rdf/rdf11/rdf-trig/trig-syntax-bad-uri-01.trig",
+            "digest": "sha256:efa828bcfeae168c77ee0210773978d11c90f44a3d7b5f1393c67a7f22bb3b25"
+          },
+          {
+            "path": "research/standard-interchange/fixtures/rdf-tests/LICENSE.md",
+            "digest": "sha256:7fa36904d5d6d32848307af7b22d416b708aaa0b98f5c719b26adb5ed3594b2a"
+          }
+        ]
+      },
+      "budgets": {
+        "maxInputBytes": 2097152,
+        "maxOutputBytes": 8388608,
+        "maxItems": 20000,
+        "maxDurationMs": 30000,
+        "basis": "REQUEST_ALLOWANCE_NOT_RUNTIME_MEASUREMENT"
+      },
+      "migration": {
+        "mode": "EXPLICIT_VERSIONED_PLAN_REQUIRED",
+        "sourcePreservation": "REQUIRED",
+        "unknownVersion": "HOLD"
+      },
+      "followup": {
+        "owner": "USL_PROFILE_OWNER",
+        "packageIds": [
+          "package:CP11",
+          "package:CP18",
+          "package:CP19",
+          "package:CP20",
+          "package:CP23"
+        ],
+        "required": "Canonical digest/official worst-case budget evidence, engine/extended profiles, independent conformance and integrated release remain separate. This declaration executes nothing and grants no access."
+      },
+      "fullRequirementCompletion": "NOT_ESTABLISHED",
+      "digest": "sha256:03f1fdfd8c35bd62503b7e270b8928e7d4a5b934059563d464c23fc24f8fa920"
     }
   ],
   "active": [
     {
       "coverageId": "assessment:rdf-model",
       "profileId": "urn:usl:standard-profile:assessment%3Ardf-model",
-      "version": 2,
-      "profileDigest": "sha256:d70743e051e9b4a8b427fd28d34de78d4ec254e5952a3565a2f6a116d5f6588f"
+      "version": 3,
+      "profileDigest": "sha256:26137236f8599b30bd6107cf1c3d79bcf920214785ac42fdf9ab922adc15cbce"
     },
     {
       "coverageId": "assessment:rdf-syntax",
       "profileId": "urn:usl:standard-profile:assessment%3Ardf-syntax",
-      "version": 2,
-      "profileDigest": "sha256:e913fffd8ba329a0ecb9d2397c8f71ac869a6ebfaab45abfdbc7981c23a5dd27"
+      "version": 3,
+      "profileDigest": "sha256:e780d2bba0809fb7fef26edd4a1aa636d3cd4863a5dd1f23e2ed10ba97009c88"
     },
     {
       "coverageId": "assessment:jsonld-export",
@@ -14222,8 +16670,8 @@
     {
       "coverageId": "assessment:jsonld-processing",
       "profileId": "urn:usl:standard-profile:assessment%3Ajsonld-processing",
-      "version": 2,
-      "profileDigest": "sha256:c7a5d8943a4fc7944744b188dcbeb7316475125bdeb4e50497779ff26b830082"
+      "version": 3,
+      "profileDigest": "sha256:c46c66ac4ebf40bd29249a355634e6780681bb682a825c399a1b844aa696b49b"
     },
     {
       "coverageId": "assessment:rdfc",
@@ -14270,8 +16718,8 @@
     {
       "coverageId": "assessment:lpg",
       "profileId": "urn:usl:standard-profile:assessment%3Alpg",
-      "version": 2,
-      "profileDigest": "sha256:3943b5bb0b10038c4b6353d1920b3501fafec33e46d11c1bceeafe8fdc94dfa5"
+      "version": 3,
+      "profileDigest": "sha256:85c477732bbbc76fc38ab2400f7b264f3bf515a1b2492bb95d1f85ff6ff77f5e"
     },
     {
       "coverageId": "assessment:gql",
@@ -14324,8 +16772,8 @@
     {
       "coverageId": "assessment:nary",
       "profileId": "urn:usl:standard-profile:assessment%3Anary",
-      "version": 2,
-      "profileDigest": "sha256:f03e107363b9a2c8329d206244ef625bbfa11b157bfdb5bdc77d5d43bd7c5eaf"
+      "version": 3,
+      "profileDigest": "sha256:d129689cc4d9b762e501c79ecdd8efa561aed402191755e6d78479ff6e0a3a30"
     },
     {
       "coverageId": "assessment:drafts",
@@ -14384,8 +16832,8 @@
     {
       "coverageId": "technology:S09",
       "profileId": "urn:usl:standard-profile:technology%3AS09",
-      "version": 2,
-      "profileDigest": "sha256:9022d234824d184822973e920a046ab1edca115b931af7f5649c31c5c719ce5b"
+      "version": 3,
+      "profileDigest": "sha256:03f1fdfd8c35bd62503b7e270b8928e7d4a5b934059563d464c23fc24f8fa920"
     },
     {
       "coverageId": "technology:S10",

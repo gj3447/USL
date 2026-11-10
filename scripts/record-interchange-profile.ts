@@ -1,6 +1,6 @@
 /** Append CP10's domain interchange declarations without rewriting the immutable CP09 baseline. */
 import { execFileSync } from "node:child_process"
-import { readFile, writeFile } from "node:fs/promises"
+import { lstat, readFile, writeFile } from "node:fs/promises"
 import { parseArgs } from "node:util"
 import { resolve } from "node:path"
 import { contractDigest } from "../src/contract-core.js"
@@ -15,6 +15,12 @@ if (values.help) { console.log("usage: record-interchange-profile.ts (--source-c
 const migrationPath = values.migration ?? "research/standard-profiles/interchange-migration.json"
 if (!/^research\/standard-profiles\/[A-Za-z0-9_-]+\.json$/u.test(migrationPath)) throw new Error("migration record must have a selected filename below research/standard-profiles")
 if (Boolean(values.check) === Boolean(values["source-commit"])) throw new Error("select exactly --source-commit or --check")
+// Immutability is checked before inspecting current runtime bytes. A later
+// implementation must still refuse to overwrite an older migration record.
+if (!values.check && await lstat(resolve(root, migrationPath)).then(() => true, error => {
+  if ((error as NodeJS.ErrnoException).code === "ENOENT") return false
+  throw error
+})) throw new Error("existing migration records are immutable; select a new migration filename")
 const existing = JSON.parse(await readFile(resolve(root, registryPath), "utf8")), recorded = values.check ? JSON.parse(await readFile(resolve(root, migrationPath), "utf8")) : null
 const commit = values["source-commit"] ?? recorded?.sourceCommit
 if (typeof commit !== "string" || !/^[a-f0-9]{40}$/u.test(commit) || execFileSync("git", ["rev-parse", commit + "^{commit}"], { cwd: root, encoding: "utf8" }).trim() !== commit) throw new Error("source commit must be an exact existing commit")
@@ -112,7 +118,7 @@ if (values.check) {
       after.profiles.some(p => !current.profiles.some(q => q.id === p.id && q.version === p.version && q.digest === p.digest)) ||
       after.inputs.some(p => !current.inputs.some(q => p.path === q.path && p.digest === q.digest))) throw new Error("historical interchange registry transition was rewritten")
 } else {
-  const exists = await readFile(resolve(root, migrationPath)).then(() => true, error => { if ((error as NodeJS.ErrnoException).code === "ENOENT") return false; throw error })
+  const exists = await lstat(resolve(root, migrationPath)).then(() => true, error => { if ((error as NodeJS.ErrnoException).code === "ENOENT") return false; throw error })
   if (exists) throw new Error("existing migration records are immutable; select a new migration filename")
   if (contractDigest(parseStandardProfileRegistry(existing)) !== contractDigest(before)) throw new Error("registry changed since the pinned source commit")
   await writeFile(resolve(root, registryPath), JSON.stringify(after, null, 2) + "\n")

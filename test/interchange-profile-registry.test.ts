@@ -95,3 +95,19 @@ test("CP10 recorded migration is independently replayed and cannot overwrite pri
   const baseline = JSON.parse(execFileSync("python3", ["-B", "scripts/build-standard-profiles.py", "--check"], { encoding: "utf8", timeout: 30000 }))
   assert.equal(baseline.mode, "BASELINE_PRESERVED"); assert.equal(baseline.profiles, 74)
 })
+
+test("CP10 Unicode/context-byte fixes append v3 without rewriting the v2 processor or evidence", async () => {
+  const path = "research/standard-profiles/interchange-unicode-migration.json"
+  const fix = JSON.parse(await readFile(new URL(path, root), "utf8"))
+  const previous = parseStandardProfileRegistry(JSON.parse(execFileSync("git", ["show", `${fix.sourceCommit}:${registryPath}`], { encoding: "utf8", maxBuffer: 4 * 1024 * 1024 })))
+  assert.equal(previous.revision, 4)
+  for (const p of previous.profiles) assert.deepEqual(registry.profiles.find(q => q.id === p.id && q.version === p.version), p)
+  for (const id of ids) {
+    const p = registry.profiles.find(p => p.coverageId === id && p.version === 3)!
+    assert.equal(p.engine.sourceCommit, fix.sourceCommit)
+    assert.notEqual(p.digest, registry.profiles.find(q => q.id === p.id && q.version === 2)!.digest)
+    assert.equal(p.fullRequirementCompletion, "NOT_ESTABLISHED")
+  }
+  const checked = JSON.parse(execFileSync(process.execPath, ["--import", "tsx", "scripts/record-interchange-profile.ts", "--check", "--migration", path], { encoding: "utf8", timeout: 30000 }))
+  assert.equal(checked.fromRevision, 4); assert.equal(checked.toRevision, 5); assert.deepEqual(checked.changed, ids)
+})
