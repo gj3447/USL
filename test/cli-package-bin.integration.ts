@@ -31,6 +31,7 @@ test("packed package runs installed CLI, every SDK export and MCP outside its so
     name: string; version: string; dependencies: Record<string, string>; bin: Record<string, string>; engines: Record<string, string>; exports: Record<string, { import: string; types: string }>
   }
   const optionalSdk = {
+    "rdf-canonical-digest": "createRdfCanonicalizer",
     "standard-interchange": "createStandardInterchange",
     "fragment-bindings": "createFragmentResolver", "fragment-local": "createLocalFragmentReader",
     "git-workspace": "exportGitWorkspacePackage",
@@ -48,6 +49,7 @@ test("packed package runs installed CLI, every SDK export and MCP outside its so
   const packed = await run(npm, ["pack", "--json", "--ignore-scripts", "--pack-destination", installScratch], { cwd: root, env, timeout: 60_000, maxBuffer: 4 * 1024 * 1024 })
   const [archive] = JSON.parse(packed.stdout) as Array<{ filename: string; integrity: string; files: Array<{ path: string }> }>
   assert.ok(archive)
+  assert.ok(archive.files.some(f => f.path === "licenses/rdf-canonize-BSD-3-Clause.txt"), "canonicalization adapter license must be shipped")
   for (const item of Object.values(manifest.exports)) {
     assert.ok(archive.files.some(f => f.path === item.import.replace(/^\.\//, "")), `missing export ${item.import}`)
     assert.ok(archive.files.some(f => f.path === item.types.replace(/^\.\//, "")), `missing declarations ${item.types}`)
@@ -87,12 +89,19 @@ test("packed package runs installed CLI, every SDK export and MCP outside its so
   const interchangeProbe = join(consumer, "interchange.mjs")
   await writeFile(interchangeProbe, `import assert from 'node:assert/strict';
 import { createStandardInterchange, pinInterchangeContexts } from 'usl/standard-interchange';
+import { createRdfCanonicalizer } from 'usl/rdf-canonical-digest';
 const engine = createStandardInterchange(), policy = pinInterchangeContexts([]);
 const rdf = await engine.run({ operation: 'read-rdf', text: '<urn:s> <urn:p> "01"^^<http://www.w3.org/2001/XMLSchema#integer> .', syntax: 'N-Triples', blankNodeScope: 'urn:installed:scope' });
 assert.equal(rdf.status, 'OK'); assert.equal(rdf.value.dataset.quads[0].object.value, '01');
 const ld = await engine.run({ operation: 'jsonld', text: JSON.stringify(rdf.value.dataset), action: 'from-rdf', policy, expectedPolicyDigest: policy.digest, blankNodeScope: 'urn:installed:scope' });
 assert.equal(ld.status, 'OK'); assert.equal(ld.value.document[0]['urn:p'][0]['@value'], '01');
 assert(rdf.receipt.heapLimitBytes < 200 * 1024 * 1024);
+const canonicalizer = createRdfCanonicalizer();
+const ca = await canonicalizer.canonicalize({format:'application/n-quads',text:'_:a <urn:p> _:b .'});
+const cb = await canonicalizer.canonicalize({format:'application/n-quads',text:'_:x <urn:p> _:y .'});
+assert.equal(ca.status,'OK'); assert.equal(cb.status,'OK');
+assert.equal(ca.datasetDigest.digest,cb.datasetDigest.digest); assert.notEqual(ca.rawByteDigest.digest,cb.rawByteDigest.digest);
+assert.equal(ca.datasetDigest.algorithm,'RDFC-1.0'); assert(ca.value.runtime.heapLimitBytes < 170*1024*1024);
 `)
   await run(process.execPath, ["--max-old-space-size=512", interchangeProbe], { cwd: elsewhere, env, timeout: 20_000 })
   if (process.platform === "linux") {

@@ -7,7 +7,9 @@ export const XSD = "http://www.w3.org/2001/XMLSchema#"
 export const MAX_WIRE_BYTES = 4 * 1024 * 1024
 export const unicode = z.string().refine(s => Buffer.from(s).toString("utf8") === s, "unpaired Unicode surrogate")
 // Absolute RDF IRIs, not URL normalization: preserve lexical identity and percent escapes.
-export const iri = unicode.min(1).max(16384).regex(/^[A-Za-z][A-Za-z0-9+.-]*:[^\s<>"{}|^`\\\u0000-\u0020\u007f]*$/u)
+// Non-ASCII whitespace such as U+00A0 can occur in an IRI. JavaScript \s
+// rejects those valid characters; the forbidden ASCII range is explicit.
+export const iri = unicode.min(1).max(16384).regex(/^[A-Za-z][A-Za-z0-9+.-]*:[^<>"{}|^`\\\u0000-\u0020\u007f]*$/u)
   .regex(/^(?:[^%]|%[a-fA-F0-9]{2})+$/u)
 export const name = z.strictObject({ termType: z.literal("NamedNode"), value: iri })
 export const blank = z.strictObject({ termType: z.literal("BlankNode"), value: unicode.min(1).max(4096), scope: iri })
@@ -110,7 +112,7 @@ export function rejectEmptyNamedGraphs(d: RdfDataset): void {
 const text = unicode.max(2 * 1024 * 1024)
 const syntax = z.enum(["N-Triples", "N-Quads", "Turtle", "TriG"])
 const contextEntry = z.strictObject({ url: z.url().refine(s => /^https?:\/\//.test(s) && new URL(s).href === s && !new URL(s).username && !new URL(s).password && !new URL(s).hash),
-  document: unicode.max(128 * 1024), byteDigest: z.string().regex(/^sha256:[a-f0-9]{64}$/) })
+  document: unicode.max(128 * 1024).refine(s => Buffer.byteLength(s) <= 128 * 1024, "pinned context byte budget exceeded"), byteDigest: z.string().regex(/^sha256:[a-f0-9]{64}$/) })
 export const contextPolicySchema = z.strictObject({ schema: z.literal("usl-pinned-contexts/v1"), entries: z.array(contextEntry).max(16), digest: z.string().regex(/^sha256:[a-f0-9]{64}$/) })
 export type PinnedContextPolicy = z.infer<typeof contextPolicySchema>
 export const requestSchema = z.discriminatedUnion("operation", [

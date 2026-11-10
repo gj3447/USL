@@ -1,0 +1,921 @@
+{
+  "schema": "usl-rdfc-corpus/v1",
+  "upstreamCommit": "15619df2fda7a4ca88308733789b6774517f9638",
+  "manifest": "tests/manifest.jsonld",
+  "entries": 86,
+  "sources": [
+    {
+      "path": "LICENSE.md",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/LICENSE.md",
+      "sha256": "232da9c6c2b9f7e19e5d85cc7cf43760d80b7c4174406ac6404fa2c1b51d531b",
+      "bytes": 167
+    },
+    {
+      "path": "tests/manifest.jsonld",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/manifest.jsonld",
+      "sha256": "e9a2fe7bfc793225b848fce2bfe23dc0a4233a1910535d8ccce69633d41b3c8c",
+      "bytes": 28459
+    },
+    {
+      "path": "tests/rdfc10/test001-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test001-in.nq",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "tests/rdfc10/test001-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test001-rdfc10.nq",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "tests/rdfc10/test002-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test002-in.nq",
+      "sha256": "39b9a77aa2e0cd3281da6aaeb6857b7e0422abebdee91031c9acaf4cd3c865f5",
+      "bytes": 101
+    },
+    {
+      "path": "tests/rdfc10/test002-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test002-rdfc10.nq",
+      "sha256": "39b9a77aa2e0cd3281da6aaeb6857b7e0422abebdee91031c9acaf4cd3c865f5",
+      "bytes": 101
+    },
+    {
+      "path": "tests/rdfc10/test003-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test003-in.nq",
+      "sha256": "c79a92bb74bd179033d2cc93068f7984933e081b07fc2313ed22f98b4dea14a4",
+      "bytes": 88
+    },
+    {
+      "path": "tests/rdfc10/test003-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test003-rdfc10.nq",
+      "sha256": "30184874c972fe137cd54a93b2bfd5d44ce1d4f3cc3783213928ec68a3004bc3",
+      "bytes": 91
+    },
+    {
+      "path": "tests/rdfc10/test003-rdfc10map.json",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test003-rdfc10map.json",
+      "sha256": "5255c452a83f42bf64dfe154a55438a27ee7f86598653d66dd2501d6f9b756c0",
+      "bytes": 20
+    },
+    {
+      "path": "tests/rdfc10/test004-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test004-in.nq",
+      "sha256": "28cbc072440b38b50a67a9eac605cf463e9342f15907743bf9e51fc244af74f1",
+      "bytes": 162
+    },
+    {
+      "path": "tests/rdfc10/test004-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test004-rdfc10.nq",
+      "sha256": "b868886c057da643186302eae8427a518b4ecbb50276f34104a21f0c63c176a9",
+      "bytes": 168
+    },
+    {
+      "path": "tests/rdfc10/test004-rdfc10map.json",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test004-rdfc10map.json",
+      "sha256": "5255c452a83f42bf64dfe154a55438a27ee7f86598653d66dd2501d6f9b756c0",
+      "bytes": 20
+    },
+    {
+      "path": "tests/rdfc10/test005-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test005-in.nq",
+      "sha256": "cc5cd85b4efe7c21dd95ed303a4b34bdb6c2a200c77588d0fbf0ad9d077ee47f",
+      "bytes": 279
+    },
+    {
+      "path": "tests/rdfc10/test005-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test005-rdfc10.nq",
+      "sha256": "799efbcd68d07096b132dfa6babc03a4bc8f1a74953ef129ae4e7bfd7d3dd703",
+      "bytes": 285
+    },
+    {
+      "path": "tests/rdfc10/test005-rdfc10map.json",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test005-rdfc10map.json",
+      "sha256": "5255c452a83f42bf64dfe154a55438a27ee7f86598653d66dd2501d6f9b756c0",
+      "bytes": 20
+    },
+    {
+      "path": "tests/rdfc10/test006-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test006-in.nq",
+      "sha256": "c0b846d5a8839beecaf07d024a0dfeff84d2668c131ea7476ef593cb603bf3f9",
+      "bytes": 234
+    },
+    {
+      "path": "tests/rdfc10/test006-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test006-rdfc10.nq",
+      "sha256": "5124f706ae9ab6e9da25edcf52db81f853cba5243ca7b3293512a4501eb3cb50",
+      "bytes": 234
+    },
+    {
+      "path": "tests/rdfc10/test008-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test008-in.nq",
+      "sha256": "ad7113aacb2e743b3c0d593a1f88e5ea3b430841db994afaeec43cdd9d5ea2ae",
+      "bytes": 555
+    },
+    {
+      "path": "tests/rdfc10/test008-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test008-rdfc10.nq",
+      "sha256": "b043d12c38c833f4d3587c471ece67c7967abbaca2c3de104a82e96db2bda301",
+      "bytes": 555
+    },
+    {
+      "path": "tests/rdfc10/test009-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test009-in.nq",
+      "sha256": "a61d66ca173f41c778119d3b324af1287c16912081245c896c3c6aff28d73acb",
+      "bytes": 804
+    },
+    {
+      "path": "tests/rdfc10/test009-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test009-rdfc10.nq",
+      "sha256": "2aaa67ba5f283a7ce87732d1de9de9d883d259f545c28daadba6db462e322508",
+      "bytes": 804
+    },
+    {
+      "path": "tests/rdfc10/test010-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test010-in.nq",
+      "sha256": "709fa955675ac554ec9151f0d7bdb663e729309c54d0362f7e51120164e215ec",
+      "bytes": 146
+    },
+    {
+      "path": "tests/rdfc10/test010-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test010-rdfc10.nq",
+      "sha256": "709fa955675ac554ec9151f0d7bdb663e729309c54d0362f7e51120164e215ec",
+      "bytes": 146
+    },
+    {
+      "path": "tests/rdfc10/test011-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test011-in.nq",
+      "sha256": "6a308906cc1cbbb429fbecffaeaeb7a7eaa47c6df0eb6eb90be3a329c674786c",
+      "bytes": 141
+    },
+    {
+      "path": "tests/rdfc10/test011-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test011-rdfc10.nq",
+      "sha256": "6a308906cc1cbbb429fbecffaeaeb7a7eaa47c6df0eb6eb90be3a329c674786c",
+      "bytes": 141
+    },
+    {
+      "path": "tests/rdfc10/test013-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test013-in.nq",
+      "sha256": "c6099190ee89cb89e462f52ceca8fcf2a7a436b4f0eb13b409891b5718bc86fb",
+      "bytes": 348
+    },
+    {
+      "path": "tests/rdfc10/test013-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test013-rdfc10.nq",
+      "sha256": "c6099190ee89cb89e462f52ceca8fcf2a7a436b4f0eb13b409891b5718bc86fb",
+      "bytes": 348
+    },
+    {
+      "path": "tests/rdfc10/test014-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test014-in.nq",
+      "sha256": "63a9e314f71786bd1080f0bb3f2409c773b0ea475345cb9a34285c32632c40a1",
+      "bytes": 334
+    },
+    {
+      "path": "tests/rdfc10/test014-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test014-rdfc10.nq",
+      "sha256": "63a9e314f71786bd1080f0bb3f2409c773b0ea475345cb9a34285c32632c40a1",
+      "bytes": 334
+    },
+    {
+      "path": "tests/rdfc10/test016-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test016-in.nq",
+      "sha256": "cacaba7d18d2bbdd4c9d02642df456c5875b86fd89a70606a9e7f5f90ddbabdc",
+      "bytes": 190
+    },
+    {
+      "path": "tests/rdfc10/test016-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test016-rdfc10.nq",
+      "sha256": "4dddf4dcd5d0c3898eca4fed8168c75976f222f08d943deee40e0a6eade4ce2e",
+      "bytes": 199
+    },
+    {
+      "path": "tests/rdfc10/test016-rdfc10map.json",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test016-rdfc10map.json",
+      "sha256": "5255c452a83f42bf64dfe154a55438a27ee7f86598653d66dd2501d6f9b756c0",
+      "bytes": 20
+    },
+    {
+      "path": "tests/rdfc10/test017-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test017-in.nq",
+      "sha256": "76bb55efbeaf4d52f8034abf1cd63f51572b8a65799f39dd8b381d9d477f64fd",
+      "bytes": 124
+    },
+    {
+      "path": "tests/rdfc10/test017-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test017-rdfc10.nq",
+      "sha256": "a0cac38c85f6093c924ba68c36cfcf5b165c0ed3227b90386e08ac15f1a9d2cc",
+      "bytes": 130
+    },
+    {
+      "path": "tests/rdfc10/test017-rdfc10map.json",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test017-rdfc10map.json",
+      "sha256": "5255c452a83f42bf64dfe154a55438a27ee7f86598653d66dd2501d6f9b756c0",
+      "bytes": 20
+    },
+    {
+      "path": "tests/rdfc10/test018-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test018-in.nq",
+      "sha256": "ae1204113c0184406cf252dd5cc90a6013dbb82d352a15f6e67ca3c3d7a81243",
+      "bytes": 44
+    },
+    {
+      "path": "tests/rdfc10/test018-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test018-rdfc10.nq",
+      "sha256": "6395ed7238cb189282b9f9ead8bb593df6ebe039e0205daf9a97927dc62f80f1",
+      "bytes": 50
+    },
+    {
+      "path": "tests/rdfc10/test018-rdfc10map.json",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test018-rdfc10map.json",
+      "sha256": "5255c452a83f42bf64dfe154a55438a27ee7f86598653d66dd2501d6f9b756c0",
+      "bytes": 20
+    },
+    {
+      "path": "tests/rdfc10/test019-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test019-in.nq",
+      "sha256": "bb386ab848bad23ae94ba7f6e4705d2f5d4244dc8b235e35f59d575af344c603",
+      "bytes": 88
+    },
+    {
+      "path": "tests/rdfc10/test019-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test019-rdfc10.nq",
+      "sha256": "b5bdde60202f7db1ee94472ebeb3b23e48b7bcb15d6263555cf0276a30e02613",
+      "bytes": 100
+    },
+    {
+      "path": "tests/rdfc10/test020-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test020-in.nq",
+      "sha256": "fdc56ad22cbe5f590da7b7bd537d57b3bbc072f0aebb35c04a9d620344062cfb",
+      "bytes": 224
+    },
+    {
+      "path": "tests/rdfc10/test020-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test020-rdfc10.nq",
+      "sha256": "c8136cd87e6ef2a278f2f3e017f5aabff154ab5d6a4793b4564bafb1728e71fb",
+      "bytes": 242
+    },
+    {
+      "path": "tests/rdfc10/test020-rdfc10map.json",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test020-rdfc10map.json",
+      "sha256": "8c4c0856793760770b3fb998b58b4ab476908ad21019b613aa1b1e7577692e96",
+      "bytes": 54
+    },
+    {
+      "path": "tests/rdfc10/test021-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test021-in.nq",
+      "sha256": "8623e57aee3fad03ea58c1f6df8e55772cf545b28b4cc38656c3e25f1cdbf4b9",
+      "bytes": 88
+    },
+    {
+      "path": "tests/rdfc10/test021-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test021-rdfc10.nq",
+      "sha256": "7a708bd2143c04e4f7269998948ac0652df01d8f0bc0b41243bcc68e9edd460e",
+      "bytes": 100
+    },
+    {
+      "path": "tests/rdfc10/test022-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test022-in.nq",
+      "sha256": "29261445706454f9bbdd88b43f562f971e86cf45b5461be623d8ddb07d0f03a7",
+      "bytes": 176
+    },
+    {
+      "path": "tests/rdfc10/test022-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test022-rdfc10.nq",
+      "sha256": "63e7fb42c6e41ed4b4465cacefbdd27c618e6ec088fd331c92aea1bbadb9a2f1",
+      "bytes": 200
+    },
+    {
+      "path": "tests/rdfc10/test023-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test023-in.nq",
+      "sha256": "732c70942f58e97e6edc7388ce4b72f08953d288e75c3d9974fda9919c5d9e0f",
+      "bytes": 132
+    },
+    {
+      "path": "tests/rdfc10/test023-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test023-rdfc10.nq",
+      "sha256": "9ac5f62269dc7dd221102ff2a7eb4e026af39a0a892737dee898e7dab6165868",
+      "bytes": 150
+    },
+    {
+      "path": "tests/rdfc10/test024-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test024-in.nq",
+      "sha256": "5b028131140bb7ef54febd65b45180f17416956beb937d4ff5b152e75f3f0449",
+      "bytes": 264
+    },
+    {
+      "path": "tests/rdfc10/test024-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test024-rdfc10.nq",
+      "sha256": "abde1007892ff8c38de13a9cbfde9ef6cb34de851492e1664be9940778abbe51",
+      "bytes": 300
+    },
+    {
+      "path": "tests/rdfc10/test025-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test025-in.nq",
+      "sha256": "afac4f6a2a5b80ccf2091c2bcd9339c9787614248b7f24e9e211bed221aaf539",
+      "bytes": 264
+    },
+    {
+      "path": "tests/rdfc10/test025-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test025-rdfc10.nq",
+      "sha256": "abde1007892ff8c38de13a9cbfde9ef6cb34de851492e1664be9940778abbe51",
+      "bytes": 300
+    },
+    {
+      "path": "tests/rdfc10/test026-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test026-in.nq",
+      "sha256": "c624b44ce45ad452aed36f8286c84ea6e66caa334842de8cf387c74ce4c7b403",
+      "bytes": 264
+    },
+    {
+      "path": "tests/rdfc10/test026-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test026-rdfc10.nq",
+      "sha256": "abde1007892ff8c38de13a9cbfde9ef6cb34de851492e1664be9940778abbe51",
+      "bytes": 300
+    },
+    {
+      "path": "tests/rdfc10/test027-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test027-in.nq",
+      "sha256": "2bd5da8790a096c585e0b7319f0984f2208609c7ecf5c7a29adf6ac401ecf5e5",
+      "bytes": 264
+    },
+    {
+      "path": "tests/rdfc10/test027-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test027-rdfc10.nq",
+      "sha256": "abde1007892ff8c38de13a9cbfde9ef6cb34de851492e1664be9940778abbe51",
+      "bytes": 300
+    },
+    {
+      "path": "tests/rdfc10/test028-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test028-in.nq",
+      "sha256": "a0532a2b869f37906d17d0d98e288133cce8b1c6ff0813ffbabf282e28e82efa",
+      "bytes": 264
+    },
+    {
+      "path": "tests/rdfc10/test028-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test028-rdfc10.nq",
+      "sha256": "abde1007892ff8c38de13a9cbfde9ef6cb34de851492e1664be9940778abbe51",
+      "bytes": 300
+    },
+    {
+      "path": "tests/rdfc10/test029-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test029-in.nq",
+      "sha256": "d60cca364f3e47cb8b6aad3ed1c294e8967f7b538264c4b3c24a2e82bb66b277",
+      "bytes": 264
+    },
+    {
+      "path": "tests/rdfc10/test029-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test029-rdfc10.nq",
+      "sha256": "abde1007892ff8c38de13a9cbfde9ef6cb34de851492e1664be9940778abbe51",
+      "bytes": 300
+    },
+    {
+      "path": "tests/rdfc10/test030-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test030-in.nq",
+      "sha256": "ea1ef63c6f15f34360e4771681ef524a8acb4efb1eeb6c8783d5f161b3ba167f",
+      "bytes": 336
+    },
+    {
+      "path": "tests/rdfc10/test030-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test030-rdfc10.nq",
+      "sha256": "03a776d56056fc5f6a4d2efe4cbc35c14033ee02133d2d1593b4d34acb52d4c4",
+      "bytes": 363
+    },
+    {
+      "path": "tests/rdfc10/test030-rdfc10map.json",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test030-rdfc10map.json",
+      "sha256": "d134b7ed7d4aa422b80b831abb6bb1a2d218e3309b9a874802bffa0ba73bfc6d",
+      "bytes": 54
+    },
+    {
+      "path": "tests/rdfc10/test033-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test033-in.nq",
+      "sha256": "821da5dc0667b2045b7da6f3fd2dec35459bcf2440a0fb7d8cb58851b9f7110f",
+      "bytes": 88
+    },
+    {
+      "path": "tests/rdfc10/test033-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test033-rdfc10.nq",
+      "sha256": "e646d157d38d268a2dcec1ee02ce99184c2f8b7105ef5d6aa1abed9ec5d33bb8",
+      "bytes": 100
+    },
+    {
+      "path": "tests/rdfc10/test034-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test034-in.nq",
+      "sha256": "253832ab1a979ce26b452dd771675bbee7cc0af1230c6f3093ce2bef2faff472",
+      "bytes": 88
+    },
+    {
+      "path": "tests/rdfc10/test034-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test034-rdfc10.nq",
+      "sha256": "e646d157d38d268a2dcec1ee02ce99184c2f8b7105ef5d6aa1abed9ec5d33bb8",
+      "bytes": 100
+    },
+    {
+      "path": "tests/rdfc10/test035-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test035-in.nq",
+      "sha256": "f0b217e1192ae4f4ccc8545cb00e77784311e321a090ea74d0b9c33b7ee8b00b",
+      "bytes": 170
+    },
+    {
+      "path": "tests/rdfc10/test035-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test035-rdfc10.nq",
+      "sha256": "adaa3928d59d95d2c9fcb87ca6b54466b803c6da54bc7075521f6b7a86a0ae59",
+      "bytes": 188
+    },
+    {
+      "path": "tests/rdfc10/test036-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test036-in.nq",
+      "sha256": "536736787762b15d65bf4011da7df0a3cb851165712d5bcd719d1fbd4696f8df",
+      "bytes": 170
+    },
+    {
+      "path": "tests/rdfc10/test036-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test036-rdfc10.nq",
+      "sha256": "adaa3928d59d95d2c9fcb87ca6b54466b803c6da54bc7075521f6b7a86a0ae59",
+      "bytes": 188
+    },
+    {
+      "path": "tests/rdfc10/test038-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test038-in.nq",
+      "sha256": "c2b7f81e9b6035dd24ba6bbe167e0f2470eed7bef2ba1c27a18b501ca3669e76",
+      "bytes": 126
+    },
+    {
+      "path": "tests/rdfc10/test038-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test038-rdfc10.nq",
+      "sha256": "37220f031ef49766fbbd82c6559a41c0b2bc643e19b60bcf3ab76084f355ec3b",
+      "bytes": 144
+    },
+    {
+      "path": "tests/rdfc10/test039-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test039-in.nq",
+      "sha256": "a652e02f2804f5c47a1930deb9359f27f8fffc8aafcfbc6ace3303d47289d72f",
+      "bytes": 126
+    },
+    {
+      "path": "tests/rdfc10/test039-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test039-rdfc10.nq",
+      "sha256": "37220f031ef49766fbbd82c6559a41c0b2bc643e19b60bcf3ab76084f355ec3b",
+      "bytes": 144
+    },
+    {
+      "path": "tests/rdfc10/test040-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test040-in.nq",
+      "sha256": "c1c1b191514bd11be294de2e9d66f4cf709b74c176d62c4431923c25d66da7d8",
+      "bytes": 168
+    },
+    {
+      "path": "tests/rdfc10/test040-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test040-rdfc10.nq",
+      "sha256": "8d5fe7f442fc3de0af54d434cd32bd111b3602af6cf626d9dcaf7fdfb21a828a",
+      "bytes": 192
+    },
+    {
+      "path": "tests/rdfc10/test043-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test043-in.nq",
+      "sha256": "1fcc2848b4ff46225aaed2233347a3e2f5977e0d1a46f9fc8334b15fc1a7248f",
+      "bytes": 70
+    },
+    {
+      "path": "tests/rdfc10/test043-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test043-rdfc10.nq",
+      "sha256": "1fcc2848b4ff46225aaed2233347a3e2f5977e0d1a46f9fc8334b15fc1a7248f",
+      "bytes": 70
+    },
+    {
+      "path": "tests/rdfc10/test044-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test044-in.nq",
+      "sha256": "42adcd42e748b86bc801a84d12806295f40da4ce120fe362ab2ed1cefb5ca060",
+      "bytes": 1488
+    },
+    {
+      "path": "tests/rdfc10/test044-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test044-rdfc10.nq",
+      "sha256": "fe8b404b4d8dbfc0f6108155df11e9d180936efde8ce747d47784f5740e5d0af",
+      "bytes": 1704
+    },
+    {
+      "path": "tests/rdfc10/test045-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test045-in.nq",
+      "sha256": "264e35f5e00fbb03521485d060deb6f5b0ca60cdc1c399604c77c5bb19334225",
+      "bytes": 1488
+    },
+    {
+      "path": "tests/rdfc10/test045-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test045-rdfc10.nq",
+      "sha256": "fe8b404b4d8dbfc0f6108155df11e9d180936efde8ce747d47784f5740e5d0af",
+      "bytes": 1704
+    },
+    {
+      "path": "tests/rdfc10/test046-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test046-in.nq",
+      "sha256": "c03038693a31ffc229b93eca5f6d3aa2081067713e9e990dacb712ace14d32d7",
+      "bytes": 1488
+    },
+    {
+      "path": "tests/rdfc10/test046-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test046-rdfc10.nq",
+      "sha256": "fe8b404b4d8dbfc0f6108155df11e9d180936efde8ce747d47784f5740e5d0af",
+      "bytes": 1704
+    },
+    {
+      "path": "tests/rdfc10/test047-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test047-in.nq",
+      "sha256": "d8c0f19453eee00b18ac10f7167646634c0a95cc4439a5d1b2483f98a409486e",
+      "bytes": 336
+    },
+    {
+      "path": "tests/rdfc10/test047-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test047-rdfc10.nq",
+      "sha256": "6453248b8804094df92cf59de8d7961150f50415346680f202ebb53545ca1d02",
+      "bytes": 372
+    },
+    {
+      "path": "tests/rdfc10/test047-rdfc10map.json",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test047-rdfc10map.json",
+      "sha256": "df3e0b2f5c469b1d1a4b4f7ab49a73325426fdc91954346bdf6aef984e63481c",
+      "bytes": 105
+    },
+    {
+      "path": "tests/rdfc10/test048-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test048-in.nq",
+      "sha256": "04e8e2f56462071ceaae7979f9c2ca4ac7e8978eba8fcad2ee39a4deae714749",
+      "bytes": 336
+    },
+    {
+      "path": "tests/rdfc10/test048-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test048-rdfc10.nq",
+      "sha256": "6453248b8804094df92cf59de8d7961150f50415346680f202ebb53545ca1d02",
+      "bytes": 372
+    },
+    {
+      "path": "tests/rdfc10/test048-rdfc10map.json",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test048-rdfc10map.json",
+      "sha256": "dc5eb943e25855da108928a508b06424b84953ad468df7eb3d0273d1b89022ef",
+      "bytes": 105
+    },
+    {
+      "path": "tests/rdfc10/test053-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test053-in.nq",
+      "sha256": "5e4c3868caea74c1e744d9f43c0cfd1419782889d9abf30660ce8c41708f4b23",
+      "bytes": 928
+    },
+    {
+      "path": "tests/rdfc10/test053-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test053-rdfc10.nq",
+      "sha256": "5c4fe5f535d6121c9714c0c51741f815eb60aa16d119783428a2d636e09edf25",
+      "bytes": 988
+    },
+    {
+      "path": "tests/rdfc10/test053-rdfc10map.json",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test053-rdfc10map.json",
+      "sha256": "0dfa60d46e38206e780cb545886db91af24756d009999b4a5f2d620ae244f912",
+      "bytes": 122
+    },
+    {
+      "path": "tests/rdfc10/test054-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test054-in.nq",
+      "sha256": "4b94e151891c27978489b564eae1fb2ec8aa6d128335bd4b565c9e5fc7c0e3b5",
+      "bytes": 626
+    },
+    {
+      "path": "tests/rdfc10/test054-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test054-rdfc10.nq",
+      "sha256": "da6e8827346b6e03537b584b89762c1534070bdcd1b201edc8d81edd66037338",
+      "bytes": 717
+    },
+    {
+      "path": "tests/rdfc10/test055-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test055-in.nq",
+      "sha256": "5d06a36ad4ef08f377b1e93ad18e84a55622fe3a1250f2aa1b53b724c3f5c8ce",
+      "bytes": 155
+    },
+    {
+      "path": "tests/rdfc10/test055-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test055-rdfc10.nq",
+      "sha256": "4fd1cf44975135fe223b78ac2bfa95598175f8ce741dc6ca7a57aedd678a07a7",
+      "bytes": 167
+    },
+    {
+      "path": "tests/rdfc10/test055-rdfc10map.json",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test055-rdfc10map.json",
+      "sha256": "d46d9ec9d058a52852a47b7a8cf6c0b3a78bd842851a6c5216317f1fe7300ee3",
+      "bytes": 37
+    },
+    {
+      "path": "tests/rdfc10/test056-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test056-in.nq",
+      "sha256": "e7f721c63632f55a0d3bfd3b522d79c73b59f95a07e8afc277292684fba47160",
+      "bytes": 155
+    },
+    {
+      "path": "tests/rdfc10/test056-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test056-rdfc10.nq",
+      "sha256": "4fd1cf44975135fe223b78ac2bfa95598175f8ce741dc6ca7a57aedd678a07a7",
+      "bytes": 167
+    },
+    {
+      "path": "tests/rdfc10/test056-rdfc10map.json",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test056-rdfc10map.json",
+      "sha256": "21ff00a5d3f11b1fcfbee9c8d0d0067b90234ba067dd322a0874edff49d1f25f",
+      "bytes": 37
+    },
+    {
+      "path": "tests/rdfc10/test057-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test057-in.nq",
+      "sha256": "358cb762f73966d0bbadb647dfd603089ddc655d66f10a2d9cbfbe66dfcf04bd",
+      "bytes": 132
+    },
+    {
+      "path": "tests/rdfc10/test057-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test057-rdfc10.nq",
+      "sha256": "4cc80e65a8eaf59af000f6d40b00016a59d9327c49675217071b287f11746f72",
+      "bytes": 146
+    },
+    {
+      "path": "tests/rdfc10/test057-rdfc10map.json",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test057-rdfc10map.json",
+      "sha256": "4e3ab36fae68919d2ef9203ffa8384b29d331052fed9f24c427679be1a8827d4",
+      "bytes": 36
+    },
+    {
+      "path": "tests/rdfc10/test058-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test058-in.nq",
+      "sha256": "563d440138a2e91ffbf057b27844445cdb40e316def642b94d17f67e4caed904",
+      "bytes": 120
+    },
+    {
+      "path": "tests/rdfc10/test058-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test058-rdfc10.nq",
+      "sha256": "87a6b232c6bf5b8ec49fc6deee2b37668408b0aec1b7f5eb05e98b90275c2136",
+      "bytes": 132
+    },
+    {
+      "path": "tests/rdfc10/test059-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test059-in.nq",
+      "sha256": "217f48105f01e5ae0478d727134c539435a168aa158937ee45a073a1bbb15913",
+      "bytes": 254
+    },
+    {
+      "path": "tests/rdfc10/test059-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test059-rdfc10.nq",
+      "sha256": "922debb4918e580c62ff154dd604fc81f4112cc6369e38a2689108b923b9781e",
+      "bytes": 320
+    },
+    {
+      "path": "tests/rdfc10/test060-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test060-in.nq",
+      "sha256": "4940b0e5b9d22a99a714285a15e90bf508f34bc7aec8077c84ee431ad7e4ff8e",
+      "bytes": 2908
+    },
+    {
+      "path": "tests/rdfc10/test060-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test060-rdfc10.nq",
+      "sha256": "c9712fac14500dad7905a739b4b8d3e1ea5d45647c47bd37c5b9bca800435ef5",
+      "bytes": 2173
+    },
+    {
+      "path": "tests/rdfc10/test060-rdfc10map.json",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test060-rdfc10map.json",
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "bytes": 3
+    },
+    {
+      "path": "tests/rdfc10/test061-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test061-in.nq",
+      "sha256": "24247d6489a07f5da7efd55aa06cbf46eec25845c936400ec04f67fdc19f56e8",
+      "bytes": 120
+    },
+    {
+      "path": "tests/rdfc10/test061-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test061-rdfc10.nq",
+      "sha256": "24247d6489a07f5da7efd55aa06cbf46eec25845c936400ec04f67fdc19f56e8",
+      "bytes": 120
+    },
+    {
+      "path": "tests/rdfc10/test062-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test062-in.nq",
+      "sha256": "ab9c1c6f6f329213fec62dfebd812e38494e1b12a80be6a692d8b066cb4654e4",
+      "bytes": 164
+    },
+    {
+      "path": "tests/rdfc10/test062-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test062-rdfc10.nq",
+      "sha256": "ab9c1c6f6f329213fec62dfebd812e38494e1b12a80be6a692d8b066cb4654e4",
+      "bytes": 164
+    },
+    {
+      "path": "tests/rdfc10/test063-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test063-in.nq",
+      "sha256": "4789ed601eb78ee741e43a59dff2ddcccecf1cbe3c374657efd3892cb57619eb",
+      "bytes": 224
+    },
+    {
+      "path": "tests/rdfc10/test063-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test063-rdfc10.nq",
+      "sha256": "c8136cd87e6ef2a278f2f3e017f5aabff154ab5d6a4793b4564bafb1728e71fb",
+      "bytes": 242
+    },
+    {
+      "path": "tests/rdfc10/test063-rdfc10map.json",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test063-rdfc10map.json",
+      "sha256": "b20ae8373e48217e7e3708aa1ce5f1fa20835fb38b52a40cd4a02a85b2a93844",
+      "bytes": 54
+    },
+    {
+      "path": "tests/rdfc10/test064-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test064-in.nq",
+      "sha256": "b648f56418855dd896f2e41ef4a7c770f33a0e0b75018677acb843caf4178170",
+      "bytes": 264
+    },
+    {
+      "path": "tests/rdfc10/test064-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test064-rdfc10.nq",
+      "sha256": "abde1007892ff8c38de13a9cbfde9ef6cb34de851492e1664be9940778abbe51",
+      "bytes": 300
+    },
+    {
+      "path": "tests/rdfc10/test065-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test065-in.nq",
+      "sha256": "9124ef3872d31cb876a1e3092ac9a3483430c0604f7289fff0dea5aef9c53cd4",
+      "bytes": 264
+    },
+    {
+      "path": "tests/rdfc10/test065-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test065-rdfc10.nq",
+      "sha256": "abde1007892ff8c38de13a9cbfde9ef6cb34de851492e1664be9940778abbe51",
+      "bytes": 300
+    },
+    {
+      "path": "tests/rdfc10/test066-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test066-in.nq",
+      "sha256": "ab614743a2ec325361b885e001a32ee02a189ff65fd3914dfe827221f3c878bd",
+      "bytes": 264
+    },
+    {
+      "path": "tests/rdfc10/test066-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test066-rdfc10.nq",
+      "sha256": "abde1007892ff8c38de13a9cbfde9ef6cb34de851492e1664be9940778abbe51",
+      "bytes": 300
+    },
+    {
+      "path": "tests/rdfc10/test067-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test067-in.nq",
+      "sha256": "ebd573a02d5c9832d82ddef598a35367ca3c31638ddc1971b959db9bc8a5ea79",
+      "bytes": 264
+    },
+    {
+      "path": "tests/rdfc10/test067-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test067-rdfc10.nq",
+      "sha256": "abde1007892ff8c38de13a9cbfde9ef6cb34de851492e1664be9940778abbe51",
+      "bytes": 300
+    },
+    {
+      "path": "tests/rdfc10/test068-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test068-in.nq",
+      "sha256": "05d526c4bcc67dc2b83da6221c36649141c18bb0f8de567cb3c52c677b1001fb",
+      "bytes": 264
+    },
+    {
+      "path": "tests/rdfc10/test068-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test068-rdfc10.nq",
+      "sha256": "abde1007892ff8c38de13a9cbfde9ef6cb34de851492e1664be9940778abbe51",
+      "bytes": 300
+    },
+    {
+      "path": "tests/rdfc10/test069-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test069-in.nq",
+      "sha256": "4f445696027ccd3de69c41f3925316fceeed34544a38b1d868a3529b8c9c78a1",
+      "bytes": 264
+    },
+    {
+      "path": "tests/rdfc10/test069-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test069-rdfc10.nq",
+      "sha256": "abde1007892ff8c38de13a9cbfde9ef6cb34de851492e1664be9940778abbe51",
+      "bytes": 300
+    },
+    {
+      "path": "tests/rdfc10/test070-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test070-in.nq",
+      "sha256": "f814b05f8aab4013708a82321263fecf1f02d4a6b57282ef026e960a1561fd5f",
+      "bytes": 452
+    },
+    {
+      "path": "tests/rdfc10/test070-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test070-rdfc10.nq",
+      "sha256": "e609f5e0aa3d447206ed9e5146ab65f59524e6ef57d49bff48ac22a58fbe683b",
+      "bytes": 470
+    },
+    {
+      "path": "tests/rdfc10/test070-rdfc10map.json",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test070-rdfc10map.json",
+      "sha256": "d46d9ec9d058a52852a47b7a8cf6c0b3a78bd842851a6c5216317f1fe7300ee3",
+      "bytes": 37
+    },
+    {
+      "path": "tests/rdfc10/test071-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test071-in.nq",
+      "sha256": "79eb5a1a4b22601f2227d0fc13b9d617e8280d7f5ec873ef3e9a63d74c83f400",
+      "bytes": 395
+    },
+    {
+      "path": "tests/rdfc10/test071-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test071-rdfc10.nq",
+      "sha256": "b5c84db76fbc8c350ff8ea9c1abbf4aff12cf4db6ff7c4de552c0753aa648970",
+      "bytes": 422
+    },
+    {
+      "path": "tests/rdfc10/test071-rdfc10map.json",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test071-rdfc10map.json",
+      "sha256": "6f1b9e116d57f736eb08b05a1e7d6f0d6aa75a6b4d5f4c6522cfee40c59b90b8",
+      "bytes": 54
+    },
+    {
+      "path": "tests/rdfc10/test072-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test072-in.nq",
+      "sha256": "e00be22fd53279d0ad72adc0a214bcfad15c4fa0a4a555841f958259fcdb7fbf",
+      "bytes": 452
+    },
+    {
+      "path": "tests/rdfc10/test072-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test072-rdfc10.nq",
+      "sha256": "5c672812438c63f491d2baaa0ea5acad5bb6215ab01a61b1df1fe43897349e7e",
+      "bytes": 470
+    },
+    {
+      "path": "tests/rdfc10/test072-rdfc10map.json",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test072-rdfc10map.json",
+      "sha256": "5255c452a83f42bf64dfe154a55438a27ee7f86598653d66dd2501d6f9b756c0",
+      "bytes": 20
+    },
+    {
+      "path": "tests/rdfc10/test073-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test073-in.nq",
+      "sha256": "2d67845d90a3a3c195790c05f30b077fafeb72bfaa828e9a5247684b602f11bd",
+      "bytes": 462
+    },
+    {
+      "path": "tests/rdfc10/test073-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test073-rdfc10.nq",
+      "sha256": "96eb2f84ed9b0087608f58a8cb8b87890c45b996bc974463adb4c4430231c5ae",
+      "bytes": 491
+    },
+    {
+      "path": "tests/rdfc10/test073-rdfc10map.json",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test073-rdfc10map.json",
+      "sha256": "55de0a27ea6362f296aca8c624e29cfc4207ba1254fa5c48b453a84a6d3deae4",
+      "bytes": 36
+    },
+    {
+      "path": "tests/rdfc10/test074-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test074-in.nq",
+      "sha256": "1770da65f66592883fa2fb5e6f852577c39c55f64f988ee654921b0c62d2815e",
+      "bytes": 3400
+    },
+    {
+      "path": "tests/rdfc10/test075-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test075-in.nq",
+      "sha256": "fdc56ad22cbe5f590da7b7bd537d57b3bbc072f0aebb35c04a9d620344062cfb",
+      "bytes": 224
+    },
+    {
+      "path": "tests/rdfc10/test075-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test075-rdfc10.nq",
+      "sha256": "d03215ed963de33535d70037d451fd0a2c5244dd71126c67824484e53f1fba4c",
+      "bytes": 242
+    },
+    {
+      "path": "tests/rdfc10/test075-rdfc10map.json",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test075-rdfc10map.json",
+      "sha256": "d273ed463114496814a93e90a3f955e7677d83b53c1ca302d28f4016c861e752",
+      "bytes": 54
+    },
+    {
+      "path": "tests/rdfc10/test076-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test076-in.nq",
+      "sha256": "de336446a46da909ae88380d05917a9957d21f4f631ab721c40cfe526cd2791f",
+      "bytes": 172
+    },
+    {
+      "path": "tests/rdfc10/test076-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test076-rdfc10.nq",
+      "sha256": "f028fc4a38aec866b7fadc8de3df1bb07f86816445d68eb94b805af6db3c0ab5",
+      "bytes": 86
+    },
+    {
+      "path": "tests/rdfc10/test077-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test077-in.nq",
+      "sha256": "5bcbed9b8e8d631f9b1615a39ef4b26de1ce05d9940d2d5bad8ca3ebb3b49935",
+      "bytes": 124
+    },
+    {
+      "path": "tests/rdfc10/test077-rdfc10.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-canon/15619df2fda7a4ca88308733789b6774517f9638/tests/rdfc10/test077-rdfc10.nq",
+      "sha256": "ec3f52322b496620ed7808c01a1f4de5c15c131f55e2b12e6cd21d03b545dc17",
+      "bytes": 66
+    }
+  ],
+  "claim": "PINNED_FIXTURES_NOT_EXECUTION_EVIDENCE"
+}

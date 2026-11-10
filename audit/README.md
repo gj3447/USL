@@ -21,6 +21,7 @@ scratch 1 GiB 이내의 관리형 runner를 사용한다. 같은 가설에서 �
 | CP09 표준 profile registry | 기존 74개 ID/원문과 CP08 v2/v3를 보존하고 CP10의 6개 v2를 추가했다. revision 4에 정의 84개·active ID 74개다. Node 22/24 각각 관련 21 PASS, 타입·build·compiled SDK 선택 검사 PASS. 표준/제품 전체 구현 완료가 아니다. |
 | CP08 fragment | 독립 source/revision/byte pin과 exact/prefix/suffix, code-point/grapheme 경계 기반 검색·명시적 읽기 구현. 수정 후 Node 22/24 각각 관련 51 PASS와 설치 gate PASS. annotation/S37 v1·v2를 보존하고 실제 시간 상한을 보완한 v3를 선택했다. 불완전 검색은 HOLD이며 자동 alias/owner 변경은 없다. |
 | CP10 실제 domain 교환 | RDF 1.1 네 문법·JSON-LD 1.1 다섯 연산·namespace를 갖는 LPG의 domain 변환 구현. Node 22/24 각각 기능 35 PASS·profile 관련 21 PASS, typecheck/build·실제 설치 gate PASS. 6개 profile v2 연결과 기존 current-source 기록도 갱신했다. 전체 회귀는 고정 후보에서 별도로 검사한다. |
+| CP11 canonical digest | raw UTF-8 bytes·기존 contractDigest·RDFC-1.0 dataset digest를 분리하는 SDK 구현. 공식 86개 전체 manifest를 포함해 CP10/11 관련 Node 22/24 각각 135 PASS, typecheck/build·실제 설치 gate PASS. 새 profile/source 연결과 전체 회귀는 아직 별도다. |
 | CP12 revision DAG | resource/revision/representation 분리, actor incarnation/operation 충돌 보존, 명시적 선택·typed set merge 구현. Node 22/24 각각 21 PASS, 타입·declaration PASS. in-memory 계약이며 실제 장치·durable CAS·peer 인증은 별도다. |
 | CP13 retention | Ed25519 peer ack·monotonic 보존 기간·archive read-back·payload GC·epoch 재가입·restore-as-new 구현. CP12/CP13 합계 Node 22/24 각각 47 PASS, 타입·declaration PASS. 실제 장치/production archive/durable owner CAS와 구별한다. |
 | CP14 owner reconciliation | 불변 history·versioned owner profile·exact operation/state 대조·query 예약·dry conditional plan과 기존 recovery bridge 구현. Node 22/24 각각 계약 31개, 실제 receipt IO 2개, 실제 managed-run owner 조회 2개 PASS. 실제 business owner 적용·분산 exactly-once는 주장하지 않는다. |
@@ -802,6 +803,74 @@ triples를 포함한다. 문서 92개·archive hash 23개, broken/absolute files
 이전 CP10 구현/설치 단계와 합친 누계는 **2,297.83초**다. 환경 실패도 누계에서 빼지 않았다.
 이후 변경은 이 결과와 최신 lineage projection을 연결하는 기록이며 제품 코드는 바꾸지 않는다.
 이 결과는 CP11·OS/실기기·운영 owner·전체 표준의 미완료를 완료로 바꾸지 않는다.
+
+### CP11 RDFC canonical digest와 자원 예산
+
+[canonical digest SDK](../docs/RDF_CANONICAL_DIGEST.md)는 제공된 UTF-8 text의 raw hash,
+기존 `contractDigest`로 계산한 입력 해석 계약, canonical N-Quads의 dataset hash를
+서로 다른 필드와 algorithm ID로 반환한다. 기존 contractDigest 구현은 변경하지 않았다.
+dataset digest는 RDF dataset 표현에 관한 결과이며 OWL 의미 동등성·실세계 자원 정체성·
+접근 권한의 증명이 아니다. 성공한 빈 N-Quads와 입력 부재/오류를 구별하며 실패에는
+canonical text나 dataset digest를 넣지 않는다.
+
+`rdf-canonize@5.0.0`을 직접 고정하고 SHA-256/SHA-384 내부 hash, 원래 blank label의
+canonical ID mapping, scoped CP10 dataset과 고정 context JSON-LD 경로를 연결했다.
+quad·blank-node·deep-iteration·UTF-8 byte·출력·시간·heap·요청 누적 예약을 제한한다.
+JSON-LD와 canonicalization은 같은 전체 deadline을 사용하고, 실패 뒤 예약을 환불하지
+않는다. Worker 내부 heap 설정과 process 종료를 검사했으며 전체 host RSS quota나
+모든 OS의 process containment를 증명했다는 주장은 하지 않는다.
+
+공식 [RDFC corpus](../research/rdf-canonicalization/corpus.json)는 W3C commit
+`15619df2fda7a4ca88308733789b6774517f9638`의 **86개 전체 항목**이다. Evaluation 64개,
+issued-map 21개, 부정 clique 1개와 원문/예상 결과/라이선스 152개 파일(77,831 bytes)을
+고정했다. high-complexity positive 044/045/046과 SHA-384 075도 제외하지 않았다.
+
+별도 반례에서 upstream 5.0.0의 UTF-16 기본 정렬이 Recommendation의 Unicode
+code-point 순서와 달랐다. `U+E000`/`U+10000` literal의 최종 quad 순서와 blank node의
+first-degree hash 두 지점을 보완했다. 독립 SHA-256 vector는 x의 올바른 first-degree
+hash `a16f1d7a21ede2aee2661cb5d3ffba531a7b5814896bba25dcdcc1f3e97a63fe`,
+UTF-16 순서의 hash `61fdbb524504e845e86fb8a865ef3be71b227431df2afa3050c2fb5bfad1c930`,
+anchor4의 hash `98d664ef7e71f129b5dc842635027f5c06d8e40e4730aed636a41e101a5de206`다.
+따라서 올바른 issued map에서 anchor4가 x보다 먼저 와야 한다. version-pinned adapter가
+이를 검사하며 설치 dependency나 global prototype은 수정하지 않았다. BSD-3-Clause
+고지와 라이선스를 보존했다.
+
+실제 실패도 보존한다.
+
+| 근거 | 관측과 처리 |
+|---|---|
+| `328ec2f9d1d94441950386ec3b560a1a` | 고정 dependency 연결 PASS. 기존 transitive 5.0.0을 직접 dependency로 명시했다. |
+| `.usl/local/checks/rdfc-types-0fd2500c440a4090b5014f57b740dd07` | 제한된 read-only typecheck의 N3 DirectionalLanguage 타입 오류. 이 profile에서 미지원인 direction 입력을 명시적으로 거부하도록 수정했다. 당시 소스와 log를 보존했다. |
+| `b945a9cac9f8481a9f7b2611923f2247` | typecheck PASS, 98개 중 1 PASS/97 FAIL. source worker의 namespaced URL로 만든 CJS require가 `node:crypto?tsx-namespace=...`를 파일로 열려 했다. 실제 filename을 기준으로 require하도록 수정하고 작은 loader probe에서 확인했다. |
+| `4297be7993ba4febb7588a985ceaf1e9` | typecheck PASS, 98개 중 96 PASS/2 FAIL. 공식 060c/060m의 NBSP IRI를 공유 모델의 `\\s` 검사가 잘못 거부했다. ASCII 공백 금지를 유지하며 유효한 비ASCII IRI 문자를 보존하도록 수정했다. |
+| `2092ac8381b2413ba7bd0face1225d70` | 수정 후 Node 24/22 각각 **135 PASS**, fail/cancel/skip/todo 0. CP11 98개(공식 86개 포함), CP10 37개이며 typecheck/build도 PASS다. |
+| `2570df01f273425385da31f93bfff27f` | 최종 typecheck 및 Node 24 실제 설치 gate PASS(477.96초). 이어 Node 22 검사 도중 900초 job 종료 신호를 받았다. 이 실행의 Node 22는 완료/PASS로 집계하지 않는다. |
+| `c24f0dec585048e2ac6b50d5d52719f0` | 같은 소스의 Node 22만 600초 별도 job으로 실행해 설치 gate PASS(505.97초). job exit 0과 종료 receipt까지 확인했다. |
+
+공유 CP10 context 문서는 UTF-16 길이만으로 byte 한도를 확인하던 부분도 실제 UTF-8
+byte 검사로 보완했다. 한국어 45,000자가 문자 한도 이내이면서 128 KiB를 넘는 반례와
+더 작은 정상 입력을 검사했다. 원문 Unicode IRI는 읽기·쓰기 후에도 동일했다.
+정상 고복잡도 공식 사례는 성공했고, 부정 clique는 `CANONICALIZATION_BUDGET`으로
+종료했다. source/policy 변경·네트워크 fallback·부재 입력·별도 blank scope의 병합·
+부분 hash 성공을 검사했다. 자원 admission에서 실행 없이 거부/만료된 요청도 있었으며,
+그때 이전 961개 회귀를 이번 변경의 PASS로 사용하지 않았다.
+
+실제 tarball 설치 후 두 Node 버전에서 새 SDK의 raw/canonical digest 구분, blank-label
+불변성, 실제 heap 설정, 모든 공개 export·CLI·MCP를 검사했다. adapter의 BSD license가
+tarball에 포함되는지도 확인했다. 마지막 설치 실행들의 11개 source hash와 현재 파일이
+같고, 135개 집중 실행의 10개 제품/package/test hash도 같다(뒤에 추가한 설치-test의
+license assertion은 구별했다). 기존 dependency version은 바꾸지 않았다.
+
+이번 CP11 관련 managed 실행 6개의 누계는 **1,992.72초**다. 완료한 job의 기록상
+admission 대기 합계는 **300.06초**이며, 별도로 실행되지 않은 두 요청의 대기 설정은
+60초와 300초였다. 이 요청들을 테스트 실행으로 집계하지 않는다. bulk의 ENTRY_CHURN
+집계 대기와 Node 22 중단도 보존하며 실패 비용을 새 시도에서 초기화하지 않았다.
+원문/예상 결과/license 152개는 Git index에서도 source SHA-256과 같았다. 전체 staged
+whitespace 검사에는 원문 W3C LICENSE의 trailing space·마지막 빈 줄 2건이 남는다.
+원문 bytes를 바꾸지 않고 그 파일만 제외한 자체 변경 검사는 PASS로 구별한다.
+
+새 CP11 profile와 공유 모델 보완을 반영한 CP10 후속 version, current-source receipt,
+새 전체 회귀는 다음 단계다. 기존 v2 정의·이전 961개 전체 회귀는 역사적 증거로 유지한다.
 
 ## 2026-11-09 Lean 안정화·B4 Linux 코어 인수 완료
 

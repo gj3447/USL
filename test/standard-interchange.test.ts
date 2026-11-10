@@ -61,6 +61,24 @@ test("RDF set duplicates are deduplicated, but input quad quota counts every emi
   rejected(await createStandardInterchange({ maxQuads: 1 }).run(read(text)), "QUAD_LIMIT")
 })
 
+test("RDF preserves valid non-ASCII whitespace in IRIs without accepting ASCII spaces", async () => {
+  const e = engine(), source = '<urn:s\u00a0> <urn:p> <urn:o\u00a0> .'
+  const d = data(await e.run(read(source)))
+  assert.equal(d.quads[0]!.subject.value, 'urn:s\u00a0'); assert.equal(d.quads[0]!.object.value, 'urn:o\u00a0')
+  const out = ok(await e.run({ operation: "write-rdf", syntax: "N-Quads", text: JSON.stringify(d) }))
+  if (out.value.kind !== "rdf-text") throw new Error("text expected")
+  assert.deepEqual(data(await e.run(read(out.value.text, "N-Quads"))), d)
+  rejected(await e.run(read('<urn:s space> <urn:p> <urn:o> .')))
+})
+
+test("pinned context limit meters UTF-8 bytes rather than only JavaScript string length", () => {
+  const document = JSON.stringify({ "@context": { p: "urn:p" }, note: '한'.repeat(45000) })
+  assert(document.length < 128 * 1024); assert(Buffer.byteLength(document) > 128 * 1024)
+  assert.throws(() => pinInterchangeContexts([{ url: "https://example.test/context", document, byteDigest: interchangeByteDigest(document) }]), /byte budget/)
+  const small = JSON.stringify({ "@context": { p: "urn:p" }, note: '한'.repeat(40000) })
+  assert.equal(pinInterchangeContexts([{ url: "https://example.test/context", document: small, byteDigest: interchangeByteDigest(small) }]).entries.length, 1)
+})
+
 test("empty TriG blocks and unrepresentable named graphs fail explicitly", async () => {
   const e = engine()
   for (const text of ['<urn:g> {}', 'GRAPH _:g { # comment\n }', '{ }', '<urn:g> { <urn:s> <urn:p> "a" . } <urn:empty> {}']) rejected(await e.run(read(text, "TriG")), "EMPTY_GRAPH_UNSUPPORTED")
