@@ -20,6 +20,7 @@ scratch 1 GiB 이내의 관리형 runner를 사용한다. 같은 가설에서 �
 | P07 GitHub adapter | 독립 adapter의 mock 경계 18개에 profile/dispatch/agent 연결 14개를 추가했다. Node 22/24 각각 native 묶음 131개와 실제 공개 API/profile 검사 3개 PASS. SDK 설치와 현재 native projection 연결도 PASS. private/Enterprise·운영 owner 인수는 별도다. |
 | CP09 표준 profile registry | 기존 74개 ID/원문 기록을 보존하는 versioned registry와 선택·migration 계약 구현. Node 22/24 각각 순수 계약 검사 12개, 타입·declaration 생성과 baseline 보존 검사 PASS. 74개 표준/제품 구현 완료가 아니다. |
 | CP08 fragment | 독립 source/revision/byte pin과 exact/prefix/suffix, code-point/grapheme 경계 기반 검색·명시적 읽기 구현. 수정 후 Node 22/24 각각 관련 51 PASS와 설치 gate PASS. annotation/S37 v1·v2를 보존하고 실제 시간 상한을 보완한 v3를 선택했다. 불완전 검색은 HOLD이며 자동 alias/owner 변경은 없다. |
+| CP10 실제 domain 교환 | RDF 1.1 네 문법·JSON-LD 1.1 다섯 연산·namespace를 갖는 LPG의 domain 변환 구현. 최종 기능 검사 Node 22/24 각각 35 PASS, typecheck/build·실제 설치 SDK/CLI/MCP gate PASS. 중간 tmpfs/bulk 중단은 아래에 보존한다. profile version 연결과 전체 회귀 갱신은 별도다. |
 | CP12 revision DAG | resource/revision/representation 분리, actor incarnation/operation 충돌 보존, 명시적 선택·typed set merge 구현. Node 22/24 각각 21 PASS, 타입·declaration PASS. in-memory 계약이며 실제 장치·durable CAS·peer 인증은 별도다. |
 | CP13 retention | Ed25519 peer ack·monotonic 보존 기간·archive read-back·payload GC·epoch 재가입·restore-as-new 구현. CP12/CP13 합계 Node 22/24 각각 47 PASS, 타입·declaration PASS. 실제 장치/production archive/durable owner CAS와 구별한다. |
 | CP14 owner reconciliation | 불변 history·versioned owner profile·exact operation/state 대조·query 예약·dry conditional plan과 기존 recovery bridge 구현. Node 22/24 각각 계약 31개, 실제 receipt IO 2개, 실제 managed-run owner 조회 2개 PASS. 실제 business owner 적용·분산 exactly-once는 주장하지 않는다. |
@@ -683,6 +684,78 @@ HEAD와 tracked bytes는 실행 전후 동일했다. 제품 코드·package·타
 이 전체 job은 750초·RAM 4 GiB·disk 1 GiB·private tmpfs 64 MiB 한도로 약 530초에 끝났다.
 실패·초안·source snapshots·v2/v3 및 각 실행 비용을 남기며, 전체 표준/모든 OS/운영 owner의
 완료로 확대하지 않는다.
+
+### CP10 실제 RDF·JSON-LD·LPG domain 교환
+
+[선택 계약](../docs/STANDARD_INTERCHANGE.md)과 `usl/standard-interchange` SDK를 추가했다.
+N3.js 2.13.12·jsonld.js 9.0.0을 고정했으며 기존 USL declaration wrapper와 구별한다.
+실제 RDF quad·typed/language literal·default/named graph, source별 blank scope,
+LPG namespace·node/relation ID·labels·JSON properties·provenance·n-ary role/ordinal을 다룬다.
+빈 graph·미지원 문법·누락될 metadata·해석할 수 없는 domain triple은 위치와 이유를
+반환하며 조용히 버리지 않는다. LPG의 `__proto__` 속성도 보존한다.
+
+JSON-LD는 expansion/compaction/flattening/toRDF/fromRDF를 실제 processor로 수행한다.
+고정 URL·document bytes·독립 expected policy digest만 loader에 공급하며 nested context도
+등록하지 않으면 거부한다. 실제 로컬 HTTP server로 미등록 context의 네트워크 요청이
+0회임을 확인했다. duplicate JSON keys·unsafe integer·unknown keyword·@index 손실과
+jsonld.js가 누락하는 `__proto__` 키는 명시적 거부다. `fromRDF`의 blank graph `_:` 누락을
+좁은 adapter로 보정하고 RDF roundtrip을 다시 대조한다. 내부 RDFC 비교는 CP11의 공개
+dataset digest·공식 전체 corpus·최악 입력 인수를 대신하지 않는다.
+
+별도 Node process에 heap flags와 최소 환경을 적용하고 내부 Worker로 parser를 격리한다.
+부모의 큰 heap flag가 Worker의 작은 `resourceLimits`를 덮어쓰는 실제 probe를 먼저
+확인했다. 시간·입출력·quad·JSON 구조·동시 실행·엔진 수명 누적 예약을 제한하며 실패
+후 예약을 환불하거나 자동 retry하지 않는다. V8 heap은 isolate별 한도이고 host RSS
+quota가 아니다. 2만 quad fixture는 64 MiB old-generation 설정에서 약 5.57 MB output으로
+성공할 수 있었다. 최종 한도 검사는 실제 그보다 작은 4 MiB에서 `OUTPUT_LIMIT`를
+관측하고 다음 정상 요청까지 확인한다. 실제 OOM을 유발했다는 주장은 하지 않는다.
+
+[W3C 선택 corpus](../research/standard-interchange/corpus.json)는 RDF 네 문법의 정상/비정상
+8개와 JSON-LD 다섯 연산/부정 1개의 6개, 합계 14개다. upstream commit, 원본 bytes와
+SHA-256, 공식 manifest의 case 정의와 별도 예상 출력을 보존했다. 총 22개 파일의
+원문은 5,768 bytes이며 각 upstream license도 포함한다. 전체 W3C suite나 74개 항목의
+표준 준수 완료 판정은 아니다.
+
+실패와 중간 성공은 다음과 같이 보존한다. 각 managed 실행의 artifacts에 당시 source
+사본·SHA-256·parent commit·명령·원시 log를 남겼다. 설치 단계만 source 구현 이전이다.
+
+| 실행 ID | 관측과 처리 |
+|---|---|
+| `4988b06fb6dc47d9b560aadd88410061` | 고정 runtime/types dependency 설치 PASS. 기존 dependency upgrade를 요청하지 않았다. |
+| `8e43baab1892479f938cee7a74250897` | 첫 typecheck의 N3 factory overload 오류. quad position별 타입 경계를 수정했다. |
+| `cfbb61bf3a9e44d8bf870d16f7d24ad2` | 16개 중 13 PASS/3 FAIL. jsonld.js의 언어 없는 literal은 language 필드를 생략한다. 선택 계약의 빈 language로 변환했다. |
+| `da6be2fd066848f1869d4b745db1489d` | 32개 중 31 PASS/1 FAIL. blank graph의 `_:` 누락을 재현하고 데이터셋 대조를 포함해 보완했다. |
+| `26c6d4a1f7c84a56af39a37d4c10d657` | worker supervisor 추가 뒤 33개 중 6 PASS/27 FAIL. tsx가 붙인 URL query 때문에 `.ts` 판별이 실패했다. URL pathname으로 수정했다. 데이터 검증 실패로 분류하지 않는다. |
+| `fdae04474b3b4f5abce6201f66027afb` | 수정 후 typecheck·33개 집중 검사 PASS. 이후 JSON-LD clone key와 한도 반례를 추가했다. |
+| `c0760f03c26c4b0ba77526e436cc7bde` | typecheck/build PASS, 34개 중 33 PASS/1 FAIL. 8 MiB 이내 실제 성공을 실패로 예상한 stress fixture의 가정 오류였다. 4 MiB 초과를 실제 설정하도록 수정했다. 실패 log와 성공 dataset/receipt를 삭제하지 않았다. |
+| `517244723d394ae381dbab333cfa32ee` | Node 24/22 각각 34 PASS, 실제 설치 package·SDK·CLI·MCP gate 각각 PASS. 후속 LPG namespace 보완 이전의 근거다. |
+| `772c5a2dbf39492f9522a47c78fa2e19` | LPG namespace 포함 최종 기능 검사 Node 24/22 각각 35 PASS, typecheck/build PASS. 이어진 설치 gate는 runner의 64 MiB private tmpfs 상한으로 중단됐다(exit 125). 기능 검사와 중단을 합쳐 전체 PASS로 표시하지 않는다. |
+| `70e5a0c0cc6946cbbb8bd3e1c9f4eeea` | 큰 설치 파일을 기존 bulk scratch로 옮겼다. typecheck PASS. npm ci는 cache hit 이후 bulk IO가 길어졌고 runner의 ENTRY_CHURN 계수 중단도 발생했다. 210초 job 종료 시 설치 test는 cancelled 1, PASS 0이었다. 한도를 끄거나 private tmpfs 상한을 늘리지 않았다. |
+| `5f96affb89034c1cbf28f9a919e98583` | 최종 typecheck 및 Node 24 실제 설치 package/SDK/CLI/MCP PASS. 설치 test는 307.59초였다. |
+| `082320435cbe4443a21035cec068c305` | 같은 소스의 Node 22 실제 설치 package/SDK/CLI/MCP PASS. 설치 test는 307.30초, 2026-11-10 UTC에 종료했다. |
+
+LPG namespace 보완 이후 기능 source 9개 SHA-256은 35개 검사 당시 사본과 대조했다.
+이후 변경은 설치 gate의 임시 위치와 bulk 전용 bounded timeout이다. 기본 설치 경로는
+기존 180초 test/90초 npm ci를 유지하며, 명시적 bulk 경로는 360초/240초다.
+최종 두 설치 gate의 9개 source hash가 현재 파일과 같고, 35개 집중 검사 때의 8개
+제품/package/집중-test hash도 같다(변경된 설치-test 파일만 구별했다). 각 Node의
+설치 gate는 새 tarball을 실제 `npm ci --omit=dev`로 설치하고 원래 checkout 밖에서
+bin·모든 SDK export·MCP를 실행했다. 새 SDK는 RDF literal `"01"`과 JSON-LD 왕복,
+부모 heap flag에 영향을 받지 않는 실제 processor heap도 검사했다.
+
+CP10 관련 managed 실행 12개의 누계는 **1,451.61초**다. 단계별 실패·재시도 비용을
+합산했으며, 최종 각 job은 450초·RAM 4 GiB·disk 1 GiB·private tmpfs 64 MiB 이내에서
+종료했다. 모든 owned group에 살아 있는 process가 없고 admission lease도 0이었다.
+과거 종료 신호가 남긴 `failed` scope 상태는 지우지 않았고, 빈 cgroup을 별도로 확인했다.
+문서 92개·archive hash 23개·깨진 링크/절대 filesystem 링크 0과 자체 변경의 diff
+whitespace 검사는 PASS다. 전체 staged whitespace 검사는 upstream JSON-LD LICENSE의
+trailing space·마지막 빈 줄 2건을 보고했다. source hash를 보존하려고 원문을 고치지
+않았으며, 이 원문 파일만 제외한 자체 변경 검사와 구별한다.
+
+다음 단계는 이 구현의 Git source pin을 새 standard profile version에 연결하는 것이다.
+이 변경으로 package/code를 소비하는 기존 native/engineering/portable/lineage의 current
+pin 갱신과 새 전체 회귀가 필요하다. 이전 921 PASS는 CP08 고정 후보의 역사적 결과이며
+이번 변경의 전체 회귀로 옮기지 않는다. CP11 및 나머지 미완료 작업은 계속 남아 있다.
 
 ## 2026-11-09 Lean 안정화·B4 Linux 코어 인수 완료
 

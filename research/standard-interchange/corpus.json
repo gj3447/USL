@@ -1,0 +1,355 @@
+{
+  "schema": "usl-selected-interchange-corpus/v1",
+  "claim": "SELECTED_CASES_NOT_FULL_CONFORMANCE",
+  "sources": [
+    {
+      "path": "json-ld-api/tests/expand/0002-in.jsonld",
+      "url": "https://raw.githubusercontent.com/w3c/json-ld-api/55514738d854e56bb8bad4c53cda2f0e23be4a50/tests/expand/0002-in.jsonld",
+      "commit": "55514738d854e56bb8bad4c53cda2f0e23be4a50",
+      "sha256": "29e70761e92ab4513cb6f199e45978e6910806b3d013fe2d947c1becd1bdf759",
+      "bytes": 494
+    },
+    {
+      "path": "json-ld-api/tests/expand/0002-out.jsonld",
+      "url": "https://raw.githubusercontent.com/w3c/json-ld-api/55514738d854e56bb8bad4c53cda2f0e23be4a50/tests/expand/0002-out.jsonld",
+      "commit": "55514738d854e56bb8bad4c53cda2f0e23be4a50",
+      "sha256": "d75c267c583801b530b886c2dcc72f5fa0806ebfba2d9da597855bd6f3a0b1ee",
+      "bytes": 391
+    },
+    {
+      "path": "json-ld-api/tests/expand/er01-in.jsonld",
+      "url": "https://raw.githubusercontent.com/w3c/json-ld-api/55514738d854e56bb8bad4c53cda2f0e23be4a50/tests/expand/er01-in.jsonld",
+      "commit": "55514738d854e56bb8bad4c53cda2f0e23be4a50",
+      "sha256": "eecbe3d863790f98e37213892a9a3e928b73ce5d3c95401266d232484dd1eaee",
+      "bytes": 81
+    },
+    {
+      "path": "json-ld-api/tests/compact/0002-in.jsonld",
+      "url": "https://raw.githubusercontent.com/w3c/json-ld-api/55514738d854e56bb8bad4c53cda2f0e23be4a50/tests/compact/0002-in.jsonld",
+      "commit": "55514738d854e56bb8bad4c53cda2f0e23be4a50",
+      "sha256": "01cac30568fddd48abc51986948ef5c4147e7f53aa9eaccf1733763ea4f85fb4",
+      "bytes": 343
+    },
+    {
+      "path": "json-ld-api/tests/compact/0002-out.jsonld",
+      "url": "https://raw.githubusercontent.com/w3c/json-ld-api/55514738d854e56bb8bad4c53cda2f0e23be4a50/tests/compact/0002-out.jsonld",
+      "commit": "55514738d854e56bb8bad4c53cda2f0e23be4a50",
+      "sha256": "29e70761e92ab4513cb6f199e45978e6910806b3d013fe2d947c1becd1bdf759",
+      "bytes": 494
+    },
+    {
+      "path": "json-ld-api/tests/compact/0002-context.jsonld",
+      "url": "https://raw.githubusercontent.com/w3c/json-ld-api/55514738d854e56bb8bad4c53cda2f0e23be4a50/tests/compact/0002-context.jsonld",
+      "commit": "55514738d854e56bb8bad4c53cda2f0e23be4a50",
+      "sha256": "8e5116a195a66ac1937e5b42dbd686e342055541f8df0ca30e1215d76b1f67c6",
+      "bytes": 298
+    },
+    {
+      "path": "json-ld-api/tests/flatten/0002-in.jsonld",
+      "url": "https://raw.githubusercontent.com/w3c/json-ld-api/55514738d854e56bb8bad4c53cda2f0e23be4a50/tests/flatten/0002-in.jsonld",
+      "commit": "55514738d854e56bb8bad4c53cda2f0e23be4a50",
+      "sha256": "29e70761e92ab4513cb6f199e45978e6910806b3d013fe2d947c1becd1bdf759",
+      "bytes": 494
+    },
+    {
+      "path": "json-ld-api/tests/flatten/0002-out.jsonld",
+      "url": "https://raw.githubusercontent.com/w3c/json-ld-api/55514738d854e56bb8bad4c53cda2f0e23be4a50/tests/flatten/0002-out.jsonld",
+      "commit": "55514738d854e56bb8bad4c53cda2f0e23be4a50",
+      "sha256": "0258e6b1cab1f5e125bb3976b16c3ead914919a27cf030c24885e9ea4873f440",
+      "bytes": 800
+    },
+    {
+      "path": "json-ld-api/tests/toRdf/0001-in.jsonld",
+      "url": "https://raw.githubusercontent.com/w3c/json-ld-api/55514738d854e56bb8bad4c53cda2f0e23be4a50/tests/toRdf/0001-in.jsonld",
+      "commit": "55514738d854e56bb8bad4c53cda2f0e23be4a50",
+      "sha256": "93c5c11512f2e711c6e2a5b4690a4c1279f0e498b98d0a01231292f78a21f676",
+      "bytes": 99
+    },
+    {
+      "path": "json-ld-api/tests/toRdf/0001-out.nq",
+      "url": "https://raw.githubusercontent.com/w3c/json-ld-api/55514738d854e56bb8bad4c53cda2f0e23be4a50/tests/toRdf/0001-out.nq",
+      "commit": "55514738d854e56bb8bad4c53cda2f0e23be4a50",
+      "sha256": "f8e7ec19fc3a3a0e4d82dbd02c2175fcaf278ac0c643ae3b1223c5939f82d105",
+      "bytes": 85
+    },
+    {
+      "path": "json-ld-api/tests/fromRdf/0002-in.nq",
+      "url": "https://raw.githubusercontent.com/w3c/json-ld-api/55514738d854e56bb8bad4c53cda2f0e23be4a50/tests/fromRdf/0002-in.nq",
+      "commit": "55514738d854e56bb8bad4c53cda2f0e23be4a50",
+      "sha256": "5099fc14ce063c3b81ec1923cc3742912a71d9ded275dbc364eb6b76e62af7ab",
+      "bytes": 528
+    },
+    {
+      "path": "json-ld-api/tests/fromRdf/0002-out.jsonld",
+      "url": "https://raw.githubusercontent.com/w3c/json-ld-api/55514738d854e56bb8bad4c53cda2f0e23be4a50/tests/fromRdf/0002-out.jsonld",
+      "commit": "55514738d854e56bb8bad4c53cda2f0e23be4a50",
+      "sha256": "81cbec5c88ea907a1915d85acd7b36b41eab9442984cd85d1175287f10a65793",
+      "bytes": 602
+    },
+    {
+      "path": "json-ld-api/LICENSE.md",
+      "url": "https://raw.githubusercontent.com/w3c/json-ld-api/55514738d854e56bb8bad4c53cda2f0e23be4a50/LICENSE.md",
+      "commit": "55514738d854e56bb8bad4c53cda2f0e23be4a50",
+      "sha256": "232da9c6c2b9f7e19e5d85cc7cf43760d80b7c4174406ac6404fa2c1b51d531b",
+      "bytes": 167
+    },
+    {
+      "path": "rdf-tests/rdf/rdf11/rdf-n-triples/nt-syntax-uri-01.nt",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-tests/202a74eb81f47bcad13bbafdd37eba69c361c1c2/rdf/rdf11/rdf-n-triples/nt-syntax-uri-01.nt",
+      "commit": "202a74eb81f47bcad13bbafdd37eba69c361c1c2",
+      "sha256": "f033b5c657944fc3d258e3698a2ba6c7d149b4213449b2bdf6977ce584e81775",
+      "bytes": 59
+    },
+    {
+      "path": "rdf-tests/rdf/rdf11/rdf-n-triples/nt-syntax-bad-uri-01.nt",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-tests/202a74eb81f47bcad13bbafdd37eba69c361c1c2/rdf/rdf11/rdf-n-triples/nt-syntax-bad-uri-01.nt",
+      "commit": "202a74eb81f47bcad13bbafdd37eba69c361c1c2",
+      "sha256": "e6a67a09ed674ffa339ee2288c31cd8d8dcad4abb891a13dbf4955a5da88d101",
+      "bytes": 83
+    },
+    {
+      "path": "rdf-tests/rdf/rdf11/rdf-n-quads/nq-syntax-uri-01.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-tests/202a74eb81f47bcad13bbafdd37eba69c361c1c2/rdf/rdf11/rdf-n-quads/nq-syntax-uri-01.nq",
+      "commit": "202a74eb81f47bcad13bbafdd37eba69c361c1c2",
+      "sha256": "9fd30d11565257f62f148dc803ce5c4dcdf3ec6214d381e516f277a93aad40f9",
+      "bytes": 77
+    },
+    {
+      "path": "rdf-tests/rdf/rdf11/rdf-n-quads/nq-syntax-bad-uri-01.nq",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-tests/202a74eb81f47bcad13bbafdd37eba69c361c1c2/rdf/rdf11/rdf-n-quads/nq-syntax-bad-uri-01.nq",
+      "commit": "202a74eb81f47bcad13bbafdd37eba69c361c1c2",
+      "sha256": "df0196428bc960845aafa5e071784104e165d35db9c35b0ac3bb70b23c4fd5a7",
+      "bytes": 92
+    },
+    {
+      "path": "rdf-tests/rdf/rdf11/rdf-turtle/turtle-syntax-uri-01.ttl",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-tests/202a74eb81f47bcad13bbafdd37eba69c361c1c2/rdf/rdf11/rdf-turtle/turtle-syntax-uri-01.ttl",
+      "commit": "202a74eb81f47bcad13bbafdd37eba69c361c1c2",
+      "sha256": "78a09be1bdb7611a9a5bfa633d728b343fd2a417ff82a4021b4158a676759eac",
+      "bytes": 119
+    },
+    {
+      "path": "rdf-tests/rdf/rdf11/rdf-turtle/turtle-syntax-bad-uri-01.ttl",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-tests/202a74eb81f47bcad13bbafdd37eba69c361c1c2/rdf/rdf11/rdf-turtle/turtle-syntax-bad-uri-01.ttl",
+      "commit": "202a74eb81f47bcad13bbafdd37eba69c361c1c2",
+      "sha256": "4852efc4bf48380520f729aa0f662103e81e92d40bd4d4f9d79df913867726d5",
+      "bytes": 143
+    },
+    {
+      "path": "rdf-tests/rdf/rdf11/rdf-trig/trig-syntax-uri-01.trig",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-tests/202a74eb81f47bcad13bbafdd37eba69c361c1c2/rdf/rdf11/rdf-trig/trig-syntax-uri-01.trig",
+      "commit": "202a74eb81f47bcad13bbafdd37eba69c361c1c2",
+      "sha256": "54a8ddb045e6038ce71595260cf711f7c38d2fbe6436576b3c47b640187cce60",
+      "bytes": 61
+    },
+    {
+      "path": "rdf-tests/rdf/rdf11/rdf-trig/trig-syntax-bad-uri-01.trig",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-tests/202a74eb81f47bcad13bbafdd37eba69c361c1c2/rdf/rdf11/rdf-trig/trig-syntax-bad-uri-01.trig",
+      "commit": "202a74eb81f47bcad13bbafdd37eba69c361c1c2",
+      "sha256": "efa828bcfeae168c77ee0210773978d11c90f44a3d7b5f1393c67a7f22bb3b25",
+      "bytes": 85
+    },
+    {
+      "path": "rdf-tests/LICENSE.md",
+      "url": "https://raw.githubusercontent.com/w3c/rdf-tests/202a74eb81f47bcad13bbafdd37eba69c361c1c2/LICENSE.md",
+      "commit": "202a74eb81f47bcad13bbafdd37eba69c361c1c2",
+      "sha256": "7fa36904d5d6d32848307af7b22d416b708aaa0b98f5c719b26adb5ed3594b2a",
+      "bytes": 173
+    }
+  ],
+  "cases": [
+    {
+      "id": "json-ld-api:expand#t0002",
+      "action": "expand",
+      "definition": {
+        "@id": "#t0002",
+        "@type": [
+          "jld:PositiveEvaluationTest",
+          "jld:ExpandTest"
+        ],
+        "name": "basic",
+        "purpose": "Expanding terms with different types of values",
+        "input": "expand/0002-in.jsonld",
+        "expect": "expand/0002-out.jsonld"
+      },
+      "manifestUrl": "https://raw.githubusercontent.com/w3c/json-ld-api/55514738d854e56bb8bad4c53cda2f0e23be4a50/tests/expand-manifest.jsonld",
+      "manifestSha256": "bf8a575fcfe6cd23e27ba89ede8caa172fc4ecfdde5bac5bedab044cc79a3483",
+      "input": "json-ld-api/tests/expand/0002-in.jsonld",
+      "status": "OK",
+      "expected": "json-ld-api/tests/expand/0002-out.jsonld"
+    },
+    {
+      "id": "json-ld-api:expand#ter01",
+      "action": "expand",
+      "definition": {
+        "@id": "#ter01",
+        "@type": [
+          "jld:NegativeEvaluationTest",
+          "jld:ExpandTest"
+        ],
+        "name": "Keywords cannot be aliased to other keywords",
+        "purpose": "Verifies that an exception is raised on expansion when processing an invalid context aliasing a keyword to another keyword",
+        "input": "expand/er01-in.jsonld",
+        "expectErrorCode": "keyword redefinition"
+      },
+      "manifestUrl": "https://raw.githubusercontent.com/w3c/json-ld-api/55514738d854e56bb8bad4c53cda2f0e23be4a50/tests/expand-manifest.jsonld",
+      "manifestSha256": "bf8a575fcfe6cd23e27ba89ede8caa172fc4ecfdde5bac5bedab044cc79a3483",
+      "input": "json-ld-api/tests/expand/er01-in.jsonld",
+      "status": "REJECTED"
+    },
+    {
+      "id": "json-ld-api:compact#t0002",
+      "action": "compact",
+      "definition": {
+        "@id": "#t0002",
+        "@type": [
+          "jld:PositiveEvaluationTest",
+          "jld:CompactTest"
+        ],
+        "name": "basic",
+        "purpose": "Basic term and value compaction",
+        "input": "compact/0002-in.jsonld",
+        "context": "compact/0002-context.jsonld",
+        "expect": "compact/0002-out.jsonld"
+      },
+      "manifestUrl": "https://raw.githubusercontent.com/w3c/json-ld-api/55514738d854e56bb8bad4c53cda2f0e23be4a50/tests/compact-manifest.jsonld",
+      "manifestSha256": "e5a45ab71ce22b022f0dae91019cb7bb3bd4665708dbaf14e69dfbd716fb03bb",
+      "input": "json-ld-api/tests/compact/0002-in.jsonld",
+      "status": "OK",
+      "expected": "json-ld-api/tests/compact/0002-out.jsonld",
+      "context": "json-ld-api/tests/compact/0002-context.jsonld"
+    },
+    {
+      "id": "json-ld-api:flatten#t0002",
+      "action": "flatten",
+      "definition": {
+        "@id": "#t0002",
+        "@type": [
+          "jld:PositiveEvaluationTest",
+          "jld:FlattenTest"
+        ],
+        "name": "basic",
+        "purpose": "Flattening terms with different types of values",
+        "input": "flatten/0002-in.jsonld",
+        "expect": "flatten/0002-out.jsonld"
+      },
+      "manifestUrl": "https://raw.githubusercontent.com/w3c/json-ld-api/55514738d854e56bb8bad4c53cda2f0e23be4a50/tests/flatten-manifest.jsonld",
+      "manifestSha256": "a09f0c05baef1b7040f9ff63f8c0c6e7fb12fab8cd72c63767cc08c96199288d",
+      "input": "json-ld-api/tests/flatten/0002-in.jsonld",
+      "status": "OK",
+      "expected": "json-ld-api/tests/flatten/0002-out.jsonld"
+    },
+    {
+      "id": "json-ld-api:toRdf#t0001",
+      "action": "toRdf",
+      "definition": {
+        "@id": "#t0001",
+        "@type": [
+          "jld:PositiveEvaluationTest",
+          "jld:ToRDFTest"
+        ],
+        "name": "Plain literal with URIs",
+        "purpose": "Tests generation of a triple using full URIs and a plain literal.",
+        "input": "toRdf/0001-in.jsonld",
+        "expect": "toRdf/0001-out.nq"
+      },
+      "manifestUrl": "https://raw.githubusercontent.com/w3c/json-ld-api/55514738d854e56bb8bad4c53cda2f0e23be4a50/tests/toRdf-manifest.jsonld",
+      "manifestSha256": "2b8b602eef56b0c307422bcf644477c11a299b3d0188be265e097ad64eb843af",
+      "input": "json-ld-api/tests/toRdf/0001-in.jsonld",
+      "status": "OK",
+      "expected": "json-ld-api/tests/toRdf/0001-out.nq"
+    },
+    {
+      "id": "json-ld-api:fromRdf#t0002",
+      "action": "fromRdf",
+      "definition": {
+        "@id": "#t0002",
+        "@type": [
+          "jld:PositiveEvaluationTest",
+          "jld:FromRDFTest"
+        ],
+        "name": "Native Types",
+        "purpose": "Do not use native datatypes for xsd:boolean, xsd:integer, and xsd:double by default.",
+        "input": "fromRdf/0002-in.nq",
+        "expect": "fromRdf/0002-out.jsonld"
+      },
+      "manifestUrl": "https://raw.githubusercontent.com/w3c/json-ld-api/55514738d854e56bb8bad4c53cda2f0e23be4a50/tests/fromRdf-manifest.jsonld",
+      "manifestSha256": "c0bcca085187a15c0b869c3902ea130922f837634486724cec38f16bab26b283",
+      "input": "json-ld-api/tests/fromRdf/0002-in.nq",
+      "status": "OK",
+      "expected": "json-ld-api/tests/fromRdf/0002-out.jsonld"
+    },
+    {
+      "id": "rdf-tests:nt-syntax-uri-01",
+      "syntax": "N-Triples",
+      "manifestUrl": "https://raw.githubusercontent.com/w3c/rdf-tests/202a74eb81f47bcad13bbafdd37eba69c361c1c2/rdf/rdf11/rdf-n-triples/manifest.ttl",
+      "manifestSha256": "0b5bbdcd158ca473bee1c8526cc59fcfcabd2ed2cefa28a9b49c44da8ddc6734",
+      "input": "rdf-tests/rdf/rdf11/rdf-n-triples/nt-syntax-uri-01.nt",
+      "status": "OK",
+      "definitionText": "<#nt-syntax-uri-01> rdf:type rdft:TestNTriplesPositiveSyntax ;\n    mf:name    \"nt-syntax-uri-01\" ;\n    rdfs:comment \"Only IRIs\" ;\n    mf:action    <nt-syntax-uri-01.nt> ;\n    ."
+    },
+    {
+      "id": "rdf-tests:nt-syntax-bad-uri-01",
+      "syntax": "N-Triples",
+      "manifestUrl": "https://raw.githubusercontent.com/w3c/rdf-tests/202a74eb81f47bcad13bbafdd37eba69c361c1c2/rdf/rdf11/rdf-n-triples/manifest.ttl",
+      "manifestSha256": "0b5bbdcd158ca473bee1c8526cc59fcfcabd2ed2cefa28a9b49c44da8ddc6734",
+      "input": "rdf-tests/rdf/rdf11/rdf-n-triples/nt-syntax-bad-uri-01.nt",
+      "status": "REJECTED",
+      "definitionText": "<#nt-syntax-bad-uri-01> rdf:type rdft:TestNTriplesNegativeSyntax ;\n    mf:name    \"nt-syntax-bad-uri-01\" ;\n    rdfs:comment \"Bad IRI : space (negative test)\" ;\n    mf:action    <nt-syntax-bad-uri-01.nt> ;\n    ."
+    },
+    {
+      "id": "rdf-tests:nq-syntax-uri-01",
+      "syntax": "N-Quads",
+      "manifestUrl": "https://raw.githubusercontent.com/w3c/rdf-tests/202a74eb81f47bcad13bbafdd37eba69c361c1c2/rdf/rdf11/rdf-n-quads/manifest.ttl",
+      "manifestSha256": "4c658a4e111adff512e89ff2c39acf9195109592f54711ce06823dac544c62ca",
+      "input": "rdf-tests/rdf/rdf11/rdf-n-quads/nq-syntax-uri-01.nq",
+      "status": "OK",
+      "definitionText": "<#nq-syntax-uri-01> a rdft:TestNQuadsPositiveSyntax ;\n    mf:name    \"nq-syntax-uri-01\" ;\n    rdfs:comment \"URI graph with URI triple\" ;\n    rdft:approval rdft:Approved ;\n    mf:action    <nq-syntax-uri-01.nq> ;\n    ."
+    },
+    {
+      "id": "rdf-tests:nq-syntax-bad-uri-01",
+      "syntax": "N-Quads",
+      "manifestUrl": "https://raw.githubusercontent.com/w3c/rdf-tests/202a74eb81f47bcad13bbafdd37eba69c361c1c2/rdf/rdf11/rdf-n-quads/manifest.ttl",
+      "manifestSha256": "4c658a4e111adff512e89ff2c39acf9195109592f54711ce06823dac544c62ca",
+      "input": "rdf-tests/rdf/rdf11/rdf-n-quads/nq-syntax-bad-uri-01.nq",
+      "status": "REJECTED",
+      "definitionText": "<#nq-syntax-bad-uri-01> a rdft:TestNQuadsNegativeSyntax ;\n    mf:name    \"nq-syntax-bad-uri-01\" ;\n    rdfs:comment \"Graph name URI must be absolute (negative test)\" ;\n    rdft:approval rdft:Approved ;\n    mf:action    <nq-syntax-bad-uri-01.nq> ;\n    ."
+    },
+    {
+      "id": "rdf-tests:turtle-syntax-uri-01",
+      "syntax": "Turtle",
+      "manifestUrl": "https://raw.githubusercontent.com/w3c/rdf-tests/202a74eb81f47bcad13bbafdd37eba69c361c1c2/rdf/rdf11/rdf-turtle/manifest.ttl",
+      "manifestSha256": "4465b8d2d68769f8102f4c43185892eb5833bf2cf5eeb48831f6637bbc7045aa",
+      "input": "rdf-tests/rdf/rdf11/rdf-turtle/turtle-syntax-uri-01.ttl",
+      "status": "OK",
+      "definitionText": "<#turtle-syntax-uri-01> rdf:type rdft:TestTurtlePositiveSyntax ;\n    mf:name    \"turtle-syntax-uri-01\" ;\n    rdfs:comment \"Only IRIs\" ;\n    rdft:approval rdft:Approved ;\n    mf:action    <turtle-syntax-uri-01.ttl> ;\n    ."
+    },
+    {
+      "id": "rdf-tests:turtle-syntax-bad-uri-01",
+      "syntax": "Turtle",
+      "manifestUrl": "https://raw.githubusercontent.com/w3c/rdf-tests/202a74eb81f47bcad13bbafdd37eba69c361c1c2/rdf/rdf11/rdf-turtle/manifest.ttl",
+      "manifestSha256": "4465b8d2d68769f8102f4c43185892eb5833bf2cf5eeb48831f6637bbc7045aa",
+      "input": "rdf-tests/rdf/rdf11/rdf-turtle/turtle-syntax-bad-uri-01.ttl",
+      "status": "REJECTED",
+      "definitionText": "<#turtle-syntax-bad-uri-01> rdf:type rdft:TestTurtleNegativeSyntax ;\n    mf:name    \"turtle-syntax-bad-uri-01\" ;\n    rdfs:comment \"Bad IRI : space (negative test)\" ;\n    rdft:approval rdft:Approved ;\n    mf:action    <turtle-syntax-bad-uri-01.ttl> ;\n    ."
+    },
+    {
+      "id": "rdf-tests:trig-syntax-uri-01",
+      "syntax": "TriG",
+      "manifestUrl": "https://raw.githubusercontent.com/w3c/rdf-tests/202a74eb81f47bcad13bbafdd37eba69c361c1c2/rdf/rdf11/rdf-trig/manifest.ttl",
+      "manifestSha256": "6dc9a299486141cc2ac1e399d63f3a45d650805bb3cb03fdf4c3a53a31cc7d78",
+      "input": "rdf-tests/rdf/rdf11/rdf-trig/trig-syntax-uri-01.trig",
+      "status": "OK",
+      "definitionText": "<#trig-syntax-uri-01> rdf:type rdft:TestTrigPositiveSyntax ;\n    mf:name    \"trig-syntax-uri-01\" ;\n    rdfs:comment \"Only IRIs\" ;\n    rdft:approval rdft:Approved ;\n    mf:action    <trig-syntax-uri-01.trig> ;\n    ."
+    },
+    {
+      "id": "rdf-tests:trig-syntax-bad-uri-01",
+      "syntax": "TriG",
+      "manifestUrl": "https://raw.githubusercontent.com/w3c/rdf-tests/202a74eb81f47bcad13bbafdd37eba69c361c1c2/rdf/rdf11/rdf-trig/manifest.ttl",
+      "manifestSha256": "6dc9a299486141cc2ac1e399d63f3a45d650805bb3cb03fdf4c3a53a31cc7d78",
+      "input": "rdf-tests/rdf/rdf11/rdf-trig/trig-syntax-bad-uri-01.trig",
+      "status": "REJECTED",
+      "definitionText": "<#trig-syntax-bad-uri-01> rdf:type rdft:TestTrigNegativeSyntax ;\n    mf:name    \"trig-syntax-bad-uri-01\" ;\n    rdfs:comment \"Bad IRI : space (negative test)\" ;\n    rdft:approval rdft:Approved ;\n    mf:action    <trig-syntax-bad-uri-01.trig> ;\n    ."
+    }
+  ]
+}

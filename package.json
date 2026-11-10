@@ -13,6 +13,10 @@
     "usl-git-state": "./dist/src/git-state-cli.js"
   },
   "exports": {
+    "./standard-interchange": {
+      "types": "./dist/src/addons/standard-interchange.d.ts",
+      "import": "./dist/src/addons/standard-interchange.js"
+    },
     "./snapshot-owner": {
       "types": "./dist/src/addons/portable-snapshot-owner.d.ts",
       "import": "./dist/src/addons/portable-snapshot-owner.js"
@@ -295,10 +299,14 @@
     "@modelcontextprotocol/server": "2.0.0",
     "ajv": "8.20.0",
     "effect": "^3.22.1",
+    "jsonld": "9.0.0",
+    "n3": "2.13.12",
     "zod": "4.5.4"
   },
   "devDependencies": {
     "@modelcontextprotocol/client": "2.0.0",
+    "@types/jsonld": "1.5.15",
+    "@types/n3": "1.26.6",
     "@types/node": "^22.0.0",
     "tsx": "^4.19.0",
     "typescript": "^5.6.0"

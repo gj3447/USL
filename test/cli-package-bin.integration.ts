@@ -15,15 +15,23 @@ const run = promisify(execFile)
 const root = fileURLToPath(new URL("..", import.meta.url))
 const source = 'usl "0.1"; namespace "installed"; resource a = "https://example.test/a"; resource b = "https://example.test/b"; meaning pair(left: url, right: url) = "pair"; link ab = pair(left: a, right: b);'
 
-test("packed package runs installed CLI, every SDK export and MCP outside its source checkout", { timeout: 180_000 }, async t => {
+test("packed package runs installed CLI, every SDK export and MCP outside its source checkout", {
+  timeout: process.env.USL_PACKAGE_INSTALL_TMPDIR ? 360_000 : 180_000,
+}, async t => {
   const scratch = await mkdtemp(join(tmpdir(), "usl-package-"))
   t.after(() => rm(scratch, { recursive: true, force: true }))
-  const consumer = join(scratch, "consumer"), elsewhere = join(scratch, "unrelated-cwd")
+  // Managed runners can keep Git fixtures in a small private tmpfs while npm's
+  // installed dependencies/tarball use the already admitted bulk scratch.
+  const installScratch = process.env.USL_PACKAGE_INSTALL_TMPDIR
+    ? await mkdtemp(join(process.env.USL_PACKAGE_INSTALL_TMPDIR, "usl-package-install-")) : scratch
+  if (installScratch !== scratch) t.after(() => rm(installScratch, { recursive: true, force: true }))
+  const consumer = join(installScratch, "consumer"), elsewhere = join(scratch, "unrelated-cwd")
   await mkdir(consumer); await mkdir(elsewhere)
   const manifest = JSON.parse(await readFile(join(root, "package.json"), "utf8")) as {
     name: string; version: string; dependencies: Record<string, string>; bin: Record<string, string>; engines: Record<string, string>; exports: Record<string, { import: string; types: string }>
   }
   const optionalSdk = {
+    "standard-interchange": "createStandardInterchange",
     "fragment-bindings": "createFragmentResolver", "fragment-local": "createLocalFragmentReader",
     "git-workspace": "exportGitWorkspacePackage",
     "git-dependencies": "exportGitObjectClosure", "git-dependency-package": "importGitDependencyPackage",
@@ -37,7 +45,7 @@ test("packed package runs installed CLI, every SDK export and MCP outside its so
   assert.match(await readFile(join(root, "dist/src/cli.js"), "utf8"), /^#!\/usr\/bin\/env node/)
   const env = { ...process.env, PATH: `${dirname(process.execPath)}${delimiter}${process.env.PATH ?? ""}`, NODE_OPTIONS: "", NODE_PATH: "", USL_MCP_POLICY: "", USL_GIT_REPOS: "{}", USL_KG_SOURCES: "{}", npm_config_update_notifier: "false" }
   const npm = process.platform === "win32" ? "npm.cmd" : "npm"
-  const packed = await run(npm, ["pack", "--json", "--ignore-scripts", "--pack-destination", scratch], { cwd: root, env, timeout: 60_000, maxBuffer: 4 * 1024 * 1024 })
+  const packed = await run(npm, ["pack", "--json", "--ignore-scripts", "--pack-destination", installScratch], { cwd: root, env, timeout: 60_000, maxBuffer: 4 * 1024 * 1024 })
   const [archive] = JSON.parse(packed.stdout) as Array<{ filename: string; integrity: string; files: Array<{ path: string }> }>
   assert.ok(archive)
   for (const item of Object.values(manifest.exports)) {
@@ -46,7 +54,7 @@ test("packed package runs installed CLI, every SDK export and MCP outside its so
   }
   // Keep the exact tested dependency versions. A semver install can silently
   // test different runtime libraries and also requires registry metadata.
-  const tarball = `file:${join(scratch, archive.filename)}`
+  const tarball = `file:${join(installScratch, archive.filename)}`
   const consumerManifest = { name: "usl-package-consumer", version: "1.0.0", private: true, type: "module", dependencies: { usl: tarball } }
   const lock = JSON.parse(await readFile(join(root, "package-lock.json"), "utf8")) as { name: string; version: string; packages: Record<string, unknown> }
   lock.name = consumerManifest.name; lock.version = consumerManifest.version
@@ -54,7 +62,9 @@ test("packed package runs installed CLI, every SDK export and MCP outside its so
   lock.packages["node_modules/usl"] = { version: manifest.version, resolved: tarball, integrity: archive.integrity, dependencies: manifest.dependencies, bin: manifest.bin, engines: manifest.engines }
   await writeFile(join(consumer, "package.json"), JSON.stringify(consumerManifest))
   await writeFile(join(consumer, "package-lock.json"), JSON.stringify(lock))
-  await run(npm, ["ci", "--ignore-scripts", "--no-audit", "--no-fund", "--omit=dev"], { cwd: consumer, env, timeout: 90_000, maxBuffer: 4 * 1024 * 1024 })
+  await run(npm, ["ci", "--ignore-scripts", "--no-audit", "--no-fund", "--omit=dev"], {
+    cwd: consumer, env, timeout: installScratch === scratch ? 90_000 : 240_000, maxBuffer: 4 * 1024 * 1024,
+  })
   const installed = join(consumer, "node_modules/usl")
   assert.ok((await realpath(installed)).startsWith(consumer), "package must be installed, not linked to the checkout")
   const bin = join(consumer, "node_modules/.bin/usl")
@@ -74,6 +84,17 @@ test("packed package runs installed CLI, every SDK export and MCP outside its so
   const sdkProbe = join(consumer, "exports.mjs")
   await writeFile(sdkProbe, `import assert from 'node:assert/strict';\nfor (const name of ${JSON.stringify(Object.keys(manifest.exports).map(k => k === "." ? "usl" : "usl/" + k.slice(2)))}) { const exported = await import(name); assert(Object.keys(exported).length > 0, name); }\nfor (const [name, symbol] of Object.entries(${JSON.stringify(optionalSdk)})) { assert.equal(typeof (await import('usl/' + name))[symbol], 'function', name + ':' + symbol); }\n`)
   await run(process.execPath, [sdkProbe], { cwd: elsewhere, env, timeout: 20_000 })
+  const interchangeProbe = join(consumer, "interchange.mjs")
+  await writeFile(interchangeProbe, `import assert from 'node:assert/strict';
+import { createStandardInterchange, pinInterchangeContexts } from 'usl/standard-interchange';
+const engine = createStandardInterchange(), policy = pinInterchangeContexts([]);
+const rdf = await engine.run({ operation: 'read-rdf', text: '<urn:s> <urn:p> "01"^^<http://www.w3.org/2001/XMLSchema#integer> .', syntax: 'N-Triples', blankNodeScope: 'urn:installed:scope' });
+assert.equal(rdf.status, 'OK'); assert.equal(rdf.value.dataset.quads[0].object.value, '01');
+const ld = await engine.run({ operation: 'jsonld', text: JSON.stringify(rdf.value.dataset), action: 'from-rdf', policy, expectedPolicyDigest: policy.digest, blankNodeScope: 'urn:installed:scope' });
+assert.equal(ld.status, 'OK'); assert.equal(ld.value.document[0]['urn:p'][0]['@value'], '01');
+assert(rdf.receipt.heapLimitBytes < 200 * 1024 * 1024);
+`)
+  await run(process.execPath, ["--max-old-space-size=512", interchangeProbe], { cwd: elsewhere, env, timeout: 20_000 })
   if (process.platform === "linux") {
     const fragmentProbe = join(consumer, "fragments.mjs")
     await writeFile(fragmentProbe, `import assert from 'node:assert/strict';
