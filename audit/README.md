@@ -21,13 +21,13 @@ scratch 1 GiB 이내의 관리형 runner를 사용한다. 같은 가설에서 �
 | CP09 표준 profile registry | 기존 74개 ID/원문·CP08 이력·CP10 v2를 보존하고 CP10 v3와 CP11 v2를 추가했다. revision 6에 정의 92개·active ID 74개다. 새 이력/blob 재생·변경 파일 strict 타입 검사와 Node 22/24 각각 통합 registry 27개가 PASS했다. 이전 admission 미실행 기록도 보존한다. |
 | CP08 fragment | 독립 source/revision/byte pin과 exact/prefix/suffix, code-point/grapheme 경계 기반 검색·명시적 읽기 구현. 수정 후 Node 22/24 각각 관련 51 PASS와 설치 gate PASS. annotation/S37 v1·v2를 보존하고 실제 시간 상한을 보완한 v3를 선택했다. 불완전 검색은 HOLD이며 자동 alias/owner 변경은 없다. |
 | CP10 실제 domain 교환 | RDF 1.1 네 문법·JSON-LD 1.1 다섯 연산·namespace를 갖는 LPG의 domain 변환 구현. Node 22/24 각각 기능 35 PASS·profile 관련 21 PASS, typecheck/build·실제 설치 gate PASS. 6개 profile v2 연결과 기존 current-source 기록도 갱신했다. 전체 회귀는 고정 후보에서 별도로 검사한다. |
-| CP11 canonical digest | raw UTF-8 bytes·기존 contractDigest·RDFC-1.0 dataset digest를 분리하는 SDK 구현. 공식 86개 전체 manifest를 포함해 CP10/11 관련 Node 22/24 각각 135 PASS, typecheck/build·실제 설치 gate PASS. 새 profile/source 연결과 전체 회귀는 아직 별도다. |
+| CP11 canonical digest | raw UTF-8 bytes·기존 contractDigest·RDFC-1.0 dataset digest를 분리하는 SDK 구현. 공식 86개 전체 manifest를 포함한 관련 135개·registry 27개가 Node 22/24 각각 PASS했고 설치 gate·source 연결·새 전체 회귀도 완료했다. 이 결과는 전체 표준/운영 owner 인수 완료가 아니다. |
 | CP12 revision DAG | resource/revision/representation 분리, actor incarnation/operation 충돌 보존, 명시적 선택·typed set merge 구현. Node 22/24 각각 21 PASS, 타입·declaration PASS. in-memory 계약이며 실제 장치·durable CAS·peer 인증은 별도다. |
 | CP13 retention | Ed25519 peer ack·monotonic 보존 기간·archive read-back·payload GC·epoch 재가입·restore-as-new 구현. CP12/CP13 합계 Node 22/24 각각 47 PASS, 타입·declaration PASS. 실제 장치/production archive/durable owner CAS와 구별한다. |
 | CP14 owner reconciliation | 불변 history·versioned owner profile·exact operation/state 대조·query 예약·dry conditional plan과 기존 recovery bridge 구현. Node 22/24 각각 계약 31개, 실제 receipt IO 2개, 실제 managed-run owner 조회 2개 PASS. 실제 business owner 적용·분산 exactly-once는 주장하지 않는다. |
-| 최신 전체 회귀 | `d0f9355a29a1ae227c31ec89796b6a02c2631942`에서 Node 22/24 각각 **961 PASS**. CP10·profile 연결·current-source 갱신을 포함한 고정 후보다. 이전 921/882개 기준선과 실패 기록은 아래에 보존했다. |
+| 최신 전체 회귀 | `935c7cbc2954f73e739734b9f59de7a0f7eb27e3`에서 Node 22/24 각각 **1,067 PASS**. CP11·profile 연결·current-source 갱신을 포함한 고정 후보다. 이전 961/921/882개 기준선과 실패 기록은 아래에 보존했다. |
 | 새 addon SDK | 기존 9개 subpath에 `usl/git-workspace`를 추가했다. Node 22/24 실제 설치 후 공개 경로와 예상 symbol을 import하고 새 CLI schema로 원본 삭제 후 복원했다. |
-| 다음 단계 | RDFC canonical dataset digest와 예산(CP11), 나머지 native/owner 연결을 이어간다. 일반 Annotation·HTML/media selector와 OS/장치·owner 운영 자료 인수는 해당 별도 조건을 확인해야 한다. |
+| 다음 단계 | owner graph-engine adapter(CP18)와 나머지 native/owner 연결을 이어간다. 직접 backend의 준비 관측은 adapter 완료가 아니다. 일반 Annotation·HTML/media selector와 OS/장치·owner 운영 자료 인수는 해당 별도 조건을 확인해야 한다. |
 
 현재 집중 실행은 Node 24.20.0이다. 초기 관련 **13 PASS**, 후속 변경·CLI 경계 **9 PASS**,
 타입·빌드·설치 package gate PASS. 13과 9에는 겹치는 검사가 있으므로 합산하지 않는다.
@@ -932,6 +932,24 @@ native 162개·projection 3개, engineering 25개, portable 12개, worktree 51�
 development 83개와 각 RDF/SHACL·binding·문서 검사가 PASS했다. 겹치는 검사 수는
 합산하지 않는다. worktree와 development 모두 고정 offline Python 환경을 사용했고,
 원래 계획의 미완료 상태나 OS/실기기/운영 owner 인수를 바꿔 쓰지 않았다.
+
+최종 CP11 통합 후보 `935c7cbc2954f73e739734b9f59de7a0f7eb27e3`를 실행
+`811f209fcd8d4bd4a38111ec01a75399`에서 고정해 검사했다. `test/*.test.ts` 129개 파일의
+**1,067개가 Node 24.20.0/22.23.4 각각 PASS**했다(fail/cancel/skip/todo 0,
+341.61/360.97초). 이전 961개에 CP11 98개, 공유 모델 2개, profile 6개가 추가된
+범위다. 별도 설치 gate와 CP18의 직접 Python probe를 이 숫자에 합산하지 않는다.
+각 단계 전후 HEAD와 `git status --porcelain --untracked-files=all` 결과가 같았다.
+ignored 실행 산출물은 이 Git 상태 대조의 범위 밖이다.
+
+같은 job에서 current lineage, 독립 RDF/SHACL·부정 변조 **29개**, worktree/development/
+engineering/portable source pin과 문서 검사가 PASS했다. snapshot은 207 commits,
+1,002 artifacts, 1,805 resources, 3,362 links, 44,803 RDF triples다. 문서 94개와
+archive hash 23개, broken/absolute filesystem link 0도 확인했다.
+전체 job은 1,200초·RAM 4 GiB·disk 1 GiB·private tmpfs 64 MiB 한도에서 769.41초에
+종료했다. profile/통합 단계의 실행된 4개 job 누계는 **1,033.92초**, 이전 CP11
+구현/설치 job까지 합친 실행 누계는 **3,026.63초**다. admission 미실행/대기는 앞의
+별도 기록대로 유지한다. 이후 변경은 결과 기록과 lineage projection이며 제품 코드는
+변경하지 않는다. CP18 실제 owner adapter와 다른 미완료 항목은 계속 남아 있다.
 
 ## 2026-11-09 Lean 안정화·B4 Linux 코어 인수 완료
 
