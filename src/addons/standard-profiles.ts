@@ -29,7 +29,9 @@ const bodySchema = z.strictObject({ id: contractIri, version: revision, coverage
   support: z.strictObject({ terms: z.array(contractIri).max(256), termSemantics: z.enum(["VOCABULARY_OR_PRESERVATION_ONLY", "EXPLICIT_PROCESSOR_PROFILE", "NONE"]),
     syntaxes: z.array(text).max(64), operations: z.array(text).max(64), entailments: z.array(text).max(16),
     routes: z.array(z.strictObject({ operation: text, inputSyntax: text, outputSyntax: text })).max(256),
-    context: z.strictObject({ mode: z.enum(["FIXED_DECLARATION_CONTEXT", "LOCAL_FIXTURE_ONLY", "NO_CONTEXT_PROCESSOR"]), remoteLoading: z.literal("FORBIDDEN"), imports: z.literal("NO_AUTO_IMPORTS") }) }),
+    context: z.strictObject({ mode: z.enum(["FIXED_DECLARATION_CONTEXT", "LOCAL_FIXTURE_ONLY", "NO_CONTEXT_PROCESSOR", "PINNED_CONTEXT_PROCESSOR"]),
+      remoteLoading: z.literal("FORBIDDEN"), imports: z.enum(["NO_AUTO_IMPORTS", "PINNED_CONTEXT_ONLY"]),
+      operations: z.array(text).min(1).max(64).optional() }) }),
   engine: z.strictObject({ kind: z.enum(["USL_NATIVE", "EXTERNAL_TEST_TOOLING", "NONE"]), id: contractIri.nullable(), versionPin: text.nullable(),
     sourceCommit: z.string().regex(/^[a-f0-9]{40}$/u).nullable(), codePins: z.array(pin).max(64) }),
   suite: z.strictObject({ scope: z.enum(["LOCAL_CONTROL_DEFINITIONS", "REPOSITORY_FIXTURE_ONLY", "NO_IMPLEMENTED_SUITE"]), definitions: z.array(text).max(64),
@@ -84,6 +86,12 @@ function checkBody(p: z.infer<typeof bodySchema>) {
     p.support.operations.every(operation => p.support.routes.some(row => row.operation === operation)) && p.support.syntaxes.every(syntax => p.support.routes.some(row => row.inputSyntax === syntax || row.outputSyntax === syntax)), "operation/syntax directions are not completely declared")
   ensure(p.relatedControls.every(id => id.startsWith("control:")), "technology/control relationship has the wrong role")
   unique(p.engine.codePins.map(pinKey), "engine source pin")
+  const context = p.support.context
+  if (context.mode === "PINNED_CONTEXT_PROCESSOR") {
+    ensure(context.imports === "PINNED_CONTEXT_ONLY" && context.operations !== undefined &&
+      context.operations.every(operation => p.support.operations.includes(operation)) && p.disposition === "IMPLEMENTED_BOUNDED", "pinned context operations are not completely declared")
+    unique(context.operations, "pinned context operation")
+  } else ensure(context.imports === "NO_AUTO_IMPORTS" && context.operations === undefined, "legacy context declaration cannot enable pinned imports")
   if (p.disposition === "IMPLEMENTED_BOUNDED") ensure(p.engine.kind === "USL_NATIVE" && p.engine.codePins.length > 0 && p.support.operations.length > 0, "bounded implementation lacks source/operation declaration")
   else if (p.disposition === "DELEGATED_TEST_TOOLING") ensure(p.engine.kind === "EXTERNAL_TEST_TOOLING" && p.engine.codePins.length > 0 && p.support.operations.length > 0 && p.suite.scope === "REPOSITORY_FIXTURE_ONLY", "delegation is not pinned repository test tooling")
   else ensure(p.engine.kind === "NONE" && !p.engine.codePins.length && !p.support.operations.length && !p.support.syntaxes.length && !p.support.terms.length, "unsupported/research profile claims an implementation")
@@ -118,7 +126,7 @@ export function parseStandardProfileRegistry(input: unknown): StandardProfileReg
 }
 const requestSchema = selectionSchema.extend({ schema: z.literal("usl-standard-profile-request/v1"), registryDigest: hash,
   operation: text, inputSyntax: text, outputSyntax: text, terms: z.array(contractIri).max(256).default([]), requireTermSemantics: z.boolean().default(false),
-  entailment: text.default("NONE"), contextLoading: z.enum(["NONE", "REMOTE"]).default("NONE"),
+  entailment: text.default("NONE"), contextLoading: z.enum(["NONE", "PINNED", "REMOTE"]).default("NONE"),
   executionContext: z.enum(["RUNTIME", "REPOSITORY_FIXTURE"]).default("RUNTIME"), requireNormativeBody: z.boolean().default(false),
   requireLossless: z.boolean().default(true), acknowledgedLossDigest: hash.optional(),
   declaredResources: z.strictObject({ inputBytes: z.number().int().nonnegative(), outputBytes: z.number().int().nonnegative(), items: z.number().int().nonnegative(), durationMs: z.number().int().positive() }) })
@@ -139,7 +147,8 @@ export function evaluateStandardProfile(registryInput: unknown, requestInput: un
     if (r.terms.some(term => !p.support.terms.includes(term))) reasons.push("TERM_NOT_DECLARED")
     if (r.requireTermSemantics && p.support.termSemantics !== "EXPLICIT_PROCESSOR_PROFILE") reasons.push("TERM_SEMANTICS_NOT_IMPLEMENTED")
     if (!p.support.entailments.includes(r.entailment)) reasons.push("ENTAILMENT_NOT_SUPPORTED")
-    if (r.contextLoading !== "NONE") reasons.push("REMOTE_CONTEXT_NOT_ALLOWED")
+    if (r.contextLoading === "REMOTE") reasons.push("REMOTE_CONTEXT_NOT_ALLOWED")
+    if (r.contextLoading === "PINNED" && (p.support.context.mode !== "PINNED_CONTEXT_PROCESSOR" || !p.support.context.operations?.includes(r.operation))) reasons.push("PINNED_CONTEXT_OPERATION_NOT_DECLARED")
     if (r.requireNormativeBody && p.editions.some(source => source.normativeAccess !== "FULL_NORMATIVE_BODY" || source.normativeBodyDigest === null)) reasons.push("NORMATIVE_BODY_NOT_AVAILABLE")
     if (r.requireLossless && !["NO_TRANSFORM", "LOSSLESS_WITHIN_PROFILE"].includes(p.lossReport.mode)) reasons.push("LOSSLESS_NOT_ESTABLISHED")
     if (!["NO_TRANSFORM", "LOSSLESS_WITHIN_PROFILE"].includes(p.lossReport.mode) && r.acknowledgedLossDigest !== contractDigest(p.lossReport)) reasons.push("LOSS_REPORT_NOT_ACKNOWLEDGED")

@@ -82,6 +82,7 @@ test("CP09: term semantics, entailment, remote contexts and declared excess budg
   for (const [extra, reason] of [
     [{ requireTermSemantics: true }, "TERM_SEMANTICS_NOT_IMPLEMENTED"], [{ entailment: "RDFS" }, "ENTAILMENT_NOT_SUPPORTED"],
     [{ terms: ["http://www.w3.org/2000/01/rdf-schema#Class"] }, "TERM_NOT_DECLARED"], [{ contextLoading: "REMOTE" }, "REMOTE_CONTEXT_NOT_ALLOWED"],
+    [{ contextLoading: "PINNED" }, "PINNED_CONTEXT_OPERATION_NOT_DECLARED"],
     [{ declaredResources: { inputBytes: 1048577, outputBytes: 0, items: 1, durationMs: 1 } }, "DECLARED_RESOURCE_BUDGET_EXCEEDED"],
   ] as const) assert.ok(evaluateStandardProfile(registry, request("control:C01", extra)).reasons.includes(reason))
 })

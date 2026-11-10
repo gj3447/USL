@@ -1,0 +1,157 @@
+{
+  "schema": "usl-interchange-profile-migration/v1",
+  "authority": "SECONDARY_AI",
+  "sourceCommit": "83b89170a9988a7ab9b7a25ff5f8ca86f292dc4f",
+  "runtimePaths": [
+    "package-lock.json",
+    "package.json",
+    "src/addons/standard-interchange-lpg.ts",
+    "src/addons/standard-interchange-model.ts",
+    "src/addons/standard-interchange-process.ts",
+    "src/addons/standard-interchange-worker.ts",
+    "src/addons/standard-interchange.ts",
+    "src/cli-process.ts",
+    "src/contract-core.ts",
+    "src/json-data.ts",
+    "src/process-locks.ts",
+    "tsconfig.build.json",
+    "tsconfig.json"
+  ],
+  "before": {
+    "revision": 3,
+    "path": "research/standard-profiles/registry.json",
+    "byteDigest": "sha256:023e0fe1072a05444b179b66568de114b12278be028d180fdd3862f9de60add8",
+    "digest": "sha256:185a0b27df52504940ce3c185a31cf07ff5e0748c1e3688ec4fc405134fa3ddf"
+  },
+  "after": {
+    "revision": 4,
+    "digest": "sha256:40ceed9560dc92178c0c1e1f60a1a9b4494308b7f95fc30bfe2d5515ca17f88d"
+  },
+  "plans": [
+    {
+      "schema": "usl-standard-profile-migration/v1",
+      "coverageId": "assessment:rdf-model",
+      "from": {
+        "coverageId": "assessment:rdf-model",
+        "profileId": "urn:usl:standard-profile:assessment%3Ardf-model",
+        "version": 1,
+        "profileDigest": "sha256:9aa35e692942901e2f6e7942ca74750a1d2353b3d69829c8a99ad9d28a057179"
+      },
+      "to": {
+        "coverageId": "assessment:rdf-model",
+        "profileId": "urn:usl:standard-profile:assessment%3Ardf-model",
+        "version": 2,
+        "profileDigest": "sha256:d70743e051e9b4a8b427fd28d34de78d4ec254e5952a3565a2f6a116d5f6588f"
+      },
+      "sourcePreservation": "REQUIRED",
+      "targetLossReportDigest": "sha256:91c75737f9c43a60b4cabd29df94dd5642ae157d62ee639eed86e388f5ea2e00"
+    },
+    {
+      "schema": "usl-standard-profile-migration/v1",
+      "coverageId": "assessment:rdf-syntax",
+      "from": {
+        "coverageId": "assessment:rdf-syntax",
+        "profileId": "urn:usl:standard-profile:assessment%3Ardf-syntax",
+        "version": 1,
+        "profileDigest": "sha256:d7dae828eba309cfdc7c81530f956601e98ac26bfa380b296bfe6724ed2ec8d4"
+      },
+      "to": {
+        "coverageId": "assessment:rdf-syntax",
+        "profileId": "urn:usl:standard-profile:assessment%3Ardf-syntax",
+        "version": 2,
+        "profileDigest": "sha256:e913fffd8ba329a0ecb9d2397c8f71ac869a6ebfaab45abfdbc7981c23a5dd27"
+      },
+      "sourcePreservation": "REQUIRED",
+      "targetLossReportDigest": "sha256:91c75737f9c43a60b4cabd29df94dd5642ae157d62ee639eed86e388f5ea2e00"
+    },
+    {
+      "schema": "usl-standard-profile-migration/v1",
+      "coverageId": "assessment:jsonld-processing",
+      "from": {
+        "coverageId": "assessment:jsonld-processing",
+        "profileId": "urn:usl:standard-profile:assessment%3Ajsonld-processing",
+        "version": 1,
+        "profileDigest": "sha256:4d9fc4a8c57a4cb115974c6fad58a90cc27a408276838fe04aa350ac4d15841c"
+      },
+      "to": {
+        "coverageId": "assessment:jsonld-processing",
+        "profileId": "urn:usl:standard-profile:assessment%3Ajsonld-processing",
+        "version": 2,
+        "profileDigest": "sha256:c7a5d8943a4fc7944744b188dcbeb7316475125bdeb4e50497779ff26b830082"
+      },
+      "sourcePreservation": "REQUIRED",
+      "targetLossReportDigest": "sha256:91c75737f9c43a60b4cabd29df94dd5642ae157d62ee639eed86e388f5ea2e00"
+    },
+    {
+      "schema": "usl-standard-profile-migration/v1",
+      "coverageId": "assessment:lpg",
+      "from": {
+        "coverageId": "assessment:lpg",
+        "profileId": "urn:usl:standard-profile:assessment%3Alpg",
+        "version": 1,
+        "profileDigest": "sha256:2a4fa41b85bf824a3543144f8bba415e2dcd3a67e11a1bb5bf8625c7dbcf0588"
+      },
+      "to": {
+        "coverageId": "assessment:lpg",
+        "profileId": "urn:usl:standard-profile:assessment%3Alpg",
+        "version": 2,
+        "profileDigest": "sha256:3943b5bb0b10038c4b6353d1920b3501fafec33e46d11c1bceeafe8fdc94dfa5"
+      },
+      "sourcePreservation": "REQUIRED",
+      "targetLossReportDigest": "sha256:91c75737f9c43a60b4cabd29df94dd5642ae157d62ee639eed86e388f5ea2e00"
+    },
+    {
+      "schema": "usl-standard-profile-migration/v1",
+      "coverageId": "assessment:nary",
+      "from": {
+        "coverageId": "assessment:nary",
+        "profileId": "urn:usl:standard-profile:assessment%3Anary",
+        "version": 1,
+        "profileDigest": "sha256:6523d849de16b0a0c63332aa25f825700b2bd134fb22bf030ff6a1847b3a9775"
+      },
+      "to": {
+        "coverageId": "assessment:nary",
+        "profileId": "urn:usl:standard-profile:assessment%3Anary",
+        "version": 2,
+        "profileDigest": "sha256:f03e107363b9a2c8329d206244ef625bbfa11b157bfdb5bdc77d5d43bd7c5eaf"
+      },
+      "sourcePreservation": "REQUIRED",
+      "targetLossReportDigest": "sha256:91c75737f9c43a60b4cabd29df94dd5642ae157d62ee639eed86e388f5ea2e00"
+    },
+    {
+      "schema": "usl-standard-profile-migration/v1",
+      "coverageId": "technology:S09",
+      "from": {
+        "coverageId": "technology:S09",
+        "profileId": "urn:usl:standard-profile:technology%3AS09",
+        "version": 1,
+        "profileDigest": "sha256:a6a59fbed1e70a79e06516d3c6b05a7bd87f647baf9af10530a72c06569ec50a"
+      },
+      "to": {
+        "coverageId": "technology:S09",
+        "profileId": "urn:usl:standard-profile:technology%3AS09",
+        "version": 2,
+        "profileDigest": "sha256:9022d234824d184822973e920a046ab1edca115b931af7f5649c31c5c719ce5b"
+      },
+      "sourcePreservation": "REQUIRED",
+      "targetLossReportDigest": "sha256:91c75737f9c43a60b4cabd29df94dd5642ae157d62ee639eed86e388f5ea2e00"
+    }
+  ],
+  "reviewed": {
+    "status": "DECLARATION_TRANSITION_REVIEWED",
+    "changed": [
+      "assessment:rdf-model",
+      "assessment:rdf-syntax",
+      "assessment:jsonld-processing",
+      "assessment:lpg",
+      "assessment:nary",
+      "technology:S09"
+    ],
+    "from": "sha256:185a0b27df52504940ce3c185a31cf07ff5e0748c1e3688ec4fc405134fa3ddf",
+    "to": "sha256:40ceed9560dc92178c0c1e1f60a1a9b4494308b7f95fc30bfe2d5515ca17f88d",
+    "sourcePreservation": "REQUIRED",
+    "actualMigration": "NOT_PERFORMED",
+    "authority": "NOT_GRANTED"
+  },
+  "actualProcessorExecution": "NOT_PERFORMED_BY_THIS_SCRIPT"
+}

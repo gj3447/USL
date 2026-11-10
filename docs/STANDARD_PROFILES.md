@@ -35,6 +35,18 @@ CP08 source/version pin과 선택 변경은 [초기 migration](../research/stand
 `--migration research/standard-profiles/fragment-deadline-migration.json` 옵션으로 각각 대조한다.
 기존 definition이나 migration 파일을 덮어쓰지 않고 새 source commit/version/기록을 추가한다.
 
+CP10은 `assessment:rdf-model`, `assessment:rdf-syntax`, `assessment:jsonld-processing`,
+`assessment:lpg`, `assessment:nary`, `technology:S09`의 v2를 추가한다.
+registry revision 4는 기존 78개 definition을 보존한 84개 definition과 74개 active ID를
+갖는다. 실제 domain processor는 `83b89170a9988a7ab9b7a25ff5f8ca86f292dc4f`에 pin하며,
+private process/Worker·공통 process helper·manifest/lock·선택 공식 corpus까지 고정한다.
+기존 `assessment:jsonld-export`의 선언 wrapper는 v1로 따로 유지한다.
+[CP10 migration](../research/standard-profiles/interchange-migration.json)은
+`node --import tsx scripts/record-interchange-profile.ts --check`로 다시 대조한다.
+새 registry reader의 pinned-context 선언 지원이 필요하며, 모르는 mode/version을
+기존 선언 export로 치환하지 않는다. 실제 변환 범위와 거부 조건은
+[domain 교환 계약](STANDARD_INTERCHANGE.md)에 있다.
+
 각 profile은 원래 source record와 그 digest, edition 출처, term·입출력 syntax·operation
 방향, entailment·context 정책, loss report, 자원 allowance, engine/검사 정의 pin,
 version migration 및 후속 책임을 담는다. `origin.record`는 원문 기록이며 나머지 지원
@@ -75,6 +87,13 @@ term의 보존·어휘 사용과 semantic processor를 구별한다. 일반 RDFS
 remote context loading, 규범 전문이 필요한 요청은 현재 해당 근거가 없으면 HOLD다.
 fixture 위임은 `executionContext: REPOSITORY_FIXTURE`로만 선언할 수 있으며 결과도
 `DELEGATION_REQUIRED`다. 자동으로 외부 engine을 실행하지 않는다.
+
+`contextLoading: PINNED`는 `PINNED_CONTEXT_PROCESSOR`와 `PINNED_CONTEXT_ONLY`를
+선언하고 그 연산을 `support.context.operations`에 적은 profile에서만 일치한다.
+CP10의 expand/compact/flatten/to-rdf가 해당하며, from-rdf나 일반 RDF 읽기에
+등록 문서 로딩을 덧붙이면 HOLD다. `REMOTE`는 계속 거부한다. 이는 등록된 문서 bytes를
+쓸 수 있다는 선언 구분으로, 네트워크 fetch 허가가 아니다. 실제 호출에서는 processor가
+독립 expected policy digest·문서 digest·등록 URL 및 요청 한도를 다시 검사한다.
 
 JSON-LD 선언이나 lossy projection에는 `requireLossless: false`와 정확한
 `acknowledgedLossDigest`가 필요하다. 이는 호출자의 선언 확인이며 owner의 실행 동의나

@@ -18,7 +18,7 @@ scratch 1 GiB 이내의 관리형 runner를 사용한다. 같은 가설에서 �
 | CP04 재귀·LFS 패키지 | 명시적 repository binding으로 재귀 이력과 실제 LFS bytes를 묶었다. 관리형 admission이 열린 뒤 Git fixture 13개가 Node 22/24 각각 PASS했다. 타입·declaration도 PASS. dirty/sparse 통합은 별도다. |
 | CP04 선택 workspace | 재귀 dirty·여러 worktree·sparse/split index·충돌/resolve-undo·symlink·LFS의 선택 상태를 독립 복원하는 별도 profile 구현. 새 31개와 기존 33개를 합쳐 Node 22/24 각각 64 PASS, 실제 설치 CLI/SDK gate PASS. 원자 snapshot·stash/reflog·진행 중 명령 재개·새 native owner 활성화는 별도다. |
 | P07 GitHub adapter | 독립 adapter의 mock 경계 18개에 profile/dispatch/agent 연결 14개를 추가했다. Node 22/24 각각 native 묶음 131개와 실제 공개 API/profile 검사 3개 PASS. SDK 설치와 현재 native projection 연결도 PASS. private/Enterprise·운영 owner 인수는 별도다. |
-| CP09 표준 profile registry | 기존 74개 ID/원문 기록을 보존하는 versioned registry와 선택·migration 계약 구현. Node 22/24 각각 순수 계약 검사 12개, 타입·declaration 생성과 baseline 보존 검사 PASS. 74개 표준/제품 구현 완료가 아니다. |
+| CP09 표준 profile registry | 기존 74개 ID/원문과 CP08 v2/v3를 보존하고 CP10의 6개 v2를 추가했다. revision 4에 정의 84개·active ID 74개다. Node 22/24 각각 관련 21 PASS, 타입·build·compiled SDK 선택 검사 PASS. 표준/제품 전체 구현 완료가 아니다. |
 | CP08 fragment | 독립 source/revision/byte pin과 exact/prefix/suffix, code-point/grapheme 경계 기반 검색·명시적 읽기 구현. 수정 후 Node 22/24 각각 관련 51 PASS와 설치 gate PASS. annotation/S37 v1·v2를 보존하고 실제 시간 상한을 보완한 v3를 선택했다. 불완전 검색은 HOLD이며 자동 alias/owner 변경은 없다. |
 | CP10 실제 domain 교환 | RDF 1.1 네 문법·JSON-LD 1.1 다섯 연산·namespace를 갖는 LPG의 domain 변환 구현. 최종 기능 검사 Node 22/24 각각 35 PASS, typecheck/build·실제 설치 SDK/CLI/MCP gate PASS. 중간 tmpfs/bulk 중단은 아래에 보존한다. profile version 연결과 전체 회귀 갱신은 별도다. |
 | CP12 revision DAG | resource/revision/representation 분리, actor incarnation/operation 충돌 보존, 명시적 선택·typed set merge 구현. Node 22/24 각각 21 PASS, 타입·declaration PASS. in-memory 계약이며 실제 장치·durable CAS·peer 인증은 별도다. |
@@ -752,7 +752,23 @@ whitespace 검사는 PASS다. 전체 staged whitespace 검사는 upstream JSON-L
 trailing space·마지막 빈 줄 2건을 보고했다. source hash를 보존하려고 원문을 고치지
 않았으며, 이 원문 파일만 제외한 자체 변경 검사와 구별한다.
 
-다음 단계는 이 구현의 Git source pin을 새 standard profile version에 연결하는 것이다.
+2026-11-10에는 이 구현의 Git source pin을 새 standard profile version에 연결했다.
+`assessment:rdf-model`, `assessment:rdf-syntax`, `assessment:jsonld-processing`,
+`assessment:lpg`, `assessment:nary`, `technology:S09`의 v2는 processor commit
+`83b89170a9988a7ab9b7a25ff5f8ca86f292dc4f`와 정확한 runtime/evidence blob을 가리킨다.
+기존 78개 정의·원래 74개 ID·CP08 이력을 보존한 revision 4이며 정의는 총 84개다.
+원래 JSON-LD declaration export는 v1로 남는다. 새 LOCAL_CONTRACT edition은 기존
+RDF 명세나 ISO abstract를 전문 접근/전체 conformance로 승격하지 않는다.
+
+`PINNED_CONTEXT_PROCESSOR`와 연산 목록을 명시한 경우에만 `contextLoading: PINNED`를
+선택할 수 있다. 네트워크 `REMOTE`는 계속 HOLD이고, 실제 processor는 독립 context
+policy digest를 다시 검사한다. 초기·CP08·CP10 이력/변조 검사와 실제 선택→processor
+호출을 포함한 **21개가 Node 24/22 각각 PASS**했다. 실행
+`21d3d7b358b44d9eb8e69fa169ff022e`에 당시 source 사본·hash·명령·TAP를 보존했다.
+project typecheck, recorder의 strict typecheck, build도 PASS다. compiled SDK에서도
+Node 24.20.0/22.23.4 각각 PINNED 선택 일치·REMOTE HOLD·authority NOT_GRANTED를
+대조했다. registry 선언 자체의 execution/conformance 상태는 NOT_RUN/NOT_ESTABLISHED를
+유지하며, 위 실제 검사와 구별한다. 기존 migration 덮어쓰기는 거부했다.
 이 변경으로 package/code를 소비하는 기존 native/engineering/portable/lineage의 current
 pin 갱신과 새 전체 회귀가 필요하다. 이전 921 PASS는 CP08 고정 후보의 역사적 결과이며
 이번 변경의 전체 회귀로 옮기지 않는다. CP11 및 나머지 미완료 작업은 계속 남아 있다.
