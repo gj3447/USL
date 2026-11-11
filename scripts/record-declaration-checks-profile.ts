@@ -35,7 +35,7 @@ const entries = ["src/integrations/resource-graph.ts", "src/engineering-review.t
 const configuration = ["package.json", "package-lock.json", "tsconfig.json", "tsconfig.build.json"]
 const runtimePaths: string[] = values.check ? recorded.runtimePaths : [...new Set([...sourceClosure(root, entries), ...configuration])].sort()
 if (!Array.isArray(runtimePaths) || runtimePaths.length > 64 || ![...entries, ...configuration, "src/language/digest.ts", "src/contract-core.ts"].every(p => runtimePaths.includes(p)) ||
-    runtimePaths.some(p => typeof p !== "string" || p.split("/").some(x => !x || x === "." || x === "..") || (!/^(?:src|scripts)\/.+\.(?:ts|js)$/u.test(p) && !configuration.includes(p)))) throw new Error("invalid historical runtime source paths")
+    runtimePaths.some(p => typeof p !== "string" || p.split("/").some(x => !x || x === "." || x === "..") || (!/^(?:src|scripts|test)\/.+\.(?:ts|js)$/u.test(p) && !configuration.includes(p)))) throw new Error("invalid historical runtime source paths")
 const suiteFile = "test/standard-declaration-checks.test.ts"
 const evidencePaths = [suiteFile, "test/python-engine-runtime-fixture.ts", "examples/fixtures/resource-graph.json", "research/engineering/catalog.json", "research/engineering/receipt.json", "scripts/requirements-standards.txt"]
 const codePins = runtimePaths.map(pin), evidencePins = evidencePaths.map(pin)
