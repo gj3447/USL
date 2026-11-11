@@ -233,3 +233,64 @@ export function validateQualityMeasurements(input: unknown, options: unknown = {
     return { status: "REJECTED", code: e instanceof Error && e.message.includes("byte budget exceeded") ? "INPUT_LIMIT" : "INVALID_INPUT", at: "/" }
   }
 }
+
+const DCAT = "http://www.w3.org/ns/dcat#", VOID = "http://rdfs.org/ns/void#", XSD = "http://www.w3.org/2001/XMLSchema#"
+const voidCounts = new Set(["triples", "entities", "classes", "properties", "distinctSubjects", "distinctObjects", "documents"].map(n => VOID + n))
+export type DatasetDescriptionRule = "ACCESS_LOCATION_PRESENT" | "LOCATION_IS_IRI" | "DISTRIBUTION_ATTRIBUTED" | "COUNT_IS_NONNEGATIVE_INTEGER" | "BYTE_SIZE_IS_NONNEGATIVE_NUMBER"
+export interface DatasetDescriptionViolation { readonly rule: DatasetDescriptionRule; readonly quad: number }
+export type DatasetDescriptionResult =
+  | { readonly status: "CHECKED"; readonly profile: "urn:usl:dataset-description-export:v1"; readonly conforms: boolean;
+      readonly checkedGraph: RdfGraph; readonly checkedDistributions: number; readonly checkedStatements: number; readonly datasetDigest: string;
+      readonly violations: readonly DatasetDescriptionViolation[];
+      readonly basis: "USL_LOCAL_EXPORT_CONTRACT_NOT_DCAT_OR_VOID_CONFORMANCE"; readonly entailment: "DCAT_DISTRIBUTION_DOMAIN_RANGE_ONLY"; readonly authority: "NOT_GRANTED" }
+  | { readonly status: "REJECTED"; readonly code: string; readonly at: string }
+
+/**
+ * A USL export contract for DCAT distributions and VoID statistics in one graph. DCAT states no cardinality
+ * constraints and VoID is an Interest Group Note, so the presence rules are local. Locations are never fetched.
+ */
+export function validateDatasetDescriptions(input: unknown, options: unknown = {}): DatasetDescriptionResult {
+  try {
+    const limits = measurementOptionsSchema.parse(contractSnapshot(options, 32 * 1024))
+    const d = dataset(contractSnapshot(input, limits.maxInputBytes), limits.maxQuads)
+    const selectedGraph = key(limits.graph)
+    if (!d.graphs.some(g => key(g) === selectedGraph)) return { status: "REJECTED", code: "GRAPH_NOT_AVAILABLE", at: "/graph" }
+    const distributions = new Map<string, { first: number; located: boolean; attributed: boolean }>(), violations: DatasetDescriptionViolation[] = []
+    const dist = (resource: string, index: number) => { let x = distributions.get(resource); if (!x) { x = { first: index, located: false, attributed: false }; distributions.set(resource, x) } return x }
+    let checkedStatements = 0
+    for (const [index, q] of d.quads.entries()) {
+      if (key(q.graph) !== selectedGraph) continue
+      const p = q.predicate.value, s = key(q.subject), o = q.object
+      if (p === RDF + "type") { if (o.termType === "NamedNode" && o.value === DCAT + "Distribution") dist(s, index); continue }
+      if (p === DCAT + "distribution") {
+        checkedStatements++
+        if (o.termType === "Literal") return { status: "REJECTED", code: "DISTRIBUTION_NOT_RESOURCE", at: `/quads/${index}/object` }
+        dist(key(o), index).attributed = true
+      } else if (p === DCAT + "accessURL" || p === DCAT + "downloadURL" || p === VOID + "dataDump") {
+        checkedStatements++
+        const x = p === VOID + "dataDump" ? undefined : dist(s, index)
+        if (o.termType !== "NamedNode") violations.push({ rule: "LOCATION_IS_IRI", quad: index })
+        else if (x) x.located = true
+      } else if (p === DCAT + "byteSize") {
+        checkedStatements++; dist(s, index)
+        const numeric = o.termType === "Literal" && [XSD + "decimal", XSD + "integer", XSD + "nonNegativeInteger"].includes(o.datatype) && /^[+]?(?:[0-9]+(?:[.][0-9]*)?|[.][0-9]+)$/.test(o.value)
+        if (!numeric || (o.datatype !== XSD + "decimal" && !/^[+]?[0-9]+$/.test(o.value))) violations.push({ rule: "BYTE_SIZE_IS_NONNEGATIVE_NUMBER", quad: index })
+      } else if (voidCounts.has(p)) {
+        checkedStatements++
+        if (o.termType !== "Literal" || o.datatype !== XSD + "integer" || !/^[+]?[0-9]+$/.test(o.value)) violations.push({ rule: "COUNT_IS_NONNEGATIVE_INTEGER", quad: index })
+      }
+      if (violations.length > limits.maxViolations) return { status: "REJECTED", code: "VIOLATION_LIMIT", at: `/quads/${index}` }
+    }
+    for (const x of distributions.values()) {
+      if (!x.located) violations.push({ rule: "ACCESS_LOCATION_PRESENT", quad: x.first })
+      if (!x.attributed) violations.push({ rule: "DISTRIBUTION_ATTRIBUTED", quad: x.first })
+      if (violations.length > limits.maxViolations) return { status: "REJECTED", code: "VIOLATION_LIMIT", at: `/quads/${x.first}` }
+    }
+    const result: Extract<DatasetDescriptionResult, { status: "CHECKED" }> = { status: "CHECKED", profile: "urn:usl:dataset-description-export:v1", conforms: violations.length === 0,
+      checkedGraph: limits.graph, checkedDistributions: distributions.size, checkedStatements, datasetDigest: contractDigest(d), violations,
+      basis: "USL_LOCAL_EXPORT_CONTRACT_NOT_DCAT_OR_VOID_CONFORMANCE", entailment: "DCAT_DISTRIBUTION_DOMAIN_RANGE_ONLY", authority: "NOT_GRANTED" }
+    return freezeContract(result)
+  } catch (e) {
+    return { status: "REJECTED", code: e instanceof Error && e.message.includes("byte budget exceeded") ? "INPUT_LIMIT" : "INVALID_INPUT", at: "/" }
+  }
+}

@@ -76,6 +76,35 @@ are not dereferenced or judged; presence is not evidence that a measurement is t
 DCAT and VoID descriptions are not covered, and the registry entry for the catalog
 item remains unsupported.
 
+## Dataset description export contract
+
+`validateDatasetDescriptions(dataset, { graph })` covers the DCAT/VoID part of the
+catalog item. [DCAT 3](https://www.w3.org/TR/vocab-dcat-3/) (W3C Recommendation
+2024-08-22) says "Except where specifically indicated, DCAT does not provide
+cardinality constraints", and [VoID](https://www.w3.org/TR/void/) is an Interest Group
+Note (2011-03-03). The presence rules are therefore USL-local and the result says
+`USL_LOCAL_EXPORT_CONTRACT_NOT_DCAT_OR_VOID_CONFORMANCE`.
+
+A distribution is a resource typed `dcat:Distribution`, the object of
+`dcat:distribution`, or the subject of `dcat:accessURL`/`downloadURL`/`byteSize`
+(declared domains and range). Each needs at least one IRI-valued access or download
+location and at least one `dcat:distribution` link from a describing resource.
+`void:dataDump` must be an IRI. The seven VoID count properties must be non-negative
+`xsd:integer` literals (their declared range; non-negativity is local), and
+`dcat:byteSize` a non-negative `xsd:decimal`/`integer`/`nonNegativeInteger` literal.
+Locations are never fetched; a present IRI is not evidence that data exists there.
+Domain/range values for four DCAT properties came from a summarized read of the
+ontology file, not verbatim text. Catalog membership, DCAT versioning, data services
+and VoID linksets are not checked.
+
+## Delegated and unsupported CP19 items
+
+USL does not implement CSVW, R2RML or RML processors, and it is not an LDP server.
+Tabular mapping belongs to an owner-selected processor whose output enters USL as a
+CP10 RDF dataset; until such an engine is actually registered and pinned, the registry
+keeps these items unsupported with the reason recorded, instead of declaring a
+delegation that no engine backs. LDP HTTP semantics stay with the owning service.
+
 ## Local loop execution
 
 The existing loop-engineering CLI is an optional development tool, not a runtime

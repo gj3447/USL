@@ -101,3 +101,38 @@ test("CP19 quality measurement: other observations, graphs and malformed links s
   assert.deepEqual(qm([...full(), Q(M, DQ + "isMeasurementOf", L("metric"))]), { code: "METRIC_NOT_RESOURCE" })
   assert.deepEqual(qm(full(), { graph: G }), { code: "GRAPH_NOT_AVAILABLE" })
 })
+
+// Expected values follow the documented USL export contract; DCAT/VoID set no cardinalities.
+import { validateDatasetDescriptions } from "../src/addons/standard-profile-adapters.js"
+const DC = "http://www.w3.org/ns/dcat#", VD = "http://rdfs.org/ns/void#"
+const dd = (quads: Parameters<typeof data>[0], options: unknown = {}) => {
+  const r = validateDatasetDescriptions(data(quads), options)
+  return r.status === "CHECKED" ? { n: r.checkedDistributions, rules: r.violations.map(v => v.rule) } : { code: r.code }
+}
+const okDist = [Q(N("urn:ds"), DC + "distribution", N("urn:dist")), Q(N("urn:dist"), DC + "downloadURL", N("https://example.invalid/data.nq")),
+  Q(N("urn:dist"), DC + "byteSize", L("5120", XD + "nonNegativeInteger")), Q(N("urn:ds"), VD + "triples", L("1000", XD + "integer")), Q(N("urn:ds"), VD + "dataDump", N("https://example.invalid/dump"))]
+test("CP19 dataset description: an attributed distribution with an IRI location and integer statistics conforms", () => {
+  const r = validateDatasetDescriptions(data(okDist))
+  assert.equal(r.status, "CHECKED"); if (r.status !== "CHECKED") return
+  assert.equal(r.conforms, true); assert.equal(r.checkedDistributions, 1); assert.equal(r.basis, "USL_LOCAL_EXPORT_CONTRACT_NOT_DCAT_OR_VOID_CONFORMANCE")
+  assert.deepEqual(dd([Q(N("urn:ds"), DC + "distribution", N("urn:dist")), Q(N("urn:dist"), DC + "accessURL", N("https://example.invalid/landing")), Q(N("urn:dist"), DC + "byteSize", L("1.5", XD + "decimal"))]), { n: 1, rules: [] })
+  assert.deepEqual(dd([Q(N("urn:ds"), "http://purl.org/dc/terms/title", L("no distributions"))]), { n: 0, rules: [] })
+})
+test("CP19 dataset description: unlocated, orphan and literal-located distributions are reported", () => {
+  assert.deepEqual(dd([Q(N("urn:ds"), DC + "distribution", N("urn:dist"))]), { n: 1, rules: ["ACCESS_LOCATION_PRESENT"] })
+  assert.deepEqual(dd([Q(N("urn:dist"), TYPE, N(DC + "Distribution")), Q(N("urn:dist"), DC + "accessURL", N("https://example.invalid/x"))]), { n: 1, rules: ["DISTRIBUTION_ATTRIBUTED"] })
+  assert.deepEqual(dd([Q(N("urn:ds"), DC + "distribution", N("urn:dist")), Q(N("urn:dist"), DC + "downloadURL", L("https://example.invalid/x"))]), { n: 1, rules: ["LOCATION_IS_IRI", "ACCESS_LOCATION_PRESENT"] })
+  assert.deepEqual(dd([Q(N("urn:ds"), DC + "distribution", N("urn:dist")), Q(N("urn:dist"), DC + "accessURL", B("b"))]).rules, ["LOCATION_IS_IRI", "ACCESS_LOCATION_PRESENT"])
+  assert.deepEqual(dd([Q(N("urn:ds"), VD + "dataDump", L("dump.nt"))]).rules, ["LOCATION_IS_IRI"])
+})
+test("CP19 dataset description: counts and sizes must be non-negative numbers of the declared kind", () => {
+  for (const bad of [L("-1", XD + "integer"), L("12"), L("1e3", XD + "integer"), L("1.0", XD + "integer"), N("urn:x") as never]) assert.deepEqual(dd([Q(N("urn:ds"), VD + "triples", bad)]).rules, ["COUNT_IS_NONNEGATIVE_INTEGER"], JSON.stringify(bad))
+  for (const bad of [L("-5", XD + "decimal"), L("big"), L("1.5", XD + "integer"), L("NaN", XD + "decimal")]) assert.deepEqual(dd([...okDist.slice(0, 2), Q(N("urn:dist"), DC + "byteSize", bad)]).rules, ["BYTE_SIZE_IS_NONNEGATIVE_NUMBER"], JSON.stringify(bad))
+  assert.deepEqual(dd([Q(N("urn:ds"), VD + "entities", L("0", XD + "integer")), Q(N("urn:ds"), VD + "documents", L("7", XD + "integer"))]).rules, [])
+})
+test("CP19 dataset description: graphs stay separate and malformed links are rejected", () => {
+  const G = N("urn:g")
+  assert.deepEqual(dd([Q(N("urn:ds"), DC + "distribution", N("urn:dist")), Q(N("urn:dist"), DC + "accessURL", N("https://example.invalid/x"), G)]).rules, ["ACCESS_LOCATION_PRESENT"])
+  assert.deepEqual(dd([Q(N("urn:ds"), DC + "distribution", L("dist"))]), { code: "DISTRIBUTION_NOT_RESOURCE" })
+  assert.deepEqual(dd(okDist, { graph: G }), { code: "GRAPH_NOT_AVAILABLE" })
+})
