@@ -209,3 +209,26 @@ Revision 9는 CP19의 나머지 항목을 기록했다(기존 100개를 보존�
 v2는 처리기·서버를 구현하지 않는다는 2026-11-11 결정과 이유를 적고 UNSUPPORTED/RESEARCH_REQUIRED를
 유지한다. 실제 등록·고정된 엔진이 없으므로 위임으로 선언하지 않았다. 기록기는
 `scripts/record-cp19-vocabulary-profile.ts`, 이전 기록은 `cp19-vocabulary-migration.json`이다.
+
+## 74개 항목의 실행 기반 판정 (CP20 첫 단위)
+
+`node --import tsx scripts/validate-standard-profiles.ts`는 registry의 active 74개 항목이 가리키는
+suite 파일을 실제로 실행하고, 현재 engineering receipt의 control 반례 결과를 읽어 항목별 판정을
+[기록](../research/completion-execution/standard-profiles.json)한다. `--check`는 시험을 다시
+돌리지 않고 기록된 근거에서 판정을 재계산해 대조하며, registry나 fixture가 바뀌면 실패한다.
+[2026-10-03 조사 문서](STANDARDS_COVERAGE.md)는 생성된 과거 감사이므로 수정하지 않았다.
+
+기준 `369e03c`, registry revision 9, Node v24.20.0 / linux:
+
+| 판정 | 수 | 뜻 |
+|---|---:|---|
+| BOUNDED_LOCAL_EVIDENCE_PASS | 27 | 범위 한정 구현이며 연결된 저장소 시험·control 반례가 모두 통과 |
+| DELEGATED_FIXTURE_EVIDENCE_PASS | 7 | 등록 엔진 위임이며 저장소 fixture 대조가 통과 |
+| HOLD | 3 | 구현으로 선언됐지만 실행 가능한 근거가 없음(`check:jsonld-export`, `check:prov`, `check:practice`가 미구현) |
+| NOT_SUPPORTED | 3 | 미지원(GQL, tabular, LDP) |
+| NOT_ESTABLISHED | 34 | 조사 필요 상태의 기술 항목 |
+
+실행한 suite 파일 8개는 모두 PASS(합계 225개 시험), control 반례 25개 PASS다.
+모든 항목의 `independentConformance`는 NOT_ESTABLISHED다. PASS는 저장소 자체 시험의 통과이며
+공식 적합성·표준 상위호환이 아니다. 판정 규칙은 실패·skip·취소·빈 실행·누락 근거를 PASS로
+올리지 않으며 [반례 시험](../test/validate-standard-profiles.test.ts)으로 확인한다.

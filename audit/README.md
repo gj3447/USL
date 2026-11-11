@@ -1,5 +1,15 @@
 # 검증 기록
 
+## 2026-11-11 CP20 첫 단위 — 74개 항목의 실행 기반 판정
+
+engineering control 반례 25개를 현재 소스에서 다시 실행해 전부 PASS였고(stale receipt 갱신),
+`scripts/validate-standard-profiles.ts`로 registry suite 파일 8개를 실행했다(3분 28초, 합계
+225 PASS / 0 FAIL). 74개 판정: 범위 한정 PASS 27, 위임 fixture PASS 7,
+HOLD 3, 미지원 3, 미확립 34. HOLD는 JSON-LD 선언 export·PROV-O·그래프 실무 항목으로, 구현으로
+선언돼 있으나 연결된 `check:*`가 실행 가능한 검사로 존재하지 않는다. 독립 적합성은 모든 항목
+NOT_ESTABLISHED다. 판정 규칙 반례 시험 4개 PASS, `tsc --noEmit` 오류 없음.
+남음: HOLD 3건의 실제 검사 연결, 항목별 공식 suite 근거(CP20-1의 나머지), Node 22.
+
 ## 2026-11-11 CP19 통합 시점 — 전체 회귀와 native 근거 재실행
 
 `38002ed`에서 Node 24.20.0 전체 회귀(직접 실행 3분 51초): **1,132개 중 1,131 PASS / 1 FAIL**.

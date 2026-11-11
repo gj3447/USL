@@ -1,0 +1,2336 @@
+{
+ "schema": "usl-standard-profile-verdicts/v1",
+ "authority": "SECONDARY_AI",
+ "sourceCommit": "369e03c3b8cb1956a1678b90f0f9db897a4fb69f",
+ "recordedAt": "2026-11-11T04:21:25.385Z",
+ "environment": {
+  "node": "v24.20.0",
+  "platform": "linux",
+  "arch": "x64"
+ },
+ "registry": {
+  "path": "research/standard-profiles/registry.json",
+  "revision": 9,
+  "byteDigest": "sha256:42df9ceab071239feef313bc76aee0db407a7a469f1ba9fddcc88d4a35c8a36a"
+ },
+ "claim": "LOCAL_EXECUTION_OF_REPOSITORY_SUITES_ONLY",
+ "independentConformance": "NOT_ESTABLISHED_FOR_ANY_ITEM",
+ "files": [
+  {
+   "path": "test/cli-package-bin.integration.ts",
+   "exit": 0,
+   "tests": 1,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0,
+   "cancelled": 0,
+   "todo": 0
+  },
+  {
+   "path": "test/fragment-bindings.test.ts",
+   "exit": 0,
+   "tests": 28,
+   "pass": 28,
+   "fail": 0,
+   "skipped": 0,
+   "cancelled": 0,
+   "todo": 0
+  },
+  {
+   "path": "test/fragment-local.test.ts",
+   "exit": 0,
+   "tests": 7,
+   "pass": 7,
+   "fail": 0,
+   "skipped": 0,
+   "cancelled": 0,
+   "todo": 0
+  },
+  {
+   "path": "test/graph-engine-adapter.test.ts",
+   "exit": 0,
+   "tests": 16,
+   "pass": 16,
+   "fail": 0,
+   "skipped": 0,
+   "cancelled": 0,
+   "todo": 0
+  },
+  {
+   "path": "test/graph-engine-rdflib.test.ts",
+   "exit": 0,
+   "tests": 18,
+   "pass": 18,
+   "fail": 0,
+   "skipped": 0,
+   "cancelled": 0,
+   "todo": 0
+  },
+  {
+   "path": "test/rdf-canonical-digest.test.ts",
+   "exit": 0,
+   "tests": 98,
+   "pass": 98,
+   "fail": 0,
+   "skipped": 0,
+   "cancelled": 0,
+   "todo": 0
+  },
+  {
+   "path": "test/standard-interchange.test.ts",
+   "exit": 0,
+   "tests": 37,
+   "pass": 37,
+   "fail": 0,
+   "skipped": 0,
+   "cancelled": 0,
+   "todo": 0
+  },
+  {
+   "path": "test/standard-profile-adapters.test.ts",
+   "exit": 0,
+   "tests": 20,
+   "pass": 20,
+   "fail": 0,
+   "skipped": 0,
+   "cancelled": 0,
+   "todo": 0
+  }
+ ],
+ "controls": {
+  "receiptCurrent": true,
+  "receiptDigest": "sha256:72c836cd432d49e4019664b2095a59d2dc622cb51197038cb5789b27fa3f84c0",
+  "cases": [
+   {
+    "id": "role-type",
+    "control": "C01",
+    "status": "PASS"
+   },
+   {
+    "id": "roles-and-unknown-meaning",
+    "control": "C01",
+    "status": "PASS"
+   },
+   {
+    "id": "unit-and-revision",
+    "control": "C02",
+    "status": "PASS"
+   },
+   {
+    "id": "input-unit",
+    "control": "C02",
+    "status": "PASS"
+   },
+   {
+    "id": "authority",
+    "control": "C03",
+    "status": "PASS"
+   },
+   {
+    "id": "host-catalog-preflight",
+    "control": "C03",
+    "status": "PASS"
+   },
+   {
+    "id": "schema-and-budget",
+    "control": "C04",
+    "status": "PASS"
+   },
+   {
+    "id": "unsupported-schema",
+    "control": "C04",
+    "status": "PASS"
+   },
+   {
+    "id": "stale-pins",
+    "control": "C05",
+    "status": "PASS"
+   },
+   {
+    "id": "profile-drift",
+    "control": "C05",
+    "status": "PASS"
+   },
+   {
+    "id": "mapping-loss",
+    "control": "C06",
+    "status": "PASS"
+   },
+   {
+    "id": "bounded-discovery",
+    "control": "C07",
+    "status": "PASS"
+   },
+   {
+    "id": "catalog-discovery-scope",
+    "control": "C07",
+    "status": "PASS"
+   },
+   {
+    "id": "executor-outcome",
+    "control": "C08",
+    "status": "PASS"
+   },
+   {
+    "id": "timeout",
+    "control": "C08",
+    "status": "PASS"
+   },
+   {
+    "id": "unsupported-subscribe",
+    "control": "C08",
+    "status": "PASS"
+   },
+   {
+    "id": "immutable-owner-policy",
+    "control": "C03",
+    "status": "PASS"
+   },
+   {
+    "id": "mcp-annotations",
+    "control": "C09",
+    "status": "PASS"
+   },
+   {
+    "id": "inventory-gaps",
+    "control": "C09",
+    "status": "PASS"
+   },
+   {
+    "id": "inventory-positive",
+    "control": "C09",
+    "status": "PASS"
+   },
+   {
+    "id": "declaration-not-truth",
+    "control": "C10",
+    "status": "PASS"
+   },
+   {
+    "id": "identity-and-roles",
+    "control": "C11",
+    "status": "PASS"
+   },
+   {
+    "id": "nary-and-standard-export",
+    "control": "C12",
+    "status": "PASS"
+   },
+   {
+    "id": "profile-invalid-json",
+    "control": "C01",
+    "status": "PASS"
+   },
+   {
+    "id": "receipt-evidence-gate",
+    "control": "C10",
+    "status": "PASS"
+   }
+  ]
+ },
+ "totals": {
+  "BOUNDED_LOCAL_EVIDENCE_PASS": 27,
+  "HOLD": 3,
+  "DELEGATED_FIXTURE_EVIDENCE_PASS": 7,
+  "NOT_SUPPORTED": 3,
+  "NOT_ESTABLISHED": 34
+ },
+ "items": [
+  {
+   "coverageId": "assessment:rdf-model",
+   "kind": "ASSESSMENT",
+   "title": "RDF 1.1 graph / dataset / term model",
+   "profileId": "urn:usl:standard-profile:assessment%3Ardf-model",
+   "version": 3,
+   "profileDigest": "sha256:26137236f8599b30bd6107cf1c3d79bcf920214785ac42fdf9ab922adc15cbce",
+   "disposition": "IMPLEMENTED_BOUNDED",
+   "verdict": "BOUNDED_LOCAL_EVIDENCE_PASS",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "LOSSLESS_WITHIN_PROFILE",
+   "evidence": [
+    {
+     "kind": "TEST_FILE",
+     "ref": "test/standard-interchange.test.ts",
+     "status": "PASS",
+     "tests": 37,
+     "pass": 37
+    },
+    {
+     "kind": "TEST_FILE",
+     "ref": "test/cli-package-bin.integration.ts",
+     "status": "PASS",
+     "tests": 1,
+     "pass": 1
+    },
+    {
+     "kind": "FIXTURE_DATA",
+     "ref": "research/standard-interchange/corpus.json",
+     "status": "PRESENT",
+     "digest": "sha256:ebe29ddf69703579e212f3690bb78fe1132bdc4f7b9680aaba8a5a351734a68f"
+    }
+   ]
+  },
+  {
+   "coverageId": "assessment:rdf-syntax",
+   "kind": "ASSESSMENT",
+   "title": "Turtle / N-Triples / N-Quads / TriG / RDF/XML",
+   "profileId": "urn:usl:standard-profile:assessment%3Ardf-syntax",
+   "version": 3,
+   "profileDigest": "sha256:e780d2bba0809fb7fef26edd4a1aa636d3cd4863a5dd1f23e2ed10ba97009c88",
+   "disposition": "IMPLEMENTED_BOUNDED",
+   "verdict": "BOUNDED_LOCAL_EVIDENCE_PASS",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "LOSSLESS_WITHIN_PROFILE",
+   "evidence": [
+    {
+     "kind": "TEST_FILE",
+     "ref": "test/standard-interchange.test.ts",
+     "status": "PASS",
+     "tests": 37,
+     "pass": 37
+    },
+    {
+     "kind": "TEST_FILE",
+     "ref": "test/cli-package-bin.integration.ts",
+     "status": "PASS",
+     "tests": 1,
+     "pass": 1
+    },
+    {
+     "kind": "FIXTURE_DATA",
+     "ref": "research/standard-interchange/corpus.json",
+     "status": "PRESENT",
+     "digest": "sha256:ebe29ddf69703579e212f3690bb78fe1132bdc4f7b9680aaba8a5a351734a68f"
+    }
+   ]
+  },
+  {
+   "coverageId": "assessment:jsonld-export",
+   "kind": "ASSESSMENT",
+   "title": "JSON-LD 1.1 선언 export",
+   "profileId": "urn:usl:standard-profile:assessment%3Ajsonld-export",
+   "version": 1,
+   "profileDigest": "sha256:5ef909131bdfdd4423dd9c7402e8900c7022ec76a59cdaa0751597638ba605c8",
+   "disposition": "IMPLEMENTED_BOUNDED",
+   "verdict": "HOLD",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "DECLARATION_ONLY",
+   "evidence": [
+    {
+     "kind": "UNIMPLEMENTED_CHECK",
+     "ref": "check:jsonld-export",
+     "status": "NOT_RUN"
+    }
+   ],
+   "reason": "Meaning IRI와 역할을 기록하지만 원래 domain predicate triple을 직접 주장하지 않는다. 이것은 설계된 선언 projection이다."
+  },
+  {
+   "coverageId": "assessment:jsonld-processing",
+   "kind": "ASSESSMENT",
+   "title": "JSON-LD expansion / compaction / flattening / RDF conversion / framing",
+   "profileId": "urn:usl:standard-profile:assessment%3Ajsonld-processing",
+   "version": 3,
+   "profileDigest": "sha256:c46c66ac4ebf40bd29249a355634e6780681bb682a825c399a1b844aa696b49b",
+   "disposition": "IMPLEMENTED_BOUNDED",
+   "verdict": "BOUNDED_LOCAL_EVIDENCE_PASS",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "LOSSLESS_WITHIN_PROFILE",
+   "evidence": [
+    {
+     "kind": "TEST_FILE",
+     "ref": "test/standard-interchange.test.ts",
+     "status": "PASS",
+     "tests": 37,
+     "pass": 37
+    },
+    {
+     "kind": "TEST_FILE",
+     "ref": "test/cli-package-bin.integration.ts",
+     "status": "PASS",
+     "tests": 1,
+     "pass": 1
+    },
+    {
+     "kind": "FIXTURE_DATA",
+     "ref": "research/standard-interchange/corpus.json",
+     "status": "PRESENT",
+     "digest": "sha256:ebe29ddf69703579e212f3690bb78fe1132bdc4f7b9680aaba8a5a351734a68f"
+    }
+   ]
+  },
+  {
+   "coverageId": "assessment:rdfc",
+   "kind": "ASSESSMENT",
+   "title": "RDFC-1.0 canonicalization",
+   "profileId": "urn:usl:standard-profile:assessment%3Ardfc",
+   "version": 2,
+   "profileDigest": "sha256:c1658b90237d19be44f8b7651dadeafd7e689c9930cd2b02719cc2dff6df62ee",
+   "disposition": "IMPLEMENTED_BOUNDED",
+   "verdict": "BOUNDED_LOCAL_EVIDENCE_PASS",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "LOSSLESS_WITHIN_PROFILE",
+   "evidence": [
+    {
+     "kind": "TEST_FILE",
+     "ref": "test/rdf-canonical-digest.test.ts",
+     "status": "PASS",
+     "tests": 98,
+     "pass": 98
+    },
+    {
+     "kind": "TEST_FILE",
+     "ref": "test/cli-package-bin.integration.ts",
+     "status": "PASS",
+     "tests": 1,
+     "pass": 1
+    },
+    {
+     "kind": "FIXTURE_DATA",
+     "ref": "research/rdf-canonicalization/corpus.json",
+     "status": "PRESENT",
+     "digest": "sha256:a0d2ffd80b47192963a2aa31f81111c3c75983f8137e1420dfb7073b2e1298b6"
+    }
+   ]
+  },
+  {
+   "coverageId": "assessment:rdfs",
+   "kind": "ASSESSMENT",
+   "title": "RDF/RDFS semantics / subclass / domain / range",
+   "profileId": "urn:usl:standard-profile:assessment%3Ardfs",
+   "version": 2,
+   "profileDigest": "sha256:2de76c2c0324151825ba519383b4c34f152f9cb293e801238b908e5fda2c3ce0",
+   "disposition": "DELEGATED_OWNER_RUNTIME",
+   "verdict": "DELEGATED_FIXTURE_EVIDENCE_PASS",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "LOSSLESS_WITHIN_PROFILE",
+   "evidence": [
+    {
+     "kind": "TEST_FILE",
+     "ref": "test/graph-engine-adapter.test.ts",
+     "status": "PASS",
+     "tests": 16,
+     "pass": 16
+    },
+    {
+     "kind": "TEST_FILE",
+     "ref": "test/graph-engine-rdflib.test.ts",
+     "status": "PASS",
+     "tests": 18,
+     "pass": 18
+    },
+    {
+     "kind": "TEST_FILE",
+     "ref": "test/cli-package-bin.integration.ts",
+     "status": "PASS",
+     "tests": 1,
+     "pass": 1
+    }
+   ]
+  },
+  {
+   "coverageId": "assessment:owl",
+   "kind": "ASSESSMENT",
+   "title": "OWL 2 profiles / reasoning",
+   "profileId": "urn:usl:standard-profile:assessment%3Aowl",
+   "version": 2,
+   "profileDigest": "sha256:fe777b3dba6d218bcc567d9c97d616a7bbf838b58fcfc70cd25aba5df06b0799",
+   "disposition": "DELEGATED_OWNER_RUNTIME",
+   "verdict": "DELEGATED_FIXTURE_EVIDENCE_PASS",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "LOSSLESS_WITHIN_PROFILE",
+   "evidence": [
+    {
+     "kind": "TEST_FILE",
+     "ref": "test/graph-engine-adapter.test.ts",
+     "status": "PASS",
+     "tests": 16,
+     "pass": 16
+    },
+    {
+     "kind": "TEST_FILE",
+     "ref": "test/graph-engine-rdflib.test.ts",
+     "status": "PASS",
+     "tests": 18,
+     "pass": 18
+    },
+    {
+     "kind": "TEST_FILE",
+     "ref": "test/cli-package-bin.integration.ts",
+     "status": "PASS",
+     "tests": 1,
+     "pass": 1
+    }
+   ]
+  },
+  {
+   "coverageId": "assessment:shacl",
+   "kind": "ASSESSMENT",
+   "title": "SHACL shape validation",
+   "profileId": "urn:usl:standard-profile:assessment%3Ashacl",
+   "version": 2,
+   "profileDigest": "sha256:7393a7509614303fce64f53d12aeb2baf94df790828bdb5324947c14d1056a5e",
+   "disposition": "DELEGATED_OWNER_RUNTIME",
+   "verdict": "DELEGATED_FIXTURE_EVIDENCE_PASS",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "LOSSLESS_WITHIN_PROFILE",
+   "evidence": [
+    {
+     "kind": "TEST_FILE",
+     "ref": "test/graph-engine-adapter.test.ts",
+     "status": "PASS",
+     "tests": 16,
+     "pass": 16
+    },
+    {
+     "kind": "TEST_FILE",
+     "ref": "test/graph-engine-rdflib.test.ts",
+     "status": "PASS",
+     "tests": 18,
+     "pass": 18
+    },
+    {
+     "kind": "TEST_FILE",
+     "ref": "test/cli-package-bin.integration.ts",
+     "status": "PASS",
+     "tests": 1,
+     "pass": 1
+    }
+   ]
+  },
+  {
+   "coverageId": "assessment:sparql-query",
+   "kind": "ASSESSMENT",
+   "title": "SPARQL 1.1 Query",
+   "profileId": "urn:usl:standard-profile:assessment%3Asparql-query",
+   "version": 2,
+   "profileDigest": "sha256:78d23063ff630bc4942df386034b4dd13e65bc20c936570195a679eff7d95007",
+   "disposition": "DELEGATED_OWNER_RUNTIME",
+   "verdict": "DELEGATED_FIXTURE_EVIDENCE_PASS",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "LOSSLESS_WITHIN_PROFILE",
+   "evidence": [
+    {
+     "kind": "TEST_FILE",
+     "ref": "test/graph-engine-adapter.test.ts",
+     "status": "PASS",
+     "tests": 16,
+     "pass": 16
+    },
+    {
+     "kind": "TEST_FILE",
+     "ref": "test/graph-engine-rdflib.test.ts",
+     "status": "PASS",
+     "tests": 18,
+     "pass": 18
+    },
+    {
+     "kind": "TEST_FILE",
+     "ref": "test/cli-package-bin.integration.ts",
+     "status": "PASS",
+     "tests": 1,
+     "pass": 1
+    }
+   ]
+  },
+  {
+   "coverageId": "assessment:sparql-update",
+   "kind": "ASSESSMENT",
+   "title": "SPARQL Update / Protocol / Graph Store",
+   "profileId": "urn:usl:standard-profile:assessment%3Asparql-update",
+   "version": 2,
+   "profileDigest": "sha256:13c6194da37a41c0a1eef04df7783614aa76fa198b9a2403d5a0e5bdec092dd3",
+   "disposition": "DELEGATED_OWNER_RUNTIME",
+   "verdict": "DELEGATED_FIXTURE_EVIDENCE_PASS",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "LOSSLESS_WITHIN_PROFILE",
+   "evidence": [
+    {
+     "kind": "TEST_FILE",
+     "ref": "test/graph-engine-adapter.test.ts",
+     "status": "PASS",
+     "tests": 16,
+     "pass": 16
+    },
+    {
+     "kind": "TEST_FILE",
+     "ref": "test/graph-engine-rdflib.test.ts",
+     "status": "PASS",
+     "tests": 18,
+     "pass": 18
+    },
+    {
+     "kind": "TEST_FILE",
+     "ref": "test/cli-package-bin.integration.ts",
+     "status": "PASS",
+     "tests": 1,
+     "pass": 1
+    }
+   ]
+  },
+  {
+   "coverageId": "assessment:sparql-results",
+   "kind": "ASSESSMENT",
+   "title": "SPARQL JSON/XML/CSV/TSV results / entailment regimes",
+   "profileId": "urn:usl:standard-profile:assessment%3Asparql-results",
+   "version": 2,
+   "profileDigest": "sha256:4b6636a16f148bb26aad4e634a1d0b74c5f895c54e450c211e0e72a89458da51",
+   "disposition": "DELEGATED_OWNER_RUNTIME",
+   "verdict": "DELEGATED_FIXTURE_EVIDENCE_PASS",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "LOSSLESS_WITHIN_PROFILE",
+   "evidence": [
+    {
+     "kind": "TEST_FILE",
+     "ref": "test/graph-engine-adapter.test.ts",
+     "status": "PASS",
+     "tests": 16,
+     "pass": 16
+    },
+    {
+     "kind": "TEST_FILE",
+     "ref": "test/graph-engine-rdflib.test.ts",
+     "status": "PASS",
+     "tests": 18,
+     "pass": 18
+    },
+    {
+     "kind": "TEST_FILE",
+     "ref": "test/cli-package-bin.integration.ts",
+     "status": "PASS",
+     "tests": 1,
+     "pass": 1
+    }
+   ]
+  },
+  {
+   "coverageId": "assessment:lpg",
+   "kind": "ASSESSMENT",
+   "title": "Property graph data projection",
+   "profileId": "urn:usl:standard-profile:assessment%3Alpg",
+   "version": 3,
+   "profileDigest": "sha256:85c477732bbbc76fc38ab2400f7b264f3bf515a1b2492bb95d1f85ff6ff77f5e",
+   "disposition": "IMPLEMENTED_BOUNDED",
+   "verdict": "BOUNDED_LOCAL_EVIDENCE_PASS",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "LOSSLESS_WITHIN_PROFILE",
+   "evidence": [
+    {
+     "kind": "TEST_FILE",
+     "ref": "test/standard-interchange.test.ts",
+     "status": "PASS",
+     "tests": 37,
+     "pass": 37
+    },
+    {
+     "kind": "TEST_FILE",
+     "ref": "test/cli-package-bin.integration.ts",
+     "status": "PASS",
+     "tests": 1,
+     "pass": 1
+    },
+    {
+     "kind": "FIXTURE_DATA",
+     "ref": "research/standard-interchange/corpus.json",
+     "status": "PRESENT",
+     "digest": "sha256:ebe29ddf69703579e212f3690bb78fe1132bdc4f7b9680aaba8a5a351734a68f"
+    }
+   ]
+  },
+  {
+   "coverageId": "assessment:gql",
+   "kind": "ASSESSMENT",
+   "title": "ISO GQL / SQL PGQ language processing",
+   "profileId": "urn:usl:standard-profile:assessment%3Agql",
+   "version": 1,
+   "profileDigest": "sha256:65c61cd7c9d37dac25879d4bae6c40434ca6d327b0de2a68bdd8015c647df830",
+   "disposition": "UNSUPPORTED",
+   "verdict": "NOT_SUPPORTED",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "UNKNOWN",
+   "evidence": [
+    {
+     "kind": "UNIMPLEMENTED_CHECK",
+     "ref": "check:gql",
+     "status": "NOT_RUN"
+    }
+   ],
+   "reason": "GQL/SQL-PGQ query·schema·mutation engine이 아니다. ISO 규범 전문 미열람으로 조항별 적합성은 평가하지 않았다."
+  },
+  {
+   "coverageId": "assessment:prov",
+   "kind": "ASSESSMENT",
+   "title": "PROV-O provenance",
+   "profileId": "urn:usl:standard-profile:assessment%3Aprov",
+   "version": 1,
+   "profileDigest": "sha256:a8f8b863fc6f9f4ede0d911e79dbefa5005582a45e91cedd5d49caeb7e1208ee",
+   "disposition": "IMPLEMENTED_BOUNDED",
+   "verdict": "HOLD",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "DECLARATION_ONLY",
+   "evidence": [
+    {
+     "kind": "UNIMPLEMENTED_CHECK",
+     "ref": "check:prov",
+     "status": "NOT_RUN"
+    }
+   ],
+   "reason": "선택한 출처 어휘 사용이며 모든 PROV 제약·외부 증언의 진실성 검증은 제공하지 않는다."
+  },
+  {
+   "coverageId": "assessment:skos",
+   "kind": "ASSESSMENT",
+   "title": "SKOS concepts / schemes / mapping",
+   "profileId": "urn:usl:standard-profile:assessment%3Askos",
+   "version": 2,
+   "profileDigest": "sha256:8b0c7b5c9813e07e68065caf5eb4cafd8daee5997963801fac37cf14ea3ad7a4",
+   "disposition": "IMPLEMENTED_BOUNDED",
+   "verdict": "BOUNDED_LOCAL_EVIDENCE_PASS",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "NO_TRANSFORM",
+   "evidence": [
+    {
+     "kind": "TEST_FILE",
+     "ref": "test/standard-profile-adapters.test.ts",
+     "status": "PASS",
+     "tests": 20,
+     "pass": 20
+    },
+    {
+     "kind": "FIXTURE_DATA",
+     "ref": "test/fixtures/standard-profile-adapters/eval.json",
+     "status": "PRESENT",
+     "digest": "sha256:96b04453412eefd2f00a8de79010d8dbbdfc26c88b014f8b8d0722b562937e06"
+    }
+   ]
+  },
+  {
+   "coverageId": "assessment:catalog",
+   "kind": "ASSESSMENT",
+   "title": "DCAT / DQV / VoID",
+   "profileId": "urn:usl:standard-profile:assessment%3Acatalog",
+   "version": 2,
+   "profileDigest": "sha256:7aea678cfe3c97ac3b4235dab0d010da056aa827932e2a21f8c228724e7814e6",
+   "disposition": "IMPLEMENTED_BOUNDED",
+   "verdict": "BOUNDED_LOCAL_EVIDENCE_PASS",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "NO_TRANSFORM",
+   "evidence": [
+    {
+     "kind": "TEST_FILE",
+     "ref": "test/standard-profile-adapters.test.ts",
+     "status": "PASS",
+     "tests": 20,
+     "pass": 20
+    }
+   ]
+  },
+  {
+   "coverageId": "assessment:tabular",
+   "kind": "ASSESSMENT",
+   "title": "R2RML / CSVW ingestion",
+   "profileId": "urn:usl:standard-profile:assessment%3Atabular",
+   "version": 2,
+   "profileDigest": "sha256:f4efe377405858eaa779fed90a6704f20017e204b8056ab189a2c540cdf46d97",
+   "disposition": "UNSUPPORTED",
+   "verdict": "NOT_SUPPORTED",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "UNKNOWN",
+   "evidence": [
+    {
+     "kind": "UNIMPLEMENTED_CHECK",
+     "ref": "check:tabular",
+     "status": "NOT_RUN"
+    }
+   ],
+   "reason": "No tabular processor is registered, pinned or tested, so this is not a delegation declaration. NULL, empty string, dialect, datatype and language handling are whatever that external processor does; USL has not compared any output."
+  },
+  {
+   "coverageId": "assessment:annotation",
+   "kind": "ASSESSMENT",
+   "title": "Web Annotation selectors / state",
+   "profileId": "urn:usl:standard-profile:assessment%3Aannotation",
+   "version": 3,
+   "profileDigest": "sha256:6de6a8e2118ffb50450986859f367a5bb4a682507c7a0723fe1ef86cc260d0fd",
+   "disposition": "IMPLEMENTED_BOUNDED",
+   "verdict": "BOUNDED_LOCAL_EVIDENCE_PASS",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "NO_TRANSFORM",
+   "evidence": [
+    {
+     "kind": "TEST_FILE",
+     "ref": "test/fragment-bindings.test.ts",
+     "status": "PASS",
+     "tests": 28,
+     "pass": 28
+    },
+    {
+     "kind": "TEST_FILE",
+     "ref": "test/fragment-local.test.ts",
+     "status": "PASS",
+     "tests": 7,
+     "pass": 7
+    }
+   ]
+  },
+  {
+   "coverageId": "assessment:ldp",
+   "kind": "ASSESSMENT",
+   "title": "Linked Data Platform HTTP behavior",
+   "profileId": "urn:usl:standard-profile:assessment%3Aldp",
+   "version": 2,
+   "profileDigest": "sha256:3fc4662f1dbb6ed7df3c92cb7653357afa341ad21d3464d82751bfd9ad8d68a0",
+   "disposition": "UNSUPPORTED",
+   "verdict": "NOT_SUPPORTED",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "UNKNOWN",
+   "evidence": [
+    {
+     "kind": "UNIMPLEMENTED_CHECK",
+     "ref": "check:ldp",
+     "status": "NOT_RUN"
+    }
+   ],
+   "reason": "No LDP interaction model, container semantics, ETag/conditional request handling or status behaviour is implemented, proxied or tested."
+  },
+  {
+   "coverageId": "assessment:practice",
+   "kind": "ASSESSMENT",
+   "title": "그래프 공학 실무: ID·출처·역할·검증·상태",
+   "profileId": "urn:usl:standard-profile:assessment%3Apractice",
+   "version": 1,
+   "profileDigest": "sha256:4dda33e84ea75d3974c0165f7ef90d155ee681aa357340795b6278a2375a82bd",
+   "disposition": "IMPLEMENTED_BOUNDED",
+   "verdict": "HOLD",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "NO_TRANSFORM",
+   "evidence": [
+    {
+     "kind": "UNIMPLEMENTED_CHECK",
+     "ref": "check:practice",
+     "status": "NOT_RUN"
+    }
+   ],
+   "reason": "명시한 local graph/profile의 공학 절차 준수이지 모든 그래프 시스템 기능의 구현을 뜻하지 않는다."
+  },
+  {
+   "coverageId": "assessment:nary",
+   "kind": "ASSESSMENT",
+   "title": "n-ary role 모델링",
+   "profileId": "urn:usl:standard-profile:assessment%3Anary",
+   "version": 3,
+   "profileDigest": "sha256:d129689cc4d9b762e501c79ecdd8efa561aed402191755e6d78479ff6e0a3a30",
+   "disposition": "IMPLEMENTED_BOUNDED",
+   "verdict": "BOUNDED_LOCAL_EVIDENCE_PASS",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "LOSSLESS_WITHIN_PROFILE",
+   "evidence": [
+    {
+     "kind": "TEST_FILE",
+     "ref": "test/standard-interchange.test.ts",
+     "status": "PASS",
+     "tests": 37,
+     "pass": 37
+    },
+    {
+     "kind": "TEST_FILE",
+     "ref": "test/cli-package-bin.integration.ts",
+     "status": "PASS",
+     "tests": 1,
+     "pass": 1
+    },
+    {
+     "kind": "FIXTURE_DATA",
+     "ref": "research/standard-interchange/corpus.json",
+     "status": "PRESENT",
+     "digest": "sha256:ebe29ddf69703579e212f3690bb78fe1132bdc4f7b9680aaba8a5a351734a68f"
+    }
+   ]
+  },
+  {
+   "coverageId": "assessment:drafts",
+   "kind": "ASSESSMENT",
+   "title": "RDF 1.2 / SHACL 1.2 / SPARQL 1.2 추적",
+   "profileId": "urn:usl:standard-profile:assessment%3Adrafts",
+   "version": 1,
+   "profileDigest": "sha256:1cc5699b30264ceaa48cbe97f857d6df2138e2262d26419ff5b0683905211a1d",
+   "disposition": "RESEARCH_REQUIRED",
+   "verdict": "NOT_ESTABLISHED",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "UNKNOWN",
+   "evidence": [
+    {
+     "kind": "UNIMPLEMENTED_CHECK",
+     "ref": "check:drafts",
+     "status": "NOT_RUN"
+    }
+   ],
+   "reason": "USL은 RDF 1.2 triple term·directional string 또는 SHACL 1.2 conformance를 제공하지 않는다."
+  },
+  {
+   "coverageId": "technology:S01",
+   "kind": "TECHNOLOGY",
+   "title": "OSLC Core 3.0",
+   "profileId": "urn:usl:standard-profile:technology%3AS01",
+   "version": 1,
+   "profileDigest": "sha256:80a09f0b80c338da8db8b63f265b71dcbf9da9d03a7c5d8f9f43f446f59ace32",
+   "disposition": "RESEARCH_REQUIRED",
+   "verdict": "NOT_ESTABLISHED",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "UNKNOWN",
+   "evidence": [
+    {
+     "kind": "CONTROL",
+     "ref": "C01",
+     "status": "PASS",
+     "cases": 3
+    },
+    {
+     "kind": "CONTROL",
+     "ref": "C10",
+     "status": "PASS",
+     "cases": 2
+    }
+   ],
+   "reason": "OSLC endpoint discovery와 lifecycle domain API driver는 아직 구현하지 않았다."
+  },
+  {
+   "coverageId": "technology:S02",
+   "kind": "TECHNOLOGY",
+   "title": "WoT TD 1.1",
+   "profileId": "urn:usl:standard-profile:technology%3AS02",
+   "version": 1,
+   "profileDigest": "sha256:8217654ba1c163a981e9efe2e0e300174a135808982608b2496541d58c039257",
+   "disposition": "RESEARCH_REQUIRED",
+   "verdict": "NOT_ESTABLISHED",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "UNKNOWN",
+   "evidence": [
+    {
+     "kind": "CONTROL",
+     "ref": "C02",
+     "status": "PASS",
+     "cases": 2
+    },
+    {
+     "kind": "CONTROL",
+     "ref": "C03",
+     "status": "PASS",
+     "cases": 3
+    }
+   ],
+   "reason": "WoT protocol binding 및 실제 장치의 상호작용 구현은 별도다."
+  },
+  {
+   "coverageId": "technology:S03",
+   "kind": "TECHNOLOGY",
+   "title": "MCP 2025-11-25, tools",
+   "profileId": "urn:usl:standard-profile:technology%3AS03",
+   "version": 1,
+   "profileDigest": "sha256:55bca30e51a22a238ba9558258109ab3465249fa80c9ef23e636409f3716e9cf",
+   "disposition": "IMPLEMENTED_BOUNDED",
+   "verdict": "BOUNDED_LOCAL_EVIDENCE_PASS",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "DECLARATION_ONLY",
+   "evidence": [
+    {
+     "kind": "CONTROL",
+     "ref": "C03",
+     "status": "PASS",
+     "cases": 3
+    },
+    {
+     "kind": "CONTROL",
+     "ref": "C04",
+     "status": "PASS",
+     "cases": 2
+    },
+    {
+     "kind": "CONTROL",
+     "ref": "C09",
+     "status": "PASS",
+     "cases": 3
+    }
+   ]
+  },
+  {
+   "coverageId": "technology:S04",
+   "kind": "TECHNOLOGY",
+   "title": "A2A v0.3.0",
+   "profileId": "urn:usl:standard-profile:technology%3AS04",
+   "version": 1,
+   "profileDigest": "sha256:8ec9f791d8ec34d30588b37c84a9a0c7aef9c2b80fb950d05cd7d26d1f74276c",
+   "disposition": "RESEARCH_REQUIRED",
+   "verdict": "NOT_ESTABLISHED",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "UNKNOWN",
+   "evidence": [
+    {
+     "kind": "CONTROL",
+     "ref": "C04",
+     "status": "PASS",
+     "cases": 2
+    },
+    {
+     "kind": "CONTROL",
+     "ref": "C08",
+     "status": "PASS",
+     "cases": 3
+    },
+    {
+     "kind": "CONTROL",
+     "ref": "C10",
+     "status": "PASS",
+     "cases": 2
+    }
+   ],
+   "reason": "A2A 서버·task 상태 동기화·메시지 전송은 미구현이다."
+  },
+  {
+   "coverageId": "technology:S05",
+   "kind": "TECHNOLOGY",
+   "title": "LinkML, slots",
+   "profileId": "urn:usl:standard-profile:technology%3AS05",
+   "version": 1,
+   "profileDigest": "sha256:5de43ea634f522a295e8d196261503f3851865785996dda486aac4cb3fa76ce7",
+   "disposition": "RESEARCH_REQUIRED",
+   "verdict": "NOT_ESTABLISHED",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "UNKNOWN",
+   "evidence": [
+    {
+     "kind": "CONTROL",
+     "ref": "C06",
+     "status": "PASS",
+     "cases": 1
+    },
+    {
+     "kind": "CONTROL",
+     "ref": "C12",
+     "status": "PASS",
+     "cases": 1
+    }
+   ],
+   "reason": "LinkML generator별 제약 보존 검증 및 generator 연결은 별도다."
+  },
+  {
+   "coverageId": "technology:S06",
+   "kind": "TECHNOLOGY",
+   "title": "Palantir Ontology",
+   "profileId": "urn:usl:standard-profile:technology%3AS06",
+   "version": 1,
+   "profileDigest": "sha256:e61cf0e0f65ae803f830bb888c5f90f0333d4a01673f1d3d798ef0a112d3a44d",
+   "disposition": "RESEARCH_REQUIRED",
+   "verdict": "NOT_ESTABLISHED",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "UNKNOWN",
+   "evidence": [
+    {
+     "kind": "CONTROL",
+     "ref": "C03",
+     "status": "PASS",
+     "cases": 3
+    },
+    {
+     "kind": "CONTROL",
+     "ref": "C11",
+     "status": "PASS",
+     "cases": 1
+    }
+   ],
+   "reason": "Palantir 플랫폼의 데이터·운영·보안 기능 전체를 구현한 것이 아니다."
+  },
+  {
+   "coverageId": "technology:S07",
+   "kind": "TECHNOLOGY",
+   "title": "Composio, 인증",
+   "profileId": "urn:usl:standard-profile:technology%3AS07",
+   "version": 1,
+   "profileDigest": "sha256:2774e3cb35860aa3ad06c54c11a0ff17642255fa1105261b7697fd76d525bd28",
+   "disposition": "RESEARCH_REQUIRED",
+   "verdict": "NOT_ESTABLISHED",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "UNKNOWN",
+   "evidence": [
+    {
+     "kind": "CONTROL",
+     "ref": "C03",
+     "status": "PASS",
+     "cases": 3
+    },
+    {
+     "kind": "CONTROL",
+     "ref": "C07",
+     "status": "PASS",
+     "cases": 2
+    }
+   ],
+   "reason": "Composio의 실제 계정 인증·credential 관리와 앱 커넥터는 외부 소유다."
+  },
+  {
+   "coverageId": "technology:S08",
+   "kind": "TECHNOLOGY",
+   "title": "Airbyte Agents, 기존 커넥터 모델",
+   "profileId": "urn:usl:standard-profile:technology%3AS08",
+   "version": 1,
+   "profileDigest": "sha256:d6b96dfe18142b72759221e0c18aa9a458e1392408e808080dcdf7bec0ea09ac",
+   "disposition": "RESEARCH_REQUIRED",
+   "verdict": "NOT_ESTABLISHED",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "UNKNOWN",
+   "evidence": [
+    {
+     "kind": "CONTROL",
+     "ref": "C05",
+     "status": "PASS",
+     "cases": 2
+    },
+    {
+     "kind": "CONTROL",
+     "ref": "C06",
+     "status": "PASS",
+     "cases": 1
+    }
+   ],
+   "reason": "Airbyte Context Store·복제 파이프라인·live connector는 구현하지 않았다."
+  },
+  {
+   "coverageId": "technology:S09",
+   "kind": "TECHNOLOGY",
+   "title": "RDF 1.1, JSON-LD 1.1",
+   "profileId": "urn:usl:standard-profile:technology%3AS09",
+   "version": 3,
+   "profileDigest": "sha256:03f1fdfd8c35bd62503b7e270b8928e7d4a5b934059563d464c23fc24f8fa920",
+   "disposition": "IMPLEMENTED_BOUNDED",
+   "verdict": "BOUNDED_LOCAL_EVIDENCE_PASS",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "LOSSLESS_WITHIN_PROFILE",
+   "evidence": [
+    {
+     "kind": "TEST_FILE",
+     "ref": "test/standard-interchange.test.ts",
+     "status": "PASS",
+     "tests": 37,
+     "pass": 37
+    },
+    {
+     "kind": "TEST_FILE",
+     "ref": "test/cli-package-bin.integration.ts",
+     "status": "PASS",
+     "tests": 1,
+     "pass": 1
+    },
+    {
+     "kind": "FIXTURE_DATA",
+     "ref": "research/standard-interchange/corpus.json",
+     "status": "PRESENT",
+     "digest": "sha256:ebe29ddf69703579e212f3690bb78fe1132bdc4f7b9680aaba8a5a351734a68f"
+    }
+   ]
+  },
+  {
+   "coverageId": "technology:S10",
+   "kind": "TECHNOLOGY",
+   "title": "SHACL",
+   "profileId": "urn:usl:standard-profile:technology%3AS10",
+   "version": 2,
+   "profileDigest": "sha256:e9d8f6caf45906818c68b6d46f9413ef71d46e6f287a559fb0a51f92189fad7e",
+   "disposition": "DELEGATED_OWNER_RUNTIME",
+   "verdict": "DELEGATED_FIXTURE_EVIDENCE_PASS",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "LOSSLESS_WITHIN_PROFILE",
+   "evidence": [
+    {
+     "kind": "TEST_FILE",
+     "ref": "test/graph-engine-adapter.test.ts",
+     "status": "PASS",
+     "tests": 16,
+     "pass": 16
+    },
+    {
+     "kind": "TEST_FILE",
+     "ref": "test/graph-engine-rdflib.test.ts",
+     "status": "PASS",
+     "tests": 18,
+     "pass": 18
+    },
+    {
+     "kind": "TEST_FILE",
+     "ref": "test/cli-package-bin.integration.ts",
+     "status": "PASS",
+     "tests": 1,
+     "pass": 1
+    }
+   ]
+  },
+  {
+   "coverageId": "technology:S11",
+   "kind": "TECHNOLOGY",
+   "title": "PROV-O",
+   "profileId": "urn:usl:standard-profile:technology%3AS11",
+   "version": 1,
+   "profileDigest": "sha256:310a84a8b250d8d00d4f2c7ea446cddeae90412aac148a9b2b09ebf6f1d15c9a",
+   "disposition": "IMPLEMENTED_BOUNDED",
+   "verdict": "BOUNDED_LOCAL_EVIDENCE_PASS",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "DECLARATION_ONLY",
+   "evidence": [
+    {
+     "kind": "CONTROL",
+     "ref": "C05",
+     "status": "PASS",
+     "cases": 2
+    },
+    {
+     "kind": "CONTROL",
+     "ref": "C10",
+     "status": "PASS",
+     "cases": 2
+    }
+   ]
+  },
+  {
+   "coverageId": "technology:S12",
+   "kind": "TECHNOLOGY",
+   "title": "SKOS, SSSOM",
+   "profileId": "urn:usl:standard-profile:technology%3AS12",
+   "version": 1,
+   "profileDigest": "sha256:35c5aef2f53f0e3f28572c782a65e120f1c46323510e3b6933c9e73fa4e26965",
+   "disposition": "RESEARCH_REQUIRED",
+   "verdict": "NOT_ESTABLISHED",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "UNKNOWN",
+   "evidence": [
+    {
+     "kind": "CONTROL",
+     "ref": "C01",
+     "status": "PASS",
+     "cases": 3
+    },
+    {
+     "kind": "CONTROL",
+     "ref": "C06",
+     "status": "PASS",
+     "cases": 1
+    }
+   ],
+   "reason": "전체 SKOS 추론기나 SSSOM importer를 구현하지 않았다."
+  },
+  {
+   "coverageId": "technology:S13",
+   "kind": "TECHNOLOGY",
+   "title": "RML",
+   "profileId": "urn:usl:standard-profile:technology%3AS13",
+   "version": 2,
+   "profileDigest": "sha256:24bed6bb71a37e9537a17d870e04774df75db6e197fe9c61681a0aba2c2dd8d2",
+   "disposition": "RESEARCH_REQUIRED",
+   "verdict": "NOT_ESTABLISHED",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "UNKNOWN",
+   "evidence": [
+    {
+     "kind": "CONTROL",
+     "ref": "C01",
+     "status": "PASS",
+     "cases": 3
+    },
+    {
+     "kind": "CONTROL",
+     "ref": "C06",
+     "status": "PASS",
+     "cases": 1
+    }
+   ],
+   "reason": "No RML engine is registered, pinned or tested. Unsupported source formulations and mapping loss are not detected by USL itself."
+  },
+  {
+   "coverageId": "technology:S14",
+   "kind": "TECHNOLOGY",
+   "title": "Ontop",
+   "profileId": "urn:usl:standard-profile:technology%3AS14",
+   "version": 1,
+   "profileDigest": "sha256:ee8239c22dfb9c3a2d1d830d9257fd9dbb30afb7110641b23382ace69f2e2ebb",
+   "disposition": "RESEARCH_REQUIRED",
+   "verdict": "NOT_ESTABLISHED",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "UNKNOWN",
+   "evidence": [
+    {
+     "kind": "CONTROL",
+     "ref": "C04",
+     "status": "PASS",
+     "cases": 2
+    },
+    {
+     "kind": "CONTROL",
+     "ref": "C05",
+     "status": "PASS",
+     "cases": 2
+    }
+   ],
+   "reason": "SQL/SPARQL 질의 최적화 및 DB transaction snapshot은 원본 소유자가 제공해야 한다."
+  },
+  {
+   "coverageId": "technology:S15",
+   "kind": "TECHNOLOGY",
+   "title": "CQL, 연구 목록",
+   "profileId": "urn:usl:standard-profile:technology%3AS15",
+   "version": 1,
+   "profileDigest": "sha256:3c2daba6f9ddff5f1b4a27c5c5579cffcb4ab1e348319d3aae35353a31f916f9",
+   "disposition": "RESEARCH_REQUIRED",
+   "verdict": "NOT_ESTABLISHED",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "UNKNOWN",
+   "evidence": [
+    {
+     "kind": "CONTROL",
+     "ref": "C06",
+     "status": "PASS",
+     "cases": 1
+    },
+    {
+     "kind": "CONTROL",
+     "ref": "C10",
+     "status": "PASS",
+     "cases": 2
+    }
+   ],
+   "reason": "CQL의 수학적 변환 엔진과 증명을 USL에 이식한 것은 아니다."
+  },
+  {
+   "coverageId": "technology:S16",
+   "kind": "TECHNOLOGY",
+   "title": "MMT, 언어·theory morphism",
+   "profileId": "urn:usl:standard-profile:technology%3AS16",
+   "version": 1,
+   "profileDigest": "sha256:7673b2d43ee7a126798fe93f699df86f7764f260774d83138228df01c386f348",
+   "disposition": "RESEARCH_REQUIRED",
+   "verdict": "NOT_ESTABLISHED",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "UNKNOWN",
+   "evidence": [
+    {
+     "kind": "CONTROL",
+     "ref": "C02",
+     "status": "PASS",
+     "cases": 2
+    },
+    {
+     "kind": "CONTROL",
+     "ref": "C05",
+     "status": "PASS",
+     "cases": 2
+    },
+    {
+     "kind": "CONTROL",
+     "ref": "C10",
+     "status": "PASS",
+     "cases": 2
+    }
+   ],
+   "reason": "MMT theory morphism 및 증명기 사이의 자동 번역은 미구현이다."
+  },
+  {
+   "coverageId": "technology:S17",
+   "kind": "TECHNOLOGY",
+   "title": "OpenAPI 3.1.1",
+   "profileId": "urn:usl:standard-profile:technology%3AS17",
+   "version": 1,
+   "profileDigest": "sha256:4a6215337158f46d0a831954a31b3db3f379277b4926bcbc0f98cae4a627c12f",
+   "disposition": "IMPLEMENTED_BOUNDED",
+   "verdict": "BOUNDED_LOCAL_EVIDENCE_PASS",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "DECLARATION_ONLY",
+   "evidence": [
+    {
+     "kind": "CONTROL",
+     "ref": "C04",
+     "status": "PASS",
+     "cases": 2
+    },
+    {
+     "kind": "CONTROL",
+     "ref": "C09",
+     "status": "PASS",
+     "cases": 3
+    }
+   ]
+  },
+  {
+   "coverageId": "technology:S18",
+   "kind": "TECHNOLOGY",
+   "title": "AsyncAPI 3.0.0",
+   "profileId": "urn:usl:standard-profile:technology%3AS18",
+   "version": 1,
+   "profileDigest": "sha256:2728ee6b267afc34f01fcb0b26f198d75166b14b1e4d554fd881aa4a7ea175dc",
+   "disposition": "RESEARCH_REQUIRED",
+   "verdict": "NOT_ESTABLISHED",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "UNKNOWN",
+   "evidence": [
+    {
+     "kind": "CONTROL",
+     "ref": "C08",
+     "status": "PASS",
+     "cases": 3
+    }
+   ],
+   "reason": "AsyncAPI importer와 broker cursor/replay/backpressure는 미구현이다."
+  },
+  {
+   "coverageId": "technology:S19",
+   "kind": "TECHNOLOGY",
+   "title": "CloudEvents",
+   "profileId": "urn:usl:standard-profile:technology%3AS19",
+   "version": 1,
+   "profileDigest": "sha256:11de7a2654ca02c8c07f27353b4aef79c4c1990b8a110672d876020da97e76f4",
+   "disposition": "RESEARCH_REQUIRED",
+   "verdict": "NOT_ESTABLISHED",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "UNKNOWN",
+   "evidence": [
+    {
+     "kind": "CONTROL",
+     "ref": "C08",
+     "status": "PASS",
+     "cases": 3
+    }
+   ],
+   "reason": "CloudEvents ingestion·영속 deduplication·reconciliation은 별도 구현이 필요하다."
+  },
+  {
+   "coverageId": "technology:S20",
+   "kind": "TECHNOLOGY",
+   "title": "Apache Camel",
+   "profileId": "urn:usl:standard-profile:technology%3AS20",
+   "version": 1,
+   "profileDigest": "sha256:22001dd39a004412ce86ee4fbfcf074b7f89e2d1534c659faa5c2914e7cea5df",
+   "disposition": "RESEARCH_REQUIRED",
+   "verdict": "NOT_ESTABLISHED",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "UNKNOWN",
+   "evidence": [
+    {
+     "kind": "CONTROL",
+     "ref": "C02",
+     "status": "PASS",
+     "cases": 2
+    },
+    {
+     "kind": "CONTROL",
+     "ref": "C04",
+     "status": "PASS",
+     "cases": 2
+    }
+   ],
+   "reason": "Camel component와 EIP 실행 엔진의 대체 구현은 아니다."
+  },
+  {
+   "coverageId": "technology:S21",
+   "kind": "TECHNOLOGY",
+   "title": "n8n integrations",
+   "profileId": "urn:usl:standard-profile:technology%3AS21",
+   "version": 1,
+   "profileDigest": "sha256:4a1ce349cfa3396802135a8d81baaa3de093fc52b2fe2a660acb0e3e9b8bb9e7",
+   "disposition": "RESEARCH_REQUIRED",
+   "verdict": "NOT_ESTABLISHED",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "UNKNOWN",
+   "evidence": [
+    {
+     "kind": "CONTROL",
+     "ref": "C03",
+     "status": "PASS",
+     "cases": 3
+    },
+    {
+     "kind": "CONTROL",
+     "ref": "C08",
+     "status": "PASS",
+     "cases": 3
+    }
+   ],
+   "reason": "n8n workflow import/export와 durable workflow runtime은 미지원이다."
+  },
+  {
+   "coverageId": "technology:S22",
+   "kind": "TECHNOLOGY",
+   "title": "Apollo Federation",
+   "profileId": "urn:usl:standard-profile:technology%3AS22",
+   "version": 1,
+   "profileDigest": "sha256:4d28b89b183cb338852bc13d034e9fce140dbab631bcca8fbb5c8f55d1baf359",
+   "disposition": "RESEARCH_REQUIRED",
+   "verdict": "NOT_ESTABLISHED",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "UNKNOWN",
+   "evidence": [
+    {
+     "kind": "CONTROL",
+     "ref": "C03",
+     "status": "PASS",
+     "cases": 3
+    },
+    {
+     "kind": "CONTROL",
+     "ref": "C11",
+     "status": "PASS",
+     "cases": 1
+    }
+   ],
+   "reason": "GraphQL federation의 query planner와 key 해석은 원본 체계가 담당한다."
+  },
+  {
+   "coverageId": "technology:S23",
+   "kind": "TECHNOLOGY",
+   "title": "WebAssembly Component Model / WIT",
+   "profileId": "urn:usl:standard-profile:technology%3AS23",
+   "version": 1,
+   "profileDigest": "sha256:eef64c4a691cdd200651d68d9904967bbb916002e15dc5b0cabcb99dc468c3b4",
+   "disposition": "RESEARCH_REQUIRED",
+   "verdict": "NOT_ESTABLISHED",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "UNKNOWN",
+   "evidence": [
+    {
+     "kind": "CONTROL",
+     "ref": "C02",
+     "status": "PASS",
+     "cases": 2
+    },
+    {
+     "kind": "CONTROL",
+     "ref": "C03",
+     "status": "PASS",
+     "cases": 3
+    },
+    {
+     "kind": "CONTROL",
+     "ref": "C04",
+     "status": "PASS",
+     "cases": 2
+    }
+   ],
+   "reason": "Wasm 격리 실행·WIT compiler·component loader는 제공하지 않는다."
+  },
+  {
+   "coverageId": "technology:S24",
+   "kind": "TECHNOLOGY",
+   "title": "DataHub lineage",
+   "profileId": "urn:usl:standard-profile:technology%3AS24",
+   "version": 1,
+   "profileDigest": "sha256:df7bfcca699b840751fed027758e5d9c69ddd6d0fc422f1b829ffdbe1b7fd4e8",
+   "disposition": "RESEARCH_REQUIRED",
+   "verdict": "NOT_ESTABLISHED",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "UNKNOWN",
+   "evidence": [
+    {
+     "kind": "CONTROL",
+     "ref": "C05",
+     "status": "PASS",
+     "cases": 2
+    },
+    {
+     "kind": "CONTROL",
+     "ref": "C07",
+     "status": "PASS",
+     "cases": 2
+    }
+   ],
+   "reason": "DataHub의 시계열 계보를 복원하거나 자체 metadata DB를 만들지 않는다."
+  },
+  {
+   "coverageId": "technology:S25",
+   "kind": "TECHNOLOGY",
+   "title": "Egeria integration connectors",
+   "profileId": "urn:usl:standard-profile:technology%3AS25",
+   "version": 1,
+   "profileDigest": "sha256:9d0d388a3fc474260be6737341b986d43238295fd06cf067a2fe9f2cc07d5b21",
+   "disposition": "RESEARCH_REQUIRED",
+   "verdict": "NOT_ESTABLISHED",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "UNKNOWN",
+   "evidence": [
+    {
+     "kind": "CONTROL",
+     "ref": "C05",
+     "status": "PASS",
+     "cases": 2
+    },
+    {
+     "kind": "CONTROL",
+     "ref": "C07",
+     "status": "PASS",
+     "cases": 2
+    }
+   ],
+   "reason": "Egeria connector lifecycle과 동기화 엔진 자체는 외부 구현이다."
+  },
+  {
+   "coverageId": "technology:S26",
+   "kind": "TECHNOLOGY",
+   "title": "Microsoft GraphRAG",
+   "profileId": "urn:usl:standard-profile:technology%3AS26",
+   "version": 1,
+   "profileDigest": "sha256:69a603a518a99bbf83934fa7a4f948b9785dcb30beea3f41a02d6360e26f9c45",
+   "disposition": "RESEARCH_REQUIRED",
+   "verdict": "NOT_ESTABLISHED",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "UNKNOWN",
+   "evidence": [
+    {
+     "kind": "CONTROL",
+     "ref": "C01",
+     "status": "PASS",
+     "cases": 3
+    },
+    {
+     "kind": "CONTROL",
+     "ref": "C10",
+     "status": "PASS",
+     "cases": 2
+    }
+   ],
+   "reason": "LLM 추출 정확도·community summary 품질을 개선했다고 주장하지 않는다."
+  },
+  {
+   "coverageId": "technology:S27",
+   "kind": "TECHNOLOGY",
+   "title": "Cube, dbt Semantic Layer",
+   "profileId": "urn:usl:standard-profile:technology%3AS27",
+   "version": 1,
+   "profileDigest": "sha256:671427e7d4e681795bd2458060325c0aebc7da332804ef3367f785cc390c3f97",
+   "disposition": "RESEARCH_REQUIRED",
+   "verdict": "NOT_ESTABLISHED",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "UNKNOWN",
+   "evidence": [
+    {
+     "kind": "CONTROL",
+     "ref": "C02",
+     "status": "PASS",
+     "cases": 2
+    },
+    {
+     "kind": "CONTROL",
+     "ref": "C05",
+     "status": "PASS",
+     "cases": 2
+    }
+   ],
+   "reason": "Cube/dbt metric evaluation과 SQL 생성은 구현하지 않았다."
+  },
+  {
+   "coverageId": "technology:S28",
+   "kind": "TECHNOLOGY",
+   "title": "OpenLineage object model, facets",
+   "profileId": "urn:usl:standard-profile:technology%3AS28",
+   "version": 1,
+   "profileDigest": "sha256:68fd2763afc7f5f1aae841aacbca0ce679ddaba45bb195c87ef24235c4a90849",
+   "disposition": "RESEARCH_REQUIRED",
+   "verdict": "NOT_ESTABLISHED",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "UNKNOWN",
+   "evidence": [
+    {
+     "kind": "CONTROL",
+     "ref": "C10",
+     "status": "PASS",
+     "cases": 2
+    },
+    {
+     "kind": "CONTROL",
+     "ref": "C12",
+     "status": "PASS",
+     "cases": 1
+    }
+   ],
+   "reason": "OpenLineage importer와 실제 데이터 흐름 추출은 아직 미구현이다."
+  },
+  {
+   "coverageId": "technology:S29",
+   "kind": "TECHNOLOGY",
+   "title": "OpenTelemetry traces",
+   "profileId": "urn:usl:standard-profile:technology%3AS29",
+   "version": 1,
+   "profileDigest": "sha256:2e856d628272bfd0ad1b3bb5204ab47839bd4b2af120c35a9e165a3e18a8f0f1",
+   "disposition": "RESEARCH_REQUIRED",
+   "verdict": "NOT_ESTABLISHED",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "UNKNOWN",
+   "evidence": [
+    {
+     "kind": "CONTROL",
+     "ref": "C07",
+     "status": "PASS",
+     "cases": 2
+    },
+    {
+     "kind": "CONTROL",
+     "ref": "C10",
+     "status": "PASS",
+     "cases": 2
+    }
+   ],
+   "reason": "OTel collector·sampling 보정·분산 인과 복원은 미구현이다."
+  },
+  {
+   "coverageId": "technology:S30",
+   "kind": "TECHNOLOGY",
+   "title": "SysML v2, Systems Modeling API 1.0",
+   "profileId": "urn:usl:standard-profile:technology%3AS30",
+   "version": 1,
+   "profileDigest": "sha256:751e23e1bc2d606381569fbd3d25a712bef890d6fe00f3f9695041c42761b520",
+   "disposition": "RESEARCH_REQUIRED",
+   "verdict": "NOT_ESTABLISHED",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "UNKNOWN",
+   "evidence": [
+    {
+     "kind": "CONTROL",
+     "ref": "C01",
+     "status": "PASS",
+     "cases": 3
+    },
+    {
+     "kind": "CONTROL",
+     "ref": "C05",
+     "status": "PASS",
+     "cases": 2
+    },
+    {
+     "kind": "CONTROL",
+     "ref": "C10",
+     "status": "PASS",
+     "cases": 2
+    }
+   ],
+   "reason": "SysML/KerML 의미론과 Systems Modeling API adapter는 미구현이다."
+  },
+  {
+   "coverageId": "technology:S31",
+   "kind": "TECHNOLOGY",
+   "title": "AAS Metamodel v3.2, API v3.2",
+   "profileId": "urn:usl:standard-profile:technology%3AS31",
+   "version": 1,
+   "profileDigest": "sha256:5fcb1957ca73cc54dc6c37a9f64a1f529e25e323559edad17a9a6286cf4d9767",
+   "disposition": "RESEARCH_REQUIRED",
+   "verdict": "NOT_ESTABLISHED",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "UNKNOWN",
+   "evidence": [
+    {
+     "kind": "CONTROL",
+     "ref": "C01",
+     "status": "PASS",
+     "cases": 3
+    },
+    {
+     "kind": "CONTROL",
+     "ref": "C02",
+     "status": "PASS",
+     "cases": 2
+    },
+    {
+     "kind": "CONTROL",
+     "ref": "C11",
+     "status": "PASS",
+     "cases": 1
+    }
+   ],
+   "reason": "AAS metamodel/API 직접 수입과 실물 검증은 후속이다."
+  },
+  {
+   "coverageId": "technology:S32",
+   "kind": "TECHNOLOGY",
+   "title": "OPC UA Address Space, Information Model",
+   "profileId": "urn:usl:standard-profile:technology%3AS32",
+   "version": 1,
+   "profileDigest": "sha256:e2aa9a710ae0263f56b2c17573cd9f2b846138c17ceed1303f16b98e8c7777cc",
+   "disposition": "RESEARCH_REQUIRED",
+   "verdict": "NOT_ESTABLISHED",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "UNKNOWN",
+   "evidence": [
+    {
+     "kind": "CONTROL",
+     "ref": "C02",
+     "status": "PASS",
+     "cases": 2
+    },
+    {
+     "kind": "CONTROL",
+     "ref": "C03",
+     "status": "PASS",
+     "cases": 3
+    },
+    {
+     "kind": "CONTROL",
+     "ref": "C11",
+     "status": "PASS",
+     "cases": 1
+    }
+   ],
+   "reason": "OPC UA client·namespace 해석·subscription·장치 제어는 미구현이다."
+  },
+  {
+   "coverageId": "technology:S33",
+   "kind": "TECHNOLOGY",
+   "title": "FMI 3.0.2",
+   "profileId": "urn:usl:standard-profile:technology%3AS33",
+   "version": 1,
+   "profileDigest": "sha256:fb190384d1d67cf15abd50bcebeac9cf0e9a6f61e5352c410bc8ac6443ed9577",
+   "disposition": "RESEARCH_REQUIRED",
+   "verdict": "NOT_ESTABLISHED",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "UNKNOWN",
+   "evidence": [
+    {
+     "kind": "CONTROL",
+     "ref": "C02",
+     "status": "PASS",
+     "cases": 2
+    },
+    {
+     "kind": "CONTROL",
+     "ref": "C04",
+     "status": "PASS",
+     "cases": 2
+    },
+    {
+     "kind": "CONTROL",
+     "ref": "C10",
+     "status": "PASS",
+     "cases": 2
+    }
+   ],
+   "reason": "FMU 실행·solver·co-simulation 수치 안정성 검증은 미구현이다."
+  },
+  {
+   "coverageId": "technology:S34",
+   "kind": "TECHNOLOGY",
+   "title": "QUDT",
+   "profileId": "urn:usl:standard-profile:technology%3AS34",
+   "version": 1,
+   "profileDigest": "sha256:f181c16bf910981f10df8e0e12c8a44c42ea3133fa3bec6592b450e0603e7434",
+   "disposition": "RESEARCH_REQUIRED",
+   "verdict": "NOT_ESTABLISHED",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "UNKNOWN",
+   "evidence": [
+    {
+     "kind": "CONTROL",
+     "ref": "C02",
+     "status": "PASS",
+     "cases": 2
+    }
+   ],
+   "reason": "현재 exact unit IRI 검사이며 QUDT 추론·변환·교정 시스템은 아니다."
+  },
+  {
+   "coverageId": "technology:S35",
+   "kind": "TECHNOLOGY",
+   "title": "SCIP, LSP 3.17",
+   "profileId": "urn:usl:standard-profile:technology%3AS35",
+   "version": 1,
+   "profileDigest": "sha256:a2566ced2007daf21b196105586ae63378ab9187244f0a910342a3fffc114987",
+   "disposition": "RESEARCH_REQUIRED",
+   "verdict": "NOT_ESTABLISHED",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "UNKNOWN",
+   "evidence": [
+    {
+     "kind": "CONTROL",
+     "ref": "C02",
+     "status": "PASS",
+     "cases": 2
+    },
+    {
+     "kind": "CONTROL",
+     "ref": "C05",
+     "status": "PASS",
+     "cases": 2
+    },
+    {
+     "kind": "CONTROL",
+     "ref": "C11",
+     "status": "PASS",
+     "cases": 1
+    }
+   ],
+   "reason": "SCIP/LSP index importer 및 실제 일반 Git symbol resolver는 미구현이다."
+  },
+  {
+   "coverageId": "technology:S36",
+   "kind": "TECHNOLOGY",
+   "title": "SWHID 1.1, Package URL / ECMA-427",
+   "profileId": "urn:usl:standard-profile:technology%3AS36",
+   "version": 1,
+   "profileDigest": "sha256:5d580504e01a12d2d16388c606eb58150faf604df880c4129d12a0c52b31eddc",
+   "disposition": "RESEARCH_REQUIRED",
+   "verdict": "NOT_ESTABLISHED",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "UNKNOWN",
+   "evidence": [
+    {
+     "kind": "CONTROL",
+     "ref": "C03",
+     "status": "PASS",
+     "cases": 3
+    },
+    {
+     "kind": "CONTROL",
+     "ref": "C11",
+     "status": "PASS",
+     "cases": 1
+    }
+   ],
+   "reason": "SWHID/purl 해석과 저장소 가용성 확인 driver는 미구현이다."
+  },
+  {
+   "coverageId": "technology:S37",
+   "kind": "TECHNOLOGY",
+   "title": "Web Annotation Data Model",
+   "profileId": "urn:usl:standard-profile:technology%3AS37",
+   "version": 3,
+   "profileDigest": "sha256:403e298b55414ea18bbe6749df0dbafff39ab025b037471be13c1c00f7e1a319",
+   "disposition": "IMPLEMENTED_BOUNDED",
+   "verdict": "BOUNDED_LOCAL_EVIDENCE_PASS",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "NO_TRANSFORM",
+   "evidence": [
+    {
+     "kind": "TEST_FILE",
+     "ref": "test/fragment-bindings.test.ts",
+     "status": "PASS",
+     "tests": 28,
+     "pass": 28
+    },
+    {
+     "kind": "TEST_FILE",
+     "ref": "test/fragment-local.test.ts",
+     "status": "PASS",
+     "tests": 7,
+     "pass": 7
+    }
+   ]
+  },
+  {
+   "coverageId": "technology:S38",
+   "kind": "TECHNOLOGY",
+   "title": "CycloneDX BOM-Link, SLSA v1.1 provenance",
+   "profileId": "urn:usl:standard-profile:technology%3AS38",
+   "version": 1,
+   "profileDigest": "sha256:7e287ab3cfd0eb9b0153509bc1b4f9b8aaeade51093aeff14cb525a5c5745b96",
+   "disposition": "RESEARCH_REQUIRED",
+   "verdict": "NOT_ESTABLISHED",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "UNKNOWN",
+   "evidence": [
+    {
+     "kind": "CONTROL",
+     "ref": "C05",
+     "status": "PASS",
+     "cases": 2
+    },
+    {
+     "kind": "CONTROL",
+     "ref": "C10",
+     "status": "PASS",
+     "cases": 2
+    },
+    {
+     "kind": "CONTROL",
+     "ref": "C12",
+     "status": "PASS",
+     "cases": 1
+    }
+   ],
+   "reason": "CycloneDX/SLSA importer와 서명·builder 신뢰 검증은 미구현이다."
+  },
+  {
+   "coverageId": "technology:S39",
+   "kind": "TECHNOLOGY",
+   "title": "RDF Dataset Canonicalization",
+   "profileId": "urn:usl:standard-profile:technology%3AS39",
+   "version": 2,
+   "profileDigest": "sha256:f213bb20e96eec58f95df70bce0aaddd1cdded63f86ffba8513c64e98de3f54a",
+   "disposition": "IMPLEMENTED_BOUNDED",
+   "verdict": "BOUNDED_LOCAL_EVIDENCE_PASS",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "LOSSLESS_WITHIN_PROFILE",
+   "evidence": [
+    {
+     "kind": "TEST_FILE",
+     "ref": "test/rdf-canonical-digest.test.ts",
+     "status": "PASS",
+     "tests": 98,
+     "pass": 98
+    },
+    {
+     "kind": "TEST_FILE",
+     "ref": "test/cli-package-bin.integration.ts",
+     "status": "PASS",
+     "tests": 1,
+     "pass": 1
+    },
+    {
+     "kind": "FIXTURE_DATA",
+     "ref": "research/rdf-canonicalization/corpus.json",
+     "status": "PRESENT",
+     "digest": "sha256:a0d2ffd80b47192963a2aa31f81111c3c75983f8137e1420dfb7073b2e1298b6"
+    }
+   ]
+  },
+  {
+   "coverageId": "technology:S40",
+   "kind": "TECHNOLOGY",
+   "title": "OWL-S, SAWSDL",
+   "profileId": "urn:usl:standard-profile:technology%3AS40",
+   "version": 1,
+   "profileDigest": "sha256:62bde893c8f8c0bd813f0b13c1bd220949b9e5c4318ce0e41674ddc4a70d0e1b",
+   "disposition": "RESEARCH_REQUIRED",
+   "verdict": "NOT_ESTABLISHED",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "UNKNOWN",
+   "evidence": [
+    {
+     "kind": "CONTROL",
+     "ref": "C01",
+     "status": "PASS",
+     "cases": 3
+    },
+    {
+     "kind": "CONTROL",
+     "ref": "C06",
+     "status": "PASS",
+     "cases": 1
+    },
+    {
+     "kind": "CONTROL",
+     "ref": "C07",
+     "status": "PASS",
+     "cases": 2
+    }
+   ],
+   "reason": "OWL-S planning 또는 SAWSDL lifting/lowering 엔진은 미구현이다."
+  },
+  {
+   "coverageId": "control:C01",
+   "kind": "CONTROL",
+   "title": "역할 도메인 타입과 필수 역할",
+   "profileId": "urn:usl:standard-profile:control%3AC01",
+   "version": 1,
+   "profileDigest": "sha256:2ad042e0e0e85d4d2c6e83f4f1684aa6de513e2b5690ebcf705a643336698af5",
+   "disposition": "IMPLEMENTED_BOUNDED",
+   "verdict": "BOUNDED_LOCAL_EVIDENCE_PASS",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "NO_TRANSFORM",
+   "evidence": [
+    {
+     "kind": "CONTROL_CASE",
+     "ref": "role-type",
+     "status": "PASS",
+     "cases": 1
+    },
+    {
+     "kind": "CONTROL_CASE",
+     "ref": "roles-and-unknown-meaning",
+     "status": "PASS",
+     "cases": 1
+    },
+    {
+     "kind": "CONTROL_CASE",
+     "ref": "profile-invalid-json",
+     "status": "PASS",
+     "cases": 1
+    }
+   ]
+  },
+  {
+   "coverageId": "control:C02",
+   "kind": "CONTROL",
+   "title": "단위·revision 맥락",
+   "profileId": "urn:usl:standard-profile:control%3AC02",
+   "version": 1,
+   "profileDigest": "sha256:b03235fae59d6861d9c2d84f35ffbe86d5d48f9efd62c68f1ba5924115022db9",
+   "disposition": "IMPLEMENTED_BOUNDED",
+   "verdict": "BOUNDED_LOCAL_EVIDENCE_PASS",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "NO_TRANSFORM",
+   "evidence": [
+    {
+     "kind": "CONTROL_CASE",
+     "ref": "unit-and-revision",
+     "status": "PASS",
+     "cases": 1
+    },
+    {
+     "kind": "CONTROL_CASE",
+     "ref": "input-unit",
+     "status": "PASS",
+     "cases": 1
+    }
+   ]
+  },
+  {
+   "coverageId": "control:C03",
+   "kind": "CONTROL",
+   "title": "호스트 권한과 효과 경계",
+   "profileId": "urn:usl:standard-profile:control%3AC03",
+   "version": 1,
+   "profileDigest": "sha256:cfa29b8abe3bfa25c3ac1056f63241b7710a4903c5182cd861e4b7f3821f6161",
+   "disposition": "IMPLEMENTED_BOUNDED",
+   "verdict": "BOUNDED_LOCAL_EVIDENCE_PASS",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "NO_TRANSFORM",
+   "evidence": [
+    {
+     "kind": "CONTROL_CASE",
+     "ref": "authority",
+     "status": "PASS",
+     "cases": 1
+    },
+    {
+     "kind": "CONTROL_CASE",
+     "ref": "immutable-owner-policy",
+     "status": "PASS",
+     "cases": 1
+    },
+    {
+     "kind": "CONTROL_CASE",
+     "ref": "host-catalog-preflight",
+     "status": "PASS",
+     "cases": 1
+    }
+   ]
+  },
+  {
+   "coverageId": "control:C04",
+   "kind": "CONTROL",
+   "title": "JSON Schema와 입력 예산",
+   "profileId": "urn:usl:standard-profile:control%3AC04",
+   "version": 1,
+   "profileDigest": "sha256:ce69211688cf49d3b995146290304e0399e0e42b4cd91bdb140626d631933fa1",
+   "disposition": "IMPLEMENTED_BOUNDED",
+   "verdict": "BOUNDED_LOCAL_EVIDENCE_PASS",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "NO_TRANSFORM",
+   "evidence": [
+    {
+     "kind": "CONTROL_CASE",
+     "ref": "schema-and-budget",
+     "status": "PASS",
+     "cases": 1
+    },
+    {
+     "kind": "CONTROL_CASE",
+     "ref": "unsupported-schema",
+     "status": "PASS",
+     "cases": 1
+    }
+   ]
+  },
+  {
+   "coverageId": "control:C05",
+   "kind": "CONTROL",
+   "title": "계약과 근거 pin",
+   "profileId": "urn:usl:standard-profile:control%3AC05",
+   "version": 1,
+   "profileDigest": "sha256:4bcd6519d328b1ae3dea3f6f55ce15a58ca6e7830d6ea306f98a1e7ecb91c1a9",
+   "disposition": "IMPLEMENTED_BOUNDED",
+   "verdict": "BOUNDED_LOCAL_EVIDENCE_PASS",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "NO_TRANSFORM",
+   "evidence": [
+    {
+     "kind": "CONTROL_CASE",
+     "ref": "stale-pins",
+     "status": "PASS",
+     "cases": 1
+    },
+    {
+     "kind": "CONTROL_CASE",
+     "ref": "profile-drift",
+     "status": "PASS",
+     "cases": 1
+    }
+   ]
+  },
+  {
+   "coverageId": "control:C06",
+   "kind": "CONTROL",
+   "title": "변환 손실과 지원 범위",
+   "profileId": "urn:usl:standard-profile:control%3AC06",
+   "version": 1,
+   "profileDigest": "sha256:db15365851642420955a30b0c474322336cecb51fe9ad03aef7782362951deee",
+   "disposition": "IMPLEMENTED_BOUNDED",
+   "verdict": "BOUNDED_LOCAL_EVIDENCE_PASS",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "NO_TRANSFORM",
+   "evidence": [
+    {
+     "kind": "CONTROL_CASE",
+     "ref": "mapping-loss",
+     "status": "PASS",
+     "cases": 1
+    }
+   ]
+  },
+  {
+   "coverageId": "control:C07",
+   "kind": "CONTROL",
+   "title": "예산 있는 기능 발견",
+   "profileId": "urn:usl:standard-profile:control%3AC07",
+   "version": 1,
+   "profileDigest": "sha256:46281ece8e7856b5ded4aa2756356e7f34a3cfeaa6d012290060bd83c3478845",
+   "disposition": "IMPLEMENTED_BOUNDED",
+   "verdict": "BOUNDED_LOCAL_EVIDENCE_PASS",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "NO_TRANSFORM",
+   "evidence": [
+    {
+     "kind": "CONTROL_CASE",
+     "ref": "bounded-discovery",
+     "status": "PASS",
+     "cases": 1
+    },
+    {
+     "kind": "CONTROL_CASE",
+     "ref": "catalog-discovery-scope",
+     "status": "PASS",
+     "cases": 1
+    }
+   ]
+  },
+  {
+   "coverageId": "control:C08",
+   "kind": "CONTROL",
+   "title": "실행 시도와 불명확한 결과",
+   "profileId": "urn:usl:standard-profile:control%3AC08",
+   "version": 1,
+   "profileDigest": "sha256:a6443a1628668a3a2f51a601d26887ecb2aac3ea656b70a2cdc78cea4d683f35",
+   "disposition": "IMPLEMENTED_BOUNDED",
+   "verdict": "BOUNDED_LOCAL_EVIDENCE_PASS",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "NO_TRANSFORM",
+   "evidence": [
+    {
+     "kind": "CONTROL_CASE",
+     "ref": "executor-outcome",
+     "status": "PASS",
+     "cases": 1
+    },
+    {
+     "kind": "CONTROL_CASE",
+     "ref": "timeout",
+     "status": "PASS",
+     "cases": 1
+    },
+    {
+     "kind": "CONTROL_CASE",
+     "ref": "unsupported-subscribe",
+     "status": "PASS",
+     "cases": 1
+    }
+   ]
+  },
+  {
+   "coverageId": "control:C09",
+   "kind": "CONTROL",
+   "title": "명세 수입과 비신뢰 설명",
+   "profileId": "urn:usl:standard-profile:control%3AC09",
+   "version": 1,
+   "profileDigest": "sha256:00648801faeeb936127cea03731d0263e9cfc5638502e5a583f1484f886ba69e",
+   "disposition": "IMPLEMENTED_BOUNDED",
+   "verdict": "BOUNDED_LOCAL_EVIDENCE_PASS",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "DECLARATION_ONLY",
+   "evidence": [
+    {
+     "kind": "CONTROL_CASE",
+     "ref": "mcp-annotations",
+     "status": "PASS",
+     "cases": 1
+    },
+    {
+     "kind": "CONTROL_CASE",
+     "ref": "inventory-gaps",
+     "status": "PASS",
+     "cases": 1
+    },
+    {
+     "kind": "CONTROL_CASE",
+     "ref": "inventory-positive",
+     "status": "PASS",
+     "cases": 1
+    }
+   ]
+  },
+  {
+   "coverageId": "control:C10",
+   "kind": "CONTROL",
+   "title": "선언·검사·의미의 참 구분",
+   "profileId": "urn:usl:standard-profile:control%3AC10",
+   "version": 1,
+   "profileDigest": "sha256:f9dbb3b6e48d33b6db90634f6ffb6521cd90a1978997efb12ce35da26e3d2c0e",
+   "disposition": "IMPLEMENTED_BOUNDED",
+   "verdict": "BOUNDED_LOCAL_EVIDENCE_PASS",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "NO_TRANSFORM",
+   "evidence": [
+    {
+     "kind": "CONTROL_CASE",
+     "ref": "declaration-not-truth",
+     "status": "PASS",
+     "cases": 1
+    },
+    {
+     "kind": "CONTROL_CASE",
+     "ref": "receipt-evidence-gate",
+     "status": "PASS",
+     "cases": 1
+    }
+   ]
+  },
+  {
+   "coverageId": "control:C11",
+   "kind": "CONTROL",
+   "title": "native ID와 역할 보존",
+   "profileId": "urn:usl:standard-profile:control%3AC11",
+   "version": 1,
+   "profileDigest": "sha256:8c561405dd1ef47a57853ca25ebaebec27a4a1a1b98c7e268931def0c9e8b1e8",
+   "disposition": "IMPLEMENTED_BOUNDED",
+   "verdict": "BOUNDED_LOCAL_EVIDENCE_PASS",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "NO_TRANSFORM",
+   "evidence": [
+    {
+     "kind": "CONTROL_CASE",
+     "ref": "identity-and-roles",
+     "status": "PASS",
+     "cases": 1
+    }
+   ]
+  },
+  {
+   "coverageId": "control:C12",
+   "kind": "CONTROL",
+   "title": "다자 관계의 표준 교환",
+   "profileId": "urn:usl:standard-profile:control%3AC12",
+   "version": 1,
+   "profileDigest": "sha256:6bc42dda3693180cc250ebd542e274b3d8ac75bc2bab468fe0aaa4a88f48884b",
+   "disposition": "IMPLEMENTED_BOUNDED",
+   "verdict": "BOUNDED_LOCAL_EVIDENCE_PASS",
+   "independentConformance": "NOT_ESTABLISHED",
+   "lossMode": "DECLARATION_ONLY",
+   "evidence": [
+    {
+     "kind": "CONTROL_CASE",
+     "ref": "nary-and-standard-export",
+     "status": "PASS",
+     "cases": 1
+    }
+   ]
+  }
+ ]
+}
