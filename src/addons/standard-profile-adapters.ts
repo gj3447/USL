@@ -168,8 +168,14 @@ const measurementOptionsSchema = z.strictObject({ graph: graphName.default(DEFAU
   maxInputBytes: z.number().int().min(1024).max(4 * 1024 * 1024).default(1024 * 1024),
   maxQuads: z.number().int().min(1).max(20000).default(10000),
   maxViolations: z.number().int().min(1).max(1000).default(100) })
-export type QualityMeasurementRule = "ONE_METRIC" | "ONE_TARGET" | "ONE_LITERAL_VALUE" | "UNIT_PRESENT" | "PROVENANCE_PRESENT" | "EXPECTED_DATATYPE"
-export interface QualityMeasurementViolation { readonly rule: QualityMeasurementRule; readonly measurementQuad: number; readonly conflictingQuad?: number }
+export type QualityMeasurementRule = "METRIC_PRESENT" | "ONE_TARGET" | "ONE_VALUE" | "ONE_METRIC" | "VALUE_IS_LITERAL" | "UNIT_FOR_NUMERIC_VALUE" | "PROVENANCE_PRESENT" | "EXPECTED_DATATYPE"
+/** DQV_STATED_CARDINALITY: Data Quality Vocabulary 4.1.1/4.1.3/4.1.4 cardinalities. USL_LOCAL_RULE: stricter export rule. */
+export type QualityMeasurementRuleBasis = "DQV_STATED_CARDINALITY" | "USL_LOCAL_RULE"
+export interface QualityMeasurementViolation { readonly rule: QualityMeasurementRule; readonly basis: QualityMeasurementRuleBasis; readonly measurementQuad: number; readonly conflictingQuad?: number }
+const ruleBasis: Record<QualityMeasurementRule, QualityMeasurementRuleBasis> = { METRIC_PRESENT: "DQV_STATED_CARDINALITY", ONE_TARGET: "DQV_STATED_CARDINALITY", ONE_VALUE: "DQV_STATED_CARDINALITY",
+  ONE_METRIC: "USL_LOCAL_RULE", VALUE_IS_LITERAL: "USL_LOCAL_RULE", UNIT_FOR_NUMERIC_VALUE: "USL_LOCAL_RULE", PROVENANCE_PRESENT: "USL_LOCAL_RULE", EXPECTED_DATATYPE: "USL_LOCAL_RULE" }
+const numericTypes = new Set(["decimal", "integer", "double", "float", "long", "int", "short", "byte", "nonNegativeInteger", "positiveInteger", "nonPositiveInteger",
+  "negativeInteger", "unsignedLong", "unsignedInt", "unsignedShort", "unsignedByte"].map(t => "http://www.w3.org/2001/XMLSchema#" + t))
 export type QualityMeasurementResult =
   | { readonly status: "CHECKED"; readonly profile: "urn:usl:dqv-measurement-export:v1"; readonly conforms: boolean;
       readonly checkedGraph: RdfGraph; readonly checkedMeasurements: number; readonly datasetDigest: string;
@@ -178,9 +184,9 @@ export type QualityMeasurementResult =
   | { readonly status: "REJECTED"; readonly code: string; readonly at: string }
 
 /**
- * A USL export contract for dqv:QualityMeasurement in one graph. DQV is a W3C Note without cardinality
- * constraints, so these rules are local: a value is not published as a quality score without exactly one
- * metric, target and literal value, a unit, and a provenance link.
+ * A USL export contract for dqv:QualityMeasurement in one graph. Each violation names its basis: the DQV Note
+ * states isMeasurementOf >= 1, computedOn = 1 and value = 1; the remaining rules are stricter USL export rules
+ * (one metric, a literal value, a unit for numeric values, and a provenance link).
  */
 export function validateQualityMeasurements(input: unknown, options: unknown = {}): QualityMeasurementResult {
   try {
@@ -211,13 +217,17 @@ export function validateQualityMeasurements(input: unknown, options: unknown = {
       else m.provenance = true
     }
     const violations: QualityMeasurementViolation[] = []
-    const add = (rule: QualityMeasurementRule, measurementQuad: number, conflictingQuad?: number) => { violations.push(conflictingQuad === undefined ? { rule, measurementQuad } : { rule, measurementQuad, conflictingQuad }) }
+    const add = (rule: QualityMeasurementRule, measurementQuad: number, conflictingQuad?: number) => {
+      violations.push(conflictingQuad === undefined ? { rule, basis: ruleBasis[rule], measurementQuad } : { rule, basis: ruleBasis[rule], measurementQuad, conflictingQuad }) }
     for (const m of measurements.values()) {
-      if (m.metrics.size !== 1) add("ONE_METRIC", m.first, [...m.metrics.values()][1])
+      if (m.metrics.size === 0) add("METRIC_PRESENT", m.first)
+      if (m.metrics.size > 1) add("ONE_METRIC", m.first, [...m.metrics.values()][1])
       if (m.targets.size !== 1) add("ONE_TARGET", m.first, [...m.targets.values()][1])
-      const literal = m.values.length === 1 && m.values[0]!.datatype !== null
-      if (!literal) add("ONE_LITERAL_VALUE", m.first, m.values.find(v => v.datatype === null)?.index ?? m.values[1]?.index)
-      if (!m.unit) add("UNIT_PRESENT", m.first)
+      if (m.values.length !== 1) add("ONE_VALUE", m.first, m.values[1]?.index)
+      const nonLiteral = m.values.find(v => v.datatype === null), literal = m.values.length === 1 && !nonLiteral
+      if (nonLiteral) add("VALUE_IS_LITERAL", m.first, nonLiteral.index)
+      // DQV says the unit "should" be given; a boolean or string result has no unit, a numeric weight needs one.
+      if (!m.unit && m.values.some(v => v.datatype !== null && numericTypes.has(v.datatype))) add("UNIT_FOR_NUMERIC_VALUE", m.first)
       if (!m.provenance) add("PROVENANCE_PRESENT", m.first)
       if (literal && m.metrics.size === 1) {
         const types = expected.get([...m.metrics.keys()][0]!)

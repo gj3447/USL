@@ -61,7 +61,7 @@ test("CP19 relations: graphs and blank scopes stay separate; malformed and over-
   assert.deepEqual(rel([...chain, Q(N("urn:n1500"), SK + "related", N("urn:n0"))]).conditions, ["S27"])
 })
 
-// Expected values follow the documented USL export contract; DQV itself sets no cardinalities.
+// Expected values follow DQV 4.1 cardinalities (isMeasurementOf >= 1, computedOn = 1, value = 1) plus the documented local rules.
 import { validateQualityMeasurements } from "../src/addons/standard-profile-adapters.js"
 const DQ = "http://www.w3.org/ns/dqv#", PV = "http://www.w3.org/ns/prov#", UM = "http://purl.org/linked-data/sdmx/2009/attribute#unitMeasure", XD = "http://www.w3.org/2001/XMLSchema#"
 const M = N("urn:m"), full = (value = L("0.9", XD + "decimal")) => [Q(M, TYPE, N(DQ + "QualityMeasurement")), Q(M, DQ + "isMeasurementOf", N("urn:metric")),
@@ -77,18 +77,29 @@ test("CP19 quality measurement: a complete measurement conforms and reports a lo
   assert.deepEqual(qm([...full().filter(q => q.predicate.value !== DQ + "computedOn" && q.predicate.value !== PV + "wasGeneratedBy"),
     Q(N("urn:dataset"), DQ + "hasQualityMeasurement", M), Q(M, PV + "wasDerivedFrom", N("urn:other"))]), { n: 1, rules: [] })
 })
+test("CP19 quality measurement: the DQV Note's own section 6.3 example conforms (boolean value, no unit)", () => {
+  const D = N("urn:myDatasetDistribution"), my = N("urn:myMeasurement"), metric = N("urn:downloadURLAvailabilityMetric")
+  assert.deepEqual(qm([Q(D, DQ + "hasQualityMeasurement", my), Q(my, TYPE, N(DQ + "QualityMeasurement")), Q(my, DQ + "computedOn", D),
+    Q(my, DQ + "isMeasurementOf", metric), Q(my, DQ + "value", L("true", XD + "boolean")), Q(my, PV + "wasAttributedTo", N("urn:myQualityChecker")),
+    Q(my, PV + "generatedAtTime", L("2015-05-27T02:52:02Z", XD + "dateTime")), Q(my, PV + "wasGeneratedBy", N("urn:myQualityChecking")),
+    Q(metric, TYPE, N(DQ + "Metric")), Q(metric, DQ + "expectedDataType", N(XD + "boolean"))]), { n: 1, rules: [] })
+})
 test("CP19 quality measurement: a bare weight is not exported as a quality score", () => {
-  assert.deepEqual(qm([Q(M, DQ + "value", L("0.9", XD + "decimal"))]), { n: 1, rules: ["ONE_METRIC", "ONE_TARGET", "UNIT_PRESENT", "PROVENANCE_PRESENT"] })
-  assert.deepEqual(qm(full().filter(q => q.predicate.value !== UM)), { n: 1, rules: ["UNIT_PRESENT"] })
+  const r = validateQualityMeasurements(data([Q(M, DQ + "value", L("0.9", XD + "decimal"))]))
+  assert.equal(r.status, "CHECKED"); if (r.status !== "CHECKED") return
+  assert.deepEqual(r.violations.map(v => [v.rule, v.basis]), [["METRIC_PRESENT", "DQV_STATED_CARDINALITY"], ["ONE_TARGET", "DQV_STATED_CARDINALITY"],
+    ["UNIT_FOR_NUMERIC_VALUE", "USL_LOCAL_RULE"], ["PROVENANCE_PRESENT", "USL_LOCAL_RULE"]])
+  assert.deepEqual(qm(full().filter(q => q.predicate.value !== UM)), { n: 1, rules: ["UNIT_FOR_NUMERIC_VALUE"] })
   assert.deepEqual(qm(full().filter(q => q.predicate.value !== PV + "wasGeneratedBy")), { n: 1, rules: ["PROVENANCE_PRESENT"] })
-  assert.deepEqual(qm([...full().filter(q => q.predicate.value !== UM), Q(M, UM, L("ratio"))]), { n: 1, rules: ["UNIT_PRESENT"] })
+  assert.deepEqual(qm([...full().filter(q => q.predicate.value !== UM), Q(M, UM, L("ratio"))]), { n: 1, rules: ["UNIT_FOR_NUMERIC_VALUE"] })
+  assert.deepEqual(qm(full(L("high")).filter(q => q.predicate.value !== UM)).rules, [])
 })
 test("CP19 quality measurement: ambiguous metric, target or value and a datatype mismatch are reported", () => {
   assert.deepEqual(qm([...full(), Q(M, DQ + "isMeasurementOf", N("urn:metric2"))]).rules, ["ONE_METRIC"])
   assert.deepEqual(qm([...full(), Q(N("urn:dataset2"), DQ + "hasQualityMeasurement", M)]).rules, ["ONE_TARGET"])
   assert.deepEqual(qm([...full(), Q(N("urn:dataset"), DQ + "hasQualityMeasurement", M)]).rules, [])
-  assert.deepEqual(qm([...full(), Q(M, DQ + "value", L("0.8", XD + "decimal"))]).rules, ["ONE_LITERAL_VALUE"])
-  assert.deepEqual(qm(full(N("urn:not-a-literal") as never)).rules, ["ONE_LITERAL_VALUE"])
+  assert.deepEqual(qm([...full(), Q(M, DQ + "value", L("0.8", XD + "decimal"))]).rules, ["ONE_VALUE"])
+  assert.deepEqual(qm(full(N("urn:not-a-literal") as never)).rules, ["VALUE_IS_LITERAL"])
   assert.deepEqual(qm([...full(), Q(N("urn:metric"), DQ + "expectedDataType", N(XD + "double"))]).rules, ["EXPECTED_DATATYPE"])
   assert.deepEqual(qm([...full(), Q(N("urn:metric"), DQ + "expectedDataType", N(XD + "decimal"))]).rules, [])
 })

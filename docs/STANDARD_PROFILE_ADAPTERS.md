@@ -61,20 +61,30 @@ verdict. `conforms` covers only these four conditions.
 `validateQualityMeasurements(dataset, { graph })` guards the catalog counterexample:
 a weight or penalty must not be exported as a quality score without a metric, unit and
 measurement evidence. The [Data Quality Vocabulary](https://www.w3.org/TR/vocab-dqv/)
-is a W3C Working Group Note (2016-12-15) and defines **no cardinality constraints**, so
-this is a USL-local contract, reported as `USL_LOCAL_EXPORT_CONTRACT_NOT_DQV_CONFORMANCE`.
+is a W3C Working Group Note (2016-12-15). Its section 4.1 states cardinalities for
+measurements: `dqv:isMeasurementOf` minimum 1, `dqv:computedOn` exactly 1 and
+`dqv:value` exactly 1. Every violation carries a `basis`:
 
-A resource is a measurement when it is typed `dqv:QualityMeasurement`, is the subject
-of `dqv:value`/`dqv:computedOn`, or is the object of `dqv:hasQualityMeasurement`
-(the stated domains and inverse). `dqv:isMeasurementOf` alone does not qualify, since
-its domain is `qb:Observation`. Each measurement needs exactly one metric, exactly one
-target, exactly one literal `dqv:value`, a resource-valued `sdmx-attribute:unitMeasure`
-(the unit property DQV recommends) and a `prov:wasGeneratedBy` or `prov:wasDerivedFrom`
-link. If the metric declares `dqv:expectedDataType` in the same graph, the value
-datatype must be one of the declared types. The unit, metric and provenance resources
+| Rule | Basis | Condition |
+|---|---|---|
+| `METRIC_PRESENT` | `DQV_STATED_CARDINALITY` | at least one metric |
+| `ONE_TARGET` | `DQV_STATED_CARDINALITY` | exactly one `computedOn` target |
+| `ONE_VALUE` | `DQV_STATED_CARDINALITY` | exactly one `dqv:value` |
+| `ONE_METRIC` | `USL_LOCAL_RULE` | not more than one metric (DQV allows several) |
+| `VALUE_IS_LITERAL` | `USL_LOCAL_RULE` | the value is a literal (DQV's stated range is `rdfs:Resource`) |
+| `UNIT_FOR_NUMERIC_VALUE` | `USL_LOCAL_RULE` | a numeric XSD value has a resource-valued `sdmx-attribute:unitMeasure` (DQV says the unit "should" be given) |
+| `PROVENANCE_PRESENT` | `USL_LOCAL_RULE` | `prov:wasGeneratedBy` or `prov:wasDerivedFrom` |
+| `EXPECTED_DATATYPE` | `USL_LOCAL_RULE` | the value datatype matches a `dqv:expectedDataType` declared for the metric in the same graph |
+
+The whole result is still reported as `USL_LOCAL_EXPORT_CONTRACT_NOT_DQV_CONFORMANCE`.
+The Note's own section 6.3 example (a boolean value with attribution and generation,
+no unit) conforms and is a regression test. A resource is a measurement when it is
+typed `dqv:QualityMeasurement`, is the subject of `dqv:value`/`dqv:computedOn`, or is
+the object of `dqv:hasQualityMeasurement`; `dqv:isMeasurementOf` alone does not
+qualify, since its domain is `qb:Observation`. Unit, metric and provenance resources
 are not dereferenced or judged; presence is not evidence that a measurement is true.
-DCAT and VoID descriptions are not covered, and the registry entry for the catalog
-item remains unsupported.
+The Note was read in full from w3.org on 2026-11-11; an earlier summarized reading had
+wrongly reported no cardinality constraints.
 
 ## Dataset description export contract
 
@@ -93,8 +103,8 @@ location and at least one `dcat:distribution` link from a describing resource.
 `xsd:integer` literals (their declared range; non-negativity is local), and
 `dcat:byteSize` a non-negative `xsd:decimal`/`integer`/`nonNegativeInteger` literal.
 Locations are never fetched; a present IRI is not evidence that data exists there.
-Domain/range values for four DCAT properties came from a summarized read of the
-ontology file, not verbatim text. Catalog membership, DCAT versioning, data services
+Domain/range for all five DCAT properties were read from the official `dcat3.ttl`
+with RDFLib on 2026-11-11; `byteSize` has range `rdfs:Literal`, so the numeric rule is local. Catalog membership, DCAT versioning, data services
 and VoID linksets are not checked.
 
 ## Delegated and unsupported CP19 items
