@@ -77,6 +77,9 @@ The consistency claim is a pinned snapshot, not the latest state at delivery.
 
 UPDATE only computes a proposal inside the worker. Publishing it requires separate
 WRITE authorization and an owner `ATOMIC_REVISION_CAS_AND_OPERATION_ID` contract.
+`COMMITTED` means the owner accepted the proposal, including an unchanged proposal;
+it does not assert that dataset content changed. No-op revision/audit policy remains
+with that owner rather than being silently bypassed by the adapter.
 The adapter never repeats a mutation ID, even after failure. Once commit starts,
 a timeout, lost reply or unverifiable effect becomes `UNKNOWN`; later writes to
 that dataset are held until explicit reconciliation. There is no automatic retry.
@@ -97,6 +100,16 @@ terms alongside `conforms`. RDFS and OWL-RL use `DeductiveClosure` with axiomati
 triples and datatype axioms disabled. This is the declared engine regime, not an
 assertion of complete OWL reasoning.
 
+RDFLib 7.6 distinguishes simple literals from explicitly typed `xsd:string` terms.
+The worker now gives both the same internal representation in input data, translated
+query/update constants and expression results. Its process-local SPARQL processors
+also apply this rule to pySHACL queries. The external CP10 representation still
+reports `xsd:string`; numeric lexical forms such as `01` are unchanged. This follows
+[RDF 1.1 literal identity](https://www.w3.org/TR/rdf11-concepts/#section-Graph-Literal).
+INSERT DATA blank labels are allocated fresh per operation and remain disjoint
+from source nodes; DELETE blank templates are rejected before owner access, as
+specified by [SPARQL Update](https://www.w3.org/TR/sparql11-update/#insertData).
+
 SERVICE (including SILENT) and LOAD are rejected from the parsed syntax before
 execution. FROM/USING clauses may only name graphs already in the snapshot.
 SHACL imports, JS and external SPARQL constraints are rejected. A runtime audit
@@ -116,6 +129,7 @@ registered transport scope; the builtin profile is always `INLINE_ONLY`.
 | Engine CPU | 5 seconds shared by inspect/evaluate, at most 30 seconds; Linux RLIMIT_CPU rounded to seconds plus exact CPU postcheck |
 | Worker address space | 512 MiB, configurable 256–2048 MiB through RLIMIT_AS |
 | Lifetime | 32 requests, 120 seconds reserved wall time/CPU, 64 MiB input and 128 MiB output allowance; configurable finite maxima |
+| Reconciliation | Separate finite pool: `maxReconciliations=4` by default, configurable 0–32; each query uses the same per-call deadline and at most a 16 KiB effect record |
 | Cache | Eight entries for at most ten seconds by default |
 
 Worst-case reservations are not refunded on failure: each call reserves its full
@@ -126,6 +140,17 @@ the exact allowance; over-budget results are rejected. JS validation overhead is
 bounded by data limits, not charged as worker CPU. Parent cancellation terminates
 the process group with a short kill grace. Pending callbacks block new work; only
 explicit reconciliation may overlap a still-pending commit.
+
+Reconciliation does not replenish the execution pool or invoke the engine/commit
+callbacks. Denied or unsuccessful recovery queries still consume their allowance.
+`usage()` exposes normal/reconciliation counts and reserved times, plus combined
+`totalRequests` and `totalReservedTimeMs`. The recovery pool adds at most
+`maxReconciliations * timeoutMs` to the configured execution allowance. Exhaustion
+returns `RECONCILIATION_BUDGET` and preserves UNKNOWN until the owner settles it
+through an authorized path. The optional pool is zero only when explicitly configured.
+CPU allowances still include library imports in both worker phases; a very small
+budget can validly return CPU_LIMIT even for a simple query. No startup cost is hidden
+and no minimum budget guarantees completion on every machine.
 
 The worker source is read with a 64 KiB bound, captured and hashed at registration,
 rechecked with the same bound before calls, and executed from the captured bytes. Package build copies it to `dist`; installed

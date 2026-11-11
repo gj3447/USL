@@ -29,6 +29,7 @@ export const graphEngineLimitsSchema = z.strictObject({ maxInputBytes: z.number(
   maxItems: z.number().int().min(1).max(20000).default(10000), timeoutMs: z.number().int().min(1).max(30000).default(10000),
   maxCpuMs: z.number().int().min(100).max(30000).default(5000), memoryMiB: z.number().int().min(256).max(2048).default(512),
   maxRequests: z.number().int().min(1).max(256).default(32), maxTotalTimeMs: z.number().int().min(1).max(600000).default(120000),
+  maxReconciliations: z.number().int().min(0).max(32).default(4),
   maxTotalCpuMs: z.number().int().min(100).max(600000).default(120000), maxTotalInputBytes: z.number().int().min(1024).max(256 * 1024 * 1024).default(64 * 1024 * 1024),
   maxTotalOutputBytes: z.number().int().min(1024).max(256 * 1024 * 1024).default(128 * 1024 * 1024),
   cacheEntries: z.number().int().min(0).max(32).default(8), cacheTtlMs: z.number().int().min(0).max(60000).default(10000) })

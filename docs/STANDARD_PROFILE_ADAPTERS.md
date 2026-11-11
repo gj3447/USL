@@ -63,3 +63,6 @@ admission is NOT_RUN, not an SDK failure or a successful evaluator run. Current
 execution results belong in the [audit](../audit/README.md). Full profile registry,
 packaged installation, other CP19 vocabularies/tabular/HTTP requirements and CP20
 independent conformance remain separate work; they are not refreshed for this unit.
+
+2026-11-11: 실제 `loop-eval`에서 위 7사례와 변경 파일 strict 타입 검사가 PASS했다.
+고의 오답은 예상 exit 100으로 거부됐다. 모델 추론이나 전체 SKOS 적합성 검사가 아니다.

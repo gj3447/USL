@@ -90,7 +90,8 @@ export function createGraphEngineAdapter(engineInput: GraphEnginePort, ownerInpu
     commit: ownerInput.commit, reconcile: ownerInput.reconcile }
   const mutations = new Map<string, Mutation>(), uncertain = new Map<string, string>(), cache = new Map<string, CacheEntry>()
   const pending = new Map<Promise<unknown>, string>(), lifetime = new AbortController()
-  const usage = { requests: 0, reservedTimeMs: 0, reservedCpuMs: 0, reservedInputBytes: 0, reservedOutputBytes: 0, actualCpuMs: 0, cacheHits: 0 }
+  const usage = { requests: 0, reservedTimeMs: 0, reservedCpuMs: 0, reservedInputBytes: 0, reservedOutputBytes: 0, actualCpuMs: 0, cacheHits: 0,
+    reconciliations: 0, reservedReconciliationTimeMs: 0 }
   let busy = false
   function reserve() {
     if (usage.requests >= limits.maxRequests || usage.reservedTimeMs + limits.timeoutMs > limits.maxTotalTimeMs ||
@@ -98,6 +99,12 @@ export function createGraphEngineAdapter(engineInput: GraphEnginePort, ownerInpu
         usage.reservedOutputBytes + limits.maxOutputBytes > limits.maxTotalOutputBytes) hold("LIFETIME_BUDGET")
     usage.requests++; usage.reservedTimeMs += limits.timeoutMs; usage.reservedCpuMs += limits.maxCpuMs
     usage.reservedInputBytes += 2 * limits.maxInputBytes; usage.reservedOutputBytes += limits.maxOutputBytes
+  }
+  function reserveReconciliation() {
+    // A finite pool per adapter, never renewed by a new operation ID or failure.
+    // These calls only query an existing effect; they cannot execute or commit.
+    if (usage.reconciliations >= limits.maxReconciliations) hold("RECONCILIATION_BUDGET")
+    usage.reconciliations++; usage.reservedReconciliationTimeMs += limits.timeoutMs
   }
   async function bounded<T>(phase: string, fn: (signal: AbortSignal) => Promise<T>, end: number, signal?: AbortSignal): Promise<T> {
     if (lifetime.signal.aborted) hold("REVOKED")
@@ -131,7 +138,8 @@ export function createGraphEngineAdapter(engineInput: GraphEnginePort, ownerInpu
     if (e.status !== "COMMITTED" && e.after) hold("UNEXPECTED_OWNER_POSTSTATE")
     return e
   }
-  return Object.freeze({ descriptor, ownerDescriptor, engineDigest, ownerDigest, usage: () => Object.freeze({ ...usage }),
+  return Object.freeze({ descriptor, ownerDescriptor, engineDigest, ownerDigest, usage: () => Object.freeze({ ...usage,
+    totalRequests: usage.requests + usage.reconciliations, totalReservedTimeMs: usage.reservedTimeMs + usage.reservedReconciliationTimeMs }),
     revoke() { lifetime.abort(); cache.clear() },
     async execute(input: unknown, signal?: AbortSignal): Promise<GraphEngineResult> {
       let call: GraphCall | undefined, mutation: Mutation | undefined, commitStarted = false, committed: GraphOwnerEffect | undefined
@@ -233,7 +241,7 @@ export function createGraphEngineAdapter(engineInput: GraphEnginePort, ownerInpu
       busy = true
       try {
         const query = freezeContract({ ...item.call, capability: "RECONCILE" as const, deadlineUnixMs: Date.now() + Math.max(0, Math.floor(end - performance.now())) })
-        reserve(); await authorize(query, "RECONCILE", end, signal)
+        reserveReconciliation(); await authorize(query, "RECONCILE", end, signal)
         const observed = effect(await bounded("RECONCILE", s => owner.reconcile!(query, s), end, signal), item)
         if (observed.status === "UNKNOWN") return { status: "UNKNOWN", effect: "UNKNOWN", code: "OWNER_EFFECT_UNKNOWN" }
         item.state = observed.status === "COMMITTED" ? "COMMITTED" : "NOT_APPLIED"; item.effect = observed; uncertain.delete(item.call.request.dataset.datasetId); cache.clear()

@@ -20,6 +20,7 @@ export async function createRdfLibGraphEngine(input: { readonly pythonExecutable
   const workerBytes = await readBytesBounded(worker, 64 * 1024)
   const implementationDigest = hash(workerBytes), workerSource = new TextDecoder("utf-8", { fatal: true }).decode(workerBytes)
   const settings = { allowWarnings: config.allowWarnings, allowInfos: config.allowInfos, normalizeLiterals: false, defaultUnion: false, sparqlDefaultGraphUnion: false,
+    stringTermPolicy: "RDF11_SIMPLE_CANONICAL_DATA_ALGEBRA_AND_EXPRESSIONS", insertBlankNodes: "FRESH_PER_OPERATION",
     graphSelection: "EXPLICIT_OR_DEFAULT", externalIO: "DENY_PARSED_IO_AND_RUNTIME_AUDIT", shaclJs: false, shaclImports: false,
     cpuControl: "RLIMIT_CPU_SECONDS_PLUS_EXACT_POSTCHECK", memoryControl: "RLIMIT_AS", platform: "linux",
     runtimeBindingDigest: contractDigest({ pythonExecutable: config.pythonExecutable, implementationDigest }) }

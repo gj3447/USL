@@ -36,8 +36,10 @@ try:
  from rdflib import Dataset,Graph,BNode,URIRef,Literal
  from rdflib.namespace import XSD,SH,OWL
  from rdflib.plugins.sparql.parser import parseQuery,parseUpdate
- from rdflib.plugins.sparql.parserutils import CompValue
+ from rdflib.plugins.sparql.parserutils import CompValue,Expr
+ from rdflib.plugins.sparql.algebra import translateQuery,translateUpdate
  from rdflib.plugins.sparql.processor import SPARQLProcessor,SPARQLUpdateProcessor
+ from rdflib.query import Processor,UpdateProcessor
  from pyparsing import ParseResults
  from pyshacl import validate
  from owlrl import DeductiveClosure,RDFS_Semantics,OWLRL_Semantics
@@ -68,6 +70,69 @@ try:
    for child in value:yield from walk(child)
   elif isinstance(value,dict):
    for child in value.values():yield from walk(child)
+ def canonical_string(value):
+  # RDF 1.1 simple and xsd:string spellings denote one RDF term. RDFLib 7.6
+  # stores them separately, so use its simple-literal representation internally.
+  if isinstance(value,Literal) and value.datatype==XSD.string and not value.language:
+   return Literal(str(value),normalize=False)
+  return value
+ def rewrite(value,atom,expressions=False):
+  if isinstance(value,Literal) or isinstance(value,BNode):return atom(value)
+  if isinstance(value,(CompValue,dict)):
+   entries=list(value.items());value.clear()
+   for k,v in entries:value[atom(k)]=rewrite(v,atom,expressions)
+   if expressions and isinstance(value,Expr) and value._evalfn:
+    original=value._evalfn
+    value._evalfn=lambda ctx,fn=original:canonical_string(fn(ctx))
+   return value
+  if isinstance(value,list):return [rewrite(v,atom,expressions) for v in value]
+  if isinstance(value,tuple):return tuple(rewrite(v,atom,expressions) for v in value)
+  if isinstance(value,set):return {rewrite(v,atom,expressions) for v in value}
+  return value
+ reserved_blanks=set()
+ def fresh_blank():
+  node=BNode()
+  while node in reserved_blanks:node=BNode()
+  reserved_blanks.add(node);return node
+ def contains_blank(value):
+  if isinstance(value,BNode):return True
+  if isinstance(value,dict):return any(contains_blank(k) or contains_blank(v) for k,v in value.items())
+  if isinstance(value,(list,tuple,set)):return any(contains_blank(v) for v in value)
+  return False
+ def prepare_query(parsed,base=None,initNs=None):
+  prepared=translateQuery(parsed,base,initNs)
+  prepared.algebra=rewrite(prepared.algebra,canonical_string,True)
+  return prepared
+ def prepare_update(parsed,initNs=None):
+  prepared=translateUpdate(parsed,initNs=initNs)
+  for operation in prepared.algebra:
+   rewrite(operation,canonical_string,True)
+   for node in walk(operation):
+    if node.name in ('DeleteData','DeleteClause','DeleteWhere') and contains_blank(node):fail('DELETE_BLANK_NODE_FORBIDDEN')
+   if operation.name=='InsertData':
+    names={}
+    def insert_term(value):
+     if not isinstance(value,BNode):return value
+     if value not in names:names[value]=fresh_blank()
+     return names[value]
+    rewrite(operation,insert_term)
+  return prepared
+ # Process-local plugin registration also covers pySHACL's internal Graph.query
+ # calls. No installed library or host process is patched.
+ class Rdf11QueryProcessor(SPARQLProcessor):
+  def query(self,value,initBindings=None,initNs=None,base=None,DEBUG=False):
+   if isinstance(value,str):
+    parsed=parseQuery(value);nodes=list(walk(parsed))
+    if any(n.name=='ServiceGraphPattern' for n in nodes):fail('UNREGISTERED_QUERY_IO')
+    if op=='VALIDATE' and any(n.name=='DatasetClause' for n in nodes):fail('SHAPE_DATASET_CLAUSE_UNSUPPORTED')
+    value=prepare_query(parsed,base,initNs)
+   return super().query(value,initBindings,initNs,base,DEBUG)
+ class Rdf11UpdateProcessor(SPARQLUpdateProcessor):
+  def update(self,value,initBindings=None,initNs=None):
+   if isinstance(value,str):value=prepare_update(parseUpdate(value),initNs)
+   return super().update(value,initBindings,initNs)
+ rdflib.plugin.register('sparql',Processor,'__main__','Rdf11QueryProcessor')
+ rdflib.plugin.register('sparql',UpdateProcessor,'__main__','Rdf11UpdateProcessor')
  query_ops={'ASK':'AskQuery','SELECT':'SelectQuery','CONSTRUCT':'ConstructQuery','DESCRIBE':'DescribeQuery'}
  op=req['operation'];clauses=[];cacheable=False
  def inspect_query(query,update=False):
@@ -77,7 +142,7 @@ try:
   if any(n.name in ('ServiceGraphPattern','Load') for n in found):fail('UNREGISTERED_QUERY_IO')
   for n in found:
    if n.name in ('DatasetClause','UsingClause'):
-    clauses.extend(str(v) for v in n.values() if isinstance(v,URIRef))
+    clauses.extend(str(v) if isinstance(v,URIRef) else 'UNRESOLVED_DATASET_CLAUSE' for v in n.values())
   return parsed,found
  if op in query_ops:
   if 'query' not in req or 'shapes' in req or 'graph' in req:fail('OPERATION_ARGUMENT_MISMATCH')
@@ -85,14 +150,18 @@ try:
   if parsed[1].name!=query_ops[op]:fail('OPERATION_KIND_MISMATCH')
   volatile={'Builtin_RAND','Builtin_NOW','Builtin_UUID','Builtin_STRUUID','Builtin_BNODE'}
   cacheable=op in ('ASK','SELECT') and not any(n.name in volatile for n in found)
+  prepared=prepare_query(parsed)
  elif op=='UPDATE':
   if 'query' not in req or 'shapes' in req or 'graph' in req:fail('OPERATION_ARGUMENT_MISMATCH')
   parsed,found=inspect_query(req['query'],True)
+  prepared=prepare_update(parsed)
  elif op in ('VALIDATE','RDFS','OWL_RL'):
   if 'query' in req or (op=='VALIDATE') != ('shapes' in req):fail('OPERATION_ARGUMENT_MISMATCH')
  else:fail('OPERATION_UNSUPPORTED')
+ if op in query_ops or op=='UPDATE':
+  clauses=[str(v) for n in walk(prepared.algebra) if n.name in ('DatasetClause','UsingClause') for v in n.values() if isinstance(v,URIRef)]
  # RDF terms are built explicitly: no RDF/JSON-LD parser can dereference source URLs.
- known={};reverse={};new={};scope_digests={};default=BNode('usl_private_default')
+ known={};reverse={};new={};scope_digests={};default=fresh_blank()
  class InlineDataset(Dataset):
   # Dataset.graphs()/contexts() inject the library's fixed sentinel even after
   # changing default_graph. Enumerate the actual store to avoid a phantom name.
@@ -110,9 +179,9 @@ try:
   if kind=='BlankNode':
    key=(t['scope'],value)
    if key not in known:
-    native=BNode('source_'+str(len(known)));known[key]=native;reverse[native]=dict(t)
+    native=fresh_blank();known[key]=native;reverse[native]=dict(t)
    return known[key]
-  if kind=='Literal':return Literal(value,lang=t['language'] or None,datatype=None if t['language'] else URIRef(t['datatype']),normalize=False)
+  if kind=='Literal':return canonical_string(Literal(value,lang=t['language'] or None,datatype=None if t['language'] else URIRef(t['datatype']),normalize=False))
   if kind=='DefaultGraph':return default
   fail('INVALID_TERM')
  def encode(t):
@@ -165,7 +234,7 @@ try:
   available={str(g.identifier) for g in data.graphs() if isinstance(g.identifier,URIRef)}
   if any(uri not in available for uri in clauses):fail('DATASET_CLAUSE_NOT_IN_SNAPSHOT')
   if op in query_ops:
-   result=data.query(req['query'])
+   result=data.query(prepared)
    if op=='ASK':value={'kind':'BOOLEAN','value':bool(result)}
    elif op=='SELECT':
     variables=[str(v) for v in result.vars];rows=[]
@@ -174,7 +243,7 @@ try:
      rows.append({name:encode(v) for name,v in zip(variables,row) if v is not None})
     value={'kind':'BINDINGS','variables':variables,'rows':rows}
    else:value={'kind':'GRAPH','dataset':model_for(result.graph)}
-  elif op=='UPDATE':data.update(req['query']);value={'kind':'UPDATE','dataset':model_for(data)}
+  elif op=='UPDATE':data.update(prepared);value={'kind':'UPDATE','dataset':model_for(data)}
   else:
    selection=req.get('graph',{'termType':'DefaultGraph','value':''});ident=decode(selection)
    if selection not in packet['data']['graphs']:fail('SELECTED_GRAPH_MISSING')

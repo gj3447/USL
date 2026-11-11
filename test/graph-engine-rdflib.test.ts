@@ -20,6 +20,75 @@ function directCall(r: GraphEngineRequest): GraphCall {
     capability: r.operation === "UPDATE" ? "WRITE" : "READ", resultScope: r.id + ":result", deadlineUnixMs: Date.now() + 15000, limits: graphEngineLimitsSchema.parse(limits) }
 }
 const withoutQuery = (r: GraphEngineRequest) => { delete r.query; return r }
+
+// Expected values below come from RDF 1.1 / SPARQL Update semantics, not a
+// second call to the same backend: direct-vs-adapter agreement missed these bugs.
+test("RDF11 simple, explicit and computed string terms have the same query identity", async () => {
+  const engine = await createRdfLibGraphEngine({ pythonExecutable }), owner = memoryOwner(data([
+    Q(N("urn:s"), "urn:p", L("a")), Q(N("urn:s"), "urn:n", L("01", "http://www.w3.org/2001/XMLSchema#integer")),
+  ])), adapter = createGraphEngineAdapter(engine, owner.owner, limits)
+  const queries = [
+    ['ASK { <urn:s> <urn:p> "a" }', true],
+    ['ASK { <urn:s> <urn:p> "a"^^<http://www.w3.org/2001/XMLSchema#string> }', true],
+    ['ASK { <urn:s> <urn:p> ?v FILTER(sameTerm(?v, "a"^^<http://www.w3.org/2001/XMLSchema#string>)) }', true],
+    ['ASK { BIND(STRDT("a", <http://www.w3.org/2001/XMLSchema#string>) AS ?v) <urn:s> <urn:p> ?v }', true],
+    ['ASK { { SELECT (CONCAT("a", "") AS ?v) WHERE {} } <urn:s> <urn:p> ?v }', true],
+    ['ASK { <urn:s> <urn:n> ?v FILTER(sameTerm(?v, "1"^^<http://www.w3.org/2001/XMLSchema#integer>)) }', false],
+  ] as const
+  for (const [i, [query, expected]] of queries.entries()) {
+    const value = ok(await adapter.execute(request(engine, owner, `urn:rdf11:ask:${i}`, "ASK", { query })))
+    assert.deepEqual(value, { kind: "BOOLEAN", value: expected }, query)
+  }
+  const rows = ok(await adapter.execute(request(engine, owner, "urn:rdf11:select", "SELECT", { query: 'SELECT ?s WHERE { ?s <urn:p> "a" }' })))
+  assert.deepEqual(rows, { kind: "BINDINGS", variables: ["s"], rows: [{ s: N("urn:s") }] })
+})
+
+test("RDF11 INSERT and DELETE string constants use graph-set term identity", async () => {
+  const engine = await createRdfLibGraphEngine({ pythonExecutable })
+  for (const [i, literal] of ['"a"', '"a"^^<http://www.w3.org/2001/XMLSchema#string>'].entries()) {
+    const owner = memoryOwner(data([Q(N("urn:s"), "urn:p", L("a"))])), adapter = createGraphEngineAdapter(engine, owner.owner, limits)
+    ok(await adapter.execute(request(engine, owner, `urn:rdf11:insert:${i}`, "UPDATE", { query: `INSERT DATA { <urn:s> <urn:p> ${literal} }` })))
+    const afterInsert = owner.value(); if (afterInsert.schema !== "usl-rdf-dataset/v1") throw new Error("RDF expected")
+    assert.deepEqual(afterInsert.quads, [Q(N("urn:s"), "urn:p", L("a"))])
+    ok(await adapter.execute(request(engine, owner, `urn:rdf11:delete:${i}`, "UPDATE", { query: `DELETE DATA { <urn:s> <urn:p> ${literal} }` })))
+    const afterDelete = owner.value(); if (afterDelete.schema !== "usl-rdf-dataset/v1") throw new Error("RDF expected")
+    assert.equal(afterDelete.quads.length, 0)
+  }
+})
+
+test("RDF11 string identity also holds in SHACL SPARQL constraints", async () => {
+  const engine = await createRdfLibGraphEngine({ pythonExecutable }), owner = memoryOwner(data([Q(N("urn:s"), "urn:p", L("a"))])), adapter = createGraphEngineAdapter(engine, owner.owner, limits)
+  const shapes = data([
+    Q(N("urn:shape"), RDF + "type", N(SH + "NodeShape")), Q(N("urn:shape"), SH + "targetNode", N("urn:s")),
+    Q(N("urn:shape"), SH + "sparql", N("urn:constraint")),
+    Q(N("urn:constraint"), SH + "select", L('SELECT $this WHERE { $this <urn:p> ?v FILTER(!sameTerm(?v, "a"^^<http://www.w3.org/2001/XMLSchema#string>)) }')),
+  ])
+  const result = ok(await adapter.execute(withoutQuery(request(engine, owner, "urn:rdf11:shacl", "VALIDATE", { shapes }))))
+  assert.equal(result.kind, "VALIDATION"); if (result.kind === "VALIDATION") { assert.equal(result.conforms, true); assert.equal(result.results.length, 0) }
+})
+
+test("fresh INSERT DATA labels cannot capture source blank nodes or earlier insertions", async () => {
+  const engine = await createRdfLibGraphEngine({ pythonExecutable }), original = B("existing"), owner = memoryOwner(data([Q(original, "urn:p", N("urn:old"))])), adapter = createGraphEngineAdapter(engine, owner.owner, limits)
+  const query = 'INSERT DATA { _:source_0 <urn:new> <urn:target> ; <urn:also> <urn:target> }'
+  for (let i = 0; i < 2; i++) {
+    const r = request(engine, owner, `urn:fresh:${i}`, "UPDATE", { query })
+    ok(await adapter.execute(r))
+    const current = owner.value(); if (current.schema !== "usl-rdf-dataset/v1") throw new Error("RDF expected")
+    const added = current.quads.filter(q => q.subject.termType === "BlankNode" && q.subject.scope === r.id + ":result")
+    assert.equal(added.length, 2); assert.deepEqual(added[0]!.subject, added[1]!.subject)
+    assert.deepEqual(current.quads.filter(q => contractDigest(q.subject) === contractDigest(original)), [Q(original, "urn:p", N("urn:old"))])
+    assert.equal(current.quads.length, 1 + (i + 1) * 2)
+  }
+})
+
+test("DELETE blank-node templates are rejected before owner read or commit", async () => {
+  const engine = await createRdfLibGraphEngine({ pythonExecutable }), owner = memoryOwner(data([Q(B("existing"), "urn:p", N("urn:old"))])), adapter = createGraphEngineAdapter(engine, owner.owner, limits)
+  for (const [i, query] of ['DELETE DATA { _:source_0 <urn:p> <urn:old> }', 'DELETE { _:source_0 <urn:p> ?o } WHERE { ?s <urn:p> ?o }'].entries()) {
+    const result = await adapter.execute(request(engine, owner, `urn:bad-delete:${i}`, "UPDATE", { query }))
+    assert.equal(result.code, "DELETE_BLANK_NODE_FORBIDDEN", JSON.stringify(result))
+  }
+  assert.equal(owner.state.reads, 0); assert.equal(owner.state.commits, 0)
+})
 async function canonical(dataset: unknown) {
   const result = await createRdfCanonicalizer().canonicalize({ format: "usl-rdf-dataset/v1", text: JSON.stringify(dataset) })
   assert.equal(result.status, "OK", JSON.stringify(result)); if (result.status !== "OK") throw new Error("canonical dataset expected")

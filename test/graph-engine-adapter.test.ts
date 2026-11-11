@@ -85,6 +85,34 @@ test("lost update reply remains UNKNOWN and blocks new writes until exact owner 
   assert.equal(reconciled.status, "OK"); assert.equal(reconciled.effect, "COMMITTED"); assert.equal(o.state.commits, 1)
 })
 
+test("reconciliation remains available after the execution lifetime allowances are exhausted", async () => {
+  const e = fakeEngine(), o = memoryOwner()
+  const a = createGraphEngineAdapter(e.port, o.owner, { maxRequests: 1, timeoutMs: 1000, maxTotalTimeMs: 1000,
+    maxCpuMs: 100, maxTotalCpuMs: 100, maxInputBytes: 1024, maxTotalInputBytes: 2048, maxOutputBytes: 1024, maxTotalOutputBytes: 1024 })
+  o.state.loseReply = true
+  const r = request(e.port, o, "urn:last-execution", "UPDATE")
+  assert.equal((await a.execute(r)).status, "UNKNOWN"); assert.equal(o.state.commits, 1)
+  assert.equal((await a.execute(request(e.port, o, "urn:budget-denied"))).code, "LIFETIME_BUDGET")
+  const settled = await a.reconcile(r.id)
+  assert.equal(settled.effect, "COMMITTED", JSON.stringify(settled)); assert.equal(o.state.commits, 1)
+  assert.equal(a.usage().requests, 1); assert.equal(a.usage().reconciliations, 1)
+  assert.equal(a.usage().totalRequests, 2); assert.equal(a.usage().totalReservedTimeMs, 2000)
+  assert.equal((await a.execute(request(e.port, o, "urn:still-denied"))).code, "LIFETIME_BUDGET")
+})
+
+test("reconciliation allowance is shared, finite and never refunded after denied authorization", async () => {
+  const e = fakeEngine(), o = memoryOwner(), a = createGraphEngineAdapter(e.port, o.owner, { maxReconciliations: 1 })
+  o.state.loseReply = true
+  const r = request(e.port, o, "urn:recovery-cap", "UPDATE")
+  assert.equal((await a.execute(r)).status, "UNKNOWN")
+  o.state.readable = false
+  assert.equal((await a.reconcile(r.id)).code, "OWNER_AUTHORIZATION_DENIED")
+  o.state.readable = true
+  assert.equal((await a.reconcile(r.id)).code, "RECONCILIATION_BUDGET")
+  assert.equal(a.usage().reconciliations, 1); assert.equal(o.state.commits, 1)
+  assert.equal((await a.execute(request(e.port, o, "urn:uncertain-next", "UPDATE"))).code, "DATASET_HAS_UNKNOWN_EFFECT")
+})
+
 test("owner conflict and delivery revocation retain effect outcomes without exposing data", async () => {
   const e = fakeEngine(), o = memoryOwner(); o.state.conflict = true
   const a = createGraphEngineAdapter(e.port, o.owner), result = await a.execute(request(e.port, o, "urn:conflict", "UPDATE"))

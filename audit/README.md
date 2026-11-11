@@ -1,5 +1,44 @@
 # 검증 기록
 
+## 2026-11-11 국소 루프 재개 — SKOS 평가·RDF term 결함 수정
+
+`d99470a`의 후속 검토를 보존하며 재개했다. `loop-guide select --intent evaluate`로
+선택한 실제 `loop-eval` CLI를 사용했다. 관리형 `c43edb333ba2443f9f56d283094e92f9`에서
+SKOS 7사례 PASS, 변경 파일 strict 타입 검사 PASS, echo 정상 PASS와 고의 오답/false-oracle의
+예상 exit 100을 확인했다. 평가 도구가 틀린 기대값을 거부했으며 모델/API 추론은 없었다.
+이로써 11월 10일 memory-reserve 때문에 NOT_RUN이던 이 국소 평가를 실제로 완료했다.
+
+P1/P2와 관련된 네 반례는 수정 전 `6680deacb6854ce9a252290073d9ca6a`에서 **0 PASS / 4 FAIL**.
+단순/명시 xsd:string 매칭, INSERT/DELETE 집합 의미, source blank-node 포획, 금지된 DELETE
+blank template를 실제 owner fixture로 확인했다. 이후 입력·번역 algebra·표현식 결과의
+문자열 표기를 일치시키는 worker 내부 processor와 INSERT DATA의 operation별 fresh node,
+DELETE blank template 거부를 구현했다. pySHACL 내부 질의에도 같은 표현을 적용한다.
+전역 설치/공유 프로세스는 변경하지 않았다.
+
+수정 후 `08b29cfc6f0749b8bb6abe0ee9c7a876`에서 Node 24의 관련 backend **17 PASS**와
+변경 소스 strict 타입 검사가 통과했다. 새 5개 검사는 동일 backend를 다시 실행한 결과가
+아닌 명세 기반 고정 기대값을 사용한다(P6의 해당 공백 보완). 숫자 lexical `01`,
+그래프 역할·기존 source scope, SHACL SPARQL, owner CAS·권한·자원 경계도 함께 확인했다.
+독립 엔진 전체 대조나 전체 SPARQL 적합성은 이 결과의 범위가 아니다.
+
+P4는 `0f7a6ed4122c4f2ca32a51e8bfe122a6`에서 실제 lost-reply commit 뒤 조회가
+LIFETIME_BUDGET으로 막히는 **1 FAIL**로 재현했다. 별도 `maxReconciliations`(기본 4,
+0–32)와 누계 표시를 추가했으며 기존 실행 예산은 복구하지 않는다. 거부된 조회도 예산을
+소모한다. 다만 수정 후 검사/빌드 요청 `e3c67c888e45470d807e293ac15aef41`,
+`b05d0de6ccc1484b8a6723622fb8e3ee`는 각각 60초 admission 대기 뒤 exit 125,
+**명령 미시작**이었다. 중간에 admission 가능 관측을 확인하고 한 번 더 시도했으나
+원자 예약은 확보하지 못했다. 두 번의 무진전 뒤 이 단계 재시도를 멈췄다.
+따라서 P4 변경 뒤 계약 회귀·타입 검사·배포 build는 **검증 대기**이며 P4 수정 완료로
+집계하지 않는다. 통과한 17개는 P4 변경 전 backend 소스 경계의 결과다.
+
+P3의 CPU import 비용은 계속 실제 사용량에 포함한다. 낮은 budget의 CPU_LIMIT을
+성공으로 바꾸려고 최소 한도를 올리거나 import 비용을 숨기지 않았다. P5는 현재
+COMMITTED가 owner의 제안 수락을 뜻하며 content 변경 자체를 보증하지 않는다는 계약을
+명시했다. no-op의 revision/audit 정책은 owner에 남겨 동작을 조용히 바꾸지 않았다.
+전체 Node matrix·설치 gate·다른 receipt/projection·profile migration은 실행하지 않았다.
+배포본/현재 profile pin 갱신과 기존 미완료 항목도 별도다.
+
+
 ## 2026-11-10 CP18/CP19/loop-guide 적대적 검토와 결함 그래프
 
 사용자 요청으로 `7971f71`의 그래프 엔진·SKOS adapter·loop-guide를 반례로 검토했다.
