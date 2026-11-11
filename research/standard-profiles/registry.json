@@ -1,7 +1,7 @@
 {
   "schema": "usl-standard-profile-registry/v1",
   "id": "urn:usl:standard-profiles:baseline-74",
-  "revision": 10,
+  "revision": 11,
   "authority": "SECONDARY_AI",
   "overallVerdict": "NOT_A_STANDARDS_SUPERSET",
   "inputs": [
@@ -248,6 +248,14 @@
     {
       "path": "scripts/requirements-standards.txt",
       "digest": "sha256:8224b4df0e69230aaf879d99ce17c119aac5fd1c37464dfc948f13d6f864aaa6"
+    },
+    {
+      "path": "docs/STANDARD_PROFILE_ADAPTERS.md",
+      "digest": "sha256:3aef24d9550078085c3bde4a3476e1395733d7a4d6b7c201e38c36c8188f3597"
+    },
+    {
+      "path": "test/standard-profile-adapters.test.ts",
+      "digest": "sha256:682100057a17f10b89e1703a501c0d66adde0198ba5faad6d60b710dee162e18"
     }
   ],
   "implementationBaseline": "62fb18613ef32136117314aabb36604705413859",
@@ -21536,6 +21544,289 @@
       },
       "fullRequirementCompletion": "NOT_ESTABLISHED",
       "digest": "sha256:f9121dfa9e0f7e2952ef91a716e3b00fe6c3d8e510f421315bb9ef74b8153def"
+    },
+    {
+      "id": "urn:usl:standard-profile:assessment%3Acatalog",
+      "version": 3,
+      "coverageId": "assessment:catalog",
+      "kind": "ASSESSMENT",
+      "title": "DCAT / DQV / VoID",
+      "origin": {
+        "sourcePath": "research/standards-coverage/coverage.json",
+        "sourceDigest": "sha256:ae16473f590aaf4c70402fba2c21ef23d67aa66734247b2cfeac6e8c569a7f19",
+        "record": {
+          "id": "assessment:catalog",
+          "title": "DCAT / DQV / VoID",
+          "sourceIds": [
+            "source:dcat",
+            "source:dqv",
+            "source:void"
+          ],
+          "localSourceIds": [
+            "local:src/integrations/resource-graph.ts",
+            "local:src/addons/rule-policy.ts",
+            "local:src/addons/portable-transfer.ts"
+          ],
+          "observationIds": [],
+          "checkIds": [
+            "check:catalog"
+          ],
+          "stepId": "step:S3",
+          "coverage": "NOT_IMPLEMENTED",
+          "scope": "USL manifest·정책 weight·generic resource metadata가 존재한다.",
+          "limitation": "DCAT catalog나 DQV quality measurement, VoID dataset 기술의 명시적 mapping은 없다.",
+          "authority": "SECONDARY_AI"
+        },
+        "recordDigest": "sha256:1ce39f1f672bb5ad81b8689536122b8aabf66c17d9ee37f064846af9f696751c",
+        "status": "HISTORICAL_RECORD_PRESERVED"
+      },
+      "disposition": "IMPLEMENTED_BOUNDED",
+      "scope": "In-process validateQualityMeasurements and validateDatasetDescriptions over one selected graph of a CP10 RDF dataset. Operation names are declaration aliases for these two SDK functions. They are USL-local export contracts.",
+      "limitation": "The DQV Note states measurement cardinalities (isMeasurementOf >= 1, computedOn = 1, value = 1), which are checked and labelled DQV_STATED_CARDINALITY; DCAT and VoID state no cardinality constraints. Single metric, literal value, unit for numeric values, provenance and all DCAT/VoID presence rules are USL-local, so conforms means the local contract, not vocabulary conformance. No DCAT catalog membership, versioning, data services, VoID linksets, DQV dimensions/categories/annotations, unit or metric validity, or dereferencing of any location. No wall-time or CPU isolation.",
+      "editions": [
+        {
+          "sourceId": "source:dcat",
+          "sourceRecord": {
+            "id": "source:dcat",
+            "title": "DCAT 3",
+            "url": "https://www.w3.org/TR/vocab-dcat-3/",
+            "publicationStatus": "W3C_RECOMMENDATION_2024-08-22",
+            "checkedOn": "2026-10-03",
+            "fact": "catalog·dataset·distribution·data service 등의 상호운용 metadata를 정의한다.",
+            "limit": "선택한 명세 범위의 설명이며 USL 구현 적합성을 인증하지 않는다.",
+            "access": "PUBLIC_SPEC_SECTIONS"
+          },
+          "sourceDigest": "sha256:595b7f78eeac260f91293762ce77da45bd97a28e67fa4baa65870a1e8d79f8f6",
+          "publicationClass": "RECOMMENDATION",
+          "normativeAccess": "PUBLIC_SECTIONS",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:dqv",
+          "sourceRecord": {
+            "id": "source:dqv",
+            "title": "Data Quality Vocabulary",
+            "url": "https://www.w3.org/TR/vocab-dqv/",
+            "publicationStatus": "W3C_WORKING_GROUP_NOTE_2016-12-15",
+            "checkedOn": "2026-10-03",
+            "fact": "quality metric·measurement·annotation을 표현하는 어휘다.",
+            "limit": "Recommendation이 아니다. rule weight 값이 자동으로 DQV 측정값이 되지는 않는다.",
+            "access": "PUBLIC_SPEC_SECTIONS"
+          },
+          "sourceDigest": "sha256:4a21e94df20832da3da7267e77acdf500b32948a6fa17bf09c9ef7bb233d4c8f",
+          "publicationClass": "NOTE",
+          "normativeAccess": "PUBLIC_SECTIONS",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:void",
+          "sourceRecord": {
+            "id": "source:void",
+            "title": "VoID",
+            "url": "https://www.w3.org/TR/void/",
+            "publicationStatus": "W3C_INTEREST_GROUP_NOTE_2011-03-03",
+            "checkedOn": "2026-10-03",
+            "fact": "RDF dataset과 linkset의 기술을 위한 어휘다.",
+            "limit": "Recommendation이 아니며 전체 dataset 통계의 진실성을 자동 검증하지 않는다.",
+            "access": "PUBLIC_SPEC_SECTIONS"
+          },
+          "sourceDigest": "sha256:54b6794a7e41cb1fb2667f2b7d1f5ec117bd1447e075a0f77c65b62078f5c797",
+          "publicationClass": "NOTE",
+          "normativeAccess": "PUBLIC_SECTIONS",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:usl-cp19-vocabulary-profile:v1",
+          "sourceRecord": {
+            "id": "source:usl-cp19-vocabulary-profile:v1",
+            "title": "USL CP19 catalog export contracts and tabular/LDP decisions v1",
+            "path": "docs/STANDARD_PROFILE_ADAPTERS.md",
+            "sourceCommit": "27d0c77eba4ce9a77edce88a7035f3f6d5ff96bf",
+            "publicationStatus": "LOCAL_CONTRACT",
+            "checkedOn": "2026-11-11",
+            "access": "LOCAL_SOURCE",
+            "fact": "Local export contracts for dqv:QualityMeasurement and DCAT distributions/VoID statistics; CSVW/R2RML/RML processing and LDP service behaviour are left to owner engines and services.",
+            "limit": "DQV, DCAT and VoID define no cardinality constraints, so the checks are USL-local and not conformance. No tabular processor or LDP server exists in USL and none is registered."
+          },
+          "sourceDigest": "sha256:9055ac6b9138c5f4b744e85772d438bad65b7e8d66668843edece72077dc9ffc",
+          "publicationClass": "LOCAL_CONTRACT",
+          "normativeAccess": "LOCAL_SOURCE",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:usl-catalog-export-contracts:v2",
+          "sourceRecord": {
+            "id": "source:usl-catalog-export-contracts:v2",
+            "title": "USL CP19 catalog export contracts v2 (corrected)",
+            "path": "docs/STANDARD_PROFILE_ADAPTERS.md",
+            "sourceCommit": "02d9f0d328da9d94708ebb9aa432c3d45be1c451",
+            "publicationStatus": "LOCAL_CONTRACT",
+            "checkedOn": "2026-11-11",
+            "access": "LOCAL_SOURCE",
+            "fact": "DQV 4.1 states isMeasurementOf >= 1, computedOn = 1 and value = 1; each measurement violation names DQV_STATED_CARDINALITY or USL_LOCAL_RULE. DCAT 3 domain/range read from dcat3.ttl.",
+            "limit": "Corrects v2, which said DQV states no cardinality constraints. Unit, literal value, single metric and provenance remain USL-local rules."
+          },
+          "sourceDigest": "sha256:09a3d64386d1b236d073ddef2c25131ebe69ad3049413683e3288e124b0b9bbd",
+          "publicationClass": "LOCAL_CONTRACT",
+          "normativeAccess": "LOCAL_SOURCE",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        }
+      ],
+      "relatedControls": [],
+      "support": {
+        "terms": [
+          "http://www.w3.org/ns/dqv#QualityMeasurement",
+          "http://www.w3.org/ns/dqv#isMeasurementOf",
+          "http://www.w3.org/ns/dqv#computedOn",
+          "http://www.w3.org/ns/dqv#value",
+          "http://www.w3.org/ns/dqv#hasQualityMeasurement",
+          "http://www.w3.org/ns/dqv#expectedDataType",
+          "http://www.w3.org/ns/dcat#Distribution",
+          "http://www.w3.org/ns/dcat#distribution",
+          "http://www.w3.org/ns/dcat#accessURL",
+          "http://www.w3.org/ns/dcat#downloadURL",
+          "http://www.w3.org/ns/dcat#byteSize",
+          "http://rdfs.org/ns/void#triples",
+          "http://rdfs.org/ns/void#entities",
+          "http://rdfs.org/ns/void#classes",
+          "http://rdfs.org/ns/void#properties",
+          "http://rdfs.org/ns/void#distinctSubjects",
+          "http://rdfs.org/ns/void#distinctObjects",
+          "http://rdfs.org/ns/void#documents",
+          "http://rdfs.org/ns/void#dataDump",
+          "http://purl.org/linked-data/sdmx/2009/attribute#unitMeasure",
+          "http://www.w3.org/ns/prov#wasGeneratedBy",
+          "http://www.w3.org/ns/prov#wasDerivedFrom"
+        ],
+        "termSemantics": "EXPLICIT_PROCESSOR_PROFILE",
+        "syntaxes": [
+          "usl-dataset-description-result/v1",
+          "usl-quality-measurement-result/v1",
+          "usl-rdf-dataset/v1"
+        ],
+        "operations": [
+          "dqv.validate-quality-measurements",
+          "dcat-void.validate-dataset-descriptions"
+        ],
+        "entailments": [
+          "DQV_DOMAIN_RANGE_INVERSE_OF_MEASUREMENT_PROPERTIES_ONLY",
+          "DCAT_DISTRIBUTION_DOMAIN_RANGE_ONLY"
+        ],
+        "routes": [
+          {
+            "operation": "dqv.validate-quality-measurements",
+            "inputSyntax": "usl-rdf-dataset/v1",
+            "outputSyntax": "usl-quality-measurement-result/v1"
+          },
+          {
+            "operation": "dcat-void.validate-dataset-descriptions",
+            "inputSyntax": "usl-rdf-dataset/v1",
+            "outputSyntax": "usl-dataset-description-result/v1"
+          }
+        ],
+        "context": {
+          "mode": "NO_CONTEXT_PROCESSOR",
+          "remoteLoading": "FORBIDDEN",
+          "imports": "NO_AUTO_IMPORTS"
+        }
+      },
+      "engine": {
+        "kind": "USL_NATIVE",
+        "id": "urn:usl:catalog-export-contracts:v1",
+        "versionPin": "git:02d9f0d328da9d94708ebb9aa432c3d45be1c451",
+        "sourceCommit": "02d9f0d328da9d94708ebb9aa432c3d45be1c451",
+        "codePins": [
+          {
+            "path": "package-lock.json",
+            "digest": "sha256:8e5799ba25d44778a301c76b9c9fd431ee1d022903b0516bf0dfe23ef9e0ac1e"
+          },
+          {
+            "path": "package.json",
+            "digest": "sha256:85ddd9a3e789bf15d87c015cf24baa756e4dfd85fd45ad87ee9814ea97bdefc2"
+          },
+          {
+            "path": "src/addons/standard-interchange-model.ts",
+            "digest": "sha256:4f44210b6e5217af3a13e03d0443a6f07351881b2630351f4bcce05d9f24a96a"
+          },
+          {
+            "path": "src/addons/standard-profile-adapters.ts",
+            "digest": "sha256:459ac840e68710226f09cc07fa4ada5512233a36031baf124f8f6ec6d604434f"
+          },
+          {
+            "path": "src/contract-core.ts",
+            "digest": "sha256:dfa9a3d5387dc9f77afa90c4247b1b0afe2decf824b3f70cca328b5e4891e322"
+          },
+          {
+            "path": "src/json-data.ts",
+            "digest": "sha256:bfd430f5dde0b1d1917acda4d54a80f833989e765e4329ecffe48a5072a2ad8a"
+          },
+          {
+            "path": "tsconfig.build.json",
+            "digest": "sha256:b4ecd0e74f924ac3b1eb3f74d3e5f6116f2f2abaac06d43c5547c7be6edfe00f"
+          },
+          {
+            "path": "tsconfig.json",
+            "digest": "sha256:30ca9a93e51148cb6791dfe5b757267a0b4455d08ce525c20fe24366c9c023c3"
+          }
+        ]
+      },
+      "suite": {
+        "scope": "REPOSITORY_FIXTURE_ONLY",
+        "definitions": [
+          "test/standard-profile-adapters.test.ts"
+        ],
+        "executionForRegistryVersion": "NOT_RUN",
+        "conformance": "NOT_ESTABLISHED_BY_REGISTRY"
+      },
+      "lossReport": {
+        "mode": "NO_TRANSFORM",
+        "preserved": [
+          "Input dataset, blank-node scopes and named graphs are read only; violations cite input quad indices"
+        ],
+        "lost": [],
+        "unproven": [
+          "Truth of a measurement, validity of its unit or metric, and existence of data at a location",
+          "Vocabulary conformance; a registry declaration does not execute its fixtures"
+        ],
+        "evidencePins": [
+          {
+            "path": "docs/STANDARD_PROFILE_ADAPTERS.md",
+            "digest": "sha256:3aef24d9550078085c3bde4a3476e1395733d7a4d6b7c201e38c36c8188f3597"
+          },
+          {
+            "path": "test/standard-profile-adapters.test.ts",
+            "digest": "sha256:682100057a17f10b89e1703a501c0d66adde0198ba5faad6d60b710dee162e18"
+          }
+        ]
+      },
+      "budgets": {
+        "maxInputBytes": 4194304,
+        "maxOutputBytes": 1048576,
+        "maxItems": 20000,
+        "maxDurationMs": 15000,
+        "basis": "REQUEST_ALLOWANCE_NOT_RUNTIME_MEASUREMENT"
+      },
+      "migration": {
+        "mode": "EXPLICIT_VERSIONED_PLAN_REQUIRED",
+        "sourcePreservation": "REQUIRED",
+        "unknownVersion": "HOLD"
+      },
+      "followup": {
+        "owner": "USL_PROFILE_OWNER",
+        "packageIds": [
+          "package:CP19",
+          "package:CP20",
+          "package:CP23"
+        ],
+        "required": "Actual mapping from USL manifests or weights to these vocabularies, with real measurement provenance, is still not implemented. This declaration grants no access."
+      },
+      "fullRequirementCompletion": "NOT_ESTABLISHED",
+      "digest": "sha256:ffa57ebcde5cde9466888b24cfe370dcd1bd3837edee3e35418aa0f08d6b3771"
     }
   ],
   "active": [
@@ -21632,8 +21923,8 @@
     {
       "coverageId": "assessment:catalog",
       "profileId": "urn:usl:standard-profile:assessment%3Acatalog",
-      "version": 2,
-      "profileDigest": "sha256:7aea678cfe3c97ac3b4235dab0d010da056aa827932e2a21f8c228724e7814e6"
+      "version": 3,
+      "profileDigest": "sha256:ffa57ebcde5cde9466888b24cfe370dcd1bd3837edee3e35418aa0f08d6b3771"
     },
     {
       "coverageId": "assessment:tabular",

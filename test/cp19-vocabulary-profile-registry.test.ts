@@ -20,7 +20,8 @@ test("CP19 vocabulary records preserve all 100 prior definitions and pin the cat
   for (const p of before.profiles) assert.deepEqual(registry.profiles.find(q => q.id === p.id && q.version === p.version), p)
   const added = migration.plans.map((plan: { to: { profileId: string; version: number } }) => registry.profiles.find(p => p.id === plan.to.profileId && p.version === plan.to.version)!), inputs = [...before.inputs]
   assert.deepEqual(migration.plans.map((p: { coverageId: string }) => p.coverageId).sort(), [...changed].sort())
-  const catalog = current("assessment:catalog")
+  // The version this migration recorded; later revisions may supersede it (catalog-correction v3).
+  const catalog = added.find((p: { coverageId: string }) => p.coverageId === "assessment:catalog")!
   for (const pin of catalog.lossReport.evidencePins) if (!inputs.some(p => p.path === pin.path && p.digest === pin.digest)) inputs.push(pin)
   const after = { ...before, revision: before.revision + 1, profiles: [...before.profiles, ...added], inputs,
     active: before.active.map(s => migration.plans.find((p: { coverageId: string }) => p.coverageId === s.coverageId)?.to ?? s) }

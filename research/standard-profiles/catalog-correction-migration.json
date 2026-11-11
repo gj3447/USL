@@ -1,0 +1,57 @@
+{
+  "schema": "usl-catalog-correction-profile-migration/v1",
+  "authority": "SECONDARY_AI",
+  "sourceCommit": "02d9f0d328da9d94708ebb9aa432c3d45be1c451",
+  "runtimePaths": [
+    "package-lock.json",
+    "package.json",
+    "src/addons/standard-interchange-model.ts",
+    "src/addons/standard-profile-adapters.ts",
+    "src/contract-core.ts",
+    "src/json-data.ts",
+    "tsconfig.build.json",
+    "tsconfig.json"
+  ],
+  "before": {
+    "revision": 10,
+    "path": "research/standard-profiles/registry.json",
+    "byteDigest": "sha256:dc474824359fe696a0c248e1ee74843c61bfc650a3be83fa9f6674791d0201b9",
+    "digest": "sha256:4b7ca441c99af36fab52a0527e976ffbb5b9996565c8a84f4f06125cba942fd5"
+  },
+  "after": {
+    "revision": 11,
+    "digest": "sha256:7e730ad978f7874a85703152f2a3735977d377a701f72206a25036095703d0ad"
+  },
+  "plans": [
+    {
+      "schema": "usl-standard-profile-migration/v1",
+      "coverageId": "assessment:catalog",
+      "from": {
+        "coverageId": "assessment:catalog",
+        "profileId": "urn:usl:standard-profile:assessment%3Acatalog",
+        "version": 2,
+        "profileDigest": "sha256:7aea678cfe3c97ac3b4235dab0d010da056aa827932e2a21f8c228724e7814e6"
+      },
+      "to": {
+        "coverageId": "assessment:catalog",
+        "profileId": "urn:usl:standard-profile:assessment%3Acatalog",
+        "version": 3,
+        "profileDigest": "sha256:ffa57ebcde5cde9466888b24cfe370dcd1bd3837edee3e35418aa0f08d6b3771"
+      },
+      "sourcePreservation": "REQUIRED",
+      "targetLossReportDigest": "sha256:c5a5469bc1bd00e6d04364cc23c57aad78882899bd36f78dde027c45cd98eacc"
+    }
+  ],
+  "reviewed": {
+    "status": "DECLARATION_TRANSITION_REVIEWED",
+    "changed": [
+      "assessment:catalog"
+    ],
+    "from": "sha256:4b7ca441c99af36fab52a0527e976ffbb5b9996565c8a84f4f06125cba942fd5",
+    "to": "sha256:7e730ad978f7874a85703152f2a3735977d377a701f72206a25036095703d0ad",
+    "sourcePreservation": "REQUIRED",
+    "actualMigration": "NOT_PERFORMED",
+    "authority": "NOT_GRANTED"
+  },
+  "actualProcessorExecution": "NOT_PERFORMED_BY_THIS_SCRIPT"
+}
