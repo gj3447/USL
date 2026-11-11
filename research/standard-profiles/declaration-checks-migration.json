@@ -1,0 +1,141 @@
+{
+  "schema": "usl-declaration-checks-profile-migration/v1",
+  "authority": "SECONDARY_AI",
+  "sourceCommit": "c17bf3efd529e535cd9240b0c591144ceb5f8238",
+  "runtimePaths": [
+    "package-lock.json",
+    "package.json",
+    "scripts/build-engineering-review.ts",
+    "scripts/source-closure.ts",
+    "src/adapters.ts",
+    "src/application.ts",
+    "src/attempt-state.ts",
+    "src/binding-inspection.ts",
+    "src/bounded-read.ts",
+    "src/capabilities.ts",
+    "src/capability-catalog.ts",
+    "src/cli-adapter.ts",
+    "src/cli-context.ts",
+    "src/cli-help.ts",
+    "src/cli-host.ts",
+    "src/cli-operation.ts",
+    "src/cli-platform.ts",
+    "src/cli-process.ts",
+    "src/contract-core.ts",
+    "src/domain-profile.ts",
+    "src/domain.ts",
+    "src/engineering-review.ts",
+    "src/integrations/capability-inventory.ts",
+    "src/integrations/federation.ts",
+    "src/integrations/graph-engineering.ts",
+    "src/integrations/hswm.ts",
+    "src/integrations/property-graph.ts",
+    "src/integrations/resource-bindings.ts",
+    "src/integrations/resource-graph.ts",
+    "src/json-data.ts",
+    "src/language/code.ts",
+    "src/language/compact.ts",
+    "src/language/comparison.ts",
+    "src/language/compiler.ts",
+    "src/language/digest.ts",
+    "src/language/index.ts",
+    "src/language/model.ts",
+    "src/language/navigation.ts",
+    "src/language/observation-schema.ts",
+    "src/language/parser.ts",
+    "src/language/project.ts",
+    "src/language/runtime.ts",
+    "src/locator.ts",
+    "src/mcp-config.ts",
+    "src/mcp.ts",
+    "src/process-locks.ts",
+    "src/program-store.ts",
+    "src/resolve.ts",
+    "src/resource-bindings.ts",
+    "src/storage.ts",
+    "src/validation.ts",
+    "test/engineering-adversarial-cases.ts",
+    "tsconfig.build.json",
+    "tsconfig.json"
+  ],
+  "before": {
+    "revision": 9,
+    "path": "research/standard-profiles/registry.json",
+    "byteDigest": "sha256:42df9ceab071239feef313bc76aee0db407a7a469f1ba9fddcc88d4a35c8a36a",
+    "digest": "sha256:ca841bd53b682db384bf0ea672f9232919b1ecbd5896d21a4746654e688bc4a7"
+  },
+  "after": {
+    "revision": 10,
+    "digest": "sha256:4b7ca441c99af36fab52a0527e976ffbb5b9996565c8a84f4f06125cba942fd5"
+  },
+  "plans": [
+    {
+      "schema": "usl-standard-profile-migration/v1",
+      "coverageId": "assessment:jsonld-export",
+      "from": {
+        "coverageId": "assessment:jsonld-export",
+        "profileId": "urn:usl:standard-profile:assessment%3Ajsonld-export",
+        "version": 1,
+        "profileDigest": "sha256:5ef909131bdfdd4423dd9c7402e8900c7022ec76a59cdaa0751597638ba605c8"
+      },
+      "to": {
+        "coverageId": "assessment:jsonld-export",
+        "profileId": "urn:usl:standard-profile:assessment%3Ajsonld-export",
+        "version": 2,
+        "profileDigest": "sha256:44474f89425f841c0f050cbd3d35f3964476059007991f7a4ab23069b1db90f9"
+      },
+      "sourcePreservation": "REQUIRED",
+      "targetLossReportDigest": "sha256:6ab6a55dc7cf8e9e3988c53d98808b18ac6f6afa5c37eec685ccfaa0c71f4dd6"
+    },
+    {
+      "schema": "usl-standard-profile-migration/v1",
+      "coverageId": "assessment:prov",
+      "from": {
+        "coverageId": "assessment:prov",
+        "profileId": "urn:usl:standard-profile:assessment%3Aprov",
+        "version": 1,
+        "profileDigest": "sha256:a8f8b863fc6f9f4ede0d911e79dbefa5005582a45e91cedd5d49caeb7e1208ee"
+      },
+      "to": {
+        "coverageId": "assessment:prov",
+        "profileId": "urn:usl:standard-profile:assessment%3Aprov",
+        "version": 2,
+        "profileDigest": "sha256:67db079c7fb9e029531b0d23287f1bf669b76ca22d1b70e03f387597b364bfd8"
+      },
+      "sourcePreservation": "REQUIRED",
+      "targetLossReportDigest": "sha256:fb7749670e5cd536a7cb19de327ea85a3dfbdf05ade385849115655109bafa08"
+    },
+    {
+      "schema": "usl-standard-profile-migration/v1",
+      "coverageId": "assessment:practice",
+      "from": {
+        "coverageId": "assessment:practice",
+        "profileId": "urn:usl:standard-profile:assessment%3Apractice",
+        "version": 1,
+        "profileDigest": "sha256:4dda33e84ea75d3974c0165f7ef90d155ee681aa357340795b6278a2375a82bd"
+      },
+      "to": {
+        "coverageId": "assessment:practice",
+        "profileId": "urn:usl:standard-profile:assessment%3Apractice",
+        "version": 2,
+        "profileDigest": "sha256:f9121dfa9e0f7e2952ef91a716e3b00fe6c3d8e510f421315bb9ef74b8153def"
+      },
+      "sourcePreservation": "REQUIRED",
+      "targetLossReportDigest": "sha256:f7e56d956c922c82bf9785ed365c2e7a39e906c7ff55ba1720aa8c503090327c"
+    }
+  ],
+  "reviewed": {
+    "status": "DECLARATION_TRANSITION_REVIEWED",
+    "changed": [
+      "assessment:jsonld-export",
+      "assessment:prov",
+      "assessment:practice"
+    ],
+    "from": "sha256:ca841bd53b682db384bf0ea672f9232919b1ecbd5896d21a4746654e688bc4a7",
+    "to": "sha256:4b7ca441c99af36fab52a0527e976ffbb5b9996565c8a84f4f06125cba942fd5",
+    "sourcePreservation": "REQUIRED",
+    "actualMigration": "NOT_PERFORMED",
+    "authority": "NOT_GRANTED"
+  },
+  "actualProcessorExecution": "NOT_PERFORMED_BY_THIS_SCRIPT"
+}

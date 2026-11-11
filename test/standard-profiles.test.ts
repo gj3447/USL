@@ -8,6 +8,8 @@ const raw = JSON.parse(await readFile(new URL("../research/standard-profiles/reg
 const coverage = JSON.parse(await readFile(new URL("../research/standards-coverage/coverage.json", import.meta.url), "utf8"))
 const registry = parseStandardProfileRegistry(raw)
 const profile = (id: string) => registry.profiles.find(p => p.coverageId === id)!
+// The currently selected version; `profile` above is the original CP09 definition.
+const active = (id: string) => { const s = registry.active.find(s => s.coverageId === id)!; return registry.profiles.find(p => p.id === s.profileId && p.version === s.version)! }
 const request = (id: string, extra: Record<string, unknown> = {}) => {
   const selected = registry.active.find(s => s.coverageId === id)!, route = profile(id).support.routes[0]
   return { schema: "usl-standard-profile-request/v1", registryDigest: contractDigest(registry), ...selected,
@@ -47,7 +49,7 @@ test("CP09: a local control declaration match neither executes nor grants author
 })
 
 test("CP09: declaration export is not a lossless general JSON-LD importer", () => {
-  const p = profile("assessment:jsonld-export"), ack = { requireLossless: false, acknowledgedLossDigest: contractDigest(p.lossReport) }
+  const p = active("assessment:jsonld-export"), ack = { requireLossless: false, acknowledgedLossDigest: contractDigest(p.lossReport) }
   assert.ok(evaluateStandardProfile(registry, request(p.coverageId)).reasons.includes("LOSSLESS_NOT_ESTABLISHED"))
   assert.ok(evaluateStandardProfile(registry, request(p.coverageId, { requireLossless: false })).reasons.includes("LOSS_REPORT_NOT_ACKNOWLEDGED"))
   assert.equal(evaluateStandardProfile(registry, request(p.coverageId, ack)).status, "DECLARATION_MATCH")
@@ -98,7 +100,7 @@ test("CP09: Recommendation, Note, Draft, candidate and ISO abstract access are n
   assert.ok(profile("assessment:nary").editions.some(e => e.publicationClass === "NOTE"))
   assert.ok(profile("assessment:jsonld-export").editions.some(e => e.publicationClass === "RECOMMENDATION"))
   assert.ok(profile("assessment:gql").editions.every(e => e.normativeAccess === "ABSTRACT_ONLY" && e.normativeBodyDigest === null))
-  const p = profile("assessment:jsonld-export")
+  const p = active("assessment:jsonld-export")
   const result = evaluateStandardProfile(registry, request(p.coverageId, { requireNormativeBody: true, requireLossless: false, acknowledgedLossDigest: contractDigest(p.lossReport) }))
   assert.ok(result.reasons.includes("NORMATIVE_BODY_NOT_AVAILABLE"))
   const bad = clone(), changed = bad.profiles.find((p: any) => p.coverageId === "assessment:drafts")

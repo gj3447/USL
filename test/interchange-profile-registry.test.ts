@@ -42,7 +42,10 @@ test("CP10 registry preserves all prior definitions and pins processor, subproce
     const bytes = execFileSync("git", ["show", `${migration.sourceCommit}:${pin.path}`], { maxBuffer: 4 * 1024 * 1024 })
     assert.equal("sha256:" + createHash("sha256").update(bytes).digest("hex"), pin.digest)
   }
-  assert.equal(active("assessment:jsonld-export").version, 1, "declaration wrapper remains a separate historical capability")
+  // Later revisions may re-version the wrapper (e.g. CP20 suite evidence), but CP10 must not absorb it.
+  const wrapper = active("assessment:jsonld-export")
+  assert.deepEqual(wrapper.support.routes, before.profiles.find(p => p.coverageId === "assessment:jsonld-export" && p.version === 1)!.support.routes, "declaration wrapper remains a separate historical capability")
+  assert.ok(!migration.plans.some((plan: { coverageId: string }) => plan.coverageId === "assessment:jsonld-export"))
   assert.equal(registry.overallVerdict, "NOT_A_STANDARDS_SUPERSET")
 })
 

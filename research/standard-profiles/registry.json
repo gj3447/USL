@@ -1,7 +1,7 @@
 {
   "schema": "usl-standard-profile-registry/v1",
   "id": "urn:usl:standard-profiles:baseline-74",
-  "revision": 9,
+  "revision": 10,
   "authority": "SECONDARY_AI",
   "overallVerdict": "NOT_A_STANDARDS_SUPERSET",
   "inputs": [
@@ -232,6 +232,22 @@
     {
       "path": "test/standard-profile-adapters.test.ts",
       "digest": "sha256:483c6b5093939950f7d1e12f1f2de3360a6774f6d96a41f8de76364fa9698fba"
+    },
+    {
+      "path": "test/standard-declaration-checks.test.ts",
+      "digest": "sha256:bec7325f9b92af5289675dffba19f6801a4dd33f8897282f3d1e083735baafd0"
+    },
+    {
+      "path": "examples/fixtures/resource-graph.json",
+      "digest": "sha256:41964c13cf25b96994a36ab940755dd06adae0f6c433e815657003b383ae3e9c"
+    },
+    {
+      "path": "research/engineering/receipt.json",
+      "digest": "sha256:eac7b7b144833a2f3a49c18f4aeea9db05355bd1812cc975fe953b8541c51273"
+    },
+    {
+      "path": "scripts/requirements-standards.txt",
+      "digest": "sha256:8224b4df0e69230aaf879d99ce17c119aac5fd1c37464dfc948f13d6f864aaa6"
     }
   ],
   "implementationBaseline": "62fb18613ef32136117314aabb36604705413859",
@@ -20258,6 +20274,1268 @@
       },
       "fullRequirementCompletion": "NOT_ESTABLISHED",
       "digest": "sha256:3fc4662f1dbb6ed7df3c92cb7653357afa341ad21d3464d82751bfd9ad8d68a0"
+    },
+    {
+      "id": "urn:usl:standard-profile:assessment%3Ajsonld-export",
+      "version": 2,
+      "coverageId": "assessment:jsonld-export",
+      "kind": "ASSESSMENT",
+      "title": "JSON-LD 1.1 선언 export",
+      "origin": {
+        "sourcePath": "research/standards-coverage/coverage.json",
+        "sourceDigest": "sha256:ae16473f590aaf4c70402fba2c21ef23d67aa66734247b2cfeac6e8c569a7f19",
+        "record": {
+          "id": "assessment:jsonld-export",
+          "title": "JSON-LD 1.1 선언 export",
+          "sourceIds": [
+            "source:jsonld"
+          ],
+          "localSourceIds": [
+            "local:src/integrations/resource-graph.ts",
+            "local:scripts/validate-rdf.py"
+          ],
+          "observationIds": [
+            "observation:standards-jsonld-projection"
+          ],
+          "checkIds": [
+            "check:jsonld-export"
+          ],
+          "stepId": "step:S1",
+          "coverage": "BOUNDED_EXPORT",
+          "scope": "고정 context의 USL 선언 graph를 생성하며 독립 RDF parser로 읽을 수 있다.",
+          "limitation": "Meaning IRI와 역할을 기록하지만 원래 domain predicate triple을 직접 주장하지 않는다. 이것은 설계된 선언 projection이다.",
+          "authority": "SECONDARY_AI"
+        },
+        "recordDigest": "sha256:5365b798a8c7db5f6cf14b550ca758fa659cffb3aedc2421d0a4b8a9b13e0a9a",
+        "status": "HISTORICAL_RECORD_PRESERVED"
+      },
+      "disposition": "IMPLEMENTED_BOUNDED",
+      "scope": "고정 context의 USL 선언 graph를 생성하며 독립 RDF parser로 읽을 수 있다.",
+      "limitation": "Meaning IRI와 역할을 기록하지만 원래 domain predicate triple을 직접 주장하지 않는다. 이것은 설계된 선언 projection이다.",
+      "editions": [
+        {
+          "sourceId": "source:jsonld",
+          "sourceRecord": {
+            "id": "source:jsonld",
+            "title": "JSON-LD 1.1 Syntax",
+            "url": "https://www.w3.org/TR/json-ld11/",
+            "publicationStatus": "W3C_RECOMMENDATION_2020-07-16",
+            "checkedOn": "2026-10-03",
+            "fact": "JSON 기반 linked data 문법으로 context·IRI·typed value·language·named graph를 표현한다.",
+            "limit": "선택한 명세 범위의 설명이며 USL 구현 적합성을 인증하지 않는다.",
+            "access": "PUBLIC_SPEC_SECTIONS"
+          },
+          "sourceDigest": "sha256:e94534e328f1d4a3756f4ff7a90692f80e1d12c097a514a4f698bed3de971008",
+          "publicationClass": "RECOMMENDATION",
+          "normativeAccess": "PUBLIC_SECTIONS",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:usl-declaration-checks:v1",
+          "sourceRecord": {
+            "id": "source:usl-declaration-checks:v1",
+            "title": "USL executable declaration, provenance and practice checks v1",
+            "path": "test/standard-declaration-checks.test.ts",
+            "sourceCommit": "c17bf3efd529e535cd9240b0c591144ceb5f8238",
+            "publicationStatus": "LOCAL_CONTRACT",
+            "checkedOn": "2026-11-11",
+            "access": "LOCAL_SOURCE",
+            "fact": "RDFLib-parsed JSON-LD export keeps links as declarations, PROV relations come only from declared provenance, and local control results stay separate from upstream execution, with known-wrong controls.",
+            "limit": "Repository tests of USL's own projection and review rules. No PROV constraint validation, time relations, external testimony checks or upstream engine execution."
+          },
+          "sourceDigest": "sha256:47544f491f2c25134cb74876f6af0570b0882b8a92bcc5a2d0dfd8fa61d5de63",
+          "publicationClass": "LOCAL_CONTRACT",
+          "normativeAccess": "LOCAL_SOURCE",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        }
+      ],
+      "relatedControls": [],
+      "support": {
+        "terms": [
+          "urn:usl:vocab:Resource",
+          "urn:usl:vocab:Meaning",
+          "urn:usl:vocab:Link",
+          "urn:usl:vocab:Participant",
+          "urn:usl:vocab:DomainProfile",
+          "urn:usl:vocab:nativeId",
+          "urn:usl:vocab:locator",
+          "urn:usl:vocab:metadata",
+          "urn:usl:vocab:description",
+          "urn:usl:vocab:status",
+          "urn:usl:vocab:meaning",
+          "urn:usl:vocab:participant",
+          "urn:usl:vocab:role",
+          "urn:usl:vocab:resource",
+          "urn:usl:vocab:sourceDigest",
+          "urn:usl:vocab:profileDigest",
+          "urn:usl:vocab:profile",
+          "urn:usl:vocab:checkedAgainst",
+          "urn:usl:vocab:validationScope",
+          "http://www.w3.org/ns/prov#Entity",
+          "http://www.w3.org/ns/prov#wasDerivedFrom",
+          "http://www.w3.org/ns/prov#wasGeneratedBy",
+          "http://www.w3.org/ns/prov#wasAttributedTo"
+        ],
+        "termSemantics": "VOCABULARY_OR_PRESERVATION_ONLY",
+        "syntaxes": [
+          "usl-declaration-jsonld/v1",
+          "usl-resource-graph/v1"
+        ],
+        "operations": [
+          "resourceGraphJsonLd"
+        ],
+        "entailments": [
+          "NONE"
+        ],
+        "routes": [
+          {
+            "operation": "resourceGraphJsonLd",
+            "inputSyntax": "usl-resource-graph/v1",
+            "outputSyntax": "usl-declaration-jsonld/v1"
+          }
+        ],
+        "context": {
+          "mode": "FIXED_DECLARATION_CONTEXT",
+          "remoteLoading": "FORBIDDEN",
+          "imports": "NO_AUTO_IMPORTS"
+        }
+      },
+      "engine": {
+        "kind": "USL_NATIVE",
+        "id": "urn:usl:standard-engine:assessment:jsonld-export",
+        "versionPin": "git:c17bf3efd529e535cd9240b0c591144ceb5f8238",
+        "sourceCommit": "c17bf3efd529e535cd9240b0c591144ceb5f8238",
+        "codePins": [
+          {
+            "path": "package-lock.json",
+            "digest": "sha256:8e5799ba25d44778a301c76b9c9fd431ee1d022903b0516bf0dfe23ef9e0ac1e"
+          },
+          {
+            "path": "package.json",
+            "digest": "sha256:85ddd9a3e789bf15d87c015cf24baa756e4dfd85fd45ad87ee9814ea97bdefc2"
+          },
+          {
+            "path": "scripts/build-engineering-review.ts",
+            "digest": "sha256:c0f784b7a2b1bbdc7b7085043c6a37158a7a5d2d6a1b35b60e7229b45c5caf6f"
+          },
+          {
+            "path": "scripts/source-closure.ts",
+            "digest": "sha256:590824e41e69026e4671be256731d9d8888d75d358308f80a4d43a66491a45a6"
+          },
+          {
+            "path": "src/adapters.ts",
+            "digest": "sha256:1144e97842f5b990083da61fe089f5bd3d852a26cc845c7659fb556577bbcb79"
+          },
+          {
+            "path": "src/application.ts",
+            "digest": "sha256:4983246a8e075f5da66581698b4eef2774937db87dcd8dd2fc4ae68bb304d10f"
+          },
+          {
+            "path": "src/attempt-state.ts",
+            "digest": "sha256:15d4bb7f6465d1b39066b0f182953fef24e7eb7e208dc3a0d81f068464935e7e"
+          },
+          {
+            "path": "src/binding-inspection.ts",
+            "digest": "sha256:bf3b42d8c32ddfacf04f9dec8104d61e202f10190ec74f9bd377340b550975e8"
+          },
+          {
+            "path": "src/bounded-read.ts",
+            "digest": "sha256:0c80a00c84b4bf7db9be2cf1c399c6911628192e7ef94f9de09fec695f081ce2"
+          },
+          {
+            "path": "src/capabilities.ts",
+            "digest": "sha256:56947b7411b532f89a1a8af703885b748e5b47f70f1345225bf627301d333018"
+          },
+          {
+            "path": "src/capability-catalog.ts",
+            "digest": "sha256:6a8b0ac0696d8afdbca1a3d8d242def7c39c0f4a73c59d53857747dab703ddbc"
+          },
+          {
+            "path": "src/cli-adapter.ts",
+            "digest": "sha256:c09d4b391ba770e27def1d47849bb63b062344a9b3019838cd3adac04ec94c9e"
+          },
+          {
+            "path": "src/cli-context.ts",
+            "digest": "sha256:fb57f15b140f26e7e9a3b67345b1776330fa789389e1c967d3d5e44dd94090f9"
+          },
+          {
+            "path": "src/cli-help.ts",
+            "digest": "sha256:42dd4fe11ac6101884ecc7746cb0aa8f44f20bea63aae4063a17cfa4845b7fb2"
+          },
+          {
+            "path": "src/cli-host.ts",
+            "digest": "sha256:21ab5ce0021e01bf6e92c6ceeadc081bbe8069992935e081ac81612bfe15e6fa"
+          },
+          {
+            "path": "src/cli-operation.ts",
+            "digest": "sha256:ac45d633e9eafddd995db8346e22fd1676690cb86e39a4eea2dddd5af226474b"
+          },
+          {
+            "path": "src/cli-platform.ts",
+            "digest": "sha256:289c4a3a8bcd6c26811924bb703a0038894c7b64207964142ce25ae588c0771a"
+          },
+          {
+            "path": "src/cli-process.ts",
+            "digest": "sha256:ca8cc9f5fa025a2ef7242e1b9e10c639e61ac76a5240a14fcabfcbf8128bc2cc"
+          },
+          {
+            "path": "src/contract-core.ts",
+            "digest": "sha256:dfa9a3d5387dc9f77afa90c4247b1b0afe2decf824b3f70cca328b5e4891e322"
+          },
+          {
+            "path": "src/domain-profile.ts",
+            "digest": "sha256:625283ea49fea72688970c38ecce1f0681fd474b74931b2e43d883a13b89c7b6"
+          },
+          {
+            "path": "src/domain.ts",
+            "digest": "sha256:3075ba320e6e59dfaa6d6bb634c743feb4594778db17b244ea0aaa2315d61b1d"
+          },
+          {
+            "path": "src/engineering-review.ts",
+            "digest": "sha256:9c5eed58e088fcec45350f2516d41dad5b5add3bb5fb3e004ca94e8db0daf577"
+          },
+          {
+            "path": "src/integrations/capability-inventory.ts",
+            "digest": "sha256:7a229072098f4aa1d656a538d7deba056653becbcfdbcca0d09e5e3f35c24e7c"
+          },
+          {
+            "path": "src/integrations/federation.ts",
+            "digest": "sha256:439cc2e5ad39307a578eb1072862c99c513d50b3e9506febab713f97878cf9fc"
+          },
+          {
+            "path": "src/integrations/graph-engineering.ts",
+            "digest": "sha256:5ce9b8cf12909480fcf10dd15c26a843c881b07374c9860f04c2817e96eec3a6"
+          },
+          {
+            "path": "src/integrations/hswm.ts",
+            "digest": "sha256:bf119667f13fd458fd87b39b3954f429b1552a248889b7b97845d2d92f28eb30"
+          },
+          {
+            "path": "src/integrations/property-graph.ts",
+            "digest": "sha256:cd66f7590dfeb790b4ee2254c3e1059abf42ab0eb7a6814bf71f373b52bc24b5"
+          },
+          {
+            "path": "src/integrations/resource-bindings.ts",
+            "digest": "sha256:4d7588cb734b3d4c3cb22b77216e44e32c6801a11aba184227ecd121d4d42902"
+          },
+          {
+            "path": "src/integrations/resource-graph.ts",
+            "digest": "sha256:99883e5a2c40ae86a25c46638e655b6d149b1f6ad002c87d7f492d51e27f0ed6"
+          },
+          {
+            "path": "src/json-data.ts",
+            "digest": "sha256:bfd430f5dde0b1d1917acda4d54a80f833989e765e4329ecffe48a5072a2ad8a"
+          },
+          {
+            "path": "src/language/code.ts",
+            "digest": "sha256:76b97d1dc700cc58bc82d5b9ff66fe8809f642c191c90297acd8d4662bd99a27"
+          },
+          {
+            "path": "src/language/compact.ts",
+            "digest": "sha256:8b423bfdb950114c50546e0c947e25b6748cf154e331b896b0ec77630293b416"
+          },
+          {
+            "path": "src/language/comparison.ts",
+            "digest": "sha256:a88ed19541f31e6558e144c4ee6fe324ccda7381dac017d060aeb0640f748862"
+          },
+          {
+            "path": "src/language/compiler.ts",
+            "digest": "sha256:3e5d59316e4da844506e5ff685b089618085166264a2eba1f4a04775b53ca86f"
+          },
+          {
+            "path": "src/language/digest.ts",
+            "digest": "sha256:381eb5c94c6af000a52d26888054ada6f8850007cae4cf71e76a80cee6419da1"
+          },
+          {
+            "path": "src/language/index.ts",
+            "digest": "sha256:d86e7908c37388c8cf7a1538d7674033ab604f238bcb3c2f4c80a1dbf4c2f369"
+          },
+          {
+            "path": "src/language/model.ts",
+            "digest": "sha256:6707b3efb96f5aefca14b120994914fda9841d03f2f6719c871f437792884493"
+          },
+          {
+            "path": "src/language/navigation.ts",
+            "digest": "sha256:fc8c188f8eba9d3dc4086033490e12c77a8f9c5bc64c36b8f0235f7f8a67dfd0"
+          },
+          {
+            "path": "src/language/observation-schema.ts",
+            "digest": "sha256:0a2fdb929e4ff6709afa54efcbc659434909f2a245efa70d6b5e2e611a4694a5"
+          },
+          {
+            "path": "src/language/parser.ts",
+            "digest": "sha256:ee616d50a6ad8027feec0dc49fa7c4b69403efceb66aabcd00a44b46895357ed"
+          },
+          {
+            "path": "src/language/project.ts",
+            "digest": "sha256:7954aa7f47c4d306cac0f1aa98e820d7318f0a7062761405de6b17975f866d8c"
+          },
+          {
+            "path": "src/language/runtime.ts",
+            "digest": "sha256:42b9c44e46e068695b9c0d81d1f959d2533d724b78bed57e73a9257d26040209"
+          },
+          {
+            "path": "src/locator.ts",
+            "digest": "sha256:add295a4fb1db2634a2165753751320c1868f37e1258781a462ec67e87ec7e0c"
+          },
+          {
+            "path": "src/mcp-config.ts",
+            "digest": "sha256:6ba80b13da5e3aa691ce7217b98eb3016ed418a30a2d4da4b9f7b82c73dead47"
+          },
+          {
+            "path": "src/mcp.ts",
+            "digest": "sha256:a4e9832cbf87934751ff3ac0d849ec32b25a46842c2f662b445f667914d77f2f"
+          },
+          {
+            "path": "src/process-locks.ts",
+            "digest": "sha256:2d2d6fbdca3a3e6939294eb386896f263dc3c76daae79781c2d547debd426a2b"
+          },
+          {
+            "path": "src/program-store.ts",
+            "digest": "sha256:58563c47114387ace1811460fc9dda8cf502abe0a0b532071b1ba520fffd44ca"
+          },
+          {
+            "path": "src/resolve.ts",
+            "digest": "sha256:414daeff88f3c0211c52af69b591d769c3ee2824fa8943c8bf900fdb1eab01ab"
+          },
+          {
+            "path": "src/resource-bindings.ts",
+            "digest": "sha256:9802b399208b5eeb7e35e066eee062bd1fdf14de62103327cca6f155ec6630ce"
+          },
+          {
+            "path": "src/storage.ts",
+            "digest": "sha256:9fb37a04d83101c6b22b66d3e44c4bb9276971b0d12818ed1598e286d837fad1"
+          },
+          {
+            "path": "src/validation.ts",
+            "digest": "sha256:a9d049fb5c02563c0bd51c1c0c32dddede4963a9b72dff388d209a0bdf80ad30"
+          },
+          {
+            "path": "test/engineering-adversarial-cases.ts",
+            "digest": "sha256:3c9220c56b0c7b4c4ea30884488bc51635a1e01c820bf6d3d419a3913b8e2c94"
+          },
+          {
+            "path": "tsconfig.build.json",
+            "digest": "sha256:b4ecd0e74f924ac3b1eb3f74d3e5f6116f2f2abaac06d43c5547c7be6edfe00f"
+          },
+          {
+            "path": "tsconfig.json",
+            "digest": "sha256:30ca9a93e51148cb6791dfe5b757267a0b4455d08ce525c20fe24366c9c023c3"
+          }
+        ]
+      },
+      "suite": {
+        "scope": "REPOSITORY_FIXTURE_ONLY",
+        "definitions": [
+          "test/standard-declaration-checks.test.ts"
+        ],
+        "executionForRegistryVersion": "NOT_RUN",
+        "conformance": "NOT_ESTABLISHED_BY_REGISTRY"
+      },
+      "lossReport": {
+        "mode": "DECLARATION_ONLY",
+        "preserved": [
+          "고정 context의 USL 선언 graph를 생성하며 독립 RDF parser로 읽을 수 있다."
+        ],
+        "lost": [],
+        "unproven": [
+          "Meaning IRI와 역할을 기록하지만 원래 domain predicate triple을 직접 주장하지 않는다. 이것은 설계된 선언 projection이다."
+        ],
+        "evidencePins": [
+          {
+            "path": "test/standard-declaration-checks.test.ts",
+            "digest": "sha256:bec7325f9b92af5289675dffba19f6801a4dd33f8897282f3d1e083735baafd0"
+          },
+          {
+            "path": "test/python-engine-runtime-fixture.ts",
+            "digest": "sha256:c2569c476fc91f711f1234a046c0e1e147771fd7d03b0283d527f4887e4383f7"
+          },
+          {
+            "path": "examples/fixtures/resource-graph.json",
+            "digest": "sha256:41964c13cf25b96994a36ab940755dd06adae0f6c433e815657003b383ae3e9c"
+          },
+          {
+            "path": "research/engineering/catalog.json",
+            "digest": "sha256:537b2b8d8cfd843fbbf7d2ea2b245873c73c5854f2faaef7e5aef71193e6cc2e"
+          },
+          {
+            "path": "research/engineering/receipt.json",
+            "digest": "sha256:eac7b7b144833a2f3a49c18f4aeea9db05355bd1812cc975fe953b8541c51273"
+          },
+          {
+            "path": "scripts/requirements-standards.txt",
+            "digest": "sha256:8224b4df0e69230aaf879d99ce17c119aac5fd1c37464dfc948f13d6f864aaa6"
+          }
+        ]
+      },
+      "budgets": {
+        "maxInputBytes": 1048576,
+        "maxOutputBytes": 1048576,
+        "maxItems": 100000,
+        "maxDurationMs": 15000,
+        "basis": "REQUEST_ALLOWANCE_NOT_RUNTIME_MEASUREMENT"
+      },
+      "migration": {
+        "mode": "EXPLICIT_VERSIONED_PLAN_REQUIRED",
+        "sourcePreservation": "REQUIRED",
+        "unknownVersion": "HOLD"
+      },
+      "followup": {
+        "owner": "USL_PROFILE_OWNER",
+        "packageIds": [
+          "package:CP10"
+        ],
+        "required": "Meaning IRI와 역할을 기록하지만 원래 domain predicate triple을 직접 주장하지 않는다. 이것은 설계된 선언 projection이다. The former check:jsonld-export is now an executed repository test; independent conformance remains open."
+      },
+      "fullRequirementCompletion": "NOT_ESTABLISHED",
+      "digest": "sha256:44474f89425f841c0f050cbd3d35f3964476059007991f7a4ab23069b1db90f9"
+    },
+    {
+      "id": "urn:usl:standard-profile:assessment%3Aprov",
+      "version": 2,
+      "coverageId": "assessment:prov",
+      "kind": "ASSESSMENT",
+      "title": "PROV-O provenance",
+      "origin": {
+        "sourcePath": "research/standards-coverage/coverage.json",
+        "sourceDigest": "sha256:ae16473f590aaf4c70402fba2c21ef23d67aa66734247b2cfeac6e8c569a7f19",
+        "record": {
+          "id": "assessment:prov",
+          "title": "PROV-O provenance",
+          "sourceIds": [
+            "source:prov"
+          ],
+          "localSourceIds": [
+            "local:src/integrations/resource-graph.ts",
+            "local:scripts/build-portability-research.ts"
+          ],
+          "observationIds": [],
+          "checkIds": [
+            "check:prov"
+          ],
+          "stepId": "step:S3",
+          "coverage": "VOCABULARY_USE",
+          "scope": "JSON-LD에서 Entity와 wasDerivedFrom·wasGeneratedBy·wasAttributedTo 등을 사용한다.",
+          "limitation": "선택한 출처 어휘 사용이며 모든 PROV 제약·외부 증언의 진실성 검증은 제공하지 않는다.",
+          "authority": "SECONDARY_AI"
+        },
+        "recordDigest": "sha256:9bac9fefff3befa67fe255b2e7f1c66237da5dd21841f558661c78d593c32c7d",
+        "status": "HISTORICAL_RECORD_PRESERVED"
+      },
+      "disposition": "IMPLEMENTED_BOUNDED",
+      "scope": "JSON-LD에서 Entity와 wasDerivedFrom·wasGeneratedBy·wasAttributedTo 등을 사용한다.",
+      "limitation": "선택한 출처 어휘 사용이며 모든 PROV 제약·외부 증언의 진실성 검증은 제공하지 않는다.",
+      "editions": [
+        {
+          "sourceId": "source:prov",
+          "sourceRecord": {
+            "id": "source:prov",
+            "title": "PROV-O",
+            "url": "https://www.w3.org/TR/prov-o/",
+            "publicationStatus": "W3C_RECOMMENDATION_2013-04-30",
+            "checkedOn": "2026-10-03",
+            "fact": "Entity·Activity·Agent와 derivation·generation·attribution 관계를 표현하는 ontology다.",
+            "limit": "출처 표현은 출처의 진실성이나 접근 인가를 검증하지 않는다.",
+            "access": "PUBLIC_SPEC_SECTIONS"
+          },
+          "sourceDigest": "sha256:5e460eba9243e620dc6116287b670ba6dda34d67ef84ee5cccfa7be795f12cd0",
+          "publicationClass": "RECOMMENDATION",
+          "normativeAccess": "PUBLIC_SECTIONS",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:usl-declaration-checks:v1",
+          "sourceRecord": {
+            "id": "source:usl-declaration-checks:v1",
+            "title": "USL executable declaration, provenance and practice checks v1",
+            "path": "test/standard-declaration-checks.test.ts",
+            "sourceCommit": "c17bf3efd529e535cd9240b0c591144ceb5f8238",
+            "publicationStatus": "LOCAL_CONTRACT",
+            "checkedOn": "2026-11-11",
+            "access": "LOCAL_SOURCE",
+            "fact": "RDFLib-parsed JSON-LD export keeps links as declarations, PROV relations come only from declared provenance, and local control results stay separate from upstream execution, with known-wrong controls.",
+            "limit": "Repository tests of USL's own projection and review rules. No PROV constraint validation, time relations, external testimony checks or upstream engine execution."
+          },
+          "sourceDigest": "sha256:47544f491f2c25134cb74876f6af0570b0882b8a92bcc5a2d0dfd8fa61d5de63",
+          "publicationClass": "LOCAL_CONTRACT",
+          "normativeAccess": "LOCAL_SOURCE",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        }
+      ],
+      "relatedControls": [],
+      "support": {
+        "terms": [
+          "urn:usl:vocab:Resource",
+          "urn:usl:vocab:Meaning",
+          "urn:usl:vocab:Link",
+          "urn:usl:vocab:Participant",
+          "urn:usl:vocab:DomainProfile",
+          "urn:usl:vocab:nativeId",
+          "urn:usl:vocab:locator",
+          "urn:usl:vocab:metadata",
+          "urn:usl:vocab:description",
+          "urn:usl:vocab:status",
+          "urn:usl:vocab:meaning",
+          "urn:usl:vocab:participant",
+          "urn:usl:vocab:role",
+          "urn:usl:vocab:resource",
+          "urn:usl:vocab:sourceDigest",
+          "urn:usl:vocab:profileDigest",
+          "urn:usl:vocab:profile",
+          "urn:usl:vocab:checkedAgainst",
+          "urn:usl:vocab:validationScope",
+          "http://www.w3.org/ns/prov#Entity",
+          "http://www.w3.org/ns/prov#wasDerivedFrom",
+          "http://www.w3.org/ns/prov#wasGeneratedBy",
+          "http://www.w3.org/ns/prov#wasAttributedTo"
+        ],
+        "termSemantics": "VOCABULARY_OR_PRESERVATION_ONLY",
+        "syntaxes": [
+          "usl-declaration-jsonld/v1",
+          "usl-resource-graph/v1"
+        ],
+        "operations": [
+          "resourceGraphJsonLd"
+        ],
+        "entailments": [
+          "NONE"
+        ],
+        "routes": [
+          {
+            "operation": "resourceGraphJsonLd",
+            "inputSyntax": "usl-resource-graph/v1",
+            "outputSyntax": "usl-declaration-jsonld/v1"
+          }
+        ],
+        "context": {
+          "mode": "FIXED_DECLARATION_CONTEXT",
+          "remoteLoading": "FORBIDDEN",
+          "imports": "NO_AUTO_IMPORTS"
+        }
+      },
+      "engine": {
+        "kind": "USL_NATIVE",
+        "id": "urn:usl:standard-engine:assessment:prov",
+        "versionPin": "git:c17bf3efd529e535cd9240b0c591144ceb5f8238",
+        "sourceCommit": "c17bf3efd529e535cd9240b0c591144ceb5f8238",
+        "codePins": [
+          {
+            "path": "package-lock.json",
+            "digest": "sha256:8e5799ba25d44778a301c76b9c9fd431ee1d022903b0516bf0dfe23ef9e0ac1e"
+          },
+          {
+            "path": "package.json",
+            "digest": "sha256:85ddd9a3e789bf15d87c015cf24baa756e4dfd85fd45ad87ee9814ea97bdefc2"
+          },
+          {
+            "path": "scripts/build-engineering-review.ts",
+            "digest": "sha256:c0f784b7a2b1bbdc7b7085043c6a37158a7a5d2d6a1b35b60e7229b45c5caf6f"
+          },
+          {
+            "path": "scripts/source-closure.ts",
+            "digest": "sha256:590824e41e69026e4671be256731d9d8888d75d358308f80a4d43a66491a45a6"
+          },
+          {
+            "path": "src/adapters.ts",
+            "digest": "sha256:1144e97842f5b990083da61fe089f5bd3d852a26cc845c7659fb556577bbcb79"
+          },
+          {
+            "path": "src/application.ts",
+            "digest": "sha256:4983246a8e075f5da66581698b4eef2774937db87dcd8dd2fc4ae68bb304d10f"
+          },
+          {
+            "path": "src/attempt-state.ts",
+            "digest": "sha256:15d4bb7f6465d1b39066b0f182953fef24e7eb7e208dc3a0d81f068464935e7e"
+          },
+          {
+            "path": "src/binding-inspection.ts",
+            "digest": "sha256:bf3b42d8c32ddfacf04f9dec8104d61e202f10190ec74f9bd377340b550975e8"
+          },
+          {
+            "path": "src/bounded-read.ts",
+            "digest": "sha256:0c80a00c84b4bf7db9be2cf1c399c6911628192e7ef94f9de09fec695f081ce2"
+          },
+          {
+            "path": "src/capabilities.ts",
+            "digest": "sha256:56947b7411b532f89a1a8af703885b748e5b47f70f1345225bf627301d333018"
+          },
+          {
+            "path": "src/capability-catalog.ts",
+            "digest": "sha256:6a8b0ac0696d8afdbca1a3d8d242def7c39c0f4a73c59d53857747dab703ddbc"
+          },
+          {
+            "path": "src/cli-adapter.ts",
+            "digest": "sha256:c09d4b391ba770e27def1d47849bb63b062344a9b3019838cd3adac04ec94c9e"
+          },
+          {
+            "path": "src/cli-context.ts",
+            "digest": "sha256:fb57f15b140f26e7e9a3b67345b1776330fa789389e1c967d3d5e44dd94090f9"
+          },
+          {
+            "path": "src/cli-help.ts",
+            "digest": "sha256:42dd4fe11ac6101884ecc7746cb0aa8f44f20bea63aae4063a17cfa4845b7fb2"
+          },
+          {
+            "path": "src/cli-host.ts",
+            "digest": "sha256:21ab5ce0021e01bf6e92c6ceeadc081bbe8069992935e081ac81612bfe15e6fa"
+          },
+          {
+            "path": "src/cli-operation.ts",
+            "digest": "sha256:ac45d633e9eafddd995db8346e22fd1676690cb86e39a4eea2dddd5af226474b"
+          },
+          {
+            "path": "src/cli-platform.ts",
+            "digest": "sha256:289c4a3a8bcd6c26811924bb703a0038894c7b64207964142ce25ae588c0771a"
+          },
+          {
+            "path": "src/cli-process.ts",
+            "digest": "sha256:ca8cc9f5fa025a2ef7242e1b9e10c639e61ac76a5240a14fcabfcbf8128bc2cc"
+          },
+          {
+            "path": "src/contract-core.ts",
+            "digest": "sha256:dfa9a3d5387dc9f77afa90c4247b1b0afe2decf824b3f70cca328b5e4891e322"
+          },
+          {
+            "path": "src/domain-profile.ts",
+            "digest": "sha256:625283ea49fea72688970c38ecce1f0681fd474b74931b2e43d883a13b89c7b6"
+          },
+          {
+            "path": "src/domain.ts",
+            "digest": "sha256:3075ba320e6e59dfaa6d6bb634c743feb4594778db17b244ea0aaa2315d61b1d"
+          },
+          {
+            "path": "src/engineering-review.ts",
+            "digest": "sha256:9c5eed58e088fcec45350f2516d41dad5b5add3bb5fb3e004ca94e8db0daf577"
+          },
+          {
+            "path": "src/integrations/capability-inventory.ts",
+            "digest": "sha256:7a229072098f4aa1d656a538d7deba056653becbcfdbcca0d09e5e3f35c24e7c"
+          },
+          {
+            "path": "src/integrations/federation.ts",
+            "digest": "sha256:439cc2e5ad39307a578eb1072862c99c513d50b3e9506febab713f97878cf9fc"
+          },
+          {
+            "path": "src/integrations/graph-engineering.ts",
+            "digest": "sha256:5ce9b8cf12909480fcf10dd15c26a843c881b07374c9860f04c2817e96eec3a6"
+          },
+          {
+            "path": "src/integrations/hswm.ts",
+            "digest": "sha256:bf119667f13fd458fd87b39b3954f429b1552a248889b7b97845d2d92f28eb30"
+          },
+          {
+            "path": "src/integrations/property-graph.ts",
+            "digest": "sha256:cd66f7590dfeb790b4ee2254c3e1059abf42ab0eb7a6814bf71f373b52bc24b5"
+          },
+          {
+            "path": "src/integrations/resource-bindings.ts",
+            "digest": "sha256:4d7588cb734b3d4c3cb22b77216e44e32c6801a11aba184227ecd121d4d42902"
+          },
+          {
+            "path": "src/integrations/resource-graph.ts",
+            "digest": "sha256:99883e5a2c40ae86a25c46638e655b6d149b1f6ad002c87d7f492d51e27f0ed6"
+          },
+          {
+            "path": "src/json-data.ts",
+            "digest": "sha256:bfd430f5dde0b1d1917acda4d54a80f833989e765e4329ecffe48a5072a2ad8a"
+          },
+          {
+            "path": "src/language/code.ts",
+            "digest": "sha256:76b97d1dc700cc58bc82d5b9ff66fe8809f642c191c90297acd8d4662bd99a27"
+          },
+          {
+            "path": "src/language/compact.ts",
+            "digest": "sha256:8b423bfdb950114c50546e0c947e25b6748cf154e331b896b0ec77630293b416"
+          },
+          {
+            "path": "src/language/comparison.ts",
+            "digest": "sha256:a88ed19541f31e6558e144c4ee6fe324ccda7381dac017d060aeb0640f748862"
+          },
+          {
+            "path": "src/language/compiler.ts",
+            "digest": "sha256:3e5d59316e4da844506e5ff685b089618085166264a2eba1f4a04775b53ca86f"
+          },
+          {
+            "path": "src/language/digest.ts",
+            "digest": "sha256:381eb5c94c6af000a52d26888054ada6f8850007cae4cf71e76a80cee6419da1"
+          },
+          {
+            "path": "src/language/index.ts",
+            "digest": "sha256:d86e7908c37388c8cf7a1538d7674033ab604f238bcb3c2f4c80a1dbf4c2f369"
+          },
+          {
+            "path": "src/language/model.ts",
+            "digest": "sha256:6707b3efb96f5aefca14b120994914fda9841d03f2f6719c871f437792884493"
+          },
+          {
+            "path": "src/language/navigation.ts",
+            "digest": "sha256:fc8c188f8eba9d3dc4086033490e12c77a8f9c5bc64c36b8f0235f7f8a67dfd0"
+          },
+          {
+            "path": "src/language/observation-schema.ts",
+            "digest": "sha256:0a2fdb929e4ff6709afa54efcbc659434909f2a245efa70d6b5e2e611a4694a5"
+          },
+          {
+            "path": "src/language/parser.ts",
+            "digest": "sha256:ee616d50a6ad8027feec0dc49fa7c4b69403efceb66aabcd00a44b46895357ed"
+          },
+          {
+            "path": "src/language/project.ts",
+            "digest": "sha256:7954aa7f47c4d306cac0f1aa98e820d7318f0a7062761405de6b17975f866d8c"
+          },
+          {
+            "path": "src/language/runtime.ts",
+            "digest": "sha256:42b9c44e46e068695b9c0d81d1f959d2533d724b78bed57e73a9257d26040209"
+          },
+          {
+            "path": "src/locator.ts",
+            "digest": "sha256:add295a4fb1db2634a2165753751320c1868f37e1258781a462ec67e87ec7e0c"
+          },
+          {
+            "path": "src/mcp-config.ts",
+            "digest": "sha256:6ba80b13da5e3aa691ce7217b98eb3016ed418a30a2d4da4b9f7b82c73dead47"
+          },
+          {
+            "path": "src/mcp.ts",
+            "digest": "sha256:a4e9832cbf87934751ff3ac0d849ec32b25a46842c2f662b445f667914d77f2f"
+          },
+          {
+            "path": "src/process-locks.ts",
+            "digest": "sha256:2d2d6fbdca3a3e6939294eb386896f263dc3c76daae79781c2d547debd426a2b"
+          },
+          {
+            "path": "src/program-store.ts",
+            "digest": "sha256:58563c47114387ace1811460fc9dda8cf502abe0a0b532071b1ba520fffd44ca"
+          },
+          {
+            "path": "src/resolve.ts",
+            "digest": "sha256:414daeff88f3c0211c52af69b591d769c3ee2824fa8943c8bf900fdb1eab01ab"
+          },
+          {
+            "path": "src/resource-bindings.ts",
+            "digest": "sha256:9802b399208b5eeb7e35e066eee062bd1fdf14de62103327cca6f155ec6630ce"
+          },
+          {
+            "path": "src/storage.ts",
+            "digest": "sha256:9fb37a04d83101c6b22b66d3e44c4bb9276971b0d12818ed1598e286d837fad1"
+          },
+          {
+            "path": "src/validation.ts",
+            "digest": "sha256:a9d049fb5c02563c0bd51c1c0c32dddede4963a9b72dff388d209a0bdf80ad30"
+          },
+          {
+            "path": "test/engineering-adversarial-cases.ts",
+            "digest": "sha256:3c9220c56b0c7b4c4ea30884488bc51635a1e01c820bf6d3d419a3913b8e2c94"
+          },
+          {
+            "path": "tsconfig.build.json",
+            "digest": "sha256:b4ecd0e74f924ac3b1eb3f74d3e5f6116f2f2abaac06d43c5547c7be6edfe00f"
+          },
+          {
+            "path": "tsconfig.json",
+            "digest": "sha256:30ca9a93e51148cb6791dfe5b757267a0b4455d08ce525c20fe24366c9c023c3"
+          }
+        ]
+      },
+      "suite": {
+        "scope": "REPOSITORY_FIXTURE_ONLY",
+        "definitions": [
+          "test/standard-declaration-checks.test.ts"
+        ],
+        "executionForRegistryVersion": "NOT_RUN",
+        "conformance": "NOT_ESTABLISHED_BY_REGISTRY"
+      },
+      "lossReport": {
+        "mode": "DECLARATION_ONLY",
+        "preserved": [
+          "JSON-LD에서 Entity와 wasDerivedFrom·wasGeneratedBy·wasAttributedTo 등을 사용한다."
+        ],
+        "lost": [],
+        "unproven": [
+          "선택한 출처 어휘 사용이며 모든 PROV 제약·외부 증언의 진실성 검증은 제공하지 않는다."
+        ],
+        "evidencePins": [
+          {
+            "path": "test/standard-declaration-checks.test.ts",
+            "digest": "sha256:bec7325f9b92af5289675dffba19f6801a4dd33f8897282f3d1e083735baafd0"
+          },
+          {
+            "path": "test/python-engine-runtime-fixture.ts",
+            "digest": "sha256:c2569c476fc91f711f1234a046c0e1e147771fd7d03b0283d527f4887e4383f7"
+          },
+          {
+            "path": "examples/fixtures/resource-graph.json",
+            "digest": "sha256:41964c13cf25b96994a36ab940755dd06adae0f6c433e815657003b383ae3e9c"
+          },
+          {
+            "path": "research/engineering/catalog.json",
+            "digest": "sha256:537b2b8d8cfd843fbbf7d2ea2b245873c73c5854f2faaef7e5aef71193e6cc2e"
+          },
+          {
+            "path": "research/engineering/receipt.json",
+            "digest": "sha256:eac7b7b144833a2f3a49c18f4aeea9db05355bd1812cc975fe953b8541c51273"
+          },
+          {
+            "path": "scripts/requirements-standards.txt",
+            "digest": "sha256:8224b4df0e69230aaf879d99ce17c119aac5fd1c37464dfc948f13d6f864aaa6"
+          }
+        ]
+      },
+      "budgets": {
+        "maxInputBytes": 1048576,
+        "maxOutputBytes": 1048576,
+        "maxItems": 100000,
+        "maxDurationMs": 15000,
+        "basis": "REQUEST_ALLOWANCE_NOT_RUNTIME_MEASUREMENT"
+      },
+      "migration": {
+        "mode": "EXPLICIT_VERSIONED_PLAN_REQUIRED",
+        "sourcePreservation": "REQUIRED",
+        "unknownVersion": "HOLD"
+      },
+      "followup": {
+        "owner": "USL_PROFILE_OWNER",
+        "packageIds": [
+          "package:CP19"
+        ],
+        "required": "선택한 출처 어휘 사용이며 모든 PROV 제약·외부 증언의 진실성 검증은 제공하지 않는다. The former check:prov is now an executed repository test; independent conformance remains open."
+      },
+      "fullRequirementCompletion": "NOT_ESTABLISHED",
+      "digest": "sha256:67db079c7fb9e029531b0d23287f1bf669b76ca22d1b70e03f387597b364bfd8"
+    },
+    {
+      "id": "urn:usl:standard-profile:assessment%3Apractice",
+      "version": 2,
+      "coverageId": "assessment:practice",
+      "kind": "ASSESSMENT",
+      "title": "그래프 공학 실무: ID·출처·역할·검증·상태",
+      "origin": {
+        "sourcePath": "research/standards-coverage/coverage.json",
+        "sourceDigest": "sha256:ae16473f590aaf4c70402fba2c21ef23d67aa66734247b2cfeac6e8c569a7f19",
+        "record": {
+          "id": "assessment:practice",
+          "title": "그래프 공학 실무: ID·출처·역할·검증·상태",
+          "sourceIds": [
+            "source:dwbp",
+            "source:prov",
+            "source:shacl"
+          ],
+          "localSourceIds": [
+            "local:docs/GRAPH_ENGINEERING_STATUS.md",
+            "local:docs/ENGINEERING_CONTRACTS.md",
+            "local:scripts/validate-engineering-rdf.py"
+          ],
+          "observationIds": [],
+          "checkIds": [
+            "check:practice"
+          ],
+          "stepId": "step:S0",
+          "coverage": "BOUNDED_WORKFLOW",
+          "scope": "기존 repository graph가 명명된 역할·출처·계획/관측 분리·SHACL·SPARQL 검증을 실제 사용한다.",
+          "limitation": "명시한 local graph/profile의 공학 절차 준수이지 모든 그래프 시스템 기능의 구현을 뜻하지 않는다.",
+          "authority": "SECONDARY_AI"
+        },
+        "recordDigest": "sha256:9d50c11d645a91f39155c8bd7907a7adb20844c7d1177f6116e611377ede2ea4",
+        "status": "HISTORICAL_RECORD_PRESERVED"
+      },
+      "disposition": "IMPLEMENTED_BOUNDED",
+      "scope": "기존 repository graph가 명명된 역할·출처·계획/관측 분리·SHACL·SPARQL 검증을 실제 사용한다.",
+      "limitation": "명시한 local graph/profile의 공학 절차 준수이지 모든 그래프 시스템 기능의 구현을 뜻하지 않는다.",
+      "editions": [
+        {
+          "sourceId": "source:dwbp",
+          "sourceRecord": {
+            "id": "source:dwbp",
+            "title": "Data on the Web Best Practices",
+            "url": "https://www.w3.org/TR/dwbp/",
+            "publicationStatus": "W3C_RECOMMENDATION_2017-01-31",
+            "checkedOn": "2026-10-03",
+            "fact": "metadata·provenance·version·persistent identifier·quality 등의 공개 데이터 실무 지침을 제공한다.",
+            "limit": "best-practice 적용 검토와 query language conformance는 서로 다른 판단이다.",
+            "access": "PUBLIC_SPEC_SECTIONS"
+          },
+          "sourceDigest": "sha256:7ad704d3b900840b23fd5b353649c7ca3cb6a1ed9776bb7322439e7b040a6d2e",
+          "publicationClass": "RECOMMENDATION",
+          "normativeAccess": "PUBLIC_SECTIONS",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:prov",
+          "sourceRecord": {
+            "id": "source:prov",
+            "title": "PROV-O",
+            "url": "https://www.w3.org/TR/prov-o/",
+            "publicationStatus": "W3C_RECOMMENDATION_2013-04-30",
+            "checkedOn": "2026-10-03",
+            "fact": "Entity·Activity·Agent와 derivation·generation·attribution 관계를 표현하는 ontology다.",
+            "limit": "출처 표현은 출처의 진실성이나 접근 인가를 검증하지 않는다.",
+            "access": "PUBLIC_SPEC_SECTIONS"
+          },
+          "sourceDigest": "sha256:5e460eba9243e620dc6116287b670ba6dda34d67ef84ee5cccfa7be795f12cd0",
+          "publicationClass": "RECOMMENDATION",
+          "normativeAccess": "PUBLIC_SECTIONS",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:shacl",
+          "sourceRecord": {
+            "id": "source:shacl",
+            "title": "SHACL",
+            "url": "https://www.w3.org/TR/2017/REC-shacl-20170720/",
+            "publicationStatus": "W3C_RECOMMENDATION_2017-07-20",
+            "checkedOn": "2026-10-03",
+            "fact": "RDF data graph를 shapes graph에 대조하고 validation report를 만든다.",
+            "limit": "일부 shapes 검사 성공은 SHACL 전체 기능 지원이나 데이터의 현실적 참을 뜻하지 않는다.",
+            "access": "PUBLIC_SPEC_SECTIONS"
+          },
+          "sourceDigest": "sha256:bed2ceae6d9b42ac44d4cfa77b3cb09acd75eabb3c3aa9f275e9f19cc7e18b21",
+          "publicationClass": "RECOMMENDATION",
+          "normativeAccess": "PUBLIC_SECTIONS",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:usl-declaration-checks:v1",
+          "sourceRecord": {
+            "id": "source:usl-declaration-checks:v1",
+            "title": "USL executable declaration, provenance and practice checks v1",
+            "path": "test/standard-declaration-checks.test.ts",
+            "sourceCommit": "c17bf3efd529e535cd9240b0c591144ceb5f8238",
+            "publicationStatus": "LOCAL_CONTRACT",
+            "checkedOn": "2026-11-11",
+            "access": "LOCAL_SOURCE",
+            "fact": "RDFLib-parsed JSON-LD export keeps links as declarations, PROV relations come only from declared provenance, and local control results stay separate from upstream execution, with known-wrong controls.",
+            "limit": "Repository tests of USL's own projection and review rules. No PROV constraint validation, time relations, external testimony checks or upstream engine execution."
+          },
+          "sourceDigest": "sha256:47544f491f2c25134cb74876f6af0570b0882b8a92bcc5a2d0dfd8fa61d5de63",
+          "publicationClass": "LOCAL_CONTRACT",
+          "normativeAccess": "LOCAL_SOURCE",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        }
+      ],
+      "relatedControls": [],
+      "support": {
+        "terms": [],
+        "termSemantics": "NONE",
+        "syntaxes": [
+          "usl-engineering-review-input/v1",
+          "usl-engineering-review-report/v1"
+        ],
+        "operations": [
+          "reviewControlStatus"
+        ],
+        "entailments": [
+          "NONE"
+        ],
+        "routes": [
+          {
+            "operation": "reviewControlStatus",
+            "inputSyntax": "usl-engineering-review-input/v1",
+            "outputSyntax": "usl-engineering-review-report/v1"
+          }
+        ],
+        "context": {
+          "mode": "NO_CONTEXT_PROCESSOR",
+          "remoteLoading": "FORBIDDEN",
+          "imports": "NO_AUTO_IMPORTS"
+        }
+      },
+      "engine": {
+        "kind": "USL_NATIVE",
+        "id": "urn:usl:standard-engine:assessment:practice",
+        "versionPin": "git:c17bf3efd529e535cd9240b0c591144ceb5f8238",
+        "sourceCommit": "c17bf3efd529e535cd9240b0c591144ceb5f8238",
+        "codePins": [
+          {
+            "path": "package-lock.json",
+            "digest": "sha256:8e5799ba25d44778a301c76b9c9fd431ee1d022903b0516bf0dfe23ef9e0ac1e"
+          },
+          {
+            "path": "package.json",
+            "digest": "sha256:85ddd9a3e789bf15d87c015cf24baa756e4dfd85fd45ad87ee9814ea97bdefc2"
+          },
+          {
+            "path": "scripts/build-engineering-review.ts",
+            "digest": "sha256:c0f784b7a2b1bbdc7b7085043c6a37158a7a5d2d6a1b35b60e7229b45c5caf6f"
+          },
+          {
+            "path": "scripts/source-closure.ts",
+            "digest": "sha256:590824e41e69026e4671be256731d9d8888d75d358308f80a4d43a66491a45a6"
+          },
+          {
+            "path": "src/adapters.ts",
+            "digest": "sha256:1144e97842f5b990083da61fe089f5bd3d852a26cc845c7659fb556577bbcb79"
+          },
+          {
+            "path": "src/application.ts",
+            "digest": "sha256:4983246a8e075f5da66581698b4eef2774937db87dcd8dd2fc4ae68bb304d10f"
+          },
+          {
+            "path": "src/attempt-state.ts",
+            "digest": "sha256:15d4bb7f6465d1b39066b0f182953fef24e7eb7e208dc3a0d81f068464935e7e"
+          },
+          {
+            "path": "src/binding-inspection.ts",
+            "digest": "sha256:bf3b42d8c32ddfacf04f9dec8104d61e202f10190ec74f9bd377340b550975e8"
+          },
+          {
+            "path": "src/bounded-read.ts",
+            "digest": "sha256:0c80a00c84b4bf7db9be2cf1c399c6911628192e7ef94f9de09fec695f081ce2"
+          },
+          {
+            "path": "src/capabilities.ts",
+            "digest": "sha256:56947b7411b532f89a1a8af703885b748e5b47f70f1345225bf627301d333018"
+          },
+          {
+            "path": "src/capability-catalog.ts",
+            "digest": "sha256:6a8b0ac0696d8afdbca1a3d8d242def7c39c0f4a73c59d53857747dab703ddbc"
+          },
+          {
+            "path": "src/cli-adapter.ts",
+            "digest": "sha256:c09d4b391ba770e27def1d47849bb63b062344a9b3019838cd3adac04ec94c9e"
+          },
+          {
+            "path": "src/cli-context.ts",
+            "digest": "sha256:fb57f15b140f26e7e9a3b67345b1776330fa789389e1c967d3d5e44dd94090f9"
+          },
+          {
+            "path": "src/cli-help.ts",
+            "digest": "sha256:42dd4fe11ac6101884ecc7746cb0aa8f44f20bea63aae4063a17cfa4845b7fb2"
+          },
+          {
+            "path": "src/cli-host.ts",
+            "digest": "sha256:21ab5ce0021e01bf6e92c6ceeadc081bbe8069992935e081ac81612bfe15e6fa"
+          },
+          {
+            "path": "src/cli-operation.ts",
+            "digest": "sha256:ac45d633e9eafddd995db8346e22fd1676690cb86e39a4eea2dddd5af226474b"
+          },
+          {
+            "path": "src/cli-platform.ts",
+            "digest": "sha256:289c4a3a8bcd6c26811924bb703a0038894c7b64207964142ce25ae588c0771a"
+          },
+          {
+            "path": "src/cli-process.ts",
+            "digest": "sha256:ca8cc9f5fa025a2ef7242e1b9e10c639e61ac76a5240a14fcabfcbf8128bc2cc"
+          },
+          {
+            "path": "src/contract-core.ts",
+            "digest": "sha256:dfa9a3d5387dc9f77afa90c4247b1b0afe2decf824b3f70cca328b5e4891e322"
+          },
+          {
+            "path": "src/domain-profile.ts",
+            "digest": "sha256:625283ea49fea72688970c38ecce1f0681fd474b74931b2e43d883a13b89c7b6"
+          },
+          {
+            "path": "src/domain.ts",
+            "digest": "sha256:3075ba320e6e59dfaa6d6bb634c743feb4594778db17b244ea0aaa2315d61b1d"
+          },
+          {
+            "path": "src/engineering-review.ts",
+            "digest": "sha256:9c5eed58e088fcec45350f2516d41dad5b5add3bb5fb3e004ca94e8db0daf577"
+          },
+          {
+            "path": "src/integrations/capability-inventory.ts",
+            "digest": "sha256:7a229072098f4aa1d656a538d7deba056653becbcfdbcca0d09e5e3f35c24e7c"
+          },
+          {
+            "path": "src/integrations/federation.ts",
+            "digest": "sha256:439cc2e5ad39307a578eb1072862c99c513d50b3e9506febab713f97878cf9fc"
+          },
+          {
+            "path": "src/integrations/graph-engineering.ts",
+            "digest": "sha256:5ce9b8cf12909480fcf10dd15c26a843c881b07374c9860f04c2817e96eec3a6"
+          },
+          {
+            "path": "src/integrations/hswm.ts",
+            "digest": "sha256:bf119667f13fd458fd87b39b3954f429b1552a248889b7b97845d2d92f28eb30"
+          },
+          {
+            "path": "src/integrations/property-graph.ts",
+            "digest": "sha256:cd66f7590dfeb790b4ee2254c3e1059abf42ab0eb7a6814bf71f373b52bc24b5"
+          },
+          {
+            "path": "src/integrations/resource-bindings.ts",
+            "digest": "sha256:4d7588cb734b3d4c3cb22b77216e44e32c6801a11aba184227ecd121d4d42902"
+          },
+          {
+            "path": "src/integrations/resource-graph.ts",
+            "digest": "sha256:99883e5a2c40ae86a25c46638e655b6d149b1f6ad002c87d7f492d51e27f0ed6"
+          },
+          {
+            "path": "src/json-data.ts",
+            "digest": "sha256:bfd430f5dde0b1d1917acda4d54a80f833989e765e4329ecffe48a5072a2ad8a"
+          },
+          {
+            "path": "src/language/code.ts",
+            "digest": "sha256:76b97d1dc700cc58bc82d5b9ff66fe8809f642c191c90297acd8d4662bd99a27"
+          },
+          {
+            "path": "src/language/compact.ts",
+            "digest": "sha256:8b423bfdb950114c50546e0c947e25b6748cf154e331b896b0ec77630293b416"
+          },
+          {
+            "path": "src/language/comparison.ts",
+            "digest": "sha256:a88ed19541f31e6558e144c4ee6fe324ccda7381dac017d060aeb0640f748862"
+          },
+          {
+            "path": "src/language/compiler.ts",
+            "digest": "sha256:3e5d59316e4da844506e5ff685b089618085166264a2eba1f4a04775b53ca86f"
+          },
+          {
+            "path": "src/language/digest.ts",
+            "digest": "sha256:381eb5c94c6af000a52d26888054ada6f8850007cae4cf71e76a80cee6419da1"
+          },
+          {
+            "path": "src/language/index.ts",
+            "digest": "sha256:d86e7908c37388c8cf7a1538d7674033ab604f238bcb3c2f4c80a1dbf4c2f369"
+          },
+          {
+            "path": "src/language/model.ts",
+            "digest": "sha256:6707b3efb96f5aefca14b120994914fda9841d03f2f6719c871f437792884493"
+          },
+          {
+            "path": "src/language/navigation.ts",
+            "digest": "sha256:fc8c188f8eba9d3dc4086033490e12c77a8f9c5bc64c36b8f0235f7f8a67dfd0"
+          },
+          {
+            "path": "src/language/observation-schema.ts",
+            "digest": "sha256:0a2fdb929e4ff6709afa54efcbc659434909f2a245efa70d6b5e2e611a4694a5"
+          },
+          {
+            "path": "src/language/parser.ts",
+            "digest": "sha256:ee616d50a6ad8027feec0dc49fa7c4b69403efceb66aabcd00a44b46895357ed"
+          },
+          {
+            "path": "src/language/project.ts",
+            "digest": "sha256:7954aa7f47c4d306cac0f1aa98e820d7318f0a7062761405de6b17975f866d8c"
+          },
+          {
+            "path": "src/language/runtime.ts",
+            "digest": "sha256:42b9c44e46e068695b9c0d81d1f959d2533d724b78bed57e73a9257d26040209"
+          },
+          {
+            "path": "src/locator.ts",
+            "digest": "sha256:add295a4fb1db2634a2165753751320c1868f37e1258781a462ec67e87ec7e0c"
+          },
+          {
+            "path": "src/mcp-config.ts",
+            "digest": "sha256:6ba80b13da5e3aa691ce7217b98eb3016ed418a30a2d4da4b9f7b82c73dead47"
+          },
+          {
+            "path": "src/mcp.ts",
+            "digest": "sha256:a4e9832cbf87934751ff3ac0d849ec32b25a46842c2f662b445f667914d77f2f"
+          },
+          {
+            "path": "src/process-locks.ts",
+            "digest": "sha256:2d2d6fbdca3a3e6939294eb386896f263dc3c76daae79781c2d547debd426a2b"
+          },
+          {
+            "path": "src/program-store.ts",
+            "digest": "sha256:58563c47114387ace1811460fc9dda8cf502abe0a0b532071b1ba520fffd44ca"
+          },
+          {
+            "path": "src/resolve.ts",
+            "digest": "sha256:414daeff88f3c0211c52af69b591d769c3ee2824fa8943c8bf900fdb1eab01ab"
+          },
+          {
+            "path": "src/resource-bindings.ts",
+            "digest": "sha256:9802b399208b5eeb7e35e066eee062bd1fdf14de62103327cca6f155ec6630ce"
+          },
+          {
+            "path": "src/storage.ts",
+            "digest": "sha256:9fb37a04d83101c6b22b66d3e44c4bb9276971b0d12818ed1598e286d837fad1"
+          },
+          {
+            "path": "src/validation.ts",
+            "digest": "sha256:a9d049fb5c02563c0bd51c1c0c32dddede4963a9b72dff388d209a0bdf80ad30"
+          },
+          {
+            "path": "test/engineering-adversarial-cases.ts",
+            "digest": "sha256:3c9220c56b0c7b4c4ea30884488bc51635a1e01c820bf6d3d419a3913b8e2c94"
+          },
+          {
+            "path": "tsconfig.build.json",
+            "digest": "sha256:b4ecd0e74f924ac3b1eb3f74d3e5f6116f2f2abaac06d43c5547c7be6edfe00f"
+          },
+          {
+            "path": "tsconfig.json",
+            "digest": "sha256:30ca9a93e51148cb6791dfe5b757267a0b4455d08ce525c20fe24366c9c023c3"
+          }
+        ]
+      },
+      "suite": {
+        "scope": "REPOSITORY_FIXTURE_ONLY",
+        "definitions": [
+          "test/standard-declaration-checks.test.ts"
+        ],
+        "executionForRegistryVersion": "NOT_RUN",
+        "conformance": "NOT_ESTABLISHED_BY_REGISTRY"
+      },
+      "lossReport": {
+        "mode": "NO_TRANSFORM",
+        "preserved": [
+          "기존 repository graph가 명명된 역할·출처·계획/관측 분리·SHACL·SPARQL 검증을 실제 사용한다."
+        ],
+        "lost": [],
+        "unproven": [
+          "명시한 local graph/profile의 공학 절차 준수이지 모든 그래프 시스템 기능의 구현을 뜻하지 않는다."
+        ],
+        "evidencePins": [
+          {
+            "path": "test/standard-declaration-checks.test.ts",
+            "digest": "sha256:bec7325f9b92af5289675dffba19f6801a4dd33f8897282f3d1e083735baafd0"
+          },
+          {
+            "path": "test/python-engine-runtime-fixture.ts",
+            "digest": "sha256:c2569c476fc91f711f1234a046c0e1e147771fd7d03b0283d527f4887e4383f7"
+          },
+          {
+            "path": "examples/fixtures/resource-graph.json",
+            "digest": "sha256:41964c13cf25b96994a36ab940755dd06adae0f6c433e815657003b383ae3e9c"
+          },
+          {
+            "path": "research/engineering/catalog.json",
+            "digest": "sha256:537b2b8d8cfd843fbbf7d2ea2b245873c73c5854f2faaef7e5aef71193e6cc2e"
+          },
+          {
+            "path": "research/engineering/receipt.json",
+            "digest": "sha256:eac7b7b144833a2f3a49c18f4aeea9db05355bd1812cc975fe953b8541c51273"
+          },
+          {
+            "path": "scripts/requirements-standards.txt",
+            "digest": "sha256:8224b4df0e69230aaf879d99ce17c119aac5fd1c37464dfc948f13d6f864aaa6"
+          }
+        ]
+      },
+      "budgets": {
+        "maxInputBytes": 1048576,
+        "maxOutputBytes": 1048576,
+        "maxItems": 100000,
+        "maxDurationMs": 15000,
+        "basis": "REQUEST_ALLOWANCE_NOT_RUNTIME_MEASUREMENT"
+      },
+      "migration": {
+        "mode": "EXPLICIT_VERSIONED_PLAN_REQUIRED",
+        "sourcePreservation": "REQUIRED",
+        "unknownVersion": "HOLD"
+      },
+      "followup": {
+        "owner": "USL_PROFILE_OWNER",
+        "packageIds": [
+          "package:CP19"
+        ],
+        "required": "명시한 local graph/profile의 공학 절차 준수이지 모든 그래프 시스템 기능의 구현을 뜻하지 않는다. The former check:practice is now an executed repository test; independent conformance remains open."
+      },
+      "fullRequirementCompletion": "NOT_ESTABLISHED",
+      "digest": "sha256:f9121dfa9e0f7e2952ef91a716e3b00fe6c3d8e510f421315bb9ef74b8153def"
     }
   ],
   "active": [
@@ -20276,8 +21554,8 @@
     {
       "coverageId": "assessment:jsonld-export",
       "profileId": "urn:usl:standard-profile:assessment%3Ajsonld-export",
-      "version": 1,
-      "profileDigest": "sha256:5ef909131bdfdd4423dd9c7402e8900c7022ec76a59cdaa0751597638ba605c8"
+      "version": 2,
+      "profileDigest": "sha256:44474f89425f841c0f050cbd3d35f3964476059007991f7a4ab23069b1db90f9"
     },
     {
       "coverageId": "assessment:jsonld-processing",
@@ -20342,8 +21620,8 @@
     {
       "coverageId": "assessment:prov",
       "profileId": "urn:usl:standard-profile:assessment%3Aprov",
-      "version": 1,
-      "profileDigest": "sha256:a8f8b863fc6f9f4ede0d911e79dbefa5005582a45e91cedd5d49caeb7e1208ee"
+      "version": 2,
+      "profileDigest": "sha256:67db079c7fb9e029531b0d23287f1bf669b76ca22d1b70e03f387597b364bfd8"
     },
     {
       "coverageId": "assessment:skos",
@@ -20378,8 +21656,8 @@
     {
       "coverageId": "assessment:practice",
       "profileId": "urn:usl:standard-profile:assessment%3Apractice",
-      "version": 1,
-      "profileDigest": "sha256:4dda33e84ea75d3974c0165f7ef90d155ee681aa357340795b6278a2375a82bd"
+      "version": 2,
+      "profileDigest": "sha256:f9121dfa9e0f7e2952ef91a716e3b00fe6c3d8e510f421315bb9ef74b8153def"
     },
     {
       "coverageId": "assessment:nary",
