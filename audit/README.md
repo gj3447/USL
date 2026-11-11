@@ -1,5 +1,15 @@
 # 검증 기록
 
+## 2026-11-11 CP19 통합 시점 — 전체 회귀와 native 근거 재실행
+
+`38002ed`에서 Node 24.20.0 전체 회귀(직접 실행 3분 51초): **1,132개 중 1,131 PASS / 1 FAIL**.
+실패는 이전과 같은 native 근거의 stale `package.json` pin 하나였다. CP19 export가 정리된 통합
+시점이므로 기록된 명령(19개 test 파일)을 실제로 다시 실행했고 **162 PASS / 0 FAIL**(74.6초)이었다.
+그 TAP과 현재 110개 pin으로 native implementation 기록을 갱신했다. projection `--check`,
+독립 RDF/SHACL 검증, 해당 Node 시험 3개가 PASS다. pin만 고쳐 쓰지 않았다.
+같은 `package.json`을 pin하는 development·worktree·engineering·portable 묶음은 이번 회귀에서
+실패하지 않았고 갱신하지 않았다. Node 22, 설치 gate 재실행, 다른 OS는 하지 않았다.
+
 ## 2026-11-11 루프 계속 — CP19 catalog 계약과 tabular·LDP 결정 기록
 
 사용자가 권장 방향(직접 구현 대신 위임·미지원 명시)을 승인했다. `validateDatasetDescriptions`
