@@ -1,0 +1,57 @@
+{
+  "schema": "usl-skos-profile-migration/v1",
+  "authority": "SECONDARY_AI",
+  "sourceCommit": "bf6a6cc621ce1e14db362b8a0cfaecc70d7c847f",
+  "runtimePaths": [
+    "package-lock.json",
+    "package.json",
+    "src/addons/standard-interchange-model.ts",
+    "src/addons/standard-profile-adapters.ts",
+    "src/contract-core.ts",
+    "src/json-data.ts",
+    "tsconfig.build.json",
+    "tsconfig.json"
+  ],
+  "before": {
+    "revision": 7,
+    "path": "research/standard-profiles/registry.json",
+    "byteDigest": "sha256:c6a529296ba8e9bbd00dc09eba80dcf3ad17d9fae11b976f83ddb6cf987a0f5e",
+    "digest": "sha256:eab46935910cce3c9f669a352815c6dbaf69dd039ec03a6c94105a2991e9c498"
+  },
+  "after": {
+    "revision": 8,
+    "digest": "sha256:413f5fd20822b81f72ebdebff717bd7913cc9ba6636282e1b461ac9c02265ca1"
+  },
+  "plans": [
+    {
+      "schema": "usl-standard-profile-migration/v1",
+      "coverageId": "assessment:skos",
+      "from": {
+        "coverageId": "assessment:skos",
+        "profileId": "urn:usl:standard-profile:assessment%3Askos",
+        "version": 1,
+        "profileDigest": "sha256:eafd802f39b48ef260421b76a5d39ea0ba73aa80145e88587f2cedbaf900063b"
+      },
+      "to": {
+        "coverageId": "assessment:skos",
+        "profileId": "urn:usl:standard-profile:assessment%3Askos",
+        "version": 2,
+        "profileDigest": "sha256:8b0c7b5c9813e07e68065caf5eb4cafd8daee5997963801fac37cf14ea3ad7a4"
+      },
+      "sourcePreservation": "REQUIRED",
+      "targetLossReportDigest": "sha256:34e2057b33be3ffd01e254708c1ac2fe76754677c97665212772048521ac3de0"
+    }
+  ],
+  "reviewed": {
+    "status": "DECLARATION_TRANSITION_REVIEWED",
+    "changed": [
+      "assessment:skos"
+    ],
+    "from": "sha256:eab46935910cce3c9f669a352815c6dbaf69dd039ec03a6c94105a2991e9c498",
+    "to": "sha256:413f5fd20822b81f72ebdebff717bd7913cc9ba6636282e1b461ac9c02265ca1",
+    "sourcePreservation": "REQUIRED",
+    "actualMigration": "NOT_PERFORMED",
+    "authority": "NOT_GRANTED"
+  },
+  "actualProcessorExecution": "NOT_PERFORMED_BY_THIS_SCRIPT"
+}

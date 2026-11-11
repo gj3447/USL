@@ -195,3 +195,10 @@ migration plan을 추가해야 한다. builder의 baseline 보존 검사는 runt
 CP18 연결 후 기존 migration을 포함한 통합 registry 검사 **31개가 Node 22/24 각각 PASS**했다.
 변경 파일 strict 타입 검사와 역사적 Git blob 대조도 PASS했다. 이 검사는 선언·이력·거부
 조건의 증거이며 실제 설치 gate나 전체 표준 적합성 결과가 아니다.
+
+CP19의 첫 선언으로 `assessment:skos` v2를 추가했다(revision 8, 기존 99개를 보존한 100개 정의·
+74개 active). [SKOS 무결성 검사](STANDARD_PROFILE_ADAPTERS.md) 두 함수와 그 source·fixture를
+pin한 `IMPLEMENTED_BOUNDED`/`USL_NATIVE` 선언이다. 기록기는 `scripts/record-skos-profile.ts`,
+이전 기록은 `research/standard-profiles/skos-migration.json`이다. `technology:S12`(SKOS·SSSOM
+매핑 교환)는 다른 요구이므로 RESEARCH_REQUIRED v1로 유지한다. Node 24에서 registry 관련
+34개 PASS. 선언은 fixture 실행이나 SKOS 적합성 인증이 아니다.

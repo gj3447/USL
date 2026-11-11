@@ -1,5 +1,13 @@
 # 검증 기록
 
+## 2026-11-11 루프 계속 — registry의 SKOS v2 선언
+
+`assessment:skos`를 UNSUPPORTED v1에서 IMPLEMENTED_BOUNDED v2로 선언했다(registry revision 7→8,
+정의 99→100, active 74 유지). source commit `bf6a6cc`의 validator closure와 fixture를 pin했다.
+기존 99개 정의 보존·이전 계획 재생·덮어쓰기 거부·범위 밖 요청 HOLD를 확인하는 새 3개 포함
+registry 관련 **34 PASS**(Node 24), `tsc --noEmit` PASS. `technology:S12`는 변경하지 않았다.
+전체 회귀는 다시 실행하지 않았다. 기존 native 근거의 stale `package.json` pin도 그대로다.
+
 ## 2026-11-11 루프 재개 — CP18 통합 gate와 CP19 SKOS 관계 단위
 
 2026-11-09 루프 계약(구현→집중 검증→수정→커밋, 같은 가설 무진전 3회면 중단)을 이어갔다.
