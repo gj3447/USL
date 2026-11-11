@@ -256,7 +256,7 @@ def build():
         for prior in item["dependsOn"]:
             edge("remaining_depends_on", item["id"], prior, "PLANNING_RELATION")
         edge("remaining_source", item["id"], source(completion_path))
-        detail = "docs/PORTABLE_TRANSFER_GIT_STATE.md" if item["packageId"] in ("package:CP02", "package:CP03") else "docs/RULE_WEIGHT_REVIEW.md" if item["packageId"] in ("package:CP21", "package:CP22") else receipt_path
+        detail = item.get("sourcePath") or ("docs/PORTABLE_TRANSFER_GIT_STATE.md" if item["packageId"] in ("package:CP02", "package:CP03") else "docs/RULE_WEIGHT_REVIEW.md" if item["packageId"] in ("package:CP21", "package:CP22") else receipt_path)
         edge("remaining_source", item["id"], source(detail))
     for item in catalog["hswmFacets"]:
         node(item["id"], "HswmAssessment", item)
@@ -468,6 +468,16 @@ def build():
         "기존 [CP01–CP23 계획](COMPLETION_PLAN.md)을 대체하거나 범위를 줄이지 않는다. 아래는 CP 범위의 우선순위이며 위 native·CLI·생태계 작업과 함께 확인한다. CP08–20 등의 메모리 anchor·표준 교환·다기기 revision·CLI 호환성도 원래 ID와 의존성·인수 조건 그대로 연결되어 있다.", "",
         "| 세부 작업 | 원래 작업 | 선행 | 완료 조건 / 반드시 거부할 경우 |", "|---|---|---|---|",
     ]
+    closeouts = [m for m in catalog["milestones"] if "closeout" in m]
+    if closeouts:
+        summary = closeouts[-1]["closeout"]
+        closing_rows = ["## 이번 작업의 기록 마감", "",
+            f"내용 판정 기준은 `{summary['sourceCutoff']}`다. **기록 마감과 전체 기능 완료는 다르다.** 이번 기록에서는 제품 런타임 검사를 다시 실행하지 않았다.", ""]
+        for field, title in [("delivered", "범위 내 산출물"), ("verificationBoundaries", "검증 근거와 한계"),
+                             ("remaining", "남은 구현·검증"), ("externalConditions", "외부 조건")]:
+            closing_rows += ["### " + title, "", *["- " + value for value in summary[field]], ""]
+        closing_rows += [summary["stopCondition"], "", "재개할 경우: " + summary["nextIfResumed"], ""]
+        rows[8:8] = closing_rows
     for item in catalog["remaining"]:
         prior = ", ".join(x.rsplit(":", 1)[1] for x in item["dependsOn"]) or "없음"
         rows.append(f"| `{item['id'].rsplit(':', 1)[1]}` · {item['title']} | {item['packageId']} | {prior} | {item['acceptance']} / {item['negativeCase']} |")

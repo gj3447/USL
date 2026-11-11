@@ -2,8 +2,8 @@
   "schema": "usl-development-lineage-catalog/v1",
   "id": "lineage:usl-development-2026-10-07",
   "authority": "SECONDARY_AI",
-  "recordedOn": "2026-11-09",
-  "sourceCommit": "0ae7596bc4c7ee9eb1ce91a168b84c240e6af1da",
+  "recordedOn": "2026-11-11",
+  "sourceCommit": "4ca0affbc20c5234915f2e3a5114daa190ccc4de",
   "userRequest": {
     "id": "user:usl-lineage-request-2026-10-07",
     "authority": "USER_PRIMARY",
@@ -666,9 +666,280 @@
         "package:CP20",
         "package:CP23"
       ]
+    },
+    {
+      "id": "milestone:usl:git-workspace-profiles-closeout-2026-11-11",
+      "commit": "7ea2a2d702a9e3dd4e0dd6ea4ce7abd2abe16600",
+      "title": "CP04 선택 recursive·dirty·sparse workspace 복원",
+      "sourcePath": "src/addons/portable-transfer-git-workspace.ts",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": [
+        "package:CP04"
+      ]
+    },
+    {
+      "id": "milestone:usl:native-github-integration-closeout-2026-11-11",
+      "commit": "ec34b18d96a1b0e8c57818606008c89a975e20b9",
+      "title": "GitHub owner profile·dispatcher와 SDK 연결",
+      "sourcePath": "src/addons/native-github-profile.ts",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": [
+        "package:CP04"
+      ]
+    },
+    {
+      "id": "milestone:usl:standard-registry-closeout-2026-11-11",
+      "commit": "2b86c5c4c8bdb6bfb775f846cf7aa018953f6380",
+      "title": "74개 baseline ID의 versioned 지원 선언",
+      "sourcePath": "research/standard-profiles/registry.json",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": [
+        "package:CP09"
+      ]
+    },
+    {
+      "id": "milestone:usl:revision-merge-closeout-2026-11-11",
+      "commit": "c2f394ff04617fbed52084da8176ad8369ae3d24",
+      "title": "revision DAG·충돌 보존·명시적 merge",
+      "sourcePath": "src/addons/revision-merge.ts",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": [
+        "package:CP12"
+      ]
+    },
+    {
+      "id": "milestone:usl:retention-epoch-closeout-2026-11-11",
+      "commit": "b145c3a455e2ee6340c0270302a54f6e2aca79df",
+      "title": "서명 ack·보존 checkpoint·epoch 재가입",
+      "sourcePath": "src/addons/revision-retention.ts",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": [
+        "package:CP13"
+      ]
+    },
+    {
+      "id": "milestone:usl:owner-reconciliation-closeout-2026-11-11",
+      "commit": "7376a7050e59b70383693fb4a260abc2ed5470cc",
+      "title": "owner 효과 대조·조건부 복구 계획",
+      "sourcePath": "src/addons/owner-reconciliation.ts",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": [
+        "package:CP14"
+      ]
+    },
+    {
+      "id": "milestone:usl:fragment-deadline-closeout-2026-11-11",
+      "commit": "2da34562355c86916884aceaf2a8aec9e15d7a6b",
+      "title": "CP08 source anchor와 실제 경과시간 제한",
+      "sourcePath": "src/addons/fragment-bindings.ts",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": [
+        "package:CP08"
+      ]
+    },
+    {
+      "id": "milestone:usl:domain-interchange-closeout-2026-11-11",
+      "commit": "83b89170a9988a7ab9b7a25ff5f8ca86f292dc4f",
+      "title": "CP10 RDF·JSON-LD·LPG domain 교환",
+      "sourcePath": "src/addons/standard-interchange.ts",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": [
+        "package:CP10"
+      ]
+    },
+    {
+      "id": "milestone:usl:canonical-dataset-closeout-2026-11-11",
+      "commit": "b87146693867c2f81f172db2969b7af421afc3b5",
+      "title": "CP11 RDFC digest와 원본/계약 digest 분리",
+      "sourcePath": "src/addons/rdf-canonical-digest.ts",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": [
+        "package:CP11"
+      ]
+    },
+    {
+      "id": "milestone:usl:owner-graph-engine-closeout-2026-11-11",
+      "commit": "82a17e2e5febe0c9010d20b5479f872ed7d0583e",
+      "title": "CP18 owner 그래프 엔진·권한·조건부 update",
+      "sourcePath": "src/addons/graph-engine-adapter.ts",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": [
+        "package:CP18"
+      ]
+    },
+    {
+      "id": "milestone:usl:local-verification-selection-closeout-2026-11-11",
+      "commit": "ecbb1bf3a628914e6bc6d425d7099ee26fc65727",
+      "title": "국소 검증 우선·명시적 범위 확대 규칙",
+      "sourcePath": "docs/agent-rules/OWNER.md",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": []
+    },
+    {
+      "id": "milestone:usl:loop-tool-guide-closeout-2026-11-11",
+      "commit": "7971f712d4617f24bacf1804a4f8f89f99eee441",
+      "title": "루프 CLI 사용 상황·입출력·출처 조회 그래프",
+      "sourcePath": "connections/loop-tools/catalog.json",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": []
+    },
+    {
+      "id": "milestone:usl:rdf-identity-recovery-fixes-closeout-2026-11-11",
+      "commit": "29b16c49db8923fc0afd61b84164e37fbda89c01",
+      "title": "문자열·blank node·EXISTS·복구 예산 결함 수정 검증",
+      "sourcePath": "audit/README.md",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": [
+        "package:CP18"
+      ]
+    },
+    {
+      "id": "milestone:usl:cp18-installed-gate-closeout-2026-11-11",
+      "commit": "77e14da83f5f62fbb4313e2fc359280420be1db3",
+      "title": "CP18 build·실제 tarball CLI/SDK/MCP gate PASS 기록",
+      "sourcePath": "audit/README.md",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": [
+        "package:CP18",
+        "package:CP23"
+      ]
+    },
+    {
+      "id": "milestone:usl:cp19-vocabulary-contracts-closeout-2026-11-11",
+      "commit": "683eee34a4ec7535acda045dd174c33abe77ad89",
+      "title": "SKOS 무결성·DQV/DCAT/VoID 로컬 export 계약",
+      "sourcePath": "src/addons/standard-profile-adapters.ts",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": [
+        "package:CP19"
+      ]
+    },
+    {
+      "id": "milestone:usl:cp19-versioned-decisions-closeout-2026-11-11",
+      "commit": "38002ede27ff39e5bbaf0ec86c242afcbbaa7300",
+      "title": "registry 9: catalog 부분 구현·tabular/RML/LDP 미지원 보존",
+      "sourcePath": "research/standard-profiles/registry.json",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": [
+        "package:CP09",
+        "package:CP19"
+      ]
+    },
+    {
+      "id": "milestone:usl:native-evidence-refresh-closeout-2026-11-11",
+      "commit": "04a9962762fcf5f01ec7a0d05561be1b38536c3d",
+      "title": "native 162개 실제 재실행과 stale pin 해소",
+      "sourcePath": "research/native-development/implementation/checks.json",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": [
+        "package:CP20",
+        "package:CP23"
+      ]
+    },
+    {
+      "id": "milestone:usl:engineering-evidence-refresh-closeout-2026-11-11",
+      "commit": "fc6f901c22f6e3fe65ec1dcef95cbfa3617ed832",
+      "title": "공학 반례 25개 현재 소스 재실행 기록",
+      "sourcePath": "research/engineering/receipt.json",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": [
+        "package:CP20"
+      ]
+    },
+    {
+      "id": "milestone:usl:cp20-verdict-validator-closeout-2026-11-11",
+      "commit": "369e03c3b8cb1956a1678b90f0f9db897a4fb69f",
+      "title": "CP20 판정 validator·known-wrong 사례 구현, 실행 기록 대기",
+      "sourcePath": "scripts/validate-standard-profiles.ts",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": [
+        "package:CP20"
+      ]
+    },
+    {
+      "id": "milestone:usl:cp20-recorded-verdicts-2026-11-11",
+      "commit": "4ca0affbc20c5234915f2e3a5114daa190ccc4de",
+      "title": "CP20 74개 실행 기반 판정 — 독립 적합성 미확립 보존",
+      "sourcePath": "research/completion-execution/standard-profiles.json",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": [
+        "package:CP20"
+      ]
+    },
+    {
+      "id": "milestone:usl:work-closeout-2026-11-11",
+      "commit": "4ca0affbc20c5234915f2e3a5114daa190ccc4de",
+      "title": "이번 작업 기록 마감 — 부분 구현·검증 범위·미완료와 외부 조건 분리",
+      "sourcePath": "audit/README.md",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": [
+        "package:CP18",
+        "package:CP19",
+        "package:CP20",
+        "package:CP23"
+      ],
+      "closeout": {
+        "recordingStatus": "CLOSED_AT_PINNED_COMMIT",
+        "allRequirementsComplete": false,
+        "newRuntimeTestsThisRecording": "NOT_RUN",
+        "sourceCutoff": "4ca0affbc20c5234915f2e3a5114daa190ccc4de",
+        "delivered": [
+          "Linux 선택 Git 상태·복원·owner 바인딩 및 scoped snapshot/recovery",
+          "CP08 fragment·CP10 domain 교환·CP11 canonical digest",
+          "CP12 revision merge·CP13 retention·CP14 owner 대조의 bounded 계약",
+          "CP18 query/validation/inference/update와 P1/P2/P4 및 EXISTS 후속 수정",
+          "CP19 SKOS·DQV/DCAT/VoID의 명시된 부분 검사와 registry revision 9 (104 definitions, 74 active IDs)",
+          "loop-guide와 test/loop-tools 조건부 문맥 선택",
+          "CP20 실행 기반 74개 판정: bounded PASS 27·fixture 위임 PASS 7·HOLD 3·미지원 3·미확립 34"
+        ],
+        "verificationBoundaries": [
+          "38002ed Node 24 전체: 1,132 중 1,131 PASS / stale native pin 1 FAIL; 실패 보존",
+          "04a9962: native 162 PASS 및 projection/RDF/SHACL 후속 PASS; 이후 전체 회귀 재실행 아님",
+          "fc6f901: 현재 source 공학 반례 25 PASS",
+          "CP18 설치 gate PASS는 29b16c4 소스의 기록; 그 이후 모든 변경의 설치 검증이 아님",
+          "Node 22 최신 전체·교차 OS·실기기·live outcome·owner 적용은 미실행 또는 별도 조건",
+          "4ca0aff 기록: source 369e03c의 repository suite 225 PASS; 독립 적합성은 모든 항목 NOT_ESTABLISHED"
+        ],
+        "remaining": [
+          "CP04 고급 profile 잔여(stash/reflog·진행 중 명령·native owner activation 등)",
+          "CP05 실제 DB/FS snapshot·전원 차단 인수",
+          "CP19 일반 어휘 mapping 및 미지원 CSVW/R2RML/RML/LDP의 owner/engine 연결",
+          "CP20 공식/독립 suite와 74개 범위 판정의 HOLD 3건의 실제 검사 연결·공식 suite/출처 보강",
+          "CP23 최신 통합 release evidence; P3 CPU floor/P5 no-op owner 정책/P6 독립 oracle 확대"
+        ],
+        "externalConditions": [
+          "CP06 실제 macOS/Windows runner",
+          "CP07 독립 두 기기",
+          "CP21 owner 제공 실제 운영 outcome",
+          "CP22 범위·만료·철회가 있는 owner 승인/접근·적용·rollback"
+        ],
+        "stopCondition": "사용자의 기록·마무리 요청에 따라 이 세션의 구현 루프를 종료한다. 미완료를 완료로 승격하지 않는다.",
+        "nextIfResumed": "CP20 HOLD 3건의 검사 연결과 공식/독립 suite 근거를 국소 확인하고 필요한 구현만 선택한다."
+      }
     }
   ],
-  "nextTask": "task:usl-remaining:git-profiles",
+  "nextTask": "task:usl-remaining:standards-conformance",
   "remaining": [
     {
       "id": "task:usl-remaining:coordinated-export",
@@ -781,6 +1052,18 @@
       "acceptance": "기존 owner workflow에서 선택 자원 등록·수신자·범위·만료·철회·허가된 도달성·검토 결정·적용 및 rollback을 별도 기록한다.",
       "negativeCase": "이 그래프나 바인딩만으로 접근·실행·학습 권한을 생성하지 않는다. 복원 outcome을 쓰면 CP14 대조가 선행한다.",
       "execution": "NOT_RUN"
+    },
+    {
+      "id": "task:usl-remaining:standards-conformance",
+      "packageId": "package:CP20",
+      "title": "74개 profile 판정·독립 suite·미확립 범위 기록",
+      "dependsOn": [],
+      "owner": "USL_PROFILE_OWNER",
+      "status": "PLANNED",
+      "acceptance": "현재 validator의 결과를 실제 실행/출처에 연결하고 지원·부분·위임·미지원·미확립을 각각 유지한다.",
+      "negativeCase": "구조 검사나 validator 구현만으로 domain conformance 또는 FULL_SUPPORT를 선언하지 않는다.",
+      "execution": "NOT_RUN",
+      "sourcePath": "scripts/validate-standard-profiles.ts"
     }
   ],
   "hswmFacets": [
@@ -1048,11 +1331,11 @@
     },
     "implementationBoundary": "평가 관점과 비교 계약의 로컬 그래프다. 새 점수 계산기·학습기·HSWM 실행이나 측정된 순위를 구현했다고 주장하지 않는다."
   },
-  "previousSourceCommit": "248ee304cd6fdd8a45ec4d11dfaf5afa044a8675",
+  "previousSourceCommit": "0ae7596bc4c7ee9eb1ce91a168b84c240e6af1da",
   "refreshRequest": {
-    "id": "user:usl-lineage-refresh-2026-10-22",
+    "id": "user:usl-closeout-2026-11-11",
     "authority": "USER_PRIMARY",
-    "text": "최신 내용까지 바짐없이 정리 ㄱㄱ",
-    "source": "CURRENT_CONVERSATION_2026-10-22"
+    "text": "지금까지 작업 표준 그래프 엔지니어링으로 기록해주고 마무리해줘봐",
+    "source": "CURRENT_CONVERSATION_2026-11-11"
   }
 }
