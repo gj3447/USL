@@ -61,7 +61,7 @@
    "locator": "file://usl-root/src/addons/graph-engine-rdflib.py#L115-L115",
    "metadata": {
     "severity": "HIGH",
-    "status": "REPRODUCED",
+    "status": "FIXED",
     "observedAt": "2026-11-10",
     "authority": "SECONDARY_AI",
     "summary": "decode() builds xsd:string literals with an explicit datatype; RDFLib treats them as a different term from a query constant \"a\".",
@@ -71,7 +71,9 @@
      "DELETE DATA \"a\" -> OK/COMMITTED, quad kept, revision bumped",
      "INSERT DATA of existing \"a\" -> duplicate quad -> HOLD INVALID_OR_UNAVAILABLE"
     ],
-    "control": "\"a\"^^xsd:string and FILTER(?o = \"a\") match"
+    "control": "\"a\"^^xsd:string and FILTER(?o = \"a\") match",
+    "resolution": "b0b6ff3 plus EXISTS-pattern follow-up; 30 probe cases and backend suite pass",
+    "resolvedAt": "2026-11-11"
    }
   },
   {
@@ -82,13 +84,15 @@
    "locator": "file://usl-root/src/addons/graph-engine-rdflib.py#L113-L113",
    "metadata": {
     "severity": "MEDIUM",
-    "status": "REPRODUCED",
+    "status": "FIXED",
     "observedAt": "2026-11-10",
     "authority": "SECONDARY_AI",
     "summary": "Source blank nodes become BNode(\"source_N\"); RDFLib maps _:source_N in INSERT DATA to that same node.",
     "observed": [
      "INSERT DATA { _:source_0 <urn:q> <urn:captured> } attached to existing b0 and COMMITTED"
-    ]
+    ],
+    "resolution": "b0b6ff3; fresh INSERT DATA nodes, DELETE blank templates rejected",
+    "resolvedAt": "2026-11-11"
    }
   },
   {
@@ -99,10 +103,12 @@
    "locator": "file://usl-root/src/addons/graph-engine-model.ts#L30-L30",
    "metadata": {
     "severity": "LOW",
-    "status": "REPRODUCED",
+    "status": "OPEN",
     "observedAt": "2026-11-10",
     "authority": "SECONDARY_AI",
-    "summary": "Library import costs about 240 ms CPU per phase and inspect+evaluate are summed; maxCpuMs 400 fails a trivial ASK with CPU_LIMIT while the schema accepts 100."
+    "summary": "Library import costs about 240 ms CPU per phase and inspect+evaluate are summed; maxCpuMs 400 fails a trivial ASK with CPU_LIMIT while the schema accepts 100.",
+    "resolution": "owner kept startup CPU accounting; maxCpuMs 300 now passes a trivial ASK in a direct worker probe",
+    "resolvedAt": "2026-11-11"
    }
   },
   {
@@ -113,10 +119,12 @@
    "locator": "file://usl-root/src/addons/graph-engine-adapter.ts#L236-L236",
    "metadata": {
     "severity": "LOW",
-    "status": "CODE_READING_ONLY",
+    "status": "FIXED",
     "observedAt": "2026-11-10",
     "authority": "SECONDARY_AI",
-    "summary": "reconcile() calls reserve(); after lifetime budget exhaustion an UNKNOWN effect cannot be settled through this adapter and the dataset stays write-blocked."
+    "summary": "reconcile() calls reserve(); after lifetime budget exhaustion an UNKNOWN effect cannot be settled through this adapter and the dataset stays write-blocked.",
+    "resolution": "b0b6ff3; separate maxReconciliations pool, contract suite passes",
+    "resolvedAt": "2026-11-11"
    }
   },
   {
@@ -127,10 +135,12 @@
    "locator": "file://usl-root/src/addons/graph-engine-adapter.ts#L204-L204",
    "metadata": {
     "severity": "LOW",
-    "status": "REPRODUCED",
+    "status": "OPEN",
     "observedAt": "2026-11-10",
     "authority": "SECONDARY_AI",
-    "summary": "An UPDATE proposal identical to the snapshot is committed and reported COMMITTED with a new revision."
+    "summary": "An UPDATE proposal identical to the snapshot is committed and reported COMMITTED with a new revision.",
+    "resolution": "owner no-op commit policy kept by decision in b0b6ff3",
+    "resolvedAt": "2026-11-11"
    }
   },
   {
@@ -141,10 +151,12 @@
    "locator": "file://usl-root/test/graph-engine-rdflib.test.ts",
    "metadata": {
     "severity": "MEDIUM",
-    "status": "CODE_READING_ONLY",
+    "status": "PARTLY_ADDRESSED",
     "observedAt": "2026-11-10",
     "authority": "SECONDARY_AI",
-    "summary": "Backend tests compare the adapter with direct execution on the same RDFLib, and the default fixture literal is xsd:integer; shared backend errors such as P1 cannot be detected."
+    "summary": "Backend tests compare the adapter with direct execution on the same RDFLib, and the default fixture literal is xsd:integer; shared backend errors such as P1 cannot be detected.",
+    "resolution": "spec-based expected values added; no second engine or W3C suite",
+    "resolvedAt": "2026-11-11"
    }
   },
   {

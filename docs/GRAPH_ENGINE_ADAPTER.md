@@ -102,7 +102,7 @@ assertion of complete OWL reasoning.
 
 RDFLib 7.6 distinguishes simple literals from explicitly typed `xsd:string` terms.
 The worker now gives both the same internal representation in input data, translated
-query/update constants and expression results. Its process-local SPARQL processors
+query/update constants (including EXISTS/NOT EXISTS patterns) and expression results. Its process-local SPARQL processors
 also apply this rule to pySHACL queries. The external CP10 representation still
 reports `xsd:string`; numeric lexical forms such as `01` are unchanged. This follows
 [RDF 1.1 literal identity](https://www.w3.org/TR/rdf11-concepts/#section-Graph-Literal).

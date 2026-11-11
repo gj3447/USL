@@ -1,5 +1,19 @@
 # 검증 기록
 
+## 2026-11-11 `b0b6ff3` 수정의 반례 검증과 EXISTS 후속 수정
+
+`b0b6ff3`의 P1/P2 수정을 worker 직접 호출 30개 반례로 다시 공격했다. 29개는 통과했고
+**EXISTS/NOT EXISTS 안의 `"a"^^xsd:string`만 여전히 불일치**했다. RDFLib가 번역된
+EXISTS 패턴을 dict 항목이 아닌 인스턴스 속성으로 보관해 `rewrite`가 지나쳤다.
+`DELETE { ?s ?p ?o } WHERE { ... FILTER NOT EXISTS { ?s <urn:p> "a"^^xsd:string } }`가
+보존해야 할 quad를 삭제하는 실제 데이터 손실 경로였다. 속성도 재작성하도록 고쳤다.
+
+새 회귀 시험은 수정 전 FAIL, 수정 후 PASS. Node 24에서 backend+contract 두 suite
+**34 PASS / 0 FAIL**(P4 `maxReconciliations` 계약 시험 포함, `b0b6ff3`에서 미시작이던 검사),
+profile registry 관련 16 PASS, `tsc --noEmit` PASS. build·설치 gate·전체 회귀·독립 엔진
+대조는 실행하지 않았다. [결함 그래프](../research/graph-engine-adapter/defect-graph.json)의
+상태를 갱신했다(P1/P2/P4 FIXED, P6 일부, P3/P5 OPEN).
+
 ## 2026-11-11 국소 루프 재개 — SKOS 평가·RDF term 결함 수정
 
 `d99470a`의 후속 검토를 보존하며 재개했다. `loop-guide select --intent evaluate`로

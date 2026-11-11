@@ -56,6 +56,19 @@ test("RDF11 INSERT and DELETE string constants use graph-set term identity", asy
   }
 })
 
+test("RDF11 string identity reaches EXISTS patterns, so NOT EXISTS cannot delete matching data", async () => {
+  const XS = '"a"^^<http://www.w3.org/2001/XMLSchema#string>'
+  const engine = await createRdfLibGraphEngine({ pythonExecutable }), owner = memoryOwner(data([Q(N("urn:s"), "urn:p", L("a"))])), adapter = createGraphEngineAdapter(engine, owner.owner, limits)
+  for (const [i, [query, expected]] of ([
+    [`ASK { ?s ?p ?o FILTER EXISTS { ?s <urn:p> ${XS} } }`, true],
+    [`ASK { ?s ?p ?o FILTER NOT EXISTS { ?s <urn:p> ${XS} } }`, false],
+    [`ASK { ?s ?p ?o FILTER NOT EXISTS { ?s <urn:p> "b" } }`, true],
+  ] as const).entries()) assert.deepEqual(ok(await adapter.execute(request(engine, owner, `urn:rdf11:exists:${i}`, "ASK", { query }))), { kind: "BOOLEAN", value: expected }, query)
+  ok(await adapter.execute(request(engine, owner, "urn:rdf11:exists:delete", "UPDATE", { query: `DELETE { ?s ?p ?o } WHERE { ?s ?p ?o FILTER NOT EXISTS { ?s <urn:p> ${XS} } }` })))
+  const kept = owner.value(); if (kept.schema !== "usl-rdf-dataset/v1") throw new Error("RDF expected")
+  assert.deepEqual(kept.quads, [Q(N("urn:s"), "urn:p", L("a"))])
+})
+
 test("RDF11 string identity also holds in SHACL SPARQL constraints", async () => {
   const engine = await createRdfLibGraphEngine({ pythonExecutable }), owner = memoryOwner(data([Q(N("urn:s"), "urn:p", L("a"))])), adapter = createGraphEngineAdapter(engine, owner.owner, limits)
   const shapes = data([

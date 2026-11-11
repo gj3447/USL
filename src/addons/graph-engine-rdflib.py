@@ -81,6 +81,11 @@ try:
   if isinstance(value,(CompValue,dict)):
    entries=list(value.items());value.clear()
    for k,v in entries:value[atom(k)]=rewrite(v,atom,expressions)
+   # RDFLib stores the translated EXISTS pattern as an instance attribute that
+   # shadows the dict entry; evaluation reads the attribute.
+   if isinstance(value,CompValue):
+    for k,v in list(vars(value).items()):
+     if k not in ('name','ctx','_evalfn'):setattr(value,k,rewrite(v,atom,expressions))
    if expressions and isinstance(value,Expr) and value._evalfn:
     original=value._evalfn
     value._evalfn=lambda ctx,fn=original:canonical_string(fn(ctx))
