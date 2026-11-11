@@ -12,7 +12,12 @@
   ([범위](../docs/STANDARD_PROFILE_ADAPTERS.md)). SKOS Reference S1–S46 원문을 읽고 기대값을
   먼저 작성했다. 새 5개 포함 관련 **12 PASS**, `tsc --noEmit` PASS. `narrowMatch` 역방향을
   고의로 깨면 1 FAIL로 검출됨을 확인하고 원복했다.
-- **미실행·남음:** 전체 회귀, profile registry의 SKOS v2 선언(현재 v1 UNSUPPORTED 그대로),
+- **전체 회귀(`77e14da`, Node 24.20.0, 직접 실행 3분 42초):** **1,117개 중 1,116 PASS / 1 FAIL**.
+  실패는 `native implementation projection pins ...` 하나이며 원인은 기록된 110개 pin 중
+  `package.json`의 byte 불일치다. `14bcdcb`의 export 추가부터 stale였고 동작 회귀가 아니다.
+  pin을 고쳐 쓰지 않았으며 native 근거 재실행은 CP19 export가 정리되는 통합 시점으로 남긴다.
+  Node 22는 실행하지 않았다.
+- **미실행·남음:** profile registry의 SKOS v2 선언(현재 v1 UNSUPPORTED 그대로),
   errata 검토, CP19의 DCAT/DQV/VoID·CSVW/R2RML/RML·LDP, CP20.
 - **외부 조건으로 차단:** CP06(macOS/Windows), CP07(독립 기기), CP21(실제 outcome),
   CP22(owner 적용 승인). 이 루프로 진행할 수 없다.
