@@ -202,3 +202,10 @@ pin한 `IMPLEMENTED_BOUNDED`/`USL_NATIVE` 선언이다. 기록기는 `scripts/re
 이전 기록은 `research/standard-profiles/skos-migration.json`이다. `technology:S12`(SKOS·SSSOM
 매핑 교환)는 다른 요구이므로 RESEARCH_REQUIRED v1로 유지한다. Node 24에서 registry 관련
 34개 PASS. 선언은 fixture 실행이나 SKOS 적합성 인증이 아니다.
+
+Revision 9는 CP19의 나머지 항목을 기록했다(기존 100개를 보존한 104개 정의·74개 active).
+`assessment:catalog` v2는 DQV 측정값과 DCAT/VoID 기술의 **USL 로컬 내보내기 계약**을 pin한
+`IMPLEMENTED_BOUNDED` 선언이다. `assessment:tabular`, `technology:S13`(RML), `assessment:ldp`의
+v2는 처리기·서버를 구현하지 않는다는 2026-11-11 결정과 이유를 적고 UNSUPPORTED/RESEARCH_REQUIRED를
+유지한다. 실제 등록·고정된 엔진이 없으므로 위임으로 선언하지 않았다. 기록기는
+`scripts/record-cp19-vocabulary-profile.ts`, 이전 기록은 `cp19-vocabulary-migration.json`이다.

@@ -1,5 +1,17 @@
 # 검증 기록
 
+## 2026-11-11 루프 계속 — CP19 catalog 계약과 tabular·LDP 결정 기록
+
+사용자가 권장 방향(직접 구현 대신 위임·미지원 명시)을 승인했다. `validateDatasetDescriptions`
+(DCAT distribution 위치·귀속, VoID 수치)를 추가했다. DCAT 3은 cardinality 제약이 없다고 명시하고
+VoID는 Note이므로 USL 로컬 계약으로 표시한다. DCAT 속성 5개 중 4개의 domain/range는 ontology
+파일의 요약 읽기에 근거하며 verbatim 확인은 accessURL뿐이다.
+
+registry revision 8→9: catalog v2 IMPLEMENTED_BOUNDED, tabular·RML·LDP v2는 결정 사유를 적고
+미지원 유지. 등록된 엔진이 없어 `DELEGATED_OWNER_RUNTIME`으로 선언하지 않았다(권장안의 "위임 선언"을
+이 점에서 조정). 새 registry 4개 포함 관련 **23 PASS**, adapter 새 4개 포함 8 PASS, `tsc --noEmit`
+오류 없음. USL manifest·weight를 이 어휘로 실제 mapping하는 기능은 여전히 없다.
+
 ## 2026-11-11 루프 계속 — CP19 품질 측정값 내보내기 계약
 
 `validateQualityMeasurements`를 추가했다. DQV 원문(W3C Note 2016-12-15)을 읽은 결과 cardinality

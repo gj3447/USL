@@ -1,7 +1,7 @@
 {
   "schema": "usl-standard-profile-registry/v1",
   "id": "urn:usl:standard-profiles:baseline-74",
-  "revision": 8,
+  "revision": 9,
   "authority": "SECONDARY_AI",
   "overallVerdict": "NOT_A_STANDARDS_SUPERSET",
   "inputs": [
@@ -224,6 +224,14 @@
     {
       "path": "scripts/evaluate-standard-profile-adapters.ts",
       "digest": "sha256:d145f477090dfc345558c568b1e50c3b94fa0322e8a5c7527e184ff913a4d127"
+    },
+    {
+      "path": "docs/STANDARD_PROFILE_ADAPTERS.md",
+      "digest": "sha256:89cb243612969cb2f907a40bb10d7140a8a89a4b8a459bd094447c825d15fe02"
+    },
+    {
+      "path": "test/standard-profile-adapters.test.ts",
+      "digest": "sha256:483c6b5093939950f7d1e12f1f2de3360a6774f6d96a41f8de76364fa9698fba"
     }
   ],
   "implementationBaseline": "62fb18613ef32136117314aabb36604705413859",
@@ -19534,6 +19542,722 @@
       },
       "fullRequirementCompletion": "NOT_ESTABLISHED",
       "digest": "sha256:8b0c7b5c9813e07e68065caf5eb4cafd8daee5997963801fac37cf14ea3ad7a4"
+    },
+    {
+      "id": "urn:usl:standard-profile:assessment%3Acatalog",
+      "version": 2,
+      "coverageId": "assessment:catalog",
+      "kind": "ASSESSMENT",
+      "title": "DCAT / DQV / VoID",
+      "origin": {
+        "sourcePath": "research/standards-coverage/coverage.json",
+        "sourceDigest": "sha256:ae16473f590aaf4c70402fba2c21ef23d67aa66734247b2cfeac6e8c569a7f19",
+        "record": {
+          "id": "assessment:catalog",
+          "title": "DCAT / DQV / VoID",
+          "sourceIds": [
+            "source:dcat",
+            "source:dqv",
+            "source:void"
+          ],
+          "localSourceIds": [
+            "local:src/integrations/resource-graph.ts",
+            "local:src/addons/rule-policy.ts",
+            "local:src/addons/portable-transfer.ts"
+          ],
+          "observationIds": [],
+          "checkIds": [
+            "check:catalog"
+          ],
+          "stepId": "step:S3",
+          "coverage": "NOT_IMPLEMENTED",
+          "scope": "USL manifest·정책 weight·generic resource metadata가 존재한다.",
+          "limitation": "DCAT catalog나 DQV quality measurement, VoID dataset 기술의 명시적 mapping은 없다.",
+          "authority": "SECONDARY_AI"
+        },
+        "recordDigest": "sha256:1ce39f1f672bb5ad81b8689536122b8aabf66c17d9ee37f064846af9f696751c",
+        "status": "HISTORICAL_RECORD_PRESERVED"
+      },
+      "disposition": "IMPLEMENTED_BOUNDED",
+      "scope": "In-process validateQualityMeasurements and validateDatasetDescriptions over one selected graph of a CP10 RDF dataset. Operation names are declaration aliases for these two SDK functions. They are USL-local export contracts.",
+      "limitation": "DQV, DCAT and VoID state no cardinality constraints; conforms means the local contract only, not vocabulary conformance. No DCAT catalog membership, versioning, data services, VoID linksets, DQV dimensions/categories/annotations, unit or metric validity, or dereferencing of any location. No wall-time or CPU isolation.",
+      "editions": [
+        {
+          "sourceId": "source:dcat",
+          "sourceRecord": {
+            "id": "source:dcat",
+            "title": "DCAT 3",
+            "url": "https://www.w3.org/TR/vocab-dcat-3/",
+            "publicationStatus": "W3C_RECOMMENDATION_2024-08-22",
+            "checkedOn": "2026-10-03",
+            "fact": "catalog·dataset·distribution·data service 등의 상호운용 metadata를 정의한다.",
+            "limit": "선택한 명세 범위의 설명이며 USL 구현 적합성을 인증하지 않는다.",
+            "access": "PUBLIC_SPEC_SECTIONS"
+          },
+          "sourceDigest": "sha256:595b7f78eeac260f91293762ce77da45bd97a28e67fa4baa65870a1e8d79f8f6",
+          "publicationClass": "RECOMMENDATION",
+          "normativeAccess": "PUBLIC_SECTIONS",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:dqv",
+          "sourceRecord": {
+            "id": "source:dqv",
+            "title": "Data Quality Vocabulary",
+            "url": "https://www.w3.org/TR/vocab-dqv/",
+            "publicationStatus": "W3C_WORKING_GROUP_NOTE_2016-12-15",
+            "checkedOn": "2026-10-03",
+            "fact": "quality metric·measurement·annotation을 표현하는 어휘다.",
+            "limit": "Recommendation이 아니다. rule weight 값이 자동으로 DQV 측정값이 되지는 않는다.",
+            "access": "PUBLIC_SPEC_SECTIONS"
+          },
+          "sourceDigest": "sha256:4a21e94df20832da3da7267e77acdf500b32948a6fa17bf09c9ef7bb233d4c8f",
+          "publicationClass": "NOTE",
+          "normativeAccess": "PUBLIC_SECTIONS",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:void",
+          "sourceRecord": {
+            "id": "source:void",
+            "title": "VoID",
+            "url": "https://www.w3.org/TR/void/",
+            "publicationStatus": "W3C_INTEREST_GROUP_NOTE_2011-03-03",
+            "checkedOn": "2026-10-03",
+            "fact": "RDF dataset과 linkset의 기술을 위한 어휘다.",
+            "limit": "Recommendation이 아니며 전체 dataset 통계의 진실성을 자동 검증하지 않는다.",
+            "access": "PUBLIC_SPEC_SECTIONS"
+          },
+          "sourceDigest": "sha256:54b6794a7e41cb1fb2667f2b7d1f5ec117bd1447e075a0f77c65b62078f5c797",
+          "publicationClass": "NOTE",
+          "normativeAccess": "PUBLIC_SECTIONS",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:usl-cp19-vocabulary-profile:v1",
+          "sourceRecord": {
+            "id": "source:usl-cp19-vocabulary-profile:v1",
+            "title": "USL CP19 catalog export contracts and tabular/LDP decisions v1",
+            "path": "docs/STANDARD_PROFILE_ADAPTERS.md",
+            "sourceCommit": "27d0c77eba4ce9a77edce88a7035f3f6d5ff96bf",
+            "publicationStatus": "LOCAL_CONTRACT",
+            "checkedOn": "2026-11-11",
+            "access": "LOCAL_SOURCE",
+            "fact": "Local export contracts for dqv:QualityMeasurement and DCAT distributions/VoID statistics; CSVW/R2RML/RML processing and LDP service behaviour are left to owner engines and services.",
+            "limit": "DQV, DCAT and VoID define no cardinality constraints, so the checks are USL-local and not conformance. No tabular processor or LDP server exists in USL and none is registered."
+          },
+          "sourceDigest": "sha256:9055ac6b9138c5f4b744e85772d438bad65b7e8d66668843edece72077dc9ffc",
+          "publicationClass": "LOCAL_CONTRACT",
+          "normativeAccess": "LOCAL_SOURCE",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        }
+      ],
+      "relatedControls": [],
+      "support": {
+        "terms": [
+          "http://www.w3.org/ns/dqv#QualityMeasurement",
+          "http://www.w3.org/ns/dqv#isMeasurementOf",
+          "http://www.w3.org/ns/dqv#computedOn",
+          "http://www.w3.org/ns/dqv#value",
+          "http://www.w3.org/ns/dqv#hasQualityMeasurement",
+          "http://www.w3.org/ns/dqv#expectedDataType",
+          "http://www.w3.org/ns/dcat#Distribution",
+          "http://www.w3.org/ns/dcat#distribution",
+          "http://www.w3.org/ns/dcat#accessURL",
+          "http://www.w3.org/ns/dcat#downloadURL",
+          "http://www.w3.org/ns/dcat#byteSize",
+          "http://rdfs.org/ns/void#triples",
+          "http://rdfs.org/ns/void#entities",
+          "http://rdfs.org/ns/void#classes",
+          "http://rdfs.org/ns/void#properties",
+          "http://rdfs.org/ns/void#distinctSubjects",
+          "http://rdfs.org/ns/void#distinctObjects",
+          "http://rdfs.org/ns/void#documents",
+          "http://rdfs.org/ns/void#dataDump",
+          "http://purl.org/linked-data/sdmx/2009/attribute#unitMeasure",
+          "http://www.w3.org/ns/prov#wasGeneratedBy",
+          "http://www.w3.org/ns/prov#wasDerivedFrom"
+        ],
+        "termSemantics": "EXPLICIT_PROCESSOR_PROFILE",
+        "syntaxes": [
+          "usl-dataset-description-result/v1",
+          "usl-quality-measurement-result/v1",
+          "usl-rdf-dataset/v1"
+        ],
+        "operations": [
+          "dqv.validate-quality-measurements",
+          "dcat-void.validate-dataset-descriptions"
+        ],
+        "entailments": [
+          "DQV_DOMAIN_RANGE_INVERSE_OF_MEASUREMENT_PROPERTIES_ONLY",
+          "DCAT_DISTRIBUTION_DOMAIN_RANGE_ONLY"
+        ],
+        "routes": [
+          {
+            "operation": "dqv.validate-quality-measurements",
+            "inputSyntax": "usl-rdf-dataset/v1",
+            "outputSyntax": "usl-quality-measurement-result/v1"
+          },
+          {
+            "operation": "dcat-void.validate-dataset-descriptions",
+            "inputSyntax": "usl-rdf-dataset/v1",
+            "outputSyntax": "usl-dataset-description-result/v1"
+          }
+        ],
+        "context": {
+          "mode": "NO_CONTEXT_PROCESSOR",
+          "remoteLoading": "FORBIDDEN",
+          "imports": "NO_AUTO_IMPORTS"
+        }
+      },
+      "engine": {
+        "kind": "USL_NATIVE",
+        "id": "urn:usl:catalog-export-contracts:v1",
+        "versionPin": "git:27d0c77eba4ce9a77edce88a7035f3f6d5ff96bf",
+        "sourceCommit": "27d0c77eba4ce9a77edce88a7035f3f6d5ff96bf",
+        "codePins": [
+          {
+            "path": "package-lock.json",
+            "digest": "sha256:8e5799ba25d44778a301c76b9c9fd431ee1d022903b0516bf0dfe23ef9e0ac1e"
+          },
+          {
+            "path": "package.json",
+            "digest": "sha256:85ddd9a3e789bf15d87c015cf24baa756e4dfd85fd45ad87ee9814ea97bdefc2"
+          },
+          {
+            "path": "src/addons/standard-interchange-model.ts",
+            "digest": "sha256:4f44210b6e5217af3a13e03d0443a6f07351881b2630351f4bcce05d9f24a96a"
+          },
+          {
+            "path": "src/addons/standard-profile-adapters.ts",
+            "digest": "sha256:db421fac31461042c8c95c49eddbaf5fd9cc99bd2db8bee38dd9141b49084dc8"
+          },
+          {
+            "path": "src/contract-core.ts",
+            "digest": "sha256:dfa9a3d5387dc9f77afa90c4247b1b0afe2decf824b3f70cca328b5e4891e322"
+          },
+          {
+            "path": "src/json-data.ts",
+            "digest": "sha256:bfd430f5dde0b1d1917acda4d54a80f833989e765e4329ecffe48a5072a2ad8a"
+          },
+          {
+            "path": "tsconfig.build.json",
+            "digest": "sha256:b4ecd0e74f924ac3b1eb3f74d3e5f6116f2f2abaac06d43c5547c7be6edfe00f"
+          },
+          {
+            "path": "tsconfig.json",
+            "digest": "sha256:30ca9a93e51148cb6791dfe5b757267a0b4455d08ce525c20fe24366c9c023c3"
+          }
+        ]
+      },
+      "suite": {
+        "scope": "REPOSITORY_FIXTURE_ONLY",
+        "definitions": [
+          "test/standard-profile-adapters.test.ts"
+        ],
+        "executionForRegistryVersion": "NOT_RUN",
+        "conformance": "NOT_ESTABLISHED_BY_REGISTRY"
+      },
+      "lossReport": {
+        "mode": "NO_TRANSFORM",
+        "preserved": [
+          "Input dataset, blank-node scopes and named graphs are read only; violations cite input quad indices"
+        ],
+        "lost": [],
+        "unproven": [
+          "Truth of a measurement, validity of its unit or metric, and existence of data at a location",
+          "Vocabulary conformance; a registry declaration does not execute its fixtures"
+        ],
+        "evidencePins": [
+          {
+            "path": "docs/STANDARD_PROFILE_ADAPTERS.md",
+            "digest": "sha256:89cb243612969cb2f907a40bb10d7140a8a89a4b8a459bd094447c825d15fe02"
+          },
+          {
+            "path": "test/standard-profile-adapters.test.ts",
+            "digest": "sha256:483c6b5093939950f7d1e12f1f2de3360a6774f6d96a41f8de76364fa9698fba"
+          },
+          {
+            "path": "test/fixtures/standard-profile-adapters/eval.json",
+            "digest": "sha256:96b04453412eefd2f00a8de79010d8dbbdfc26c88b014f8b8d0722b562937e06"
+          },
+          {
+            "path": "test/fixtures/standard-profile-adapters/negative-control.json",
+            "digest": "sha256:8e61aa8f852b1b6d4fd26341ef0d31ee8d61d9b0acb51f807f80b13b7632a81a"
+          },
+          {
+            "path": "test/fixtures/standard-profile-adapters/provider.cjs",
+            "digest": "sha256:70bea37179278dc065598d1fecbeb18ddbfc8783c5876898b40f7ab3acd9294a"
+          },
+          {
+            "path": "scripts/evaluate-standard-profile-adapters.ts",
+            "digest": "sha256:d145f477090dfc345558c568b1e50c3b94fa0322e8a5c7527e184ff913a4d127"
+          }
+        ]
+      },
+      "budgets": {
+        "maxInputBytes": 4194304,
+        "maxOutputBytes": 1048576,
+        "maxItems": 20000,
+        "maxDurationMs": 15000,
+        "basis": "REQUEST_ALLOWANCE_NOT_RUNTIME_MEASUREMENT"
+      },
+      "migration": {
+        "mode": "EXPLICIT_VERSIONED_PLAN_REQUIRED",
+        "sourcePreservation": "REQUIRED",
+        "unknownVersion": "HOLD"
+      },
+      "followup": {
+        "owner": "USL_PROFILE_OWNER",
+        "packageIds": [
+          "package:CP19",
+          "package:CP20",
+          "package:CP23"
+        ],
+        "required": "Actual mapping from USL manifests or weights to these vocabularies, with real measurement provenance, is still not implemented. This declaration grants no access."
+      },
+      "fullRequirementCompletion": "NOT_ESTABLISHED",
+      "digest": "sha256:7aea678cfe3c97ac3b4235dab0d010da056aa827932e2a21f8c228724e7814e6"
+    },
+    {
+      "id": "urn:usl:standard-profile:assessment%3Atabular",
+      "version": 2,
+      "coverageId": "assessment:tabular",
+      "kind": "ASSESSMENT",
+      "title": "R2RML / CSVW ingestion",
+      "origin": {
+        "sourcePath": "research/standards-coverage/coverage.json",
+        "sourceDigest": "sha256:ae16473f590aaf4c70402fba2c21ef23d67aa66734247b2cfeac6e8c569a7f19",
+        "record": {
+          "id": "assessment:tabular",
+          "title": "R2RML / CSVW ingestion",
+          "sourceIds": [
+            "source:r2rml",
+            "source:csvw"
+          ],
+          "localSourceIds": [
+            "local:src/integrations/resource-graph.ts",
+            "local:package.json"
+          ],
+          "observationIds": [],
+          "checkIds": [
+            "check:tabular"
+          ],
+          "stepId": "step:S3",
+          "coverage": "NOT_IMPLEMENTED",
+          "scope": "범용 ResourceGraph 입력이 표준 tabular mapping을 대신하지 않는다.",
+          "limitation": "R2RML processor와 CSVW metadata/dialect 기반 processor는 제공하지 않는다.",
+          "authority": "SECONDARY_AI"
+        },
+        "recordDigest": "sha256:e4584f89e128cd38480f8cd492ef2bed59723a8d449a2eb8d686f8fec62c527d",
+        "status": "HISTORICAL_RECORD_PRESERVED"
+      },
+      "disposition": "UNSUPPORTED",
+      "scope": "Decision 2026-11-11: USL implements no CSVW or R2RML processor. An owner-selected processor may produce a CP10 RDF dataset that USL then treats like any other pinned input.",
+      "limitation": "No tabular processor is registered, pinned or tested, so this is not a delegation declaration. NULL, empty string, dialect, datatype and language handling are whatever that external processor does; USL has not compared any output.",
+      "editions": [
+        {
+          "sourceId": "source:r2rml",
+          "sourceRecord": {
+            "id": "source:r2rml",
+            "title": "R2RML",
+            "url": "https://www.w3.org/TR/r2rml/",
+            "publicationStatus": "W3C_RECOMMENDATION_2012-09-27",
+            "checkedOn": "2026-10-03",
+            "fact": "관계형 데이터베이스에서 RDF dataset을 생성하는 mapping 언어를 정의한다.",
+            "limit": "선택한 명세 범위의 설명이며 USL 구현 적합성을 인증하지 않는다.",
+            "access": "PUBLIC_SPEC_SECTIONS"
+          },
+          "sourceDigest": "sha256:8c70baae204c46e7245e8a2144cbfdb9e5cd0933acfa959465c7cd4011aa3c5d",
+          "publicationClass": "RECOMMENDATION",
+          "normativeAccess": "PUBLIC_SECTIONS",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:csvw",
+          "sourceRecord": {
+            "id": "source:csvw",
+            "title": "CSV on the Web: Tabular Data Model",
+            "url": "https://www.w3.org/TR/tabular-data-model/",
+            "publicationStatus": "W3C_RECOMMENDATION_2015-12-17",
+            "checkedOn": "2026-10-03",
+            "fact": "tabular data·metadata를 다루는 모델 및 validation/변환의 기반을 제공한다.",
+            "limit": "선택한 명세 범위의 설명이며 USL 구현 적합성을 인증하지 않는다.",
+            "access": "PUBLIC_SPEC_SECTIONS"
+          },
+          "sourceDigest": "sha256:aeefe5f27c231ebc1dfb9e433f4d373986d674b1d4a5278dd4b2960647c53121",
+          "publicationClass": "RECOMMENDATION",
+          "normativeAccess": "PUBLIC_SECTIONS",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:usl-cp19-vocabulary-profile:v1",
+          "sourceRecord": {
+            "id": "source:usl-cp19-vocabulary-profile:v1",
+            "title": "USL CP19 catalog export contracts and tabular/LDP decisions v1",
+            "path": "docs/STANDARD_PROFILE_ADAPTERS.md",
+            "sourceCommit": "27d0c77eba4ce9a77edce88a7035f3f6d5ff96bf",
+            "publicationStatus": "LOCAL_CONTRACT",
+            "checkedOn": "2026-11-11",
+            "access": "LOCAL_SOURCE",
+            "fact": "Local export contracts for dqv:QualityMeasurement and DCAT distributions/VoID statistics; CSVW/R2RML/RML processing and LDP service behaviour are left to owner engines and services.",
+            "limit": "DQV, DCAT and VoID define no cardinality constraints, so the checks are USL-local and not conformance. No tabular processor or LDP server exists in USL and none is registered."
+          },
+          "sourceDigest": "sha256:9055ac6b9138c5f4b744e85772d438bad65b7e8d66668843edece72077dc9ffc",
+          "publicationClass": "LOCAL_CONTRACT",
+          "normativeAccess": "LOCAL_SOURCE",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        }
+      ],
+      "relatedControls": [],
+      "support": {
+        "terms": [],
+        "termSemantics": "NONE",
+        "syntaxes": [],
+        "operations": [],
+        "entailments": [],
+        "routes": [],
+        "context": {
+          "mode": "NO_CONTEXT_PROCESSOR",
+          "remoteLoading": "FORBIDDEN",
+          "imports": "NO_AUTO_IMPORTS"
+        }
+      },
+      "engine": {
+        "kind": "NONE",
+        "id": null,
+        "versionPin": null,
+        "sourceCommit": null,
+        "codePins": []
+      },
+      "suite": {
+        "scope": "NO_IMPLEMENTED_SUITE",
+        "definitions": [
+          "check:tabular"
+        ],
+        "executionForRegistryVersion": "NOT_RUN",
+        "conformance": "NOT_ESTABLISHED_BY_REGISTRY"
+      },
+      "lossReport": {
+        "mode": "UNKNOWN",
+        "preserved": [],
+        "lost": [],
+        "unproven": [
+          "No tabular processor is registered, pinned or tested, so this is not a delegation declaration. NULL, empty string, dialect, datatype and language handling are whatever that external processor does; USL has not compared any output."
+        ],
+        "evidencePins": []
+      },
+      "budgets": {
+        "maxInputBytes": 1048576,
+        "maxOutputBytes": 1048576,
+        "maxItems": 100000,
+        "maxDurationMs": 15000,
+        "basis": "REQUEST_ALLOWANCE_NOT_RUNTIME_MEASUREMENT"
+      },
+      "migration": {
+        "mode": "EXPLICIT_VERSIONED_PLAN_REQUIRED",
+        "sourcePreservation": "REQUIRED",
+        "unknownVersion": "HOLD"
+      },
+      "followup": {
+        "owner": "USL_PROFILE_OWNER",
+        "packageIds": [
+          "package:CP19",
+          "package:CP20"
+        ],
+        "required": "Register and pin a concrete owner processor with an owner snapshot and mapping version before declaring DELEGATED_OWNER_RUNTIME; compare typed dataset results with the declared mapping."
+      },
+      "fullRequirementCompletion": "NOT_ESTABLISHED",
+      "digest": "sha256:f4efe377405858eaa779fed90a6704f20017e204b8056ab189a2c540cdf46d97"
+    },
+    {
+      "id": "urn:usl:standard-profile:technology%3AS13",
+      "version": 2,
+      "coverageId": "technology:S13",
+      "kind": "TECHNOLOGY",
+      "title": "RML",
+      "origin": {
+        "sourcePath": "research/standards-coverage/coverage.json",
+        "sourceDigest": "sha256:ae16473f590aaf4c70402fba2c21ef23d67aa66734247b2cfeac6e8c569a7f19",
+        "record": {
+          "id": "technology:S13",
+          "title": "RML",
+          "sources": [
+            "https://rml.io/specs/rml/"
+          ],
+          "upstreamCapability": "여러 구조·직렬화의 데이터를 RDF로 매핑하는 규칙",
+          "classification": "SCOPE_BOUNDARY",
+          "limitation": "구조→RDF 매핑은 의미적으로 중요한 누락과 변환 가정을 별도로 다뤄야 한다.",
+          "requirement": "미지원 매핑 feature와 정보 손실을 공개한다.",
+          "attack": "매핑에서 필수 역할을 없앤 결과를 완전한 변환으로 실행한다.",
+          "expected": "불완전 매핑 및 profile 필수 역할 누락을 거부한다.",
+          "controls": [
+            "C01",
+            "C06"
+          ],
+          "residual": "RML processor와 모든 source formulation의 변환은 미지원이다.",
+          "nativeId": "S13",
+          "controlIds": [
+            "control:C01",
+            "control:C06"
+          ],
+          "sourceCatalog": "research/engineering/catalog.json",
+          "upstreamExecution": "NOT_TESTED",
+          "freshness": "INHERITED_NOT_RECHECKED",
+          "reviewedAt": "2026-09-22"
+        },
+        "recordDigest": "sha256:59ab1ff3a9ab40878735157a99d8eed3e2121a1afae2868e73528fe94c182bfe",
+        "status": "HISTORICAL_RECORD_PRESERVED"
+      },
+      "disposition": "RESEARCH_REQUIRED",
+      "scope": "Decision 2026-11-11: USL implements no RML processor. Mapping output may enter as a pinned CP10 RDF dataset; domain profiles can still reject results that lack required roles.",
+      "limitation": "No RML engine is registered, pinned or tested. Unsupported source formulations and mapping loss are not detected by USL itself.",
+      "editions": [
+        {
+          "sourceId": "source:technology:S13:0",
+          "sourceRecord": {
+            "id": "source:technology:S13:0",
+            "title": "RML",
+            "url": "https://rml.io/specs/rml/",
+            "publicationStatus": "NOT_PINNED",
+            "access": "URL_ONLY",
+            "checkedOn": "2026-09-22",
+            "fact": "Historical catalog reference only; no current upstream edition or implementation verification.",
+            "limit": "RML processor와 모든 source formulation의 변환은 미지원이다."
+          },
+          "sourceDigest": "sha256:7239dad203b958c066044476763442357e781fe2be922d7fa53599439d5842cd",
+          "publicationClass": "UNKNOWN",
+          "normativeAccess": "NOT_REVIEWED",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:usl-cp19-vocabulary-profile:v1",
+          "sourceRecord": {
+            "id": "source:usl-cp19-vocabulary-profile:v1",
+            "title": "USL CP19 catalog export contracts and tabular/LDP decisions v1",
+            "path": "docs/STANDARD_PROFILE_ADAPTERS.md",
+            "sourceCommit": "27d0c77eba4ce9a77edce88a7035f3f6d5ff96bf",
+            "publicationStatus": "LOCAL_CONTRACT",
+            "checkedOn": "2026-11-11",
+            "access": "LOCAL_SOURCE",
+            "fact": "Local export contracts for dqv:QualityMeasurement and DCAT distributions/VoID statistics; CSVW/R2RML/RML processing and LDP service behaviour are left to owner engines and services.",
+            "limit": "DQV, DCAT and VoID define no cardinality constraints, so the checks are USL-local and not conformance. No tabular processor or LDP server exists in USL and none is registered."
+          },
+          "sourceDigest": "sha256:9055ac6b9138c5f4b744e85772d438bad65b7e8d66668843edece72077dc9ffc",
+          "publicationClass": "LOCAL_CONTRACT",
+          "normativeAccess": "LOCAL_SOURCE",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        }
+      ],
+      "relatedControls": [
+        "control:C01",
+        "control:C06"
+      ],
+      "support": {
+        "terms": [],
+        "termSemantics": "NONE",
+        "syntaxes": [],
+        "operations": [],
+        "entailments": [],
+        "routes": [],
+        "context": {
+          "mode": "NO_CONTEXT_PROCESSOR",
+          "remoteLoading": "FORBIDDEN",
+          "imports": "NO_AUTO_IMPORTS"
+        }
+      },
+      "engine": {
+        "kind": "NONE",
+        "id": null,
+        "versionPin": null,
+        "sourceCommit": null,
+        "codePins": []
+      },
+      "suite": {
+        "scope": "NO_IMPLEMENTED_SUITE",
+        "definitions": [
+          "C01",
+          "C06"
+        ],
+        "executionForRegistryVersion": "NOT_RUN",
+        "conformance": "NOT_ESTABLISHED_BY_REGISTRY"
+      },
+      "lossReport": {
+        "mode": "UNKNOWN",
+        "preserved": [],
+        "lost": [],
+        "unproven": [
+          "No RML engine is registered, pinned or tested. Unsupported source formulations and mapping loss are not detected by USL itself."
+        ],
+        "evidencePins": []
+      },
+      "budgets": {
+        "maxInputBytes": 1048576,
+        "maxOutputBytes": 1048576,
+        "maxItems": 100000,
+        "maxDurationMs": 15000,
+        "basis": "REQUEST_ALLOWANCE_NOT_RUNTIME_MEASUREMENT"
+      },
+      "migration": {
+        "mode": "EXPLICIT_VERSIONED_PLAN_REQUIRED",
+        "sourcePreservation": "REQUIRED",
+        "unknownVersion": "HOLD"
+      },
+      "followup": {
+        "owner": "USL_PROFILE_OWNER",
+        "packageIds": [
+          "package:CP19",
+          "package:CP20"
+        ],
+        "required": "Register and pin a concrete RML engine and mapping revision, with a loss report for dropped roles, before declaring delegation."
+      },
+      "fullRequirementCompletion": "NOT_ESTABLISHED",
+      "digest": "sha256:24bed6bb71a37e9537a17d870e04774df75db6e197fe9c61681a0aba2c2dd8d2"
+    },
+    {
+      "id": "urn:usl:standard-profile:assessment%3Aldp",
+      "version": 2,
+      "coverageId": "assessment:ldp",
+      "kind": "ASSESSMENT",
+      "title": "Linked Data Platform HTTP behavior",
+      "origin": {
+        "sourcePath": "research/standards-coverage/coverage.json",
+        "sourceDigest": "sha256:ae16473f590aaf4c70402fba2c21ef23d67aa66734247b2cfeac6e8c569a7f19",
+        "record": {
+          "id": "assessment:ldp",
+          "title": "Linked Data Platform HTTP behavior",
+          "sourceIds": [
+            "source:ldp"
+          ],
+          "localSourceIds": [
+            "local:src/integrations/resource-graph.ts",
+            "local:src/capabilities.ts",
+            "local:package.json"
+          ],
+          "observationIds": [],
+          "checkIds": [
+            "check:ldp"
+          ],
+          "stepId": "step:S3",
+          "coverage": "NOT_IMPLEMENTED",
+          "scope": "URL을 locator로 기록하고 host가 선택한 operation을 연결할 수 있다.",
+          "limitation": "LDP resource/container HTTP semantics를 구현한 service가 아니다.",
+          "authority": "SECONDARY_AI"
+        },
+        "recordDigest": "sha256:33dd5f625a6144e9dbdba15d01e14507a2cc246a8270683cdb977fd450218c05",
+        "status": "HISTORICAL_RECORD_PRESERVED"
+      },
+      "disposition": "UNSUPPORTED",
+      "scope": "Decision 2026-11-11: USL is a grammar/binding layer and not an HTTP service, so LDP resource/container behaviour is out of scope. A URL remains a locator and a host-selected operation may be linked.",
+      "limitation": "No LDP interaction model, container semantics, ETag/conditional request handling or status behaviour is implemented, proxied or tested.",
+      "editions": [
+        {
+          "sourceId": "source:ldp",
+          "sourceRecord": {
+            "id": "source:ldp",
+            "title": "Linked Data Platform 1.0",
+            "url": "https://www.w3.org/TR/ldp/",
+            "publicationStatus": "W3C_RECOMMENDATION_2015-02-26",
+            "checkedOn": "2026-10-03",
+            "fact": "RDF와 non-RDF resource 및 container의 HTTP read/write 동작을 정의한다.",
+            "limit": "선택한 명세 범위의 설명이며 USL 구현 적합성을 인증하지 않는다.",
+            "access": "PUBLIC_SPEC_SECTIONS"
+          },
+          "sourceDigest": "sha256:966ebc8eddff69896094de08dde364134e34ee60dd6290d3723f8e705eccd367",
+          "publicationClass": "RECOMMENDATION",
+          "normativeAccess": "PUBLIC_SECTIONS",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        },
+        {
+          "sourceId": "source:usl-cp19-vocabulary-profile:v1",
+          "sourceRecord": {
+            "id": "source:usl-cp19-vocabulary-profile:v1",
+            "title": "USL CP19 catalog export contracts and tabular/LDP decisions v1",
+            "path": "docs/STANDARD_PROFILE_ADAPTERS.md",
+            "sourceCommit": "27d0c77eba4ce9a77edce88a7035f3f6d5ff96bf",
+            "publicationStatus": "LOCAL_CONTRACT",
+            "checkedOn": "2026-11-11",
+            "access": "LOCAL_SOURCE",
+            "fact": "Local export contracts for dqv:QualityMeasurement and DCAT distributions/VoID statistics; CSVW/R2RML/RML processing and LDP service behaviour are left to owner engines and services.",
+            "limit": "DQV, DCAT and VoID define no cardinality constraints, so the checks are USL-local and not conformance. No tabular processor or LDP server exists in USL and none is registered."
+          },
+          "sourceDigest": "sha256:9055ac6b9138c5f4b744e85772d438bad65b7e8d66668843edece72077dc9ffc",
+          "publicationClass": "LOCAL_CONTRACT",
+          "normativeAccess": "LOCAL_SOURCE",
+          "normativeBodyDigest": null,
+          "freshness": "RECORDED_SOURCE_STATUS_NOT_CURRENT_CERTIFICATION"
+        }
+      ],
+      "relatedControls": [],
+      "support": {
+        "terms": [],
+        "termSemantics": "NONE",
+        "syntaxes": [],
+        "operations": [],
+        "entailments": [],
+        "routes": [],
+        "context": {
+          "mode": "NO_CONTEXT_PROCESSOR",
+          "remoteLoading": "FORBIDDEN",
+          "imports": "NO_AUTO_IMPORTS"
+        }
+      },
+      "engine": {
+        "kind": "NONE",
+        "id": null,
+        "versionPin": null,
+        "sourceCommit": null,
+        "codePins": []
+      },
+      "suite": {
+        "scope": "NO_IMPLEMENTED_SUITE",
+        "definitions": [
+          "check:ldp"
+        ],
+        "executionForRegistryVersion": "NOT_RUN",
+        "conformance": "NOT_ESTABLISHED_BY_REGISTRY"
+      },
+      "lossReport": {
+        "mode": "UNKNOWN",
+        "preserved": [],
+        "lost": [],
+        "unproven": [
+          "No LDP interaction model, container semantics, ETag/conditional request handling or status behaviour is implemented, proxied or tested."
+        ],
+        "evidencePins": []
+      },
+      "budgets": {
+        "maxInputBytes": 1048576,
+        "maxOutputBytes": 1048576,
+        "maxItems": 100000,
+        "maxDurationMs": 15000,
+        "basis": "REQUEST_ALLOWANCE_NOT_RUNTIME_MEASUREMENT"
+      },
+      "migration": {
+        "mode": "EXPLICIT_VERSIONED_PLAN_REQUIRED",
+        "sourcePreservation": "REQUIRED",
+        "unknownVersion": "HOLD"
+      },
+      "followup": {
+        "owner": "USL_PROFILE_OWNER",
+        "packageIds": [
+          "package:CP19",
+          "package:CP20"
+        ],
+        "required": "If an owner service exposes LDP, record its observed HTTP behaviour as that owner's evidence; USL would only reference it."
+      },
+      "fullRequirementCompletion": "NOT_ESTABLISHED",
+      "digest": "sha256:3fc4662f1dbb6ed7df3c92cb7653357afa341ad21d3464d82751bfd9ad8d68a0"
     }
   ],
   "active": [
@@ -19630,14 +20354,14 @@
     {
       "coverageId": "assessment:catalog",
       "profileId": "urn:usl:standard-profile:assessment%3Acatalog",
-      "version": 1,
-      "profileDigest": "sha256:8a64299a5a47205034217fe9408d1b33b05521e541670821a08c4e7f64da6f76"
+      "version": 2,
+      "profileDigest": "sha256:7aea678cfe3c97ac3b4235dab0d010da056aa827932e2a21f8c228724e7814e6"
     },
     {
       "coverageId": "assessment:tabular",
       "profileId": "urn:usl:standard-profile:assessment%3Atabular",
-      "version": 1,
-      "profileDigest": "sha256:58ec4be648fbf5e2d8c0671ca1490f400d89d3584b2f9f4c0c602c9a10177ee7"
+      "version": 2,
+      "profileDigest": "sha256:f4efe377405858eaa779fed90a6704f20017e204b8056ab189a2c540cdf46d97"
     },
     {
       "coverageId": "assessment:annotation",
@@ -19648,8 +20372,8 @@
     {
       "coverageId": "assessment:ldp",
       "profileId": "urn:usl:standard-profile:assessment%3Aldp",
-      "version": 1,
-      "profileDigest": "sha256:63ddfc3b3bbfd82d50150ba74246aa2d12a4b367359ae40fad8d8a60b1c282fe"
+      "version": 2,
+      "profileDigest": "sha256:3fc4662f1dbb6ed7df3c92cb7653357afa341ad21d3464d82751bfd9ad8d68a0"
     },
     {
       "coverageId": "assessment:practice",
@@ -19744,8 +20468,8 @@
     {
       "coverageId": "technology:S13",
       "profileId": "urn:usl:standard-profile:technology%3AS13",
-      "version": 1,
-      "profileDigest": "sha256:203295bf0f33bd8e438374aef043cbaf1eb2440602b0fbef3e5d892b264955ed"
+      "version": 2,
+      "profileDigest": "sha256:24bed6bb71a37e9537a17d870e04774df75db6e197fe9c61681a0aba2c2dd8d2"
     },
     {
       "coverageId": "technology:S14",
