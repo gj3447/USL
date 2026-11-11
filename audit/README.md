@@ -1,5 +1,16 @@
 # 검증 기록
 
+## 2026-11-11 CP20 둘째 단위 — HOLD 3건 해소
+
+미구현이던 `check:jsonld-export`·`check:prov`·`check:practice`를 [실행 가능한 시험](../test/standard-declaration-checks.test.ts)
+3개로 만들었다. JSON-LD는 USL이 아닌 RDFLib로 독립 파싱한다. 각 시험에 위조 export·위조 receipt 같은
+known-wrong 대조가 있고, 소스를 고의로 세 가지로 깨면(링크 status 변경, 출처 activity 날조, FAIL 무시)
+모두 검출됨을 확인 후 원복했다. registry revision 9→10에서 세 항목 v2의 suite를 이 파일로 바꿨다.
+이전 registry 시험 2개가 "해당 항목은 v1에 머문다"를 가정해 실패했고, 원래 의도(CP10이 선언 wrapper를
+흡수하지 않음, CP09 손실 digest는 활성 버전 기준)를 검사하도록 고쳤다. registry 관련 **40 PASS**.
+74개 판정 재실행(3분 27초, suite 9개 228 PASS): 범위 한정 PASS 30, 위임 7, **HOLD 0**, 미지원 3,
+미확립 34. 독립 적합성은 여전히 모든 항목 NOT_ESTABLISHED. 전체 회귀·Node 22는 이번 단위에서 실행하지 않았다.
+
 ## 2026-11-11 작업 기록 마감
 
 사용자의 마무리 요청에 따라 기능 구현을 추가하지 않고 기존 development-lineage catalog에

@@ -1,8 +1,8 @@
 {
  "schema": "usl-standard-profile-verdicts/v1",
  "authority": "SECONDARY_AI",
- "sourceCommit": "369e03c3b8cb1956a1678b90f0f9db897a4fb69f",
- "recordedAt": "2026-11-11T04:21:25.385Z",
+ "sourceCommit": "88222243347d1deaf3407a4901db574dd7f351b3",
+ "recordedAt": "2026-11-11T05:10:19.941Z",
  "environment": {
   "node": "v24.20.0",
   "platform": "linux",
@@ -10,8 +10,8 @@
  },
  "registry": {
   "path": "research/standard-profiles/registry.json",
-  "revision": 9,
-  "byteDigest": "sha256:42df9ceab071239feef313bc76aee0db407a7a469f1ba9fddcc88d4a35c8a36a"
+  "revision": 10,
+  "byteDigest": "sha256:dc474824359fe696a0c248e1ee74843c61bfc650a3be83fa9f6674791d0201b9"
  },
  "claim": "LOCAL_EXECUTION_OF_REPOSITORY_SUITES_ONLY",
  "independentConformance": "NOT_ESTABLISHED_FOR_ANY_ITEM",
@@ -71,6 +71,16 @@
    "exit": 0,
    "tests": 98,
    "pass": 98,
+   "fail": 0,
+   "skipped": 0,
+   "cancelled": 0,
+   "todo": 0
+  },
+  {
+   "path": "test/standard-declaration-checks.test.ts",
+   "exit": 0,
+   "tests": 3,
+   "pass": 3,
    "fail": 0,
    "skipped": 0,
    "cancelled": 0,
@@ -229,8 +239,7 @@
   ]
  },
  "totals": {
-  "BOUNDED_LOCAL_EVIDENCE_PASS": 27,
-  "HOLD": 3,
+  "BOUNDED_LOCAL_EVIDENCE_PASS": 30,
   "DELEGATED_FIXTURE_EVIDENCE_PASS": 7,
   "NOT_SUPPORTED": 3,
   "NOT_ESTABLISHED": 34
@@ -309,20 +318,21 @@
    "kind": "ASSESSMENT",
    "title": "JSON-LD 1.1 선언 export",
    "profileId": "urn:usl:standard-profile:assessment%3Ajsonld-export",
-   "version": 1,
-   "profileDigest": "sha256:5ef909131bdfdd4423dd9c7402e8900c7022ec76a59cdaa0751597638ba605c8",
+   "version": 2,
+   "profileDigest": "sha256:44474f89425f841c0f050cbd3d35f3964476059007991f7a4ab23069b1db90f9",
    "disposition": "IMPLEMENTED_BOUNDED",
-   "verdict": "HOLD",
+   "verdict": "BOUNDED_LOCAL_EVIDENCE_PASS",
    "independentConformance": "NOT_ESTABLISHED",
    "lossMode": "DECLARATION_ONLY",
    "evidence": [
     {
-     "kind": "UNIMPLEMENTED_CHECK",
-     "ref": "check:jsonld-export",
-     "status": "NOT_RUN"
+     "kind": "TEST_FILE",
+     "ref": "test/standard-declaration-checks.test.ts",
+     "status": "PASS",
+     "tests": 3,
+     "pass": 3
     }
-   ],
-   "reason": "Meaning IRI와 역할을 기록하지만 원래 domain predicate triple을 직접 주장하지 않는다. 이것은 설계된 선언 projection이다."
+   ]
   },
   {
    "coverageId": "assessment:jsonld-processing",
@@ -661,20 +671,21 @@
    "kind": "ASSESSMENT",
    "title": "PROV-O provenance",
    "profileId": "urn:usl:standard-profile:assessment%3Aprov",
-   "version": 1,
-   "profileDigest": "sha256:a8f8b863fc6f9f4ede0d911e79dbefa5005582a45e91cedd5d49caeb7e1208ee",
+   "version": 2,
+   "profileDigest": "sha256:67db079c7fb9e029531b0d23287f1bf669b76ca22d1b70e03f387597b364bfd8",
    "disposition": "IMPLEMENTED_BOUNDED",
-   "verdict": "HOLD",
+   "verdict": "BOUNDED_LOCAL_EVIDENCE_PASS",
    "independentConformance": "NOT_ESTABLISHED",
    "lossMode": "DECLARATION_ONLY",
    "evidence": [
     {
-     "kind": "UNIMPLEMENTED_CHECK",
-     "ref": "check:prov",
-     "status": "NOT_RUN"
+     "kind": "TEST_FILE",
+     "ref": "test/standard-declaration-checks.test.ts",
+     "status": "PASS",
+     "tests": 3,
+     "pass": 3
     }
-   ],
-   "reason": "선택한 출처 어휘 사용이며 모든 PROV 제약·외부 증언의 진실성 검증은 제공하지 않는다."
+   ]
   },
   {
    "coverageId": "assessment:skos",
@@ -797,20 +808,21 @@
    "kind": "ASSESSMENT",
    "title": "그래프 공학 실무: ID·출처·역할·검증·상태",
    "profileId": "urn:usl:standard-profile:assessment%3Apractice",
-   "version": 1,
-   "profileDigest": "sha256:4dda33e84ea75d3974c0165f7ef90d155ee681aa357340795b6278a2375a82bd",
+   "version": 2,
+   "profileDigest": "sha256:f9121dfa9e0f7e2952ef91a716e3b00fe6c3d8e510f421315bb9ef74b8153def",
    "disposition": "IMPLEMENTED_BOUNDED",
-   "verdict": "HOLD",
+   "verdict": "BOUNDED_LOCAL_EVIDENCE_PASS",
    "independentConformance": "NOT_ESTABLISHED",
    "lossMode": "NO_TRANSFORM",
    "evidence": [
     {
-     "kind": "UNIMPLEMENTED_CHECK",
-     "ref": "check:practice",
-     "status": "NOT_RUN"
+     "kind": "TEST_FILE",
+     "ref": "test/standard-declaration-checks.test.ts",
+     "status": "PASS",
+     "tests": 3,
+     "pass": 3
     }
-   ],
-   "reason": "명시한 local graph/profile의 공학 절차 준수이지 모든 그래프 시스템 기능의 구현을 뜻하지 않는다."
+   ]
   },
   {
    "coverageId": "assessment:nary",
