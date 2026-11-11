@@ -1,5 +1,22 @@
 # 검증 기록
 
+## 2026-11-11 루프 재개 — CP18 통합 gate와 CP19 SKOS 관계 단위
+
+2026-11-09 루프 계약(구현→집중 검증→수정→커밋, 같은 가설 무진전 3회면 중단)을 이어갔다.
+이번 실행 한도는 작업 단위 3개였고 2개를 수행했다. 검사는 관리형 runner가 아닌 직접 실행
+(단일 프로세스, heap 1 GiB)이며 가용 메모리 36 GiB였다.
+
+- **CP18 통합 gate:** `29b16c4` 소스에서 `npm run build` PASS, `test:package-bin`
+  (tarball 설치 후 CLI·모든 SDK export·MCP) **1 PASS**. `b0b6ff3`에서 미시작이던 검사다.
+- **CP19 `validateSkosRelations`:** S9·S27·S37·S46을 한 그래프에서 검사한다
+  ([범위](../docs/STANDARD_PROFILE_ADAPTERS.md)). SKOS Reference S1–S46 원문을 읽고 기대값을
+  먼저 작성했다. 새 5개 포함 관련 **12 PASS**, `tsc --noEmit` PASS. `narrowMatch` 역방향을
+  고의로 깨면 1 FAIL로 검출됨을 확인하고 원복했다.
+- **미실행·남음:** 전체 회귀, profile registry의 SKOS v2 선언(현재 v1 UNSUPPORTED 그대로),
+  errata 검토, CP19의 DCAT/DQV/VoID·CSVW/R2RML/RML·LDP, CP20.
+- **외부 조건으로 차단:** CP06(macOS/Windows), CP07(독립 기기), CP21(실제 outcome),
+  CP22(owner 적용 승인). 이 루프로 진행할 수 없다.
+
 ## 2026-11-11 `b0b6ff3` 수정의 반례 검증과 EXISTS 후속 수정
 
 `b0b6ff3`의 P1/P2 수정을 worker 직접 호출 30개 반례로 다시 공격했다. 29개는 통과했고

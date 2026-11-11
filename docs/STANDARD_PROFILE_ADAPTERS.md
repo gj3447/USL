@@ -35,6 +35,27 @@ its child process to ten seconds. Named graphs are checked only when selected;
 they are not implicitly merged. Witnesses establish conflicts without enumerating
 every possible pair.
 
+## SKOS relation and class disjointness
+
+`validateSkosRelations(dataset, { graph })` checks the remaining SKOS integrity
+conditions on one selected graph: S9 (ConceptScheme vs Concept), S27 (`skos:related`
+vs `skos:broaderTransitive`), S37 (Collection vs Concept/ConceptScheme) and S46
+(`skos:exactMatch` vs `broadMatch`/`relatedMatch`). Statement text was read from the
+[SKOS Reference](https://www.w3.org/TR/2009/REC-skos-reference-20090818/) on 2026-11-11.
+
+Unlike the label profile it applies entailment, limited to the SKOS data-model
+statements named in the result: domain/range and scheme links (S4–S8, S19–S22, S31,
+S33, S39–S42), `OrderedCollection` as a Collection (S29), `narrower`/`narrowMatch`
+inverses (S25, S26, S43), symmetric `related`/`relatedMatch` (S23, S44), transitive
+hierarchy (S24) and symmetric transitive `exactMatch` (S44, S45). It does not apply
+`owl:sameAs`, user-defined sub-properties, other graphs, or the errata document, which
+was not reviewed. Hierarchy cycles are not an error in SKOS and are not reported.
+
+Witnesses are two quad indices per violation, not every derivation. A literal object
+on a relation returns `RELATION_OBJECT_NOT_RESOURCE`. Path search is bounded by
+`maxWork` (default 2,000,000 steps) and returns `WORK_LIMIT` instead of a partial
+verdict. `conforms` covers only these four conditions.
+
 ## Local loop execution
 
 The existing loop-engineering CLI is an optional development tool, not a runtime
