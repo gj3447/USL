@@ -1,8 +1,8 @@
 {
  "schema": "usl-standard-profile-verdicts/v1",
  "authority": "SECONDARY_AI",
- "sourceCommit": "88222243347d1deaf3407a4901db574dd7f351b3",
- "recordedAt": "2026-11-11T05:10:19.941Z",
+ "sourceCommit": "a1f865c39bc34847623d75d61907c5e30402f9e3",
+ "recordedAt": "2026-11-11T05:41:09.088Z",
  "environment": {
   "node": "v24.20.0",
   "platform": "linux",
@@ -10,8 +10,8 @@
  },
  "registry": {
   "path": "research/standard-profiles/registry.json",
-  "revision": 10,
-  "byteDigest": "sha256:dc474824359fe696a0c248e1ee74843c61bfc650a3be83fa9f6674791d0201b9"
+  "revision": 11,
+  "byteDigest": "sha256:1b99d94a0f023d227f5e175c28fbd5f76ba40fcd0819d01fb597b82a8df92f72"
  },
  "claim": "LOCAL_EXECUTION_OF_REPOSITORY_SUITES_ONLY",
  "independentConformance": "NOT_ESTABLISHED_FOR_ANY_ITEM",
@@ -99,8 +99,8 @@
   {
    "path": "test/standard-profile-adapters.test.ts",
    "exit": 0,
-   "tests": 20,
-   "pass": 20,
+   "tests": 21,
+   "pass": 21,
    "fail": 0,
    "skipped": 0,
    "cancelled": 0,
@@ -703,8 +703,8 @@
      "kind": "TEST_FILE",
      "ref": "test/standard-profile-adapters.test.ts",
      "status": "PASS",
-     "tests": 20,
-     "pass": 20
+     "tests": 21,
+     "pass": 21
     },
     {
      "kind": "FIXTURE_DATA",
@@ -719,8 +719,8 @@
    "kind": "ASSESSMENT",
    "title": "DCAT / DQV / VoID",
    "profileId": "urn:usl:standard-profile:assessment%3Acatalog",
-   "version": 2,
-   "profileDigest": "sha256:7aea678cfe3c97ac3b4235dab0d010da056aa827932e2a21f8c228724e7814e6",
+   "version": 3,
+   "profileDigest": "sha256:ffa57ebcde5cde9466888b24cfe370dcd1bd3837edee3e35418aa0f08d6b3771",
    "disposition": "IMPLEMENTED_BOUNDED",
    "verdict": "BOUNDED_LOCAL_EVIDENCE_PASS",
    "independentConformance": "NOT_ESTABLISHED",
@@ -730,8 +730,8 @@
      "kind": "TEST_FILE",
      "ref": "test/standard-profile-adapters.test.ts",
      "status": "PASS",
-     "tests": 20,
-     "pass": 20
+     "tests": 21,
+     "pass": 21
     }
    ]
   },

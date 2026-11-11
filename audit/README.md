@@ -1,5 +1,23 @@
 # 검증 기록
 
+## 2026-11-11 미확인 항목 확인 — Node 22, DCAT/DQV 원문, catalog 정정
+
+- **Node 22:** 공식 v22.23.4 배포본을 SHASUMS256으로 검증해 scratchpad에 받고 `9bad85d`에서 전체
+  회귀를 실행했다. **1,141개 전부 PASS**(5분 15초). Node 24 결과와 같은 commit이다.
+- **DCAT:** 공식 `dcat3.ttl`(sha256 앞자리 `d1624d3b`)을 RDFLib로 파싱해 distribution·accessURL·
+  downloadURL·dataset·byteSize의 type/domain/range를 확인했다. 구현 가정과 일치한다.
+- **DQV:** Note 전문을 읽은 결과 **이전 판단 두 가지가 틀렸다.** 4.1절은 isMeasurementOf ≥1,
+  computedOn =1, value =1을 명시한다(“제약 없음”이 아님). 또 Note 6.3절 예시(boolean 값, 단위 없음)가
+  기존 검사에서 UNIT 위반이었다. 위반마다 `DQV_STATED_CARDINALITY`/`USL_LOCAL_RULE` 근거를 붙이고 단위
+  요구를 숫자 값으로 한정했으며 6.3 예시를 회귀 시험으로 넣었다. 단위를 다시 무조건 요구하면 그
+  시험이 실패함을 확인 후 원복했다. adapter 21 PASS.
+- **registry revision 11:** 틀린 서술이 들어간 catalog v2를 정정한 v3를 추가했다(기존 v2 보존).
+  CP19 registry 시험은 자기 기록의 v2를 보도록 고쳤다. registry 관련 **42 PASS**.
+- **판정 재실행:** 합계 변화 없음(30/7/0/3/34). 미확립 34개 중 기술 33개는 연결 control 반례가
+  모두 PASS이고, 그 기술 형식을 처리하는 USL 함수가 없어 구현으로 세지 않는다.
+- **확인 불가:** macOS/Windows는 이 기기와 현재 CI(ubuntu만)로 실행할 수 없다. `master`는 origin보다
+  140여 commit 앞서 있고 push는 하지 않았다.
+
 ## 2026-11-11 CP20 둘째 단위 — HOLD 3건 해소
 
 미구현이던 `check:jsonld-export`·`check:prov`·`check:practice`를 [실행 가능한 시험](../test/standard-declaration-checks.test.ts)
