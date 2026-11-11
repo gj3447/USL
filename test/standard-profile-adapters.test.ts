@@ -60,3 +60,44 @@ test("CP19 relations: graphs and blank scopes stay separate; malformed and over-
   assert.deepEqual(rel([...chain, ...pairs], { maxWork: 1000 }), { code: "WORK_LIMIT" })
   assert.deepEqual(rel([...chain, Q(N("urn:n1500"), SK + "related", N("urn:n0"))]).conditions, ["S27"])
 })
+
+// Expected values follow the documented USL export contract; DQV itself sets no cardinalities.
+import { validateQualityMeasurements } from "../src/addons/standard-profile-adapters.js"
+const DQ = "http://www.w3.org/ns/dqv#", PV = "http://www.w3.org/ns/prov#", UM = "http://purl.org/linked-data/sdmx/2009/attribute#unitMeasure", XD = "http://www.w3.org/2001/XMLSchema#"
+const M = N("urn:m"), full = (value = L("0.9", XD + "decimal")) => [Q(M, TYPE, N(DQ + "QualityMeasurement")), Q(M, DQ + "isMeasurementOf", N("urn:metric")),
+  Q(M, DQ + "computedOn", N("urn:dataset")), Q(M, DQ + "value", value), Q(M, UM, N("urn:unit:ratio")), Q(M, PV + "wasGeneratedBy", N("urn:run"))]
+const qm = (quads: Parameters<typeof data>[0], options: unknown = {}) => {
+  const r = validateQualityMeasurements(data(quads), options)
+  return r.status === "CHECKED" ? { n: r.checkedMeasurements, rules: r.violations.map(v => v.rule) } : { code: r.code }
+}
+test("CP19 quality measurement: a complete measurement conforms and reports a local, non-DQV basis", () => {
+  const r = validateQualityMeasurements(data(full()))
+  assert.equal(r.status, "CHECKED"); if (r.status !== "CHECKED") return
+  assert.equal(r.conforms, true); assert.equal(r.checkedMeasurements, 1); assert.equal(r.basis, "USL_LOCAL_EXPORT_CONTRACT_NOT_DQV_CONFORMANCE"); assert.equal(r.authority, "NOT_GRANTED")
+  assert.deepEqual(qm([...full().filter(q => q.predicate.value !== DQ + "computedOn" && q.predicate.value !== PV + "wasGeneratedBy"),
+    Q(N("urn:dataset"), DQ + "hasQualityMeasurement", M), Q(M, PV + "wasDerivedFrom", N("urn:other"))]), { n: 1, rules: [] })
+})
+test("CP19 quality measurement: a bare weight is not exported as a quality score", () => {
+  assert.deepEqual(qm([Q(M, DQ + "value", L("0.9", XD + "decimal"))]), { n: 1, rules: ["ONE_METRIC", "ONE_TARGET", "UNIT_PRESENT", "PROVENANCE_PRESENT"] })
+  assert.deepEqual(qm(full().filter(q => q.predicate.value !== UM)), { n: 1, rules: ["UNIT_PRESENT"] })
+  assert.deepEqual(qm(full().filter(q => q.predicate.value !== PV + "wasGeneratedBy")), { n: 1, rules: ["PROVENANCE_PRESENT"] })
+  assert.deepEqual(qm([...full().filter(q => q.predicate.value !== UM), Q(M, UM, L("ratio"))]), { n: 1, rules: ["UNIT_PRESENT"] })
+})
+test("CP19 quality measurement: ambiguous metric, target or value and a datatype mismatch are reported", () => {
+  assert.deepEqual(qm([...full(), Q(M, DQ + "isMeasurementOf", N("urn:metric2"))]).rules, ["ONE_METRIC"])
+  assert.deepEqual(qm([...full(), Q(N("urn:dataset2"), DQ + "hasQualityMeasurement", M)]).rules, ["ONE_TARGET"])
+  assert.deepEqual(qm([...full(), Q(N("urn:dataset"), DQ + "hasQualityMeasurement", M)]).rules, [])
+  assert.deepEqual(qm([...full(), Q(M, DQ + "value", L("0.8", XD + "decimal"))]).rules, ["ONE_LITERAL_VALUE"])
+  assert.deepEqual(qm(full(N("urn:not-a-literal") as never)).rules, ["ONE_LITERAL_VALUE"])
+  assert.deepEqual(qm([...full(), Q(N("urn:metric"), DQ + "expectedDataType", N(XD + "double"))]).rules, ["EXPECTED_DATATYPE"])
+  assert.deepEqual(qm([...full(), Q(N("urn:metric"), DQ + "expectedDataType", N(XD + "decimal"))]).rules, [])
+})
+test("CP19 quality measurement: other observations, graphs and malformed links stay out of scope or are rejected", () => {
+  const G = N("urn:g")
+  assert.deepEqual(qm([Q(N("urn:obs"), DQ + "isMeasurementOf", N("urn:metric")), Q(N("urn:obs"), UM, N("urn:unit"))]), { n: 0, rules: [] })
+  assert.deepEqual(qm(full().map(q => ({ ...q, graph: G }))), { n: 0, rules: [] })
+  assert.deepEqual(qm(full().map(q => ({ ...q, graph: G })), { graph: G }), { n: 1, rules: [] })
+  assert.deepEqual(qm([...full(), Q(M, DQ + "computedOn", L("dataset"))]), { code: "TARGET_NOT_RESOURCE" })
+  assert.deepEqual(qm([...full(), Q(M, DQ + "isMeasurementOf", L("metric"))]), { code: "METRIC_NOT_RESOURCE" })
+  assert.deepEqual(qm(full(), { graph: G }), { code: "GRAPH_NOT_AVAILABLE" })
+})

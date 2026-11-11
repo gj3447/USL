@@ -1,5 +1,14 @@
 # 검증 기록
 
+## 2026-11-11 루프 계속 — CP19 품질 측정값 내보내기 계약
+
+`validateQualityMeasurements`를 추가했다. DQV 원문(W3C Note 2016-12-15)을 읽은 결과 cardinality
+제약이 없어, 표준 적합성이 아닌 **USL 로컬 내보내기 계약**으로 구현하고 결과에 그렇게 표시한다.
+metric·대상·literal 값 각 1개, 단위, 출처 연결이 없으면 위반이다(check:catalog의 반례).
+DQV 원문은 앞 약 35%만 직접 읽었고 6.3절(개별 측정값의 출처)은 읽지 못했다.
+새 4개 포함 SKOS 관계·측정 **9 PASS**, `tsc --noEmit` 오류 없음. DCAT·VoID와 catalog registry
+선언, 전체 회귀는 하지 않았다.
+
 ## 2026-11-11 루프 계속 — registry의 SKOS v2 선언
 
 `assessment:skos`를 UNSUPPORTED v1에서 IMPLEMENTED_BOUNDED v2로 선언했다(registry revision 7→8,

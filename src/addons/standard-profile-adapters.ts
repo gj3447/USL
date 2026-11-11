@@ -162,3 +162,74 @@ export function validateSkosRelations(input: unknown, options: unknown = {}): Sk
     return { status: "REJECTED", code: message.includes("byte budget exceeded") ? "INPUT_LIMIT" : message === "work limit" ? "WORK_LIMIT" : "INVALID_INPUT", at: "/" }
   }
 }
+
+const DQV = "http://www.w3.org/ns/dqv#", PROV = "http://www.w3.org/ns/prov#", UNIT = "http://purl.org/linked-data/sdmx/2009/attribute#unitMeasure"
+const measurementOptionsSchema = z.strictObject({ graph: graphName.default(DEFAULT_GRAPH),
+  maxInputBytes: z.number().int().min(1024).max(4 * 1024 * 1024).default(1024 * 1024),
+  maxQuads: z.number().int().min(1).max(20000).default(10000),
+  maxViolations: z.number().int().min(1).max(1000).default(100) })
+export type QualityMeasurementRule = "ONE_METRIC" | "ONE_TARGET" | "ONE_LITERAL_VALUE" | "UNIT_PRESENT" | "PROVENANCE_PRESENT" | "EXPECTED_DATATYPE"
+export interface QualityMeasurementViolation { readonly rule: QualityMeasurementRule; readonly measurementQuad: number; readonly conflictingQuad?: number }
+export type QualityMeasurementResult =
+  | { readonly status: "CHECKED"; readonly profile: "urn:usl:dqv-measurement-export:v1"; readonly conforms: boolean;
+      readonly checkedGraph: RdfGraph; readonly checkedMeasurements: number; readonly datasetDigest: string;
+      readonly violations: readonly QualityMeasurementViolation[];
+      readonly basis: "USL_LOCAL_EXPORT_CONTRACT_NOT_DQV_CONFORMANCE"; readonly entailment: "DQV_DOMAIN_RANGE_INVERSE_OF_MEASUREMENT_PROPERTIES_ONLY"; readonly authority: "NOT_GRANTED" }
+  | { readonly status: "REJECTED"; readonly code: string; readonly at: string }
+
+/**
+ * A USL export contract for dqv:QualityMeasurement in one graph. DQV is a W3C Note without cardinality
+ * constraints, so these rules are local: a value is not published as a quality score without exactly one
+ * metric, target and literal value, a unit, and a provenance link.
+ */
+export function validateQualityMeasurements(input: unknown, options: unknown = {}): QualityMeasurementResult {
+  try {
+    const limits = measurementOptionsSchema.parse(contractSnapshot(options, 32 * 1024))
+    const d = dataset(contractSnapshot(input, limits.maxInputBytes), limits.maxQuads)
+    const selectedGraph = key(limits.graph)
+    if (!d.graphs.some(g => key(g) === selectedGraph)) return { status: "REJECTED", code: "GRAPH_NOT_AVAILABLE", at: "/graph" }
+    type Seen = { first: number; metrics: Map<string, number>; targets: Map<string, number>; values: { datatype: string | null; index: number }[]; unit: boolean; provenance: boolean }
+    const measurements = new Map<string, Seen>(), expected = new Map<string, Set<string>>()
+    const at = (resource: string, index: number) => { let m = measurements.get(resource); if (!m) { m = { first: index, metrics: new Map(), targets: new Map(), values: [], unit: false, provenance: false }; measurements.set(resource, m) } return m }
+    const pending: { subject: string; predicate: string; object: typeof d.quads[number]["object"]; index: number }[] = []
+    for (const [index, q] of d.quads.entries()) {
+      if (key(q.graph) !== selectedGraph) continue
+      const p = q.predicate.value, s = key(q.subject), resourceObject = q.object.termType !== "Literal"
+      if (p === RDF + "type" && q.object.termType === "NamedNode" && q.object.value === DQV + "QualityMeasurement") at(s, index)
+      else if (p === DQV + "value") at(s, index).values.push({ datatype: q.object.termType === "Literal" ? q.object.datatype : null, index })
+      else if (p === DQV + "computedOn") { if (!resourceObject) return { status: "REJECTED", code: "TARGET_NOT_RESOURCE", at: `/quads/${index}/object` }; const m = at(s, index), o = key(q.object); if (!m.targets.has(o)) m.targets.set(o, index) }
+      else if (p === DQV + "hasQualityMeasurement") { if (!resourceObject) return { status: "REJECTED", code: "MEASUREMENT_NOT_RESOURCE", at: `/quads/${index}/object` }; const m = at(key(q.object), index); if (!m.targets.has(s)) m.targets.set(s, index) }
+      else if (p === DQV + "expectedDataType" && q.object.termType === "NamedNode") { const set = expected.get(s) ?? new Set<string>(); set.add(q.object.value); expected.set(s, set) }
+      else if (p === DQV + "isMeasurementOf" || p === UNIT || p === PROV + "wasGeneratedBy" || p === PROV + "wasDerivedFrom") pending.push({ subject: s, predicate: p, object: q.object, index })
+    }
+    // isMeasurementOf has domain qb:Observation, so it does not by itself make a subject a QualityMeasurement.
+    for (const x of pending) {
+      const m = measurements.get(x.subject); if (!m) continue
+      if (x.object.termType === "Literal") { if (x.predicate === DQV + "isMeasurementOf") return { status: "REJECTED", code: "METRIC_NOT_RESOURCE", at: `/quads/${x.index}/object` }; continue }
+      if (x.predicate === DQV + "isMeasurementOf") { const o = key(x.object); if (!m.metrics.has(o)) m.metrics.set(o, x.index) }
+      else if (x.predicate === UNIT) m.unit = true
+      else m.provenance = true
+    }
+    const violations: QualityMeasurementViolation[] = []
+    const add = (rule: QualityMeasurementRule, measurementQuad: number, conflictingQuad?: number) => { violations.push(conflictingQuad === undefined ? { rule, measurementQuad } : { rule, measurementQuad, conflictingQuad }) }
+    for (const m of measurements.values()) {
+      if (m.metrics.size !== 1) add("ONE_METRIC", m.first, [...m.metrics.values()][1])
+      if (m.targets.size !== 1) add("ONE_TARGET", m.first, [...m.targets.values()][1])
+      const literal = m.values.length === 1 && m.values[0]!.datatype !== null
+      if (!literal) add("ONE_LITERAL_VALUE", m.first, m.values.find(v => v.datatype === null)?.index ?? m.values[1]?.index)
+      if (!m.unit) add("UNIT_PRESENT", m.first)
+      if (!m.provenance) add("PROVENANCE_PRESENT", m.first)
+      if (literal && m.metrics.size === 1) {
+        const types = expected.get([...m.metrics.keys()][0]!)
+        if (types && !types.has(m.values[0]!.datatype!)) add("EXPECTED_DATATYPE", m.first, m.values[0]!.index)
+      }
+      if (violations.length > limits.maxViolations) return { status: "REJECTED", code: "VIOLATION_LIMIT", at: `/quads/${m.first}` }
+    }
+    const result: Extract<QualityMeasurementResult, { status: "CHECKED" }> = { status: "CHECKED", profile: "urn:usl:dqv-measurement-export:v1", conforms: violations.length === 0,
+      checkedGraph: limits.graph, checkedMeasurements: measurements.size, datasetDigest: contractDigest(d), violations,
+      basis: "USL_LOCAL_EXPORT_CONTRACT_NOT_DQV_CONFORMANCE", entailment: "DQV_DOMAIN_RANGE_INVERSE_OF_MEASUREMENT_PROPERTIES_ONLY", authority: "NOT_GRANTED" }
+    return freezeContract(result)
+  } catch (e) {
+    return { status: "REJECTED", code: e instanceof Error && e.message.includes("byte budget exceeded") ? "INPUT_LIMIT" : "INVALID_INPUT", at: "/" }
+  }
+}

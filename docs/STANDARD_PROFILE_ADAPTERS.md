@@ -56,6 +56,26 @@ on a relation returns `RELATION_OBJECT_NOT_RESOURCE`. Path search is bounded by
 `maxWork` (default 2,000,000 steps) and returns `WORK_LIMIT` instead of a partial
 verdict. `conforms` covers only these four conditions.
 
+## Quality measurement export contract
+
+`validateQualityMeasurements(dataset, { graph })` guards the catalog counterexample:
+a weight or penalty must not be exported as a quality score without a metric, unit and
+measurement evidence. The [Data Quality Vocabulary](https://www.w3.org/TR/vocab-dqv/)
+is a W3C Working Group Note (2016-12-15) and defines **no cardinality constraints**, so
+this is a USL-local contract, reported as `USL_LOCAL_EXPORT_CONTRACT_NOT_DQV_CONFORMANCE`.
+
+A resource is a measurement when it is typed `dqv:QualityMeasurement`, is the subject
+of `dqv:value`/`dqv:computedOn`, or is the object of `dqv:hasQualityMeasurement`
+(the stated domains and inverse). `dqv:isMeasurementOf` alone does not qualify, since
+its domain is `qb:Observation`. Each measurement needs exactly one metric, exactly one
+target, exactly one literal `dqv:value`, a resource-valued `sdmx-attribute:unitMeasure`
+(the unit property DQV recommends) and a `prov:wasGeneratedBy` or `prov:wasDerivedFrom`
+link. If the metric declares `dqv:expectedDataType` in the same graph, the value
+datatype must be one of the declared types. The unit, metric and provenance resources
+are not dereferenced or judged; presence is not evidence that a measurement is true.
+DCAT and VoID descriptions are not covered, and the registry entry for the catalog
+item remains unsupported.
+
 ## Local loop execution
 
 The existing loop-engineering CLI is an optional development tool, not a runtime
