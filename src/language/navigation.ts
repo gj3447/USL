@@ -20,6 +20,8 @@ export interface RoleRoute {
 export interface NavigationQuery {
   readonly focus: string
   readonly target?: string
+  /** Opt-in stable admission priority for an allowed one-hop transition to target. */
+  readonly targetPriority?: "DIRECT_TARGET_FIRST"
   readonly routes?: ReadonlyArray<RoleRoute>
   readonly maxHops?: number
   readonly maxResources?: number
@@ -101,6 +103,8 @@ export const agentContext = (plan: SemanticPlan, query: NavigationQuery): Either
     const meanings = new Map(plan.meanings.map((m) => [m.name, m]))
     if (!resources.has(query.focus)) return fail("UNKNOWN_RESOURCE", `focus ${query.focus} is not declared in ${plan.namespace}`)
     if (query.target !== undefined && !resources.has(query.target)) return fail("UNKNOWN_RESOURCE", `target ${query.target} is not declared in ${plan.namespace}`)
+    if (query.targetPriority !== undefined && query.targetPriority !== "DIRECT_TARGET_FIRST") return fail("INVALID_QUERY", "targetPriority must be DIRECT_TARGET_FIRST when supplied")
+    if (query.targetPriority !== undefined && query.target === undefined) return fail("INVALID_QUERY", "targetPriority requires target")
     if (query.routes !== undefined) {
       if (!Array.isArray(query.routes)) return fail("INVALID_QUERY", "routes must be an array")
       for (const route of query.routes) {
@@ -122,6 +126,23 @@ export const agentContext = (plan: SemanticPlan, query: NavigationQuery): Either
         else incidence.set(name, [link])
       }
     }
+    // This bounded plan-index pass examines only target participants and their
+    // co-participants. It is not a graph search and is not part of the bounded
+    // traversal-visit count. It identifies only role-authorized, one-hop target
+    // transitions; it assigns no meaning score or semantic truth to a declared link.
+    const directTargetLinks = new Map<string, Set<string>>()
+    if (query.targetPriority === "DIRECT_TARGET_FIRST" && query.target !== undefined && limits.maxHops > 0) {
+      for (const link of incidence.get(query.target) ?? []) for (const destination of link.participants) {
+        if (destination.resource !== query.target) continue
+        for (const entry of link.participants) {
+          const routeAllowed = query.routes === undefined || query.routes.some((route) => route.meaning === link.meaning && route.enter === entry.role && route.exit === destination.role)
+          if (entry.role === destination.role || !routeAllowed) continue
+          const links = directTargetLinks.get(entry.resource)
+          if (links) links.add(link.name)
+          else directTargetLinks.set(entry.resource, new Set([link.name]))
+        }
+      }
+    }
     const transitions = (link: Link, at: string): TraversalStep[] => {
       const entries = link.participants.filter((p) => p.resource === at)
       const result = new Map<string, TraversalStep>()
@@ -141,7 +162,12 @@ export const agentContext = (plan: SemanticPlan, query: NavigationQuery): Either
       const at = queue[i]!
       const currentPath = paths.get(at)!
       const depth = currentPath.steps.length
-      for (const link of incidence.get(at) ?? []) {
+      const candidates = incidence.get(at) ?? []
+      // Stable partition: ordinary traversal keeps its original order, while
+      // target-bearing links move ahead only under the explicit opt-in policy.
+      const priority = directTargetLinks.get(at)
+      const orderedLinks = priority === undefined ? candidates : [...candidates.filter((link) => priority.has(link.name)), ...candidates.filter((link) => !priority.has(link.name))]
+      for (const link of orderedLinks) {
         // Preserve unary evidence separately, including context-only participants.
         if (link.participants.length === 1) continue
         if (visits >= limits.maxVisits) { limitsReached.add("maxVisits"); break search }

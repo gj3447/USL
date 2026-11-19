@@ -1,0 +1,1177 @@
+{
+  "schema": "usl-resource-graph/v1",
+  "resources": [
+    {
+      "id": "urn:usl:context-remediation:activity",
+      "types": [
+        "urn:usl:context-remediation:Activity",
+        "http://www.w3.org/ns/prov#Activity"
+      ],
+      "locator": "file://usl-repository/research/context-remediation/graph.json",
+      "metadata": {
+        "title": "Local research and implementation, 2026-11-19",
+        "authorityClass": "SECONDARY_AI",
+        "observedAt": "2026-11-19",
+        "baseRevision": "21d3f3ad8f0334644a3dea2b352138146527b315",
+        "status": "LOCAL_ONLY"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:agent",
+      "types": [
+        "urn:usl:context-remediation:Agent",
+        "http://www.w3.org/ns/prov#Agent"
+      ],
+      "locator": "file://usl-repository/research/context-remediation/graph.json",
+      "metadata": {
+        "title": "Codex research and implementation",
+        "authorityClass": "SECONDARY_AI"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:request",
+      "types": [
+        "urn:usl:context-remediation:Request"
+      ],
+      "locator": "file://usl-repository/research/context-remediation/graph.json",
+      "metadata": {
+        "title": "User requested researched graph-based remediation",
+        "authorityClass": "USER_PRIMARY",
+        "verbatim": "한계 어케 해결할수가 있겟냐 ㅇㅇ? 인터넷 검색해서 그 관련 연구레포 표준그래프 기반으로 해줘볼래 만들어줘볼래 ㅇㅇ?"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:source:shacl",
+      "types": [
+        "urn:usl:context-remediation:Standard",
+        "urn:usl:context-remediation:Source"
+      ],
+      "locator": "https://www.w3.org/TR/2017/REC-shacl-20170720/",
+      "metadata": {
+        "title": "Shapes Constraint Language (SHACL)",
+        "authorityClass": "SECONDARY_AI",
+        "url": "https://www.w3.org/TR/2017/REC-shacl-20170720/",
+        "version": "2017-07-20 W3C Recommendation",
+        "sectionsRead": [
+          "§3 validation",
+          "§4.1 value types",
+          "§4.2 cardinality",
+          "§4.7.3 qualified shapes"
+        ],
+        "summary": "Shapes check supplied RDF against explicit constraints; this does not decide whether an implementation claim is true.",
+        "accessedAt": "2026-11-19",
+        "sourceKind": "EXTERNAL_PRIMARY"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:source:prov",
+      "types": [
+        "urn:usl:context-remediation:Standard",
+        "urn:usl:context-remediation:Source"
+      ],
+      "locator": "https://www.w3.org/TR/2013/REC-prov-o-20130430/",
+      "metadata": {
+        "title": "PROV-O: The PROV Ontology",
+        "authorityClass": "SECONDARY_AI",
+        "url": "https://www.w3.org/TR/2013/REC-prov-o-20130430/",
+        "version": "2013-04-30 W3C Recommendation",
+        "sectionsRead": [
+          "§3.1 Entity/Activity/Agent",
+          "§3.2 derivation and revision"
+        ],
+        "summary": "Use distinct entities, activities and agents for attribution. Declared provenance does not authenticate external events.",
+        "accessedAt": "2026-11-19",
+        "sourceKind": "EXTERNAL_PRIMARY"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:source:prsc",
+      "types": [
+        "urn:usl:context-remediation:Paper",
+        "urn:usl:context-remediation:Source"
+      ],
+      "locator": "https://journals.sagepub.com/doi/full/10.3233/SW-243675",
+      "metadata": {
+        "title": "PRSC: From PG to RDF and back, using schemas",
+        "authorityClass": "SECONDARY_AI",
+        "url": "https://journals.sagepub.com/doi/full/10.3233/SW-243675",
+        "version": "Semantic Web 15 (2024), 2555–2595; DOI 10.3233/SW-243675",
+        "sectionsRead": [
+          "§5.1 non-reversible example",
+          "§5.2.2 Definition 24",
+          "§5.3 reversion scope"
+        ],
+        "summary": "Reversion depends on a known well-behaved mapping context preserving element identity, signatures and property values. USL is not implementing PRSC.",
+        "accessedAt": "2026-11-19",
+        "sourceKind": "EXTERNAL_PRIMARY",
+        "authors": [
+          "Julian Bruyat",
+          "Pierre-Antoine Champin",
+          "Lionel Médini",
+          "Frédérique Laforest"
+        ]
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:source:prec",
+      "types": [
+        "urn:usl:context-remediation:Repository",
+        "urn:usl:context-remediation:Source"
+      ],
+      "locator": "https://github.com/BruJu/PREC/blob/8798fb8c025c03a6849f618f3b7896c88d5cf4d3/src/prsc/well-behaved-check.ts",
+      "metadata": {
+        "title": "PREC reference implementation",
+        "authorityClass": "SECONDARY_AI",
+        "url": "https://github.com/BruJu/PREC/blob/8798fb8c025c03a6849f618f3b7896c88d5cf4d3/src/prsc/well-behaved-check.ts",
+        "version": "8798fb8c025c03a6849f618f3b7896c88d5cf4d3",
+        "sectionsRead": [
+          "elementIdentification",
+          "filterRulesWithoutSignature",
+          "noValueLoss"
+        ],
+        "summary": "Inspected the context checker, including source/destination and property placeholders. Not installed or benchmarked.",
+        "accessedAt": "2026-11-19",
+        "sourceKind": "EXTERNAL_PRIMARY"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:source:gretriever",
+      "types": [
+        "urn:usl:context-remediation:Paper",
+        "urn:usl:context-remediation:Source"
+      ],
+      "locator": "https://arxiv.org/html/2402.07630v3",
+      "metadata": {
+        "title": "G-Retriever: Retrieval-Augmented Generation for Textual Graph Understanding and Question Answering",
+        "authorityClass": "SECONDARY_AI",
+        "url": "https://arxiv.org/html/2402.07630v3",
+        "version": "arXiv:2402.07630v3; NeurIPS 2024",
+        "sectionsRead": [
+          "§5.1 indexing",
+          "§5.2 retrieval",
+          "§5.3 subgraph construction"
+        ],
+        "summary": "Textual graph QA uses embeddings and prize-collecting Steiner tree retrieval. This motivates budget-aware selection, not a performance claim for USL's deterministic traversal.",
+        "accessedAt": "2026-11-19",
+        "sourceKind": "EXTERNAL_PRIMARY",
+        "authors": [
+          "Xiaoxin He",
+          "Yijun Tian",
+          "Yifei Sun",
+          "Nitesh V. Chawla",
+          "Thomas Laurent",
+          "Yann LeCun",
+          "Xavier Bresson",
+          "Bryan Hooi"
+        ]
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:source:gretriever-code",
+      "types": [
+        "urn:usl:context-remediation:Repository",
+        "urn:usl:context-remediation:Source"
+      ],
+      "locator": "https://github.com/XiaoxinHe/G-Retriever/blob/315b0ff8a206536067602fb97e77c10f4d646d5d/src/dataset/utils/retrieval.py",
+      "metadata": {
+        "title": "G-Retriever retrieval implementation",
+        "authorityClass": "SECONDARY_AI",
+        "url": "https://github.com/XiaoxinHe/G-Retriever/blob/315b0ff8a206536067602fb97e77c10f4d646d5d/src/dataset/utils/retrieval.py",
+        "version": "315b0ff8a206536067602fb97e77c10f4d646d5d",
+        "sectionsRead": [
+          "retrieval_via_pcst"
+        ],
+        "summary": "The inspected implementation assigns embedding-based node/edge prizes and calls pcst_fast; neither model nor solver is imported into USL.",
+        "accessedAt": "2026-11-19",
+        "sourceKind": "EXTERNAL_PRIMARY"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:source:graphrag",
+      "types": [
+        "urn:usl:context-remediation:Repository",
+        "urn:usl:context-remediation:Source"
+      ],
+      "locator": "https://github.com/microsoft/graphrag/blob/34b2b67ae4601ad0b47bcd179fbe3f2a23aa0857/docs/query/local_search.md",
+      "metadata": {
+        "title": "Microsoft GraphRAG local search documentation",
+        "authorityClass": "SECONDARY_AI",
+        "url": "https://github.com/microsoft/graphrag/blob/34b2b67ae4601ad0b47bcd179fbe3f2a23aa0857/docs/query/local_search.md",
+        "version": "34b2b67ae4601ad0b47bcd179fbe3f2a23aa0857",
+        "sectionsRead": [
+          "Entity-based Reasoning",
+          "Methodology"
+        ],
+        "summary": "Candidates are prioritized and filtered to a fixed context window. USL uses an explicit target, not GraphRAG's embedding-based entity selection.",
+        "accessedAt": "2026-11-19",
+        "sourceKind": "EXTERNAL_PRIMARY"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:source:http-cache",
+      "types": [
+        "urn:usl:context-remediation:Standard",
+        "urn:usl:context-remediation:Source"
+      ],
+      "locator": "https://www.rfc-editor.org/rfc/rfc9111.html",
+      "metadata": {
+        "title": "RFC 9111: HTTP Caching",
+        "authorityClass": "SECONDARY_AI",
+        "url": "https://www.rfc-editor.org/rfc/rfc9111.html",
+        "version": "June 2022; STD 98",
+        "sectionsRead": [
+          "§4 reuse",
+          "§4.3.3 validation responses",
+          "§4.3.4 matching stored responses",
+          "§4.4 invalidation"
+        ],
+        "summary": "Reusing a validation response depends on a matching stored representation. Applied as a design analogy only; the local cache is not an HTTP cache implementation.",
+        "accessedAt": "2026-11-19",
+        "sourceKind": "EXTERNAL_PRIMARY"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:source:oci",
+      "types": [
+        "urn:usl:context-remediation:Standard",
+        "urn:usl:context-remediation:Source"
+      ],
+      "locator": "https://github.com/opencontainers/image-spec/blob/v1.1.1/descriptor.md",
+      "metadata": {
+        "title": "OCI Image Specification: Content Descriptors",
+        "authorityClass": "SECONDARY_AI",
+        "url": "https://github.com/opencontainers/image-spec/blob/v1.1.1/descriptor.md",
+        "version": "v1.1.1",
+        "sectionsRead": [
+          "properties",
+          "Digests / Verification"
+        ],
+        "summary": "Descriptors bind content type, byte size and digest; verify bytes before consumption. USL retains its existing JSON.stringify digest format, not OCI media-type conformance.",
+        "accessedAt": "2026-11-19",
+        "sourceKind": "EXTERNAL_PRIMARY"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:source:pyshacl",
+      "types": [
+        "urn:usl:context-remediation:Repository",
+        "urn:usl:context-remediation:Source"
+      ],
+      "locator": "https://github.com/RDFLib/pySHACL",
+      "metadata": {
+        "title": "RDFLib pySHACL",
+        "authorityClass": "SECONDARY_AI",
+        "url": "https://github.com/RDFLib/pySHACL",
+        "version": "README observed 2026-11-19; execution version pinned by scripts/requirements-standards.txt",
+        "sectionsRead": [
+          "Python module validate",
+          "Errors",
+          "Focus Node Filtering"
+        ],
+        "summary": "Used only for local independent RDF/SHACL checks with inference disabled. A deliberately invalid target must fail so an empty target set cannot masquerade as coverage.",
+        "accessedAt": "2026-11-19",
+        "sourceKind": "EXTERNAL_PRIMARY"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:finding:roles",
+      "types": [
+        "urn:usl:context-remediation:Finding"
+      ],
+      "locator": "file://usl-repository/research/context-remediation/graph.json",
+      "metadata": {
+        "title": "Role names alone do not enforce domain types",
+        "authorityClass": "SECONDARY_AI",
+        "observation": "The permissive resource adapter accepts a Dataset as implementation when no profile is supplied.",
+        "observationKind": "LOCAL_AUDIT_2026_11_19",
+        "scope": "SUPPLIED_GRAPH_AND_LOCAL_HOST"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:finding:properties",
+      "types": [
+        "urn:usl:context-remediation:Finding"
+      ],
+      "locator": "file://usl-repository/research/context-remediation/graph.json",
+      "metadata": {
+        "title": "Default projection omits arbitrary properties and duplicates resource metadata",
+        "authorityClass": "SECONDARY_AI",
+        "observation": "Node weight/edge score can change without a plan change; inline metadata can amplify a small source.",
+        "observationKind": "LOCAL_AUDIT_2026_11_19",
+        "scope": "SUPPLIED_GRAPH_AND_LOCAL_HOST"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:finding:target",
+      "types": [
+        "urn:usl:context-remediation:Finding"
+      ],
+      "locator": "file://usl-repository/research/context-remediation/graph.json",
+      "metadata": {
+        "title": "Distractor links exhaust the context budget before a direct target",
+        "authorityClass": "SECONDARY_AI",
+        "observation": "A known direct target can be omitted by declaration-order BFS.",
+        "observationKind": "LOCAL_AUDIT_2026_11_19",
+        "scope": "SUPPLIED_GRAPH_AND_LOCAL_HOST"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:finding:cache",
+      "types": [
+        "urn:usl:context-remediation:Finding"
+      ],
+      "locator": "file://usl-repository/research/context-remediation/graph.json",
+      "metadata": {
+        "title": "UNCHANGED alone cannot restore a missing receiver body",
+        "authorityClass": "SECONDARY_AI",
+        "observation": "A digest hint does not prove the receiver still has a FULL packet in the same task/session.",
+        "observationKind": "LOCAL_AUDIT_2026_11_19",
+        "scope": "SUPPLIED_GRAPH_AND_LOCAL_HOST"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:claim:roles",
+      "types": [
+        "urn:usl:context-remediation:Claim"
+      ],
+      "locator": "file://usl-repository/research/context-remediation/graph.json",
+      "metadata": {
+        "title": "Explicit shape constraints can reject ill-typed roles",
+        "authorityClass": "SECONDARY_AI",
+        "epistemicStatus": "DESIGN_INTERPRETATION",
+        "sourceIds": [
+          "urn:usl:context-remediation:source:shacl"
+        ],
+        "limitation": "Validation is relative to a supplied graph/profile; not semantic truth."
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:claim:properties",
+      "types": [
+        "urn:usl:context-remediation:Claim"
+      ],
+      "locator": "file://usl-repository/research/context-remediation/graph.json",
+      "metadata": {
+        "title": "Preservation must name the mapping and values retained",
+        "authorityClass": "SECONDARY_AI",
+        "epistemicStatus": "DESIGN_INTERPRETATION",
+        "sourceIds": [
+          "urn:usl:context-remediation:source:prsc",
+          "urn:usl:context-remediation:source:prec"
+        ],
+        "limitation": "This implementation preserves supported JSON properties; it is not a universal PG↔RDF inverse."
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:claim:target",
+      "types": [
+        "urn:usl:context-remediation:Claim"
+      ],
+      "locator": "file://usl-repository/research/context-remediation/graph.json",
+      "metadata": {
+        "title": "Budgeted retrieval needs an explicit selection policy",
+        "authorityClass": "SECONDARY_AI",
+        "epistemicStatus": "DESIGN_INTERPRETATION",
+        "sourceIds": [
+          "urn:usl:context-remediation:source:gretriever",
+          "urn:usl:context-remediation:source:gretriever-code",
+          "urn:usl:context-remediation:source:graphrag"
+        ],
+        "limitation": "DIRECT_TARGET_FIRST is a local deterministic heuristic, not a reproduction of these retrieval models."
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:claim:cache",
+      "types": [
+        "urn:usl:context-remediation:Claim"
+      ],
+      "locator": "file://usl-repository/research/context-remediation/graph.json",
+      "metadata": {
+        "title": "A not-modified hint requires an available matching representation",
+        "authorityClass": "SECONDARY_AI",
+        "epistemicStatus": "DESIGN_INTERPRETATION",
+        "sourceIds": [
+          "urn:usl:context-remediation:source:http-cache",
+          "urn:usl:context-remediation:source:oci"
+        ],
+        "limitation": "Receiver integrity and scope are checked; external-source freshness and authorization remain separate."
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:claim:evidence",
+      "types": [
+        "urn:usl:context-remediation:Claim"
+      ],
+      "locator": "file://usl-repository/research/context-remediation/graph.json",
+      "metadata": {
+        "title": "Keep source, interpretation and checks separate",
+        "authorityClass": "SECONDARY_AI",
+        "epistemicStatus": "DESIGN_INTERPRETATION",
+        "sourceIds": [
+          "urn:usl:context-remediation:source:prov",
+          "urn:usl:context-remediation:source:shacl",
+          "urn:usl:context-remediation:source:pyshacl"
+        ],
+        "limitation": "Graph conformance is not proof of source truth, model efficacy or HSWM learning."
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:solution:roles",
+      "types": [
+        "urn:usl:context-remediation:Solution"
+      ],
+      "locator": "file://usl-repository/research/context-remediation/graph.json",
+      "metadata": {
+        "title": "Pinned closed role-profile preparation",
+        "authorityClass": "SECONDARY_AI",
+        "api": "prepareResourceContextGraph",
+        "scope": "OPT_IN_LOCAL_SDK",
+        "status": "IMPLEMENTATION_AND_TEST_CONTRACT",
+        "semanticTruth": "NOT_EVALUATED",
+        "modelEfficacy": "NOT_MEASURED"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:artifact:src/addons/context-preparation.ts",
+      "types": [
+        "urn:usl:context-remediation:Artifact"
+      ],
+      "locator": "file://usl-repository/src/addons/context-preparation.ts",
+      "metadata": {
+        "title": "src/addons/context-preparation.ts",
+        "authorityClass": "SECONDARY_AI",
+        "path": "src/addons/context-preparation.ts",
+        "revision": "WORKTREE; resolve with containing Git commit"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:test:roles",
+      "types": [
+        "urn:usl:context-remediation:AcceptanceCase"
+      ],
+      "locator": "file://usl-repository/test/context-preparation.test.ts",
+      "metadata": {
+        "title": "roles acceptance and negative controls",
+        "authorityClass": "SECONDARY_AI",
+        "path": "test/context-preparation.test.ts",
+        "acceptance": "Missing/open profile, wrong role types and changed source bytes must be rejected.",
+        "executionStatus": "SEE_REPRODUCIBLE_COMMAND_AND_CURRENT_OUTPUT"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:solution:properties",
+      "types": [
+        "urn:usl:context-remediation:Solution"
+      ],
+      "locator": "file://usl-repository/research/context-remediation/graph.json",
+      "metadata": {
+        "title": "Property-preserving preparation and descriptor metadata",
+        "authorityClass": "SECONDARY_AI",
+        "api": "preparePropertyContextGraph / metadataMode=descriptors",
+        "scope": "OPT_IN_LOCAL_SDK",
+        "status": "IMPLEMENTATION_AND_TEST_CONTRACT",
+        "semanticTruth": "NOT_EVALUATED",
+        "modelEfficacy": "NOT_MEASURED"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:test:properties",
+      "types": [
+        "urn:usl:context-remediation:AcceptanceCase"
+      ],
+      "locator": "file://usl-repository/test/context-preparation.test.ts",
+      "metadata": {
+        "title": "properties acceptance and negative controls",
+        "authorityClass": "SECONDARY_AI",
+        "path": "test/context-preparation.test.ts",
+        "acceptance": "Supported JSON properties remain visible; changed properties change the plan; no universal inverse claim.",
+        "executionStatus": "SEE_REPRODUCIBLE_COMMAND_AND_CURRENT_OUTPUT"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:solution:target",
+      "types": [
+        "urn:usl:context-remediation:Solution"
+      ],
+      "locator": "file://usl-repository/research/context-remediation/graph.json",
+      "metadata": {
+        "title": "Opt-in direct-target-first traversal",
+        "authorityClass": "SECONDARY_AI",
+        "api": "targetPriority=DIRECT_TARGET_FIRST",
+        "scope": "OPT_IN_LOCAL_SDK",
+        "status": "IMPLEMENTATION_AND_TEST_CONTRACT",
+        "semanticTruth": "NOT_EVALUATED",
+        "modelEfficacy": "NOT_MEASURED"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:artifact:src/language/navigation.ts",
+      "types": [
+        "urn:usl:context-remediation:Artifact"
+      ],
+      "locator": "file://usl-repository/src/language/navigation.ts",
+      "metadata": {
+        "title": "src/language/navigation.ts",
+        "authorityClass": "SECONDARY_AI",
+        "path": "src/language/navigation.ts",
+        "revision": "WORKTREE; resolve with containing Git commit"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:test:target",
+      "types": [
+        "urn:usl:context-remediation:AcceptanceCase"
+      ],
+      "locator": "file://usl-repository/test/navigation-target-priority.test.ts",
+      "metadata": {
+        "title": "target acceptance and negative controls",
+        "authorityClass": "SECONDARY_AI",
+        "path": "test/navigation-target-priority.test.ts",
+        "acceptance": "Direct target is found under fixed budgets; disallowed routes and oversized hyperedges still fail closed.",
+        "executionStatus": "SEE_REPRODUCIBLE_COMMAND_AND_CURRENT_OUTPUT"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:solution:cache",
+      "types": [
+        "urn:usl:context-remediation:Solution"
+      ],
+      "locator": "file://usl-repository/research/context-remediation/graph.json",
+      "metadata": {
+        "title": "Receiver-scoped bounded FULL cache",
+        "authorityClass": "SECONDARY_AI",
+        "api": "createCompactContextCache",
+        "scope": "OPT_IN_LOCAL_SDK",
+        "status": "IMPLEMENTATION_AND_TEST_CONTRACT",
+        "semanticTruth": "NOT_EVALUATED",
+        "modelEfficacy": "NOT_MEASURED"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:artifact:src/addons/compact-context-cache.ts",
+      "types": [
+        "urn:usl:context-remediation:Artifact"
+      ],
+      "locator": "file://usl-repository/src/addons/compact-context-cache.ts",
+      "metadata": {
+        "title": "src/addons/compact-context-cache.ts",
+        "authorityClass": "SECONDARY_AI",
+        "path": "src/addons/compact-context-cache.ts",
+        "revision": "WORKTREE; resolve with containing Git commit"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:test:cache",
+      "types": [
+        "urn:usl:context-remediation:AcceptanceCase"
+      ],
+      "locator": "file://usl-repository/test/compact-context-cache.test.ts",
+      "metadata": {
+        "title": "cache acceptance and negative controls",
+        "authorityClass": "SECONDARY_AI",
+        "path": "test/compact-context-cache.test.ts",
+        "acceptance": "Tampered, missing, evicted or other-scope bodies cannot satisfy UNCHANGED; request FULL on miss.",
+        "executionStatus": "SEE_REPRODUCIBLE_COMMAND_AND_CURRENT_OUTPUT"
+      }
+    }
+  ],
+  "meanings": [
+    {
+      "id": "urn:usl:context-remediation:requestedBy",
+      "description": "Work responds to this user request; no authority beyond its scope."
+    },
+    {
+      "id": "urn:usl:context-remediation:informs",
+      "description": "A reviewed primary source informs an attributed design interpretation."
+    },
+    {
+      "id": "urn:usl:context-remediation:supportsDesign",
+      "description": "Interpretation motivates this design; not proof of behavior or efficacy."
+    },
+    {
+      "id": "urn:usl:context-remediation:addresses",
+      "description": "Solution addresses this bounded observed limitation."
+    },
+    {
+      "id": "urn:usl:context-remediation:implementedBy",
+      "description": "Current local implementation surface; no deployment assertion."
+    },
+    {
+      "id": "urn:usl:context-remediation:checkedBy",
+      "description": "Executable acceptance/negative cases must decide behavior."
+    },
+    {
+      "id": "urn:usl:context-remediation:implementsPaper",
+      "description": "The public repository identifies itself as an implementation of the paper."
+    },
+    {
+      "id": "urn:usl:context-remediation:governsEvidence",
+      "description": "Evidence interpretation applies to this local work."
+    }
+  ],
+  "links": [
+    {
+      "id": "urn:usl:context-remediation:link:0",
+      "meaning": "urn:usl:context-remediation:requestedBy",
+      "participants": [
+        {
+          "role": "work",
+          "resource": "urn:usl:context-remediation:activity"
+        },
+        {
+          "role": "request",
+          "resource": "urn:usl:context-remediation:request"
+        }
+      ],
+      "metadata": {
+        "status": "DECLARED",
+        "authorityClass": "SECONDARY_AI"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:link:1",
+      "meaning": "urn:usl:context-remediation:informs",
+      "participants": [
+        {
+          "role": "source",
+          "resource": "urn:usl:context-remediation:source:shacl"
+        },
+        {
+          "role": "claim",
+          "resource": "urn:usl:context-remediation:claim:roles"
+        }
+      ],
+      "metadata": {
+        "status": "DECLARED",
+        "authorityClass": "SECONDARY_AI"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:link:2",
+      "meaning": "urn:usl:context-remediation:informs",
+      "participants": [
+        {
+          "role": "source",
+          "resource": "urn:usl:context-remediation:source:prsc"
+        },
+        {
+          "role": "claim",
+          "resource": "urn:usl:context-remediation:claim:properties"
+        }
+      ],
+      "metadata": {
+        "status": "DECLARED",
+        "authorityClass": "SECONDARY_AI"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:link:3",
+      "meaning": "urn:usl:context-remediation:informs",
+      "participants": [
+        {
+          "role": "source",
+          "resource": "urn:usl:context-remediation:source:prec"
+        },
+        {
+          "role": "claim",
+          "resource": "urn:usl:context-remediation:claim:properties"
+        }
+      ],
+      "metadata": {
+        "status": "DECLARED",
+        "authorityClass": "SECONDARY_AI"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:link:4",
+      "meaning": "urn:usl:context-remediation:informs",
+      "participants": [
+        {
+          "role": "source",
+          "resource": "urn:usl:context-remediation:source:gretriever"
+        },
+        {
+          "role": "claim",
+          "resource": "urn:usl:context-remediation:claim:target"
+        }
+      ],
+      "metadata": {
+        "status": "DECLARED",
+        "authorityClass": "SECONDARY_AI"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:link:5",
+      "meaning": "urn:usl:context-remediation:informs",
+      "participants": [
+        {
+          "role": "source",
+          "resource": "urn:usl:context-remediation:source:gretriever-code"
+        },
+        {
+          "role": "claim",
+          "resource": "urn:usl:context-remediation:claim:target"
+        }
+      ],
+      "metadata": {
+        "status": "DECLARED",
+        "authorityClass": "SECONDARY_AI"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:link:6",
+      "meaning": "urn:usl:context-remediation:informs",
+      "participants": [
+        {
+          "role": "source",
+          "resource": "urn:usl:context-remediation:source:graphrag"
+        },
+        {
+          "role": "claim",
+          "resource": "urn:usl:context-remediation:claim:target"
+        }
+      ],
+      "metadata": {
+        "status": "DECLARED",
+        "authorityClass": "SECONDARY_AI"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:link:7",
+      "meaning": "urn:usl:context-remediation:informs",
+      "participants": [
+        {
+          "role": "source",
+          "resource": "urn:usl:context-remediation:source:http-cache"
+        },
+        {
+          "role": "claim",
+          "resource": "urn:usl:context-remediation:claim:cache"
+        }
+      ],
+      "metadata": {
+        "status": "DECLARED",
+        "authorityClass": "SECONDARY_AI"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:link:8",
+      "meaning": "urn:usl:context-remediation:informs",
+      "participants": [
+        {
+          "role": "source",
+          "resource": "urn:usl:context-remediation:source:oci"
+        },
+        {
+          "role": "claim",
+          "resource": "urn:usl:context-remediation:claim:cache"
+        }
+      ],
+      "metadata": {
+        "status": "DECLARED",
+        "authorityClass": "SECONDARY_AI"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:link:9",
+      "meaning": "urn:usl:context-remediation:informs",
+      "participants": [
+        {
+          "role": "source",
+          "resource": "urn:usl:context-remediation:source:prov"
+        },
+        {
+          "role": "claim",
+          "resource": "urn:usl:context-remediation:claim:evidence"
+        }
+      ],
+      "metadata": {
+        "status": "DECLARED",
+        "authorityClass": "SECONDARY_AI"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:link:10",
+      "meaning": "urn:usl:context-remediation:informs",
+      "participants": [
+        {
+          "role": "source",
+          "resource": "urn:usl:context-remediation:source:shacl"
+        },
+        {
+          "role": "claim",
+          "resource": "urn:usl:context-remediation:claim:evidence"
+        }
+      ],
+      "metadata": {
+        "status": "DECLARED",
+        "authorityClass": "SECONDARY_AI"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:link:11",
+      "meaning": "urn:usl:context-remediation:informs",
+      "participants": [
+        {
+          "role": "source",
+          "resource": "urn:usl:context-remediation:source:pyshacl"
+        },
+        {
+          "role": "claim",
+          "resource": "urn:usl:context-remediation:claim:evidence"
+        }
+      ],
+      "metadata": {
+        "status": "DECLARED",
+        "authorityClass": "SECONDARY_AI"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:link:12",
+      "meaning": "urn:usl:context-remediation:supportsDesign",
+      "participants": [
+        {
+          "role": "claim",
+          "resource": "urn:usl:context-remediation:claim:roles"
+        },
+        {
+          "role": "solution",
+          "resource": "urn:usl:context-remediation:solution:roles"
+        }
+      ],
+      "metadata": {
+        "status": "DECLARED",
+        "authorityClass": "SECONDARY_AI"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:link:13",
+      "meaning": "urn:usl:context-remediation:addresses",
+      "participants": [
+        {
+          "role": "solution",
+          "resource": "urn:usl:context-remediation:solution:roles"
+        },
+        {
+          "role": "finding",
+          "resource": "urn:usl:context-remediation:finding:roles"
+        }
+      ],
+      "metadata": {
+        "status": "DECLARED",
+        "authorityClass": "SECONDARY_AI"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:link:14",
+      "meaning": "urn:usl:context-remediation:implementedBy",
+      "participants": [
+        {
+          "role": "solution",
+          "resource": "urn:usl:context-remediation:solution:roles"
+        },
+        {
+          "role": "artifact",
+          "resource": "urn:usl:context-remediation:artifact:src/addons/context-preparation.ts"
+        }
+      ],
+      "metadata": {
+        "status": "DECLARED",
+        "authorityClass": "SECONDARY_AI"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:link:15",
+      "meaning": "urn:usl:context-remediation:checkedBy",
+      "participants": [
+        {
+          "role": "solution",
+          "resource": "urn:usl:context-remediation:solution:roles"
+        },
+        {
+          "role": "test",
+          "resource": "urn:usl:context-remediation:test:roles"
+        }
+      ],
+      "metadata": {
+        "status": "DECLARED",
+        "authorityClass": "SECONDARY_AI"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:link:16",
+      "meaning": "urn:usl:context-remediation:supportsDesign",
+      "participants": [
+        {
+          "role": "claim",
+          "resource": "urn:usl:context-remediation:claim:properties"
+        },
+        {
+          "role": "solution",
+          "resource": "urn:usl:context-remediation:solution:properties"
+        }
+      ],
+      "metadata": {
+        "status": "DECLARED",
+        "authorityClass": "SECONDARY_AI"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:link:17",
+      "meaning": "urn:usl:context-remediation:addresses",
+      "participants": [
+        {
+          "role": "solution",
+          "resource": "urn:usl:context-remediation:solution:properties"
+        },
+        {
+          "role": "finding",
+          "resource": "urn:usl:context-remediation:finding:properties"
+        }
+      ],
+      "metadata": {
+        "status": "DECLARED",
+        "authorityClass": "SECONDARY_AI"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:link:18",
+      "meaning": "urn:usl:context-remediation:implementedBy",
+      "participants": [
+        {
+          "role": "solution",
+          "resource": "urn:usl:context-remediation:solution:properties"
+        },
+        {
+          "role": "artifact",
+          "resource": "urn:usl:context-remediation:artifact:src/addons/context-preparation.ts"
+        }
+      ],
+      "metadata": {
+        "status": "DECLARED",
+        "authorityClass": "SECONDARY_AI"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:link:19",
+      "meaning": "urn:usl:context-remediation:checkedBy",
+      "participants": [
+        {
+          "role": "solution",
+          "resource": "urn:usl:context-remediation:solution:properties"
+        },
+        {
+          "role": "test",
+          "resource": "urn:usl:context-remediation:test:properties"
+        }
+      ],
+      "metadata": {
+        "status": "DECLARED",
+        "authorityClass": "SECONDARY_AI"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:link:20",
+      "meaning": "urn:usl:context-remediation:supportsDesign",
+      "participants": [
+        {
+          "role": "claim",
+          "resource": "urn:usl:context-remediation:claim:target"
+        },
+        {
+          "role": "solution",
+          "resource": "urn:usl:context-remediation:solution:target"
+        }
+      ],
+      "metadata": {
+        "status": "DECLARED",
+        "authorityClass": "SECONDARY_AI"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:link:21",
+      "meaning": "urn:usl:context-remediation:addresses",
+      "participants": [
+        {
+          "role": "solution",
+          "resource": "urn:usl:context-remediation:solution:target"
+        },
+        {
+          "role": "finding",
+          "resource": "urn:usl:context-remediation:finding:target"
+        }
+      ],
+      "metadata": {
+        "status": "DECLARED",
+        "authorityClass": "SECONDARY_AI"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:link:22",
+      "meaning": "urn:usl:context-remediation:implementedBy",
+      "participants": [
+        {
+          "role": "solution",
+          "resource": "urn:usl:context-remediation:solution:target"
+        },
+        {
+          "role": "artifact",
+          "resource": "urn:usl:context-remediation:artifact:src/language/navigation.ts"
+        }
+      ],
+      "metadata": {
+        "status": "DECLARED",
+        "authorityClass": "SECONDARY_AI"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:link:23",
+      "meaning": "urn:usl:context-remediation:checkedBy",
+      "participants": [
+        {
+          "role": "solution",
+          "resource": "urn:usl:context-remediation:solution:target"
+        },
+        {
+          "role": "test",
+          "resource": "urn:usl:context-remediation:test:target"
+        }
+      ],
+      "metadata": {
+        "status": "DECLARED",
+        "authorityClass": "SECONDARY_AI"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:link:24",
+      "meaning": "urn:usl:context-remediation:supportsDesign",
+      "participants": [
+        {
+          "role": "claim",
+          "resource": "urn:usl:context-remediation:claim:cache"
+        },
+        {
+          "role": "solution",
+          "resource": "urn:usl:context-remediation:solution:cache"
+        }
+      ],
+      "metadata": {
+        "status": "DECLARED",
+        "authorityClass": "SECONDARY_AI"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:link:25",
+      "meaning": "urn:usl:context-remediation:addresses",
+      "participants": [
+        {
+          "role": "solution",
+          "resource": "urn:usl:context-remediation:solution:cache"
+        },
+        {
+          "role": "finding",
+          "resource": "urn:usl:context-remediation:finding:cache"
+        }
+      ],
+      "metadata": {
+        "status": "DECLARED",
+        "authorityClass": "SECONDARY_AI"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:link:26",
+      "meaning": "urn:usl:context-remediation:implementedBy",
+      "participants": [
+        {
+          "role": "solution",
+          "resource": "urn:usl:context-remediation:solution:cache"
+        },
+        {
+          "role": "artifact",
+          "resource": "urn:usl:context-remediation:artifact:src/addons/compact-context-cache.ts"
+        }
+      ],
+      "metadata": {
+        "status": "DECLARED",
+        "authorityClass": "SECONDARY_AI"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:link:27",
+      "meaning": "urn:usl:context-remediation:checkedBy",
+      "participants": [
+        {
+          "role": "solution",
+          "resource": "urn:usl:context-remediation:solution:cache"
+        },
+        {
+          "role": "test",
+          "resource": "urn:usl:context-remediation:test:cache"
+        }
+      ],
+      "metadata": {
+        "status": "DECLARED",
+        "authorityClass": "SECONDARY_AI"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:link:28",
+      "meaning": "urn:usl:context-remediation:implementsPaper",
+      "participants": [
+        {
+          "role": "repository",
+          "resource": "urn:usl:context-remediation:source:prec"
+        },
+        {
+          "role": "paper",
+          "resource": "urn:usl:context-remediation:source:prsc"
+        }
+      ],
+      "metadata": {
+        "status": "DECLARED",
+        "authorityClass": "SECONDARY_AI"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:link:29",
+      "meaning": "urn:usl:context-remediation:implementsPaper",
+      "participants": [
+        {
+          "role": "repository",
+          "resource": "urn:usl:context-remediation:source:gretriever-code"
+        },
+        {
+          "role": "paper",
+          "resource": "urn:usl:context-remediation:source:gretriever"
+        }
+      ],
+      "metadata": {
+        "status": "DECLARED",
+        "authorityClass": "SECONDARY_AI"
+      }
+    },
+    {
+      "id": "urn:usl:context-remediation:link:30",
+      "meaning": "urn:usl:context-remediation:governsEvidence",
+      "participants": [
+        {
+          "role": "claim",
+          "resource": "urn:usl:context-remediation:claim:evidence"
+        },
+        {
+          "role": "work",
+          "resource": "urn:usl:context-remediation:activity"
+        }
+      ],
+      "metadata": {
+        "status": "DECLARED",
+        "authorityClass": "SECONDARY_AI"
+      }
+    }
+  ],
+  "provenance": {
+    "sources": [],
+    "activity": "urn:usl:context-remediation:activity",
+    "agent": "urn:usl:context-remediation:agent"
+  }
+}

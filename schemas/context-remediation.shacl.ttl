@@ -1,0 +1,81 @@
+@prefix usl: <urn:usl:vocab:> .
+@prefix cr: <urn:usl:context-remediation:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# Role/type/cardinality contract for the local research graph, not its factual truth.
+cr:LinkShape a sh:NodeShape ;
+  sh:targetClass usl:Link ;
+  sh:or (
+    [ sh:property [ sh:path (usl:meaning usl:nativeId) ; sh:hasValue "urn:usl:context-remediation:requestedBy" ] ;
+      sh:property [ sh:path usl:participant ; sh:minCount 2 ; sh:maxCount 2 ] ;
+      sh:property [ sh:path usl:participant ; sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+        sh:qualifiedValueShape [ sh:property [ sh:path usl:role ; sh:hasValue "work" ] ;
+          sh:property [ sh:path usl:resource ; sh:class <urn:usl:context-remediation:Activity> ] ] ] ;
+      sh:property [ sh:path usl:participant ; sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+        sh:qualifiedValueShape [ sh:property [ sh:path usl:role ; sh:hasValue "request" ] ;
+          sh:property [ sh:path usl:resource ; sh:class <urn:usl:context-remediation:Request> ] ] ]
+    ]
+    [ sh:property [ sh:path (usl:meaning usl:nativeId) ; sh:hasValue "urn:usl:context-remediation:informs" ] ;
+      sh:property [ sh:path usl:participant ; sh:minCount 2 ; sh:maxCount 2 ] ;
+      sh:property [ sh:path usl:participant ; sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+        sh:qualifiedValueShape [ sh:property [ sh:path usl:role ; sh:hasValue "source" ] ;
+          sh:property [ sh:path usl:resource ; sh:class <urn:usl:context-remediation:Source> ] ] ] ;
+      sh:property [ sh:path usl:participant ; sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+        sh:qualifiedValueShape [ sh:property [ sh:path usl:role ; sh:hasValue "claim" ] ;
+          sh:property [ sh:path usl:resource ; sh:class <urn:usl:context-remediation:Claim> ] ] ]
+    ]
+    [ sh:property [ sh:path (usl:meaning usl:nativeId) ; sh:hasValue "urn:usl:context-remediation:supportsDesign" ] ;
+      sh:property [ sh:path usl:participant ; sh:minCount 2 ; sh:maxCount 2 ] ;
+      sh:property [ sh:path usl:participant ; sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+        sh:qualifiedValueShape [ sh:property [ sh:path usl:role ; sh:hasValue "claim" ] ;
+          sh:property [ sh:path usl:resource ; sh:class <urn:usl:context-remediation:Claim> ] ] ] ;
+      sh:property [ sh:path usl:participant ; sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+        sh:qualifiedValueShape [ sh:property [ sh:path usl:role ; sh:hasValue "solution" ] ;
+          sh:property [ sh:path usl:resource ; sh:class <urn:usl:context-remediation:Solution> ] ] ]
+    ]
+    [ sh:property [ sh:path (usl:meaning usl:nativeId) ; sh:hasValue "urn:usl:context-remediation:addresses" ] ;
+      sh:property [ sh:path usl:participant ; sh:minCount 2 ; sh:maxCount 2 ] ;
+      sh:property [ sh:path usl:participant ; sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+        sh:qualifiedValueShape [ sh:property [ sh:path usl:role ; sh:hasValue "solution" ] ;
+          sh:property [ sh:path usl:resource ; sh:class <urn:usl:context-remediation:Solution> ] ] ] ;
+      sh:property [ sh:path usl:participant ; sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+        sh:qualifiedValueShape [ sh:property [ sh:path usl:role ; sh:hasValue "finding" ] ;
+          sh:property [ sh:path usl:resource ; sh:class <urn:usl:context-remediation:Finding> ] ] ]
+    ]
+    [ sh:property [ sh:path (usl:meaning usl:nativeId) ; sh:hasValue "urn:usl:context-remediation:implementedBy" ] ;
+      sh:property [ sh:path usl:participant ; sh:minCount 2 ; sh:maxCount 2 ] ;
+      sh:property [ sh:path usl:participant ; sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+        sh:qualifiedValueShape [ sh:property [ sh:path usl:role ; sh:hasValue "solution" ] ;
+          sh:property [ sh:path usl:resource ; sh:class <urn:usl:context-remediation:Solution> ] ] ] ;
+      sh:property [ sh:path usl:participant ; sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+        sh:qualifiedValueShape [ sh:property [ sh:path usl:role ; sh:hasValue "artifact" ] ;
+          sh:property [ sh:path usl:resource ; sh:class <urn:usl:context-remediation:Artifact> ] ] ]
+    ]
+    [ sh:property [ sh:path (usl:meaning usl:nativeId) ; sh:hasValue "urn:usl:context-remediation:checkedBy" ] ;
+      sh:property [ sh:path usl:participant ; sh:minCount 2 ; sh:maxCount 2 ] ;
+      sh:property [ sh:path usl:participant ; sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+        sh:qualifiedValueShape [ sh:property [ sh:path usl:role ; sh:hasValue "solution" ] ;
+          sh:property [ sh:path usl:resource ; sh:class <urn:usl:context-remediation:Solution> ] ] ] ;
+      sh:property [ sh:path usl:participant ; sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+        sh:qualifiedValueShape [ sh:property [ sh:path usl:role ; sh:hasValue "test" ] ;
+          sh:property [ sh:path usl:resource ; sh:class <urn:usl:context-remediation:AcceptanceCase> ] ] ]
+    ]
+    [ sh:property [ sh:path (usl:meaning usl:nativeId) ; sh:hasValue "urn:usl:context-remediation:implementsPaper" ] ;
+      sh:property [ sh:path usl:participant ; sh:minCount 2 ; sh:maxCount 2 ] ;
+      sh:property [ sh:path usl:participant ; sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+        sh:qualifiedValueShape [ sh:property [ sh:path usl:role ; sh:hasValue "repository" ] ;
+          sh:property [ sh:path usl:resource ; sh:class <urn:usl:context-remediation:Repository> ] ] ] ;
+      sh:property [ sh:path usl:participant ; sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+        sh:qualifiedValueShape [ sh:property [ sh:path usl:role ; sh:hasValue "paper" ] ;
+          sh:property [ sh:path usl:resource ; sh:class <urn:usl:context-remediation:Paper> ] ] ]
+    ]
+    [ sh:property [ sh:path (usl:meaning usl:nativeId) ; sh:hasValue "urn:usl:context-remediation:governsEvidence" ] ;
+      sh:property [ sh:path usl:participant ; sh:minCount 2 ; sh:maxCount 2 ] ;
+      sh:property [ sh:path usl:participant ; sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+        sh:qualifiedValueShape [ sh:property [ sh:path usl:role ; sh:hasValue "claim" ] ;
+          sh:property [ sh:path usl:resource ; sh:class <urn:usl:context-remediation:Claim> ] ] ] ;
+      sh:property [ sh:path usl:participant ; sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+        sh:qualifiedValueShape [ sh:property [ sh:path usl:role ; sh:hasValue "work" ] ;
+          sh:property [ sh:path usl:resource ; sh:class <urn:usl:context-remediation:Activity> ] ] ]
+    ]
+  ) .

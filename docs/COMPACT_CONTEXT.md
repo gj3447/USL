@@ -61,3 +61,8 @@ node --import tsx examples/context-budget.ts
 [기록된 예제 결과](../examples/context-budget-result.json)는 기존 v1 전달 2,831바이트, 첫 FULL 2,316바이트, 동일 맥락 UNCHANGED 238바이트다. 의미 설명을 반전하면 FULL 2,326바이트로 다시 전달된다. 모델별 토큰 수는 측정하지 않았으며 결과에도 `tokens: null`로 기록한다.
 
 이 구현이 줄이는 대상은 **관련 연결을 찾고 전달하는 맥락 비용**이다. 실제 소스 본문·검사 결과를 모델에 넣는 비용과 게임 작업 전체의 토큰 사용량은 해당 에이전트 연동에서 별도로 측정해야 한다.
+
+2026-11-19의 선택형 SDK [문맥 준비·목표 우선 탐색·수신자 캐시](../research/context-remediation/README.md)는
+닫힌 역할 프로필, 속성 보존, receiver/session/epoch와 기대 digest 검사, cache miss의 FULL 재요청을
+하나의 로컬 예제로 연결한다. 근거 그래프와 RDF/SHACL·반례 검사를 포함하며 원격 전송이나
+모델 이해도 개선을 보장하지 않는다.

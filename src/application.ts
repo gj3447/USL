@@ -111,9 +111,10 @@ const validateUslOperationData = (operation: UslOperation, data: Record<string, 
   string(data[sources[0]!], sources[0]!)
   if (operation === "context") {
     const query = record(data.query, "query")
-    fields(query, ["focus", "target", "routes", "maxHops", "maxResources", "maxLinks", "maxVisits"])
+    fields(query, ["focus", "target", "targetPriority", "routes", "maxHops", "maxResources", "maxLinks", "maxVisits"])
     string(query.focus, "query.focus")
     if (query.target !== undefined) string(query.target, "query.target")
+    if (query.targetPriority !== undefined && (query.targetPriority !== "DIRECT_TARGET_FIRST" || query.target === undefined)) return fail("query.targetPriority requires DIRECT_TARGET_FIRST and target")
     if (query.maxResources !== undefined && integer(query.maxResources, "query.maxResources") > policy.maxResources) return fail("query.maxResources exceeds server policy")
     for (const key of ["maxHops", "maxResources", "maxLinks", "maxVisits"] as const) {
       const value = query[key] ?? (key === "maxResources" ? policy.maxResources : DEFAULT_NAVIGATION_LIMITS[key])
@@ -241,7 +242,7 @@ export const executeUslOperation = async (operation: UslOperation, input: unknow
   if (operation === "compile") return external(plan)
   if (operation === "context") {
     const query = record(data.query, "query")
-    fields(query, ["focus", "target", "routes", "maxHops", "maxResources", "maxLinks", "maxVisits"])
+    fields(query, ["focus", "target", "targetPriority", "routes", "maxHops", "maxResources", "maxLinks", "maxVisits"])
     const resourceLimit = query.maxResources === undefined ? settings.maxResources : integer(query.maxResources, "query.maxResources")
     if (resourceLimit > settings.maxResources) return fail("query.maxResources exceeds server policy")
     let routes = query.routes

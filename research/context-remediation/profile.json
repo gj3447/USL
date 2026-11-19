@@ -1,0 +1,184 @@
+{
+  "schema": "usl-domain-profile/v1",
+  "id": "urn:usl:context-remediation:profile",
+  "version": "1",
+  "closedMeanings": true,
+  "meanings": [
+    {
+      "id": "urn:usl:context-remediation:requestedBy",
+      "allowExtraRoles": false,
+      "roles": [
+        {
+          "role": "work",
+          "required": true,
+          "types": [
+            "urn:usl:context-remediation:Activity"
+          ],
+          "metadata": []
+        },
+        {
+          "role": "request",
+          "required": true,
+          "types": [
+            "urn:usl:context-remediation:Request"
+          ],
+          "metadata": []
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:context-remediation:informs",
+      "allowExtraRoles": false,
+      "roles": [
+        {
+          "role": "source",
+          "required": true,
+          "types": [
+            "urn:usl:context-remediation:Source"
+          ],
+          "metadata": []
+        },
+        {
+          "role": "claim",
+          "required": true,
+          "types": [
+            "urn:usl:context-remediation:Claim"
+          ],
+          "metadata": []
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:context-remediation:supportsDesign",
+      "allowExtraRoles": false,
+      "roles": [
+        {
+          "role": "claim",
+          "required": true,
+          "types": [
+            "urn:usl:context-remediation:Claim"
+          ],
+          "metadata": []
+        },
+        {
+          "role": "solution",
+          "required": true,
+          "types": [
+            "urn:usl:context-remediation:Solution"
+          ],
+          "metadata": []
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:context-remediation:addresses",
+      "allowExtraRoles": false,
+      "roles": [
+        {
+          "role": "solution",
+          "required": true,
+          "types": [
+            "urn:usl:context-remediation:Solution"
+          ],
+          "metadata": []
+        },
+        {
+          "role": "finding",
+          "required": true,
+          "types": [
+            "urn:usl:context-remediation:Finding"
+          ],
+          "metadata": []
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:context-remediation:implementedBy",
+      "allowExtraRoles": false,
+      "roles": [
+        {
+          "role": "solution",
+          "required": true,
+          "types": [
+            "urn:usl:context-remediation:Solution"
+          ],
+          "metadata": []
+        },
+        {
+          "role": "artifact",
+          "required": true,
+          "types": [
+            "urn:usl:context-remediation:Artifact"
+          ],
+          "metadata": []
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:context-remediation:checkedBy",
+      "allowExtraRoles": false,
+      "roles": [
+        {
+          "role": "solution",
+          "required": true,
+          "types": [
+            "urn:usl:context-remediation:Solution"
+          ],
+          "metadata": []
+        },
+        {
+          "role": "test",
+          "required": true,
+          "types": [
+            "urn:usl:context-remediation:AcceptanceCase"
+          ],
+          "metadata": []
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:context-remediation:implementsPaper",
+      "allowExtraRoles": false,
+      "roles": [
+        {
+          "role": "repository",
+          "required": true,
+          "types": [
+            "urn:usl:context-remediation:Repository"
+          ],
+          "metadata": []
+        },
+        {
+          "role": "paper",
+          "required": true,
+          "types": [
+            "urn:usl:context-remediation:Paper"
+          ],
+          "metadata": []
+        }
+      ]
+    },
+    {
+      "id": "urn:usl:context-remediation:governsEvidence",
+      "allowExtraRoles": false,
+      "roles": [
+        {
+          "role": "claim",
+          "required": true,
+          "types": [
+            "urn:usl:context-remediation:Claim"
+          ],
+          "metadata": []
+        },
+        {
+          "role": "work",
+          "required": true,
+          "types": [
+            "urn:usl:context-remediation:Activity"
+          ],
+          "metadata": []
+        }
+      ]
+    }
+  ]
+}
