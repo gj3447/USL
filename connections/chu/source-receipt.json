@@ -1,6 +1,6 @@
 {
   "schema": "usl-repository-connection-observation/v1",
-  "observedAt": "2026-11-21T17:11:45.080828Z",
+  "observedAt": "2026-11-21T22:51:54.130179Z",
   "repositories": [
     {
       "id": 1394029753,
@@ -9,11 +9,11 @@
       "url": "https://github.com/gj3447/CHU",
       "defaultBranch": "main",
       "snapshot": {
-        "commit": "847525c1db46bbadbbfb62fa6ce9f4e518689692",
-        "commitUrl": "https://github.com/gj3447/CHU/commit/847525c1db46bbadbbfb62fa6ce9f4e518689692",
-        "committedAt": "2026-11-21T17:04:33Z",
-        "subject": "Correct the CHU scope wording in the repository split record",
-        "localHeadAtObservation": "847525c1db46bbadbbfb62fa6ce9f4e518689692",
+        "commit": "0871ce080dc2740b140dfe0d5b131682388f2faf",
+        "commitUrl": "https://github.com/gj3447/CHU/commit/0871ce080dc2740b140dfe0d5b131682388f2faf",
+        "committedAt": "2026-11-21T22:40:49Z",
+        "subject": "Fix defects an independent review found in the OS-path handoff",
+        "localHeadAtObservation": "0871ce080dc2740b140dfe0d5b131682388f2faf",
         "localBranchAtObservation": "main",
         "presentOnOriginAtObservation": true
       }
@@ -25,11 +25,11 @@
       "url": "https://github.com/gj3447/CHU_OS",
       "defaultBranch": "main",
       "snapshot": {
-        "commit": "180293ee7c07bd038e346ef084f78265ddf9467d",
-        "commitUrl": "https://github.com/gj3447/CHU_OS/commit/180293ee7c07bd038e346ef084f78265ddf9467d",
-        "committedAt": "2026-11-21T10:17:05Z",
-        "subject": "plan(workflow): reconcile successful native worker qualification",
-        "localHeadAtObservation": "180293ee7c07bd038e346ef084f78265ddf9467d",
+        "commit": "61990a0cc48533fc1f4c790c5530b339576750d9",
+        "commitUrl": "https://github.com/gj3447/CHU_OS/commit/61990a0cc48533fc1f4c790c5530b339576750d9",
+        "committedAt": "2026-11-21T22:45:21Z",
+        "subject": "Refuse a pin refresh outside the merge of that exact upstream revision",
+        "localHeadAtObservation": "61990a0cc48533fc1f4c790c5530b339576750d9",
         "localBranchAtObservation": "feat/systemd-job-executor",
         "presentOnOriginAtObservation": true
       }
@@ -57,11 +57,11 @@
       "url": "https://github.com/gj3447/USL",
       "defaultBranch": "master",
       "snapshot": {
-        "commit": "f059f980b8a12d752d42f7b0acb3f238172fef30",
-        "commitUrl": "https://github.com/gj3447/USL/commit/f059f980b8a12d752d42f7b0acb3f238172fef30",
-        "committedAt": "2026-11-19T18:02:35Z",
-        "subject": "Add researched context preparation, target priority and receiver cache",
-        "localHeadAtObservation": "f059f980b8a12d752d42f7b0acb3f238172fef30",
+        "commit": "40ab9c22fc605c84c085cc3f873105a4cd5dd815",
+        "commitUrl": "https://github.com/gj3447/USL/commit/40ab9c22fc605c84c085cc3f873105a4cd5dd815",
+        "committedAt": "2026-11-21T17:12:08Z",
+        "subject": "Re-pin the CHU connection and bind OS resources to CHU_OS",
+        "localHeadAtObservation": "40ab9c22fc605c84c085cc3f873105a4cd5dd815",
         "localBranchAtObservation": "master",
         "presentOnOriginAtObservation": false
       }
@@ -74,10 +74,10 @@
       "resource": "chu:ecosystem",
       "repository": "gj3447/CHU",
       "path": "ECOSYSTEM.md",
-      "bytes": 4899,
-      "sha256": "sha256:1deb427874c830a33566f1f980b5343ac5e94ef567dac3f12ab3f4b47ed806d7",
-      "githubBlobSha": "d712fe444bffef446a33af5cbecd71772f6b146b",
-      "githubContentsApi": "https://api.github.com/repos/gj3447/CHU/contents/ECOSYSTEM.md?ref=847525c1db46bbadbbfb62fa6ce9f4e518689692",
+      "bytes": 4985,
+      "sha256": "sha256:f0804d45faaaa4e7a84da3d0cb806c8dbed9d661be4b43c926c3b9c1ad2e2748",
+      "githubBlobSha": "b1d242da4eb42bd65b881da752466f353b511ab0",
+      "githubContentsApi": "https://api.github.com/repos/gj3447/CHU/contents/ECOSYSTEM.md?ref=0871ce080dc2740b140dfe0d5b131682388f2faf",
       "verifiedBy": "GITHUB_CONTENTS_API_BYTES",
       "worktreeMatchedAtObservation": true
     },
@@ -88,7 +88,7 @@
       "bytes": 6999,
       "sha256": "sha256:f9f5dbb7cf5133eb6917e0c1ca63ba2720e5f8cd7c1e15a8927476e10a0c864d",
       "githubBlobSha": "8ec0f0158c4f0d0e09e2df19945c0a65fe76c14e",
-      "githubContentsApi": "https://api.github.com/repos/gj3447/CHU/contents/canon/AI_NATIVE_THREE_PRINCIPLES.md?ref=847525c1db46bbadbbfb62fa6ce9f4e518689692",
+      "githubContentsApi": "https://api.github.com/repos/gj3447/CHU/contents/canon/AI_NATIVE_THREE_PRINCIPLES.md?ref=0871ce080dc2740b140dfe0d5b131682388f2faf",
       "verifiedBy": "GITHUB_CONTENTS_API_BYTES",
       "worktreeMatchedAtObservation": true
     },
@@ -96,10 +96,10 @@
       "resource": "chu:why-hypergraph",
       "repository": "gj3447/CHU",
       "path": "WHY_HYPERGRAPH.md",
-      "bytes": 7784,
-      "sha256": "sha256:84ddaa2283994fef20793e856c9bccebf4c29318245249f2a9ccb3ee7c63803a",
-      "githubBlobSha": "904a2543282b22a62dae3d3fcc01b17a603eb55f",
-      "githubContentsApi": "https://api.github.com/repos/gj3447/CHU/contents/WHY_HYPERGRAPH.md?ref=847525c1db46bbadbbfb62fa6ce9f4e518689692",
+      "bytes": 7827,
+      "sha256": "sha256:545fdb6b48e1bc245ea174bd037d12116bd4b79c4d114d91ecbf3e18dfd53eed",
+      "githubBlobSha": "78c8d10200085fe7cf6db4086d475f448657e848",
+      "githubContentsApi": "https://api.github.com/repos/gj3447/CHU/contents/WHY_HYPERGRAPH.md?ref=0871ce080dc2740b140dfe0d5b131682388f2faf",
       "verifiedBy": "GITHUB_CONTENTS_API_BYTES",
       "worktreeMatchedAtObservation": true
     },
@@ -110,7 +110,7 @@
       "bytes": 160673,
       "sha256": "sha256:e7be9782bc7418a17f21e24578f10b47793a98b3f564c75e3c4ef8fbed0fd00d",
       "githubBlobSha": "aa67058dba2d68bc2fe0b2624c21c2a442b7e23c",
-      "githubContentsApi": "https://api.github.com/repos/gj3447/CHU_OS/contents/plan/chu_os_plan.graph.json?ref=180293ee7c07bd038e346ef084f78265ddf9467d",
+      "githubContentsApi": "https://api.github.com/repos/gj3447/CHU_OS/contents/plan/chu_os_plan.graph.json?ref=61990a0cc48533fc1f4c790c5530b339576750d9",
       "verifiedBy": "GITHUB_CONTENTS_API_BYTES",
       "worktreeMatchedAtObservation": true
     },
@@ -121,7 +121,7 @@
       "bytes": 11723,
       "sha256": "sha256:2a9cf6cff37132b05e202d57bba5bb85824a05dd2f53efbddd4e980ed6f13b91",
       "githubBlobSha": "c8a10f79f08c096f3443c2a9048efd78a21b4a34",
-      "githubContentsApi": "https://api.github.com/repos/gj3447/CHU/contents/lean/CHU_WolframRewrite.lean?ref=847525c1db46bbadbbfb62fa6ce9f4e518689692",
+      "githubContentsApi": "https://api.github.com/repos/gj3447/CHU/contents/lean/CHU_WolframRewrite.lean?ref=0871ce080dc2740b140dfe0d5b131682388f2faf",
       "verifiedBy": "GITHUB_CONTENTS_API_BYTES",
       "worktreeMatchedAtObservation": true
     },
@@ -132,7 +132,7 @@
       "bytes": 259,
       "sha256": "sha256:e027dd0241c2385e17af178d8db8b86756bb95dbe063c1989fbe2d0ded68696e",
       "githubBlobSha": "42854c748e12b9e56ffcfa1691ce3998349f4250",
-      "githubContentsApi": "https://api.github.com/repos/gj3447/CHU_OS/contents/chu_core_prototype/chu_core.rs?ref=180293ee7c07bd038e346ef084f78265ddf9467d",
+      "githubContentsApi": "https://api.github.com/repos/gj3447/CHU_OS/contents/chu_core_prototype/chu_core.rs?ref=61990a0cc48533fc1f4c790c5530b339576750d9",
       "verifiedBy": "GITHUB_CONTENTS_API_BYTES",
       "worktreeMatchedAtObservation": true
     },

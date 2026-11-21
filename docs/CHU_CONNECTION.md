@@ -73,8 +73,9 @@ npm run example:chu
 `chu:*`·`hswm:*`·`usl:*` 파일 ID는 이 연결의 탐색 ID다. 기존 `connections/hswm/`의 `hswm:*` ID와 겹치지 않는다.
 파일은 GitHub Contents API에서 고정 commit의 바이트를 받아 로컬 파일과 비교했고, SHA-256은
 [bindings.json](../connections/chu/bindings.json)과 [조회 기록](../connections/chu/source-receipt.json)에 있다.
-고정 commit(2026-11-21 재고정): CHU `847525c`, CHU_OS `180293e`, HSWM `c3eccdb`, USL `f059f98`.
-USL `f059f98`은 관측 시점에 origin에 없어 USL 파일 2개는 로컬 Git 객체로만 대조했다.
+고정 commit(2026-11-21 재고정, 같은 날 CHU의 OS 경로 정리 뒤 다시 고정): CHU `0871ce0`, CHU_OS `61990a0`, HSWM `c3eccdb`, USL `40ab9c2`.
+CHU는 이 정리로 `os/`·`plan/`을 제거했고 `chu:os-plan`·`chu:kernel-prototype`은 이미 CHU_OS에 결속돼 있어 결속 대상은 바뀌지 않았다.
+USL `40ab9c2`는 관측 시점에 origin에 없어 USL 파일 2개는 로컬 Git 객체로만 대조했다. 나머지 9개는 GitHub contents API 바이트와 대조했다.
 CHU_OS는 `feat/systemd-job-executor`의 판본이며 작업계획 파일이 자주 바뀌므로 `SELECTED_CONTENT_DRIFT`가 다시 날 수 있다.
 
 ## 이동·변경 시
