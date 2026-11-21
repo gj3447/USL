@@ -3,6 +3,7 @@
   "bindings": "bindings.json",
   "workspaces": {
     "chu": "../../../CHU",
+    "chu_os": "../../../CHU_OS",
     "hswm": "../../../HSWM",
     "usl": "../.."
   },

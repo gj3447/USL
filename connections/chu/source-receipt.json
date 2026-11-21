@@ -1,6 +1,6 @@
 {
   "schema": "usl-repository-connection-observation/v1",
-  "observedAt": "2026-09-29T03:45:47.010097Z",
+  "observedAt": "2026-11-21T17:11:45.080828Z",
   "repositories": [
     {
       "id": 1394029753,
@@ -9,11 +9,29 @@
       "url": "https://github.com/gj3447/CHU",
       "defaultBranch": "main",
       "snapshot": {
-        "commit": "6161702364d24f502d4905340753d4da38281917",
-        "commitUrl": "https://github.com/gj3447/CHU/commit/6161702364d24f502d4905340753d4da38281917",
-        "committedAt": "2026-09-29T03:45:04Z",
-        "subject": "journal: record 2026-09-29 session as a PROV-O graph",
-        "localHeadAtObservation": "6161702364d24f502d4905340753d4da38281917"
+        "commit": "847525c1db46bbadbbfb62fa6ce9f4e518689692",
+        "commitUrl": "https://github.com/gj3447/CHU/commit/847525c1db46bbadbbfb62fa6ce9f4e518689692",
+        "committedAt": "2026-11-21T17:04:33Z",
+        "subject": "Correct the CHU scope wording in the repository split record",
+        "localHeadAtObservation": "847525c1db46bbadbbfb62fa6ce9f4e518689692",
+        "localBranchAtObservation": "main",
+        "presentOnOriginAtObservation": true
+      }
+    },
+    {
+      "id": 1414944916,
+      "nodeId": "R_kgDOVFZYlA",
+      "fullName": "gj3447/CHU_OS",
+      "url": "https://github.com/gj3447/CHU_OS",
+      "defaultBranch": "main",
+      "snapshot": {
+        "commit": "180293ee7c07bd038e346ef084f78265ddf9467d",
+        "commitUrl": "https://github.com/gj3447/CHU_OS/commit/180293ee7c07bd038e346ef084f78265ddf9467d",
+        "committedAt": "2026-11-21T10:17:05Z",
+        "subject": "plan(workflow): reconcile successful native worker qualification",
+        "localHeadAtObservation": "180293ee7c07bd038e346ef084f78265ddf9467d",
+        "localBranchAtObservation": "feat/systemd-job-executor",
+        "presentOnOriginAtObservation": true
       }
     },
     {
@@ -23,11 +41,13 @@
       "url": "https://github.com/gj3447/HSWM",
       "defaultBranch": "main",
       "snapshot": {
-        "commit": "f5f252bf357fdddbc04d294b7dc490df56a38829",
-        "commitUrl": "https://github.com/gj3447/HSWM/commit/f5f252bf357fdddbc04d294b7dc490df56a38829",
-        "committedAt": "2026-09-29T01:19:33Z",
-        "subject": "docs: link HSWM to the CHU · USL ecosystem",
-        "localHeadAtObservation": "f5f252bf357fdddbc04d294b7dc490df56a38829"
+        "commit": "c3eccdb34bd2c4fe4843301b74f75acd933868bf",
+        "commitUrl": "https://github.com/gj3447/HSWM/commit/c3eccdb34bd2c4fe4843301b74f75acd933868bf",
+        "committedAt": "2026-11-15T15:07:11Z",
+        "subject": "Evaluate compact evidence repair v2 and retain the negative result",
+        "localHeadAtObservation": "c3eccdb34bd2c4fe4843301b74f75acd933868bf",
+        "localBranchAtObservation": "main",
+        "presentOnOriginAtObservation": true
       }
     },
     {
@@ -37,55 +57,61 @@
       "url": "https://github.com/gj3447/USL",
       "defaultBranch": "master",
       "snapshot": {
-        "commit": "e537d7c7967a6212810bbdb06cc451998d60edd8",
-        "commitUrl": "https://github.com/gj3447/USL/commit/e537d7c7967a6212810bbdb06cc451998d60edd8",
-        "committedAt": "2026-09-29T03:33:36Z",
-        "subject": "docs: complete HSWM policy rollout across all 86 repositories",
-        "localHeadAtObservation": "e537d7c7967a6212810bbdb06cc451998d60edd8"
+        "commit": "f059f980b8a12d752d42f7b0acb3f238172fef30",
+        "commitUrl": "https://github.com/gj3447/USL/commit/f059f980b8a12d752d42f7b0acb3f238172fef30",
+        "committedAt": "2026-11-19T18:02:35Z",
+        "subject": "Add researched context preparation, target priority and receiver cache",
+        "localHeadAtObservation": "f059f980b8a12d752d42f7b0acb3f238172fef30",
+        "localBranchAtObservation": "master",
+        "presentOnOriginAtObservation": false
       }
     }
   ],
-  "verification": "GITHUB_CONTENTS_API_BYTES_COMPARED_WITH_SELECTED_LOCAL_FILES",
+  "verification": "GITHUB_CONTENTS_API_BYTES_COMPARED_WITH_SELECTED_LOCAL_FILES_WHERE_SNAPSHOT_IS_ON_ORIGIN; OTHERWISE_LOCAL_GIT_OBJECT_ONLY",
   "scope": "SELECTED_FILES_ONLY; HOST_REPORTED_NOT_SIGNED; NO_RUNTIME_OR_EFFICACY_PROOF",
   "artifacts": [
     {
       "resource": "chu:ecosystem",
       "repository": "gj3447/CHU",
       "path": "ECOSYSTEM.md",
-      "bytes": 3947,
-      "sha256": "sha256:a876163f28dbcfc02e9dcf097916986b917234f22c705ae3598114beaf4ad36f",
-      "githubBlobSha": "76a563dea91c2eeffe90810039a5953d4f9a3de5",
-      "githubContentsApi": "https://api.github.com/repos/gj3447/CHU/contents/ECOSYSTEM.md?ref=6161702364d24f502d4905340753d4da38281917",
+      "bytes": 4899,
+      "sha256": "sha256:1deb427874c830a33566f1f980b5343ac5e94ef567dac3f12ab3f4b47ed806d7",
+      "githubBlobSha": "d712fe444bffef446a33af5cbecd71772f6b146b",
+      "githubContentsApi": "https://api.github.com/repos/gj3447/CHU/contents/ECOSYSTEM.md?ref=847525c1db46bbadbbfb62fa6ce9f4e518689692",
+      "verifiedBy": "GITHUB_CONTENTS_API_BYTES",
       "worktreeMatchedAtObservation": true
     },
     {
       "resource": "chu:three-principles",
       "repository": "gj3447/CHU",
       "path": "canon/AI_NATIVE_THREE_PRINCIPLES.md",
-      "bytes": 4801,
-      "sha256": "sha256:20b5a7b3082c7fed355bc920f7628b6841c932ea0d0c1f8beaf25f6b383e44b6",
-      "githubBlobSha": "f56d731f34bed2db358af64fee06bf436eb09387",
-      "githubContentsApi": "https://api.github.com/repos/gj3447/CHU/contents/canon/AI_NATIVE_THREE_PRINCIPLES.md?ref=6161702364d24f502d4905340753d4da38281917",
+      "bytes": 6999,
+      "sha256": "sha256:f9f5dbb7cf5133eb6917e0c1ca63ba2720e5f8cd7c1e15a8927476e10a0c864d",
+      "githubBlobSha": "8ec0f0158c4f0d0e09e2df19945c0a65fe76c14e",
+      "githubContentsApi": "https://api.github.com/repos/gj3447/CHU/contents/canon/AI_NATIVE_THREE_PRINCIPLES.md?ref=847525c1db46bbadbbfb62fa6ce9f4e518689692",
+      "verifiedBy": "GITHUB_CONTENTS_API_BYTES",
       "worktreeMatchedAtObservation": true
     },
     {
       "resource": "chu:why-hypergraph",
       "repository": "gj3447/CHU",
       "path": "WHY_HYPERGRAPH.md",
-      "bytes": 7606,
-      "sha256": "sha256:81afdd642ef6282f610552739b1e7bb87e4a1335fd0d676c6039d1173d47670a",
-      "githubBlobSha": "5d2794ff38aa5ab06dfc98663f6debefde70a440",
-      "githubContentsApi": "https://api.github.com/repos/gj3447/CHU/contents/WHY_HYPERGRAPH.md?ref=6161702364d24f502d4905340753d4da38281917",
+      "bytes": 7784,
+      "sha256": "sha256:84ddaa2283994fef20793e856c9bccebf4c29318245249f2a9ccb3ee7c63803a",
+      "githubBlobSha": "904a2543282b22a62dae3d3fcc01b17a603eb55f",
+      "githubContentsApi": "https://api.github.com/repos/gj3447/CHU/contents/WHY_HYPERGRAPH.md?ref=847525c1db46bbadbbfb62fa6ce9f4e518689692",
+      "verifiedBy": "GITHUB_CONTENTS_API_BYTES",
       "worktreeMatchedAtObservation": true
     },
     {
       "resource": "chu:os-plan",
-      "repository": "gj3447/CHU",
+      "repository": "gj3447/CHU_OS",
       "path": "plan/chu_os_plan.graph.json",
-      "bytes": 13803,
-      "sha256": "sha256:72bb7f7012b55f17245dc613085892a3240b95637017df53afc625588e2c5417",
-      "githubBlobSha": "f921593d714f6954f15d347e24588e663df44c5a",
-      "githubContentsApi": "https://api.github.com/repos/gj3447/CHU/contents/plan/chu_os_plan.graph.json?ref=6161702364d24f502d4905340753d4da38281917",
+      "bytes": 160673,
+      "sha256": "sha256:e7be9782bc7418a17f21e24578f10b47793a98b3f564c75e3c4ef8fbed0fd00d",
+      "githubBlobSha": "aa67058dba2d68bc2fe0b2624c21c2a442b7e23c",
+      "githubContentsApi": "https://api.github.com/repos/gj3447/CHU_OS/contents/plan/chu_os_plan.graph.json?ref=180293ee7c07bd038e346ef084f78265ddf9467d",
+      "verifiedBy": "GITHUB_CONTENTS_API_BYTES",
       "worktreeMatchedAtObservation": true
     },
     {
@@ -95,17 +121,19 @@
       "bytes": 11723,
       "sha256": "sha256:2a9cf6cff37132b05e202d57bba5bb85824a05dd2f53efbddd4e980ed6f13b91",
       "githubBlobSha": "c8a10f79f08c096f3443c2a9048efd78a21b4a34",
-      "githubContentsApi": "https://api.github.com/repos/gj3447/CHU/contents/lean/CHU_WolframRewrite.lean?ref=6161702364d24f502d4905340753d4da38281917",
+      "githubContentsApi": "https://api.github.com/repos/gj3447/CHU/contents/lean/CHU_WolframRewrite.lean?ref=847525c1db46bbadbbfb62fa6ce9f4e518689692",
+      "verifiedBy": "GITHUB_CONTENTS_API_BYTES",
       "worktreeMatchedAtObservation": true
     },
     {
       "resource": "chu:kernel-prototype",
-      "repository": "gj3447/CHU",
+      "repository": "gj3447/CHU_OS",
       "path": "chu_core_prototype/chu_core.rs",
-      "bytes": 24845,
-      "sha256": "sha256:5f2300f640eec6832cc0f883bdf9b7cee599150555586bcaad806532414ae3c4",
-      "githubBlobSha": "2a58fa979e20c3536c085aaa0a5e7f04eb4cf07b",
-      "githubContentsApi": "https://api.github.com/repos/gj3447/CHU/contents/chu_core_prototype/chu_core.rs?ref=6161702364d24f502d4905340753d4da38281917",
+      "bytes": 259,
+      "sha256": "sha256:e027dd0241c2385e17af178d8db8b86756bb95dbe063c1989fbe2d0ded68696e",
+      "githubBlobSha": "42854c748e12b9e56ffcfa1691ce3998349f4250",
+      "githubContentsApi": "https://api.github.com/repos/gj3447/CHU_OS/contents/chu_core_prototype/chu_core.rs?ref=180293ee7c07bd038e346ef084f78265ddf9467d",
+      "verifiedBy": "GITHUB_CONTENTS_API_BYTES",
       "worktreeMatchedAtObservation": true
     },
     {
@@ -115,7 +143,8 @@
       "bytes": 5153,
       "sha256": "sha256:713396619020c3142a9866a6aa03bc88152aa26e5d3a6403102be5b80dcab6e3",
       "githubBlobSha": "a0ea76631ad144efe948b1edddae3b4d59ca2e12",
-      "githubContentsApi": "https://api.github.com/repos/gj3447/HSWM/contents/docs/canon/USER_PRIMARY_CHU_HSWM_SOFTWARE_SCOPE_2026-09-27.md?ref=f5f252bf357fdddbc04d294b7dc490df56a38829",
+      "githubContentsApi": "https://api.github.com/repos/gj3447/HSWM/contents/docs/canon/USER_PRIMARY_CHU_HSWM_SOFTWARE_SCOPE_2026-09-27.md?ref=c3eccdb34bd2c4fe4843301b74f75acd933868bf",
+      "verifiedBy": "GITHUB_CONTENTS_API_BYTES",
       "worktreeMatchedAtObservation": true
     },
     {
@@ -125,7 +154,8 @@
       "bytes": 11176,
       "sha256": "sha256:e2a8b56b6810824e4e2c5efe21cb015fd6f8eb7be9c864e04e5714acdbee9545",
       "githubBlobSha": "5b58218623b955a178a109346ce9fb1fea02ea86",
-      "githubContentsApi": "https://api.github.com/repos/gj3447/HSWM/contents/docs/research/HSWM_THREE_PHILOSOPHIES_LEAN_2026-09-27.md?ref=f5f252bf357fdddbc04d294b7dc490df56a38829",
+      "githubContentsApi": "https://api.github.com/repos/gj3447/HSWM/contents/docs/research/HSWM_THREE_PHILOSOPHIES_LEAN_2026-09-27.md?ref=c3eccdb34bd2c4fe4843301b74f75acd933868bf",
+      "verifiedBy": "GITHUB_CONTENTS_API_BYTES",
       "worktreeMatchedAtObservation": true
     },
     {
@@ -135,27 +165,30 @@
       "bytes": 8904,
       "sha256": "sha256:0bef96e6e99f9e125ea158bf9e09cf7ecbb976cec1b95d83c485ff9a633c04ea",
       "githubBlobSha": "0f3d47438f20dd0a22dcc902ed7092dcf167199a",
-      "githubContentsApi": "https://api.github.com/repos/gj3447/HSWM/contents/formal/HSWMSemanticSoftware.lean?ref=f5f252bf357fdddbc04d294b7dc490df56a38829",
+      "githubContentsApi": "https://api.github.com/repos/gj3447/HSWM/contents/formal/HSWMSemanticSoftware.lean?ref=c3eccdb34bd2c4fe4843301b74f75acd933868bf",
+      "verifiedBy": "GITHUB_CONTENTS_API_BYTES",
       "worktreeMatchedAtObservation": true
     },
     {
       "resource": "usl:resource-graph-spec",
       "repository": "gj3447/USL",
       "path": "docs/RESOURCE_GRAPH.md",
-      "bytes": 5483,
-      "sha256": "sha256:cf27abde9e86a9a20988695b25965215123888c5b4f2e2a42e90acb6fe5949f6",
-      "githubBlobSha": "a601fe429a443d1a8c45a37459281ba71df1bd5c",
-      "githubContentsApi": "https://api.github.com/repos/gj3447/USL/contents/docs/RESOURCE_GRAPH.md?ref=e537d7c7967a6212810bbdb06cc451998d60edd8",
+      "bytes": 6410,
+      "sha256": "sha256:b83eebad627835256ece43570561bc3806b33dc4e091a570b8388f52c6efcde0",
+      "githubBlobSha": "709e830f4a5d90303434e17c0f0392d674b052fd",
+      "githubContentsApi": null,
+      "verifiedBy": "LOCAL_GIT_OBJECT_ONLY",
       "worktreeMatchedAtObservation": true
     },
     {
       "resource": "usl:workspace-linking",
       "repository": "gj3447/USL",
       "path": "docs/WORKSPACE_LINKING.md",
-      "bytes": 11116,
-      "sha256": "sha256:9a05b3e307f43d177f13e790aafe32281087bcb70e94aae6907d1a4dc8d5d333",
-      "githubBlobSha": "4d879efabc5d70ce5ab748fc113fddded259f606",
-      "githubContentsApi": "https://api.github.com/repos/gj3447/USL/contents/docs/WORKSPACE_LINKING.md?ref=e537d7c7967a6212810bbdb06cc451998d60edd8",
+      "bytes": 11235,
+      "sha256": "sha256:2ba9b53fb1d01726746f4272e961988aab2774a6ef898a567200f64cf11db1e6",
+      "githubBlobSha": "19c95e5053d7b635e651bc34874409574a3d2d12",
+      "githubContentsApi": null,
+      "verifiedBy": "LOCAL_GIT_OBJECT_ONLY",
       "worktreeMatchedAtObservation": true
     }
   ]

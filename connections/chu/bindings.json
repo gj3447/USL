@@ -21,7 +21,31 @@
           "id": "chu-repository-snapshot",
           "relation": "snapshot",
           "kind": "locator",
-          "locator": "git://github.com/gj3447/CHU@6161702364d24f502d4905340753d4da38281917"
+          "locator": "git://github.com/gj3447/CHU@847525c1db46bbadbbfb62fa6ce9f4e518689692"
+        }
+      ]
+    },
+    {
+      "id": "github:repo:1414944916",
+      "representations": [
+        {
+          "id": "chu-os-repository-local",
+          "relation": "working-copy",
+          "kind": "workspace",
+          "workspace": "chu_os",
+          "path": "."
+        },
+        {
+          "id": "chu-os-repository-github",
+          "relation": "documentation",
+          "kind": "locator",
+          "locator": "https://github.com/gj3447/CHU_OS"
+        },
+        {
+          "id": "chu-os-repository-snapshot",
+          "relation": "snapshot",
+          "kind": "locator",
+          "locator": "git://github.com/gj3447/CHU_OS@180293ee7c07bd038e346ef084f78265ddf9467d"
         }
       ]
     },
@@ -45,7 +69,7 @@
           "id": "hswm-repository-snapshot",
           "relation": "snapshot",
           "kind": "locator",
-          "locator": "git://github.com/gj3447/HSWM@f5f252bf357fdddbc04d294b7dc490df56a38829"
+          "locator": "git://github.com/gj3447/HSWM@c3eccdb34bd2c4fe4843301b74f75acd933868bf"
         }
       ]
     },
@@ -69,7 +93,7 @@
           "id": "usl-repository-snapshot",
           "relation": "snapshot",
           "kind": "locator",
-          "locator": "git://github.com/gj3447/USL@e537d7c7967a6212810bbdb06cc451998d60edd8"
+          "locator": "git://github.com/gj3447/USL@f059f980b8a12d752d42f7b0acb3f238172fef30"
         }
       ]
     },
@@ -82,20 +106,20 @@
           "kind": "workspace",
           "workspace": "chu",
           "path": "ECOSYSTEM.md",
-          "digest": "sha256:a876163f28dbcfc02e9dcf097916986b917234f22c705ae3598114beaf4ad36f"
+          "digest": "sha256:1deb427874c830a33566f1f980b5343ac5e94ef567dac3f12ab3f4b47ed806d7"
         },
         {
           "id": "ecosystem-snapshot",
           "relation": "snapshot",
           "kind": "locator",
-          "locator": "git://github.com/gj3447/CHU@6161702364d24f502d4905340753d4da38281917:ECOSYSTEM.md",
-          "digest": "sha256:a876163f28dbcfc02e9dcf097916986b917234f22c705ae3598114beaf4ad36f"
+          "locator": "git://github.com/gj3447/CHU@847525c1db46bbadbbfb62fa6ce9f4e518689692:ECOSYSTEM.md",
+          "digest": "sha256:1deb427874c830a33566f1f980b5343ac5e94ef567dac3f12ab3f4b47ed806d7"
         },
         {
           "id": "ecosystem-github",
           "relation": "documentation",
           "kind": "locator",
-          "locator": "https://github.com/gj3447/CHU/blob/6161702364d24f502d4905340753d4da38281917/ECOSYSTEM.md"
+          "locator": "https://github.com/gj3447/CHU/blob/847525c1db46bbadbbfb62fa6ce9f4e518689692/ECOSYSTEM.md"
         }
       ]
     },
@@ -108,20 +132,20 @@
           "kind": "workspace",
           "workspace": "chu",
           "path": "canon/AI_NATIVE_THREE_PRINCIPLES.md",
-          "digest": "sha256:20b5a7b3082c7fed355bc920f7628b6841c932ea0d0c1f8beaf25f6b383e44b6"
+          "digest": "sha256:f9f5dbb7cf5133eb6917e0c1ca63ba2720e5f8cd7c1e15a8927476e10a0c864d"
         },
         {
           "id": "three-principles-snapshot",
           "relation": "snapshot",
           "kind": "locator",
-          "locator": "git://github.com/gj3447/CHU@6161702364d24f502d4905340753d4da38281917:canon/AI_NATIVE_THREE_PRINCIPLES.md",
-          "digest": "sha256:20b5a7b3082c7fed355bc920f7628b6841c932ea0d0c1f8beaf25f6b383e44b6"
+          "locator": "git://github.com/gj3447/CHU@847525c1db46bbadbbfb62fa6ce9f4e518689692:canon/AI_NATIVE_THREE_PRINCIPLES.md",
+          "digest": "sha256:f9f5dbb7cf5133eb6917e0c1ca63ba2720e5f8cd7c1e15a8927476e10a0c864d"
         },
         {
           "id": "three-principles-github",
           "relation": "documentation",
           "kind": "locator",
-          "locator": "https://github.com/gj3447/CHU/blob/6161702364d24f502d4905340753d4da38281917/canon/AI_NATIVE_THREE_PRINCIPLES.md"
+          "locator": "https://github.com/gj3447/CHU/blob/847525c1db46bbadbbfb62fa6ce9f4e518689692/canon/AI_NATIVE_THREE_PRINCIPLES.md"
         }
       ]
     },
@@ -134,20 +158,20 @@
           "kind": "workspace",
           "workspace": "chu",
           "path": "WHY_HYPERGRAPH.md",
-          "digest": "sha256:81afdd642ef6282f610552739b1e7bb87e4a1335fd0d676c6039d1173d47670a"
+          "digest": "sha256:84ddaa2283994fef20793e856c9bccebf4c29318245249f2a9ccb3ee7c63803a"
         },
         {
           "id": "why-hypergraph-snapshot",
           "relation": "snapshot",
           "kind": "locator",
-          "locator": "git://github.com/gj3447/CHU@6161702364d24f502d4905340753d4da38281917:WHY_HYPERGRAPH.md",
-          "digest": "sha256:81afdd642ef6282f610552739b1e7bb87e4a1335fd0d676c6039d1173d47670a"
+          "locator": "git://github.com/gj3447/CHU@847525c1db46bbadbbfb62fa6ce9f4e518689692:WHY_HYPERGRAPH.md",
+          "digest": "sha256:84ddaa2283994fef20793e856c9bccebf4c29318245249f2a9ccb3ee7c63803a"
         },
         {
           "id": "why-hypergraph-github",
           "relation": "documentation",
           "kind": "locator",
-          "locator": "https://github.com/gj3447/CHU/blob/6161702364d24f502d4905340753d4da38281917/WHY_HYPERGRAPH.md"
+          "locator": "https://github.com/gj3447/CHU/blob/847525c1db46bbadbbfb62fa6ce9f4e518689692/WHY_HYPERGRAPH.md"
         }
       ]
     },
@@ -158,22 +182,22 @@
           "id": "os-plan-local",
           "relation": "working-copy",
           "kind": "workspace",
-          "workspace": "chu",
+          "workspace": "chu_os",
           "path": "plan/chu_os_plan.graph.json",
-          "digest": "sha256:72bb7f7012b55f17245dc613085892a3240b95637017df53afc625588e2c5417"
+          "digest": "sha256:e7be9782bc7418a17f21e24578f10b47793a98b3f564c75e3c4ef8fbed0fd00d"
         },
         {
           "id": "os-plan-snapshot",
           "relation": "snapshot",
           "kind": "locator",
-          "locator": "git://github.com/gj3447/CHU@6161702364d24f502d4905340753d4da38281917:plan/chu_os_plan.graph.json",
-          "digest": "sha256:72bb7f7012b55f17245dc613085892a3240b95637017df53afc625588e2c5417"
+          "locator": "git://github.com/gj3447/CHU_OS@180293ee7c07bd038e346ef084f78265ddf9467d:plan/chu_os_plan.graph.json",
+          "digest": "sha256:e7be9782bc7418a17f21e24578f10b47793a98b3f564c75e3c4ef8fbed0fd00d"
         },
         {
           "id": "os-plan-github",
           "relation": "documentation",
           "kind": "locator",
-          "locator": "https://github.com/gj3447/CHU/blob/6161702364d24f502d4905340753d4da38281917/plan/chu_os_plan.graph.json"
+          "locator": "https://github.com/gj3447/CHU_OS/blob/180293ee7c07bd038e346ef084f78265ddf9467d/plan/chu_os_plan.graph.json"
         }
       ]
     },
@@ -192,14 +216,14 @@
           "id": "rewrite-model-snapshot",
           "relation": "snapshot",
           "kind": "locator",
-          "locator": "git://github.com/gj3447/CHU@6161702364d24f502d4905340753d4da38281917:lean/CHU_WolframRewrite.lean",
+          "locator": "git://github.com/gj3447/CHU@847525c1db46bbadbbfb62fa6ce9f4e518689692:lean/CHU_WolframRewrite.lean",
           "digest": "sha256:2a9cf6cff37132b05e202d57bba5bb85824a05dd2f53efbddd4e980ed6f13b91"
         },
         {
           "id": "rewrite-model-github",
           "relation": "documentation",
           "kind": "locator",
-          "locator": "https://github.com/gj3447/CHU/blob/6161702364d24f502d4905340753d4da38281917/lean/CHU_WolframRewrite.lean"
+          "locator": "https://github.com/gj3447/CHU/blob/847525c1db46bbadbbfb62fa6ce9f4e518689692/lean/CHU_WolframRewrite.lean"
         }
       ]
     },
@@ -210,22 +234,22 @@
           "id": "kernel-prototype-local",
           "relation": "working-copy",
           "kind": "workspace",
-          "workspace": "chu",
+          "workspace": "chu_os",
           "path": "chu_core_prototype/chu_core.rs",
-          "digest": "sha256:5f2300f640eec6832cc0f883bdf9b7cee599150555586bcaad806532414ae3c4"
+          "digest": "sha256:e027dd0241c2385e17af178d8db8b86756bb95dbe063c1989fbe2d0ded68696e"
         },
         {
           "id": "kernel-prototype-snapshot",
           "relation": "snapshot",
           "kind": "locator",
-          "locator": "git://github.com/gj3447/CHU@6161702364d24f502d4905340753d4da38281917:chu_core_prototype/chu_core.rs",
-          "digest": "sha256:5f2300f640eec6832cc0f883bdf9b7cee599150555586bcaad806532414ae3c4"
+          "locator": "git://github.com/gj3447/CHU_OS@180293ee7c07bd038e346ef084f78265ddf9467d:chu_core_prototype/chu_core.rs",
+          "digest": "sha256:e027dd0241c2385e17af178d8db8b86756bb95dbe063c1989fbe2d0ded68696e"
         },
         {
           "id": "kernel-prototype-github",
           "relation": "documentation",
           "kind": "locator",
-          "locator": "https://github.com/gj3447/CHU/blob/6161702364d24f502d4905340753d4da38281917/chu_core_prototype/chu_core.rs"
+          "locator": "https://github.com/gj3447/CHU_OS/blob/180293ee7c07bd038e346ef084f78265ddf9467d/chu_core_prototype/chu_core.rs"
         }
       ]
     },
@@ -244,14 +268,14 @@
           "id": "chu-scope-canon-snapshot",
           "relation": "snapshot",
           "kind": "locator",
-          "locator": "git://github.com/gj3447/HSWM@f5f252bf357fdddbc04d294b7dc490df56a38829:docs/canon/USER_PRIMARY_CHU_HSWM_SOFTWARE_SCOPE_2026-09-27.md",
+          "locator": "git://github.com/gj3447/HSWM@c3eccdb34bd2c4fe4843301b74f75acd933868bf:docs/canon/USER_PRIMARY_CHU_HSWM_SOFTWARE_SCOPE_2026-09-27.md",
           "digest": "sha256:713396619020c3142a9866a6aa03bc88152aa26e5d3a6403102be5b80dcab6e3"
         },
         {
           "id": "chu-scope-canon-github",
           "relation": "documentation",
           "kind": "locator",
-          "locator": "https://github.com/gj3447/HSWM/blob/f5f252bf357fdddbc04d294b7dc490df56a38829/docs/canon/USER_PRIMARY_CHU_HSWM_SOFTWARE_SCOPE_2026-09-27.md"
+          "locator": "https://github.com/gj3447/HSWM/blob/c3eccdb34bd2c4fe4843301b74f75acd933868bf/docs/canon/USER_PRIMARY_CHU_HSWM_SOFTWARE_SCOPE_2026-09-27.md"
         }
       ]
     },
@@ -270,14 +294,14 @@
           "id": "three-philosophies-snapshot",
           "relation": "snapshot",
           "kind": "locator",
-          "locator": "git://github.com/gj3447/HSWM@f5f252bf357fdddbc04d294b7dc490df56a38829:docs/research/HSWM_THREE_PHILOSOPHIES_LEAN_2026-09-27.md",
+          "locator": "git://github.com/gj3447/HSWM@c3eccdb34bd2c4fe4843301b74f75acd933868bf:docs/research/HSWM_THREE_PHILOSOPHIES_LEAN_2026-09-27.md",
           "digest": "sha256:e2a8b56b6810824e4e2c5efe21cb015fd6f8eb7be9c864e04e5714acdbee9545"
         },
         {
           "id": "three-philosophies-github",
           "relation": "documentation",
           "kind": "locator",
-          "locator": "https://github.com/gj3447/HSWM/blob/f5f252bf357fdddbc04d294b7dc490df56a38829/docs/research/HSWM_THREE_PHILOSOPHIES_LEAN_2026-09-27.md"
+          "locator": "https://github.com/gj3447/HSWM/blob/c3eccdb34bd2c4fe4843301b74f75acd933868bf/docs/research/HSWM_THREE_PHILOSOPHIES_LEAN_2026-09-27.md"
         }
       ]
     },
@@ -296,14 +320,14 @@
           "id": "semantic-software-model-snapshot",
           "relation": "snapshot",
           "kind": "locator",
-          "locator": "git://github.com/gj3447/HSWM@f5f252bf357fdddbc04d294b7dc490df56a38829:formal/HSWMSemanticSoftware.lean",
+          "locator": "git://github.com/gj3447/HSWM@c3eccdb34bd2c4fe4843301b74f75acd933868bf:formal/HSWMSemanticSoftware.lean",
           "digest": "sha256:0bef96e6e99f9e125ea158bf9e09cf7ecbb976cec1b95d83c485ff9a633c04ea"
         },
         {
           "id": "semantic-software-model-github",
           "relation": "documentation",
           "kind": "locator",
-          "locator": "https://github.com/gj3447/HSWM/blob/f5f252bf357fdddbc04d294b7dc490df56a38829/formal/HSWMSemanticSoftware.lean"
+          "locator": "https://github.com/gj3447/HSWM/blob/c3eccdb34bd2c4fe4843301b74f75acd933868bf/formal/HSWMSemanticSoftware.lean"
         }
       ]
     },
@@ -316,20 +340,20 @@
           "kind": "workspace",
           "workspace": "usl",
           "path": "docs/RESOURCE_GRAPH.md",
-          "digest": "sha256:cf27abde9e86a9a20988695b25965215123888c5b4f2e2a42e90acb6fe5949f6"
+          "digest": "sha256:b83eebad627835256ece43570561bc3806b33dc4e091a570b8388f52c6efcde0"
         },
         {
           "id": "resource-graph-spec-snapshot",
           "relation": "snapshot",
           "kind": "locator",
-          "locator": "git://github.com/gj3447/USL@e537d7c7967a6212810bbdb06cc451998d60edd8:docs/RESOURCE_GRAPH.md",
-          "digest": "sha256:cf27abde9e86a9a20988695b25965215123888c5b4f2e2a42e90acb6fe5949f6"
+          "locator": "git://github.com/gj3447/USL@f059f980b8a12d752d42f7b0acb3f238172fef30:docs/RESOURCE_GRAPH.md",
+          "digest": "sha256:b83eebad627835256ece43570561bc3806b33dc4e091a570b8388f52c6efcde0"
         },
         {
           "id": "resource-graph-spec-github",
           "relation": "documentation",
           "kind": "locator",
-          "locator": "https://github.com/gj3447/USL/blob/e537d7c7967a6212810bbdb06cc451998d60edd8/docs/RESOURCE_GRAPH.md"
+          "locator": "https://github.com/gj3447/USL/blob/f059f980b8a12d752d42f7b0acb3f238172fef30/docs/RESOURCE_GRAPH.md"
         }
       ]
     },
@@ -342,20 +366,20 @@
           "kind": "workspace",
           "workspace": "usl",
           "path": "docs/WORKSPACE_LINKING.md",
-          "digest": "sha256:9a05b3e307f43d177f13e790aafe32281087bcb70e94aae6907d1a4dc8d5d333"
+          "digest": "sha256:2ba9b53fb1d01726746f4272e961988aab2774a6ef898a567200f64cf11db1e6"
         },
         {
           "id": "workspace-linking-snapshot",
           "relation": "snapshot",
           "kind": "locator",
-          "locator": "git://github.com/gj3447/USL@e537d7c7967a6212810bbdb06cc451998d60edd8:docs/WORKSPACE_LINKING.md",
-          "digest": "sha256:9a05b3e307f43d177f13e790aafe32281087bcb70e94aae6907d1a4dc8d5d333"
+          "locator": "git://github.com/gj3447/USL@f059f980b8a12d752d42f7b0acb3f238172fef30:docs/WORKSPACE_LINKING.md",
+          "digest": "sha256:2ba9b53fb1d01726746f4272e961988aab2774a6ef898a567200f64cf11db1e6"
         },
         {
           "id": "workspace-linking-github",
           "relation": "documentation",
           "kind": "locator",
-          "locator": "https://github.com/gj3447/USL/blob/e537d7c7967a6212810bbdb06cc451998d60edd8/docs/WORKSPACE_LINKING.md"
+          "locator": "https://github.com/gj3447/USL/blob/f059f980b8a12d752d42f7b0acb3f238172fef30/docs/WORKSPACE_LINKING.md"
         }
       ]
     }
