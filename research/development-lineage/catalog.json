@@ -2,8 +2,8 @@
   "schema": "usl-development-lineage-catalog/v1",
   "id": "lineage:usl-development-2026-10-07",
   "authority": "SECONDARY_AI",
-  "recordedOn": "2026-11-11",
-  "sourceCommit": "223f0fd409cf5c7766f26cf0048043e22fa4200a",
+  "recordedOn": "2026-11-28",
+  "sourceCommit": "d1a48bc768e37ed7b2f039a9b34e9c88d8d63133",
   "userRequest": {
     "id": "user:usl-lineage-request-2026-10-07",
     "authority": "USER_PRIMARY",
@@ -937,6 +937,86 @@
         "stopCondition": "사용자의 기록·마무리 요청에 따라 이 세션의 구현 루프를 종료한다. 미완료를 완료로 승격하지 않는다.",
         "nextIfResumed": "CP20 HOLD 3건의 검사 연결과 공식/독립 suite 근거를 국소 확인하고 필요한 구현만 선택한다."
       }
+    },
+    {
+      "id": "milestone:usl:catalog-and-standards-2026-11-11",
+      "commit": "21d3f3ad8f0334644a3dea2b352138146527b315",
+      "title": "표준 registry revision 11 정정과 CP20 재실행 기록",
+      "sourcePath": "research/completion-execution/standard-profiles.json",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": [
+        "package:CP19",
+        "package:CP20"
+      ]
+    },
+    {
+      "id": "milestone:usl:agent-context-remediation-2026-11-19",
+      "commit": "f059f980b8a12d752d42f7b0acb3f238172fef30",
+      "title": "에이전트 문맥 입력 검사·직접 대상 우선 탐색·수신 캐시",
+      "sourcePath": "research/context-remediation/graph.json",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": [
+        "package:CP23"
+      ]
+    },
+    {
+      "id": "milestone:usl:chu-workspace-bindings-2026-11-21",
+      "commit": "8a6a3a964864060354d499cac05734594a78d22a",
+      "title": "CHU_OS 분리 이후 네 저장소 자원 표현 재고정",
+      "sourcePath": "connections/chu/graph.json",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": []
+    },
+    {
+      "id": "milestone:usl:rule-policy-and-rdf-identity-2026-11-28",
+      "commit": "622ca08cd38d91d4bfc30f36ce1690be5e2324fa",
+      "title": "가중 감점의 작은 수 보존과 정책 대상·RDF 선언 ID 반례 수정",
+      "sourcePath": "schemas/resource-graph.shacl.ttl",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": [
+        "package:CP20",
+        "package:CP23"
+      ]
+    },
+    {
+      "id": "milestone:usl:portable-acceptance-matrix-2026-11-28",
+      "commit": "f684374be65c45c3899a3f2746a51cc2880175c6",
+      "title": "PINNED_FILES 인수의 그래프 대조 강화와 Node 24 행 추가",
+      "sourcePath": ".github/workflows/portable-transfer.yml",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": [
+        "package:CP06"
+      ]
+    },
+    {
+      "id": "milestone:usl:current-evidence-replay-2026-11-28",
+      "commit": "d86868102e8fcb9f5e8786a3359614dc98ef4c18",
+      "title": "표준 74개·Linux 이동 인수·Native 실행 근거 재기록",
+      "sourcePath": "research/completion-execution/standard-profiles.json",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": [
+        "package:CP06",
+        "package:CP20",
+        "package:CP23"
+      ]
+    },
+    {
+      "id": "milestone:usl:linux-shacl-verification-2026-11-28",
+      "commit": "d1a48bc768e37ed7b2f039a9b34e9c88d8d63133",
+      "title": "Linux 최종 Node 22 전체 회귀와 제한된 W3C SHACL 비교 기록",
+      "sourcePath": "audit/README.md",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": [
+        "package:CP20",
+        "package:CP23"
+      ]
     }
   ],
   "nextTask": "task:usl-remaining:standards-conformance",
