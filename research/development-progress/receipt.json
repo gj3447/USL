@@ -55,8 +55,8 @@
       ]
     }
   ],
-  "recordedAt": "2026-11-10T05:26:34.792297+00:00",
-  "sourceCommit": "c5e0acc4f5918caf22f49ddcf190d30bf3d0f58f",
+  "recordedAt": "2026-11-28T12:44:54.572318+00:00",
+  "sourceCommit": "d3bf701d20e5534cf92ec1dd5a16f130f884704a",
   "environment": {
     "system": "Linux",
     "machine": "x86_64",
@@ -82,7 +82,7 @@
   "pins": [
     {
       "path": ".github/workflows/portable-transfer.yml",
-      "sha256": "sha256:ca52cb64ddc95db6ef901553d107616952f97ff2ca0078d5f90e6ece800846df"
+      "sha256": "sha256:e17bfffe60f247669ec94bf16751b855b35c23c6cfffc67deb9d082e9575f9f2"
     },
     {
       "path": "docs/CHECKOUT_GUARD.md",
@@ -94,7 +94,7 @@
     },
     {
       "path": "docs/PORTABLE_TRANSFER_IMPORT.md",
-      "sha256": "sha256:37b7b4a4fcb25771443b78660bf43278fcf40b68f4eda7d1ce82aaf530c86fa4"
+      "sha256": "sha256:80f138543be7d2583e444c72cca9f77f8bd39be35f722e2ef9041d411932f6da"
     },
     {
       "path": "package-lock.json",
@@ -102,7 +102,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "sha256:b5739e5eb17168463b7afba795a8b29c537f641d33867a0029a5201fdb4da0de"
+      "sha256": "sha256:85ddd9a3e789bf15d87c015cf24baa756e4dfd85fd45ad87ee9814ea97bdefc2"
     },
     {
       "path": "research/development-plan/plan.json",
@@ -118,7 +118,7 @@
     },
     {
       "path": "scripts/portable-transfer-acceptance.ts",
-      "sha256": "sha256:64794dfb9272375e23cbe9e78a7b25992282417db484d18145f9b684fe83dc66"
+      "sha256": "sha256:9702ad29ba2b88a832698303e03c9c7f1db8c0b80991c5cea71fcfc3acb85712"
     },
     {
       "path": "scripts/record-development-progress.py",
@@ -158,7 +158,7 @@
     },
     {
       "path": "src/application.ts",
-      "sha256": "sha256:4983246a8e075f5da66581698b4eef2774937db87dcd8dd2fc4ae68bb304d10f"
+      "sha256": "sha256:de90e0ebb9d94142ce3de696b7bd7ab63ccfc6fd52fbd5cfee8a3a825f3d1e33"
     },
     {
       "path": "src/attempt-state.ts",
@@ -298,7 +298,7 @@
     },
     {
       "path": "src/language/navigation.ts",
-      "sha256": "sha256:fc8c188f8eba9d3dc4086033490e12c77a8f9c5bc64c36b8f0235f7f8a67dfd0"
+      "sha256": "sha256:9a49171aaf2f92b87f53ea4771b1504c208ea1702204d820726f49039b63e2d9"
     },
     {
       "path": "src/language/observation-schema.ts",
@@ -409,7 +409,7 @@
       "sha256": "sha256:30ca9a93e51148cb6791dfe5b757267a0b4455d08ce525c20fe24366c9c023c3"
     }
   ],
-  "tapDigest": "sha256:4b753d4c88f1604b7b326cafdde82e18c98873c34492173422a0ec3ccca94cca",
+  "tapDigest": "sha256:28a4b3d6a4d72e1211d944d54b1875e6369ccb3a62bd2a167ef3ae1ec14ae409",
   "tests": [
     {
       "id": "test:0364525dd4b881035d4e9e97089c17050c75eef400622ef06f28b305a219b732",
@@ -852,6 +852,6 @@
     "criterion:PT04-C2",
     "criterion:PT04-C3"
   ],
-  "acceptanceDigest": "sha256:694eb4f593733f9cf302f1fbfb47e6049563d1322f5458786cdd50be22ba2897",
+  "acceptanceDigest": "sha256:db2a42e3f9a14be9322712cbcbdd9dcbd54e4b4a68d7c2befe2f0ff1942615aa",
   "nextTask": "task:PT03"
 }

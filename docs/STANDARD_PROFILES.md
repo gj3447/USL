@@ -210,7 +210,7 @@ v2는 처리기·서버를 구현하지 않는다는 2026-11-11 결정과 이유
 유지한다. 실제 등록·고정된 엔진이 없으므로 위임으로 선언하지 않았다. 기록기는
 `scripts/record-cp19-vocabulary-profile.ts`, 이전 기록은 `cp19-vocabulary-migration.json`이다.
 
-## 74개 항목의 실행 기반 판정 (CP20 첫 단위)
+## 74개 항목의 실행 기반 판정 (CP20)
 
 `node --import tsx scripts/validate-standard-profiles.ts`는 registry의 active 74개 항목이 가리키는
 suite 파일을 실제로 실행하고, 현재 engineering receipt의 control 반례 결과를 읽어 항목별 판정을
@@ -218,7 +218,7 @@ suite 파일을 실제로 실행하고, 현재 engineering receipt의 control �
 돌리지 않고 기록된 근거에서 판정을 재계산해 대조하며, registry나 fixture가 바뀌면 실패한다.
 [2026-10-03 조사 문서](STANDARDS_COVERAGE.md)는 생성된 과거 감사이므로 수정하지 않았다.
 
-기준 `a1f865c`, registry revision 11, Node v24.20.0 / linux:
+2026-11-28 재실행 기준 `d3bf701`, registry revision 11, Node v24.20.0 / Linux.
 
 | 판정 | 수 | 뜻 |
 |---|---:|---|
@@ -228,7 +228,9 @@ suite 파일을 실제로 실행하고, 현재 engineering receipt의 control �
 | NOT_SUPPORTED | 3 | 미지원(GQL, tabular, LDP) |
 | NOT_ESTABLISHED | 34 | 조사 필요 상태. 기술 33개는 연결된 USL control 반례가 모두 PASS지만 그 기술 형식을 처리하는 USL 함수가 없어 구현으로 세지 않음. 나머지 1개는 RDF/SHACL/SPARQL 1.2 초안 |
 
-실행한 suite 파일 9개는 모두 PASS(합계 228개 시험), control 반례 25개 PASS다.
+실행한 suite 파일 9개는 모두 PASS(합계 229개 시험), control 반례 25개 PASS다.
+별도 W3C SHACL 공식 사례에서 대상 선택, 역경로·복합 경로, qualified cardinality의
+6개 결과 보고서를 USL RDFLib 어댑터의 실제 출력과 대조했다. [검증 범위와 원천](../audit/README.md).
 모든 항목의 `independentConformance`는 NOT_ESTABLISHED다. PASS는 저장소 자체 시험의 통과이며
 공식 적합성·표준 상위호환이 아니다. 판정 규칙은 실패·skip·취소·빈 실행·누락 근거를 PASS로
 올리지 않으며 [반례 시험](../test/validate-standard-profiles.test.ts)으로 확인한다.

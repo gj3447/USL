@@ -1,8 +1,8 @@
 {
  "schema": "usl-standard-profile-verdicts/v1",
  "authority": "SECONDARY_AI",
- "sourceCommit": "a1f865c39bc34847623d75d61907c5e30402f9e3",
- "recordedAt": "2026-11-11T05:41:09.088Z",
+ "sourceCommit": "d3bf701d20e5534cf92ec1dd5a16f130f884704a",
+ "recordedAt": "2026-11-28T12:44:38.915Z",
  "environment": {
   "node": "v24.20.0",
   "platform": "linux",
@@ -109,7 +109,7 @@
  ],
  "controls": {
   "receiptCurrent": true,
-  "receiptDigest": "sha256:72c836cd432d49e4019664b2095a59d2dc622cb51197038cb5789b27fa3f84c0",
+  "receiptDigest": "sha256:39768c64d001f0f0ab1da69012a98799dbe0234bc0eab319665c5896565b2045",
   "cases": [
    {
     "id": "role-type",
