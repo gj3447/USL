@@ -81,6 +81,6 @@ npm run portable-transfer:import -- --spec /path/to/import-spec.json --destinati
 
 입력·메타데이터 크기, 파일 수, bytes와 협력적 시간 예산을 제한하며 경로 이탈·심볼릭 링크·특수 파일을 거부한다. owner가 통제하는 로컬 디렉터리에서 사용하며 같은 권한의 적대적인 프로세스나 커널 I/O의 강제 취소를 보장하지 않는다.
 
-[복원 테스트](../test/portable-transfer-restore.test.ts), [재바인딩 테스트](../test/portable-transfer-bindings.test.ts), [이동 인수검사](../test/portable-transfer-portability.test.ts)는 서로 다른 목적지·원본 부재·손상·추가 파일·중복 import·경합·오래된 상태를 검사한다. [OS 간 전달 workflow](../.github/workflows/portable-transfer.yml)는 Linux producer의 묶음을 Linux/macOS/Windows consumer에 전달하도록 구성한다. workflow 작성은 그 플랫폼에서의 성공 증거가 아니며, 실제 실행한 OS와 미실행 OS는 [진행 기록](DEVELOPMENT_PROGRESS.md)에 따로 남긴다.
+[복원 테스트](../test/portable-transfer-restore.test.ts), [재바인딩 테스트](../test/portable-transfer-bindings.test.ts), [이동 인수검사](../test/portable-transfer-portability.test.ts)는 서로 다른 목적지·원본 부재·손상·추가 파일·중복 import·경합·오래된 상태를 검사한다. [OS 간 전달 workflow](../.github/workflows/portable-transfer.yml)는 Linux producer의 PINNED_FILES 묶음을 Linux·macOS·Windows의 Node 22/24 consumer에 전달하도록 구성한다. consumer는 payload 경로와 해시를 대조하고 선택한 locator만 변경됐는지 확인한다. ID·역할 순서·metadata·출처는 원래 그래프와 비교한다. 실제 실행한 OS와 미실행 OS는 [진행 기록](DEVELOPMENT_PROGRESS.md)에 남긴다.
 
 [별도 측정 도구](../scripts/measure-portable-transfer.ts)는 새 프로세스에서 실제 import bytes·경과 시간·후속 해시 검사 시간·peak RSS를 출력한다. 이 수치는 해당 fixture·프로세스의 관측이며 다른 플랫폼의 성능이나 운영 효과에 대한 보증은 아니다.

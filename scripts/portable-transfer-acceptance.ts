@@ -54,9 +54,34 @@ async function consume() {
   const restored = await importPortableTransfer({ schema: PORTABLE_TRANSFER_IMPORT_SCHEMA, bundlePath: resolve(value("--bundle")!), destinationParent: resolve(value("--destination-parent")!), destinationName: "restored-pt04", expectedReceiptDigest: value("--receipt-digest")!, allowedOwnerNamespace: ownerNamespace })
   const selections = fixture.map(item => ({ resource: item.resource, bindingRepresentation: `${item.resource}-snapshot`, nativeId: item.nativeId, revisionId: item.revisionId, representationId: item.representationId }))
   const bindings = parseResourceBindings({ schema: "usl-resource-bindings/v1", resources: fixture.map(item => ({ id: item.resource, representations: [{ id: `${item.resource}-snapshot`, kind: "workspace" as const, workspace: "portable", path: item.sourcePath, relation: "snapshot" as const }] })) })
-  const graph = { schema: "usl-resource-graph/v1", resources: [...fixture.map(item => ({ id: item.resource, types: [`urn:example:${item.resource}`], locator: `https://example.invalid/${item.resource}` })), { id: "activity", types: ["urn:example:activity"], locator: "https://example.invalid/activity" }, { id: "agent", types: ["urn:example:agent"], locator: "https://example.invalid/agent" }], meanings: [{ id: "cites", description: "fixed PT04 role fixture" }], links: [{ id: "note-source", meaning: "cites", participants: fixture.map(item => ({ role: item.role, resource: item.resource })) }], provenance: { sources: ["source"], activity: "activity", agent: "agent" } }
+  const graph = {
+    schema: "usl-resource-graph/v1",
+    resources: [
+      ...fixture.map(item => ({
+        id: item.resource, types: [`urn:example:${item.resource}`], locator: `https://example.invalid/${item.resource}`,
+        metadata: { nativeId: item.nativeId, version: { revision: item.revisionId, representation: item.representationId } },
+      })),
+      { id: "activity", types: ["urn:example:activity"], locator: "https://example.invalid/activity" },
+      { id: "agent", types: ["urn:example:agent"], locator: "https://example.invalid/agent" },
+    ],
+    meanings: [{ id: "cites", description: "fixed PT04 role fixture" }],
+    links: [{ id: "note-source", meaning: "cites", participants: fixture.map(item => ({ role: item.role, resource: item.resource })) }],
+    provenance: { sources: ["source"], activity: "activity", agent: "agent" },
+  }
   const rebound = await rebindPortableRestore(restored, { bindings, selections, workspaceId: "portable", graph: JSON.stringify(graph), hostname: "pt04-consumer" })
-  assert.deepEqual(rebound.graph!.links, graph.links)
+  assert.ok(rebound.bindingReceipt)
+  const resolved = rebound.bindingReceipt.selections
+  const paths = await Promise.all(fixture.map(async item => ({
+    resource: item.resource,
+    path: await realpath(join(restored.destinationPath, item.sourcePath)),
+    digest: sha256(item.bytes),
+  })))
+  assert.deepEqual(resolved.map(item => ({ resource: item.resource, path: item.path, digest: item.expectedDigest })), paths)
+  const locators = new Map(resolved.map(item => [item.resource, item.locator]))
+  assert.deepEqual(rebound.graph, {
+    ...graph,
+    resources: graph.resources.map(resource => ({ ...resource, locator: locators.get(resource.id) ?? resource.locator })),
+  })
   assert.deepEqual(restored.restored.map(item => [item.nativeId, item.revisionId, item.representationId, item.restorePath]).sort(), fixture.map(item => [item.nativeId, item.revisionId, item.representationId, item.sourcePath]).sort())
   const payloads = await Promise.all(fixture.map(async item => {
     const bytes = await readFile(join(restored.destinationPath, item.sourcePath)), digest = sha256(bytes)
