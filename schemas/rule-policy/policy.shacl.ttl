@@ -3,7 +3,9 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 rp:PolicyShape a sh:NodeShape ;
-  sh:targetClass rp:Policy ; sh:nodeKind sh:IRI ;
+  sh:targetClass rp:Policy ;
+  sh:targetSubjectsOf rp:rule, rp:target, rp:consumer, rp:scope, rp:conflictPolicy, rp:scoring ;
+  sh:class rp:Policy ; sh:nodeKind sh:IRI ;
   sh:property [ sh:path rp:version ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
   sh:property [ sh:path rp:target ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
   sh:property [ sh:path rp:consumer ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;

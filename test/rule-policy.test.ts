@@ -27,6 +27,27 @@ test("real example predicates produce a weighted recommendation penalty after re
   assert.equal(digest, contractDigest(body)); assert.ok(Object.isFrozen(report.results))
 })
 
+test("a weighted penalty preserves representable violations even at the smallest weights", () => {
+  const smallest = Number.MIN_VALUE
+  const cases = [
+    { weights: [1, 1], violations: [0.5, 0.5], expected: 0.5 },
+    { weights: [smallest, smallest], violations: [0.5, 0.5], expected: 0.5 },
+    { weights: [smallest, smallest], violations: [smallest, smallest], expected: smallest },
+    { weights: [1, smallest, smallest], violations: [0, 0.5, 0.5], expected: smallest },
+  ]
+  for (const { weights, violations, expected } of cases) {
+    const { policy, target } = setup()
+    if (weights.length === 3) policy.rules.push({ ...policy.rules[2]!, id: "urn:example:rule:additional" })
+    weights.forEach((weight, index) => { policy.rules[index + 1]!.weight = weight })
+    const packet = observeDashboardTarget(policy, JSON.stringify(target), "2026-10-02T00:00:00Z")
+    violations.forEach((violation, index) => {
+      Object.assign(packet.observations[index + 1]!, { status: violation === 0 ? "PASS" : "FAIL", violation })
+    })
+    const report = evaluateRulePolicy(policy, packet, { ...dashboardContext(packet), expectedPolicyDigest: contractDigest(policy) })
+    assert.equal(report.penalty, expected)
+  }
+})
+
 test("a dangling memory reference blocks even when every soft rule passes", () => {
   const { policy, target } = setup()
   target.records[0]!.references = ["missing"]

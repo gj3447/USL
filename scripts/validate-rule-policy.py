@@ -39,6 +39,14 @@ assert rules == {
     "urn:example:rule:tags": ("RECOMMENDED", "PENALIZE", 0.2),
 }, rules
 hard, soft = URIRef("urn:example:rule:references"), URIRef("urn:example:rule:sources")
+policy_id = URIRef("urn:example:dashboard:memory-policy")
+assert set(policy_data.subjects(RDF.type, RP.Policy)) == {policy_id}
+for also_remove_scope in (False, True):
+    broken = clone(policy_data)
+    broken.remove((policy_id, RDF.type, RP.Policy))
+    if also_remove_scope:
+        broken.remove((policy_id, RP.scope, None))
+    assert not conforms(broken, policy_shapes)[0], "Untyped node with policy properties was accepted"
 for subject, predicate, value in [
     (hard, RP.onViolation, Literal("WARN")),
     (hard, RP.weight, Literal(0.5, datatype=XSD.double)),
@@ -130,4 +138,4 @@ assert all(r["metadata"]["execution"] == "NOT_CLAIMED" for r in raw["resources"]
 assert any(r["id"] == "trace:request" and r["metadata"]["authority"] == "USER_PRIMARY" for r in raw["resources"])
 assert any(r["id"] == "trace:agent" and r["metadata"]["authority"] == "SECONDARY_AI" for r in raw["resources"])
 print(json.dumps({"rdf": "PARSED", "shacl": "CONFORMS", "competencyQueries": 3,
-                  "negativeCases": 8, "scope": "POLICY_AND_ROLE_STRUCTURE_NOT_RUNTIME_EFFECTS"}))
+                  "negativeCases": 10, "scope": "POLICY_AND_ROLE_STRUCTURE_NOT_RUNTIME_EFFECTS"}))

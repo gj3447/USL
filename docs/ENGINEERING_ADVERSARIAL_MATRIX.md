@@ -74,4 +74,4 @@ JSON-LD는 graph.json에서 재생성되는 산출물이라 Git에 넣지 않는
 
 | 재생성 산출물 (Git 제외) | SHA-256 | bytes |
 |---|---|---|
-| `research/engineering/graph.jsonld` | `sha256:97720127c92aa805a8858df4fde5daf88feeccccad30db1b5378e37536393fbb` | 594343 |
+| `research/engineering/graph.jsonld` | `sha256:8136a0753d8d0f8e2842d1851ba12d83a7857ebbf47d85595042e88cf79ebb33` | 594343 |

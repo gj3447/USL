@@ -33,6 +33,18 @@ duplicate.add((links[0], usl.participant, copy))
 for predicate, value in data.predicate_objects(participant):
     duplicate.add((copy, predicate, value))
 assert not validate(duplicate, shacl_graph=shapes)[0], "Duplicate role was accepted"
+for kind in (usl.Resource, usl.Meaning, usl.Link):
+    original = next(data.subjects(RDF.type, kind))
+    alias = URIRef(str(original) + ":duplicate")
+    duplicate_id = Graph() + data
+    for predicate, value in data.predicate_objects(original):
+        duplicate_id.add((alias, predicate, value))
+    assert not validate(duplicate_id, shacl_graph=shapes)[0], f"Duplicate native ID was accepted for {kind}"
+cross_kind = Graph() + data
+resource = next(data.subjects(RDF.type, usl.Resource))
+meaning = next(data.subjects(RDF.type, usl.Meaning))
+cross_kind.set((meaning, usl.nativeId, data.value(resource, usl.nativeId)))
+assert validate(cross_kind, shacl_graph=shapes)[0], "Native IDs in different declaration kinds may coincide"
 # A JSON string surviving export is insufficient: compare expanded RDF types.
 fixture = json.loads((root / "examples/fixtures/resource-graph.json").read_text())
 native_types = ["usl:Document", "usl1:Other", "prov:Custom", "urn:safe:Type"]
@@ -49,4 +61,4 @@ with tempfile.TemporaryDirectory(prefix="usl-rdf-prefix-") as directory:
     assert set(expanded.objects(resource, RDF.type)) == {usl.Resource, *(URIRef(t) for t in native_types)}
     assert validate(expanded, shacl_graph=shapes)[0], "Collision-safe vocabulary failed declaration SHACL"
 print(json.dumps({"jsonld": "PARSED", "shacl": "CONFORMS", "triples": len(data),
-                  "links": len(links), "negative_cases": 2, "native_type_collision": "PRESERVED"}))
+                  "links": len(links), "negative_cases": 5, "native_type_collision": "PRESERVED"}))

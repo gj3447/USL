@@ -20,13 +20,13 @@
       ],
       "locator": "file://usl-root/research/engineering/receipt.json",
       "metadata": {
-        "runId": "urn:uuid:53a9837a-65d5-4474-9537-11ccaf0647cc",
+        "runId": "urn:uuid:0a4e48ac-0b76-4bb4-8245-51b186b06f2b",
         "scope": "LOCAL_USL_COUNTEREXAMPLES",
-        "receiptDigest": "sha256:72c836cd432d49e4019664b2095a59d2dc622cb51197038cb5789b27fa3f84c0",
+        "receiptDigest": "sha256:39768c64d001f0f0ab1da69012a98799dbe0234bc0eab319665c5896565b2045",
         "verification": "HOST_REPORTED_LOCAL_TESTS",
         "upstreamExecution": "NOT_TESTED",
-        "startedAt": "2026-11-11T04:16:23.481Z",
-        "finishedAt": "2026-11-11T04:16:24.359Z"
+        "startedAt": "2026-11-28T12:23:03.497Z",
+        "finishedAt": "2026-11-28T12:23:04.250Z"
       }
     },
     {
@@ -276,7 +276,7 @@
       "locator": "file://usl-root/src/application.ts",
       "metadata": {
         "path": "src/application.ts",
-        "sourceDigest": "sha256:4983246a8e075f5da66581698b4eef2774937db87dcd8dd2fc4ae68bb304d10f"
+        "sourceDigest": "sha256:de90e0ebb9d94142ce3de696b7bd7ab63ccfc6fd52fbd5cfee8a3a825f3d1e33"
       }
     },
     {
@@ -763,7 +763,7 @@
       "locator": "file://usl-root/src/language/navigation.ts",
       "metadata": {
         "path": "src/language/navigation.ts",
-        "sourceDigest": "sha256:fc8c188f8eba9d3dc4086033490e12c77a8f9c5bc64c36b8f0235f7f8a67dfd0"
+        "sourceDigest": "sha256:9a49171aaf2f92b87f53ea4771b1504c208ea1702204d820726f49039b63e2d9"
       }
     },
     {
@@ -870,7 +870,7 @@
       "locator": "file://usl-root/schemas/resource-graph.shacl.ttl",
       "metadata": {
         "path": "schemas/resource-graph.shacl.ttl",
-        "sourceDigest": "sha256:f2cce68816c09ed74e574244e009616034c4507c624f78a5cb22b4db6190364a"
+        "sourceDigest": "sha256:acf50313b66a778563046057d7c011999ccec9ebb5054520f2d2e7f56a70a982"
       }
     },
     {

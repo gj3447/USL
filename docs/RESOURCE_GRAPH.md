@@ -74,6 +74,6 @@ MCP 설정의 연결 항목에 `"format": "resource-graph"`를 지정한다. 생
 
 `resourceGraphJsonLd(raw, { namespace })`와 CLI의 `--operation jsonld`는 JSON-LD 1.1을 반환한다. 원래 ID는 `usl:nativeId`로 보존하고, 교환용 IRI는 namespace·종류·원래 ID를 인코딩해 만든다. 원문 digest를 가진 PROV Entity를 출처로 둔다. 관계는 이름 있는 `usl:Link`와 역할 참여자 노드로 표현한다.
 
-`scripts/validate-rdf.py`는 실제 CLI 출력의 JSON-LD를 RDFLib로 파싱하고 pySHACL로 검사한다. 누락된 의미와 중복 역할을 넣은 두 반례도 거부해야 통과한다. 이 검사는 문법·구조에 대한 것이며 외부 관계의 참이나 서비스 가동을 증명하지 않는다.
+`scripts/validate-rdf.py`는 실제 CLI 출력의 JSON-LD를 RDFLib로 파싱하고 pySHACL로 검사한다. SHACL에는 한 번에 하나의 export를 전달한다. 같은 종류의 자원·의미·링크에서 원래 ID의 중복을 거부하며 종류가 다르면 원래 ID를 공유할 수 있다. 누락된 의미, 중복 역할, 같은 종류의 중복 ID를 넣은 반례로 검사한다. 이 검사는 문법·구조에 대한 것이며 외부 관계의 참이나 서비스 가동을 증명하지 않는다.
 
 원래 타입이 `usl:Document`, `prov:Custom`처럼 내부 접두사와 같은 scheme을 쓰면 exporter가 내부 접두사를 바꿔 원래 IRI를 보존한다. 소비자는 고정 JSON key 접두사보다 확장된 vocabulary IRI를 기준으로 해석해야 한다. 독립 RDF 검사도 실제 확장된 `rdf:type` 집합을 대조한다.

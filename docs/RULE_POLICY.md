@@ -48,7 +48,9 @@ TS 검사가 추가한다. 임의 JSON 보존과 이 계약의 해석은 구분�
 | 필수 통과, 모든 규칙 평가 | `ELIGIBLE`, coverage `COMPLETE`, penalty 계산 |
 
 `penalty = Σ(weight × violation) / Σ(weight)`이며 `PENALIZE`만 포함한다.
-대상 규칙이 없으면 0이다. 0이 가장 좋고 1이 가장 나쁘다. 같은 policy digest와
+계산은 곱셈 전에 가중치와 위반 정도를 2의 거듭제곱으로 스케일링해 아주 작은 양의
+가중치에서도 표현 가능한 감점을 보존한다. 대상 규칙이 없으면 0이다.
+0이 가장 좋고 1이 가장 나쁘다. 같은 policy digest와
 scope, 호환되는 평가 기준 안에서만 비교한다. 필수 실패는 권고 점수로 상쇄되지
 않으며, 미평가 항목을 분모에서 빼서 순위가 좋아지는 것도 허용하지 않는다.
 개별 결과를 보존하므로 경고와 감점 이유를 표시할 수 있다.
@@ -110,7 +112,8 @@ const report = evaluateRulePolicy(policy, ownerObservations, {
 profile에 등록하며 공유 KG에 게시하지 않는다. 전체 그래프의 비순환성을 요구하지
 않는다. RDF의 `rp:Policy → rp:rule → rp:Rule`은 규칙 1..256개, 각 Rule의
 version/requirement/severity/onViolation/weight/evaluator/evaluatorVersion은 각 1개다.
-target/consumer/evaluator는 IRI 참조다. 현재 예제의 명시적 exporter이며 임의 RDF
+target/consumer/evaluator는 IRI 참조다. 정책 속성이 있는 노드는 `rp:Policy` 타입과
+필수 속성을 모두 갖춰야 한다. 현재 예제의 명시적 exporter이며 임의 RDF
 입력의 무손실 변환기는 아니다.
 
 2026-10-02 표준 확인과 적용 범위:

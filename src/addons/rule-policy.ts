@@ -55,6 +55,17 @@ export type RuleEvaluationContext = z.infer<typeof evaluationContextSchema>
 type ResultStatus = "PASS" | "FAIL" | "UNKNOWN" | "UNSUPPORTED" | "NOT_EVALUATED"
 const evaluatorKey = (value: z.infer<typeof evaluatorSchema>) => JSON.stringify([value.id, value.version])
 
+const weightedPenalty = (scored: readonly { weight: number; violation: number | null }[]): number => {
+  const totalWeight = scored.reduce((sum, row) => sum + row.weight, 0)
+  if (totalWeight === 0) return 0
+  // Scale both operands before multiplication. The extra shift for small totals
+  // keeps tiny products representable without overflowing the sum of up to 256 terms.
+  const weightScale = totalWeight < 2 ** -100 ? 2 ** 600 : 2 ** 500
+  const violationScale = 2 ** 500
+  const sum = scored.reduce((value, row) => value + (row.weight * weightScale) * (row.violation! * violationScale), 0)
+  return sum / ((totalWeight * weightScale) * violationScale)
+}
+
 /**
  * Classifies owner-reported observations against an explicit snapshot and support set.
  * No IO, predicate execution, truth verification, conflict discovery or access grant.
@@ -106,10 +117,9 @@ export const evaluateRulePolicy = (input: unknown, observationsInput: unknown, c
   const decision = packet.conflicts.length ? "CONFLICT" as const : blocked ? "BLOCKED" as const
     : hardUnknown ? "UNDETERMINED" as const : "ELIGIBLE" as const
   const coverage = results.some(unknown) ? "INCOMPLETE" as const : "COMPLETE" as const
-  const scored = results.filter(row => row.onViolation === "PENALIZE"), totalWeight = scored.reduce((sum, row) => sum + row.weight, 0)
   // Unknowns never improve a rank; hard violations cannot be offset by soft scores.
   const penalty = decision !== "ELIGIBLE" || coverage !== "COMPLETE" ? null
-    : totalWeight === 0 ? 0 : scored.reduce((sum, row) => sum + row.weight * row.violation!, 0) / totalWeight
+    : weightedPenalty(results.filter(row => row.onViolation === "PENALIZE"))
   const body = { schema: "usl-rule-evaluation/v1" as const, policyId: policy.id, policyVersion: policy.version, policyDigest,
     observationsDigest: contractDigest(packet), contextDigest: contractDigest(context),
     target: context.target, targetDigest: context.targetDigest, scope: context.scope, consumer: context.consumer,

@@ -6,14 +6,22 @@ usl:ResourceShape a sh:NodeShape ;
   sh:targetClass usl:Resource ;
   sh:nodeKind sh:IRI ;
   sh:property [ sh:path usl:nativeId ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+  sh:property [ sh:path ( usl:nativeId [ sh:inversePath usl:nativeId ] ) ;
+    sh:qualifiedValueShape [ sh:class usl:Resource ] ; sh:qualifiedMaxCount 1 ] ;
   sh:property [ sh:path usl:locator ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] .
 
 usl:MeaningShape a sh:NodeShape ;
   sh:targetClass usl:Meaning ;
+  sh:property [ sh:path usl:nativeId ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+  sh:property [ sh:path ( usl:nativeId [ sh:inversePath usl:nativeId ] ) ;
+    sh:qualifiedValueShape [ sh:class usl:Meaning ] ; sh:qualifiedMaxCount 1 ] ;
   sh:property [ sh:path usl:description ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] .
 
 usl:LinkShape a sh:NodeShape ;
   sh:targetClass usl:Link ;
+  sh:property [ sh:path usl:nativeId ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+  sh:property [ sh:path ( usl:nativeId [ sh:inversePath usl:nativeId ] ) ;
+    sh:qualifiedValueShape [ sh:class usl:Link ] ; sh:qualifiedMaxCount 1 ] ;
   sh:property [ sh:path usl:meaning ; sh:minCount 1 ; sh:maxCount 1 ; sh:class usl:Meaning ] ;
   sh:property [ sh:path usl:status ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "DECLARED" ] ;
   sh:property [ sh:path usl:participant ; sh:minCount 1 ; sh:node usl:ParticipantShape ] ;
