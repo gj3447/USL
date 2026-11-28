@@ -1,5 +1,32 @@
 # 검증 기록
 
+## 2026-11-28 규칙·RDF 반례 수정과 Linux 검증
+
+- `622ca08`에서 권고 규칙 감점의 작은 양수, 타입을 지운 정책의 필수 속성, 같은 종류의
+  RDF 선언 ID 충돌을 수정했다. `Number.MIN_VALUE`와 보통 가중치를 함께 쓴 반례를 포함한다.
+  규칙·웨이트 집중 시험 26개, 선언 RDF 음성 사례 5개, 정책 RDF 음성 사례 10개가 통과했다.
+- `f684374`에서 `PINNED_FILES` 복원 후 실제 경로·해시와 그래프 ID·역할 순서·메타데이터·출처를
+  대조하고, Linux·macOS·Windows consumer의 CI 행에 Node 24를 추가했다. Linux 이식성 집중
+  검사 22개와 후속 진행 기록 검사 83개가 통과했다. macOS·Windows와 독립 실기기 실행은 미실행이다.
+- `d3bf701`에서 CP20 suite 9개, 시험 **229개**, 공학 반례 25개가 통과했다. 74개 판정은
+  범위 한정 30, 위임 fixture 7, 미지원 3, 미확립 34다. 작업트리 감사 51개, 매니페스트
+  계약 12개, Native 구현 162개도 실행 결과로 갱신했다.
+- 별도 **W3C SHACL 공식 6개**는 USL RDFLib 어댑터와 메모리 owner를 통해 실행했다.
+  W3C의 공유 blank-node 경로 정규화 규칙을 적용한 뒤 대상 선택 3개, 경로 2개,
+  qualified cardinality 1개의 보고서가 기대 그래프와 동형이었다. 테스트 원천 판본은
+  `b59a977a336fd7e99a1312318923fc2ceaca7ba8`이며 `targetSubjectsOf-001/002`,
+  `multipleTargets-001`, `path-complex-002`, `path-inverse-001`, `qualifiedValueShape-001`을
+  사용했다. [공식 SHACL 테스트와 비교 절차](https://w3c.github.io/data-shapes/data-shapes-test-suite/).
+- `d868681`에서 **Linux Node 22.23.4 전체 1,161개 통과, 실패·건너뜀 0**을 기록했다.
+  Node 22·24 설치 패키지 검사도 통과했다. 앞선 Node 24.20.0 전체 실행(`d3bf701`)은 1,160개
+  통과, Native 증거 해시 불일치 1개 실패였다. Native 기록을 직접 재실행해 교체했고, 새 기록을
+  읽는 Native 투영 검사 3개가 Node 24에서 통과했다. Node 24 전체 재실행 결과는 앞선 판본의 수치로 남긴다.
+- 관리형 검사 중 NFS의 Git 소유권, 미캐시 npm tarball, 64 MiB 임시 공간 한도 때문에 종료된
+  실행은 성공 수에 포함하지 않았다. Git fixture를 관리형 메모리 임시 공간에 두고, lockfile
+  tarball을 캐시한 뒤 설치 패키지는 별도 로컬 임시 공간에서 실행했다. Node 24 전체 로그와
+  Node 22 성공 로그의 관리형 실행 ID는 각각 `2d74736e509441309e4ef8ff3dcdb0fa`,
+  `eec6020a4d34405d850be6efa2077935`다.
+
 ## 2026-11-11 미확인 항목 확인 — Node 22, DCAT/DQV 원문, catalog 정정
 
 - **Node 22:** 공식 v22.23.4 배포본을 SHASUMS256으로 검증해 scratchpad에 받고 `9bad85d`에서 전체

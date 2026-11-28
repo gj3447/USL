@@ -471,8 +471,8 @@ def build():
     closeouts = [m for m in catalog["milestones"] if "closeout" in m]
     if closeouts:
         summary = closeouts[-1]["closeout"]
-        closing_rows = ["## 이번 작업의 기록 마감", "",
-            f"내용 판정 기준은 `{summary['sourceCutoff']}`다. **기록 마감과 전체 기능 완료는 다르다.** 이번 기록에서는 제품 런타임 검사를 다시 실행하지 않았다.", ""]
+        closing_rows = ["## 이전 작업의 기록 마감", "",
+            f"당시 내용 판정 기준은 `{summary['sourceCutoff']}`다. 후속 실행 결과는 [검증 기록](../audit/README.md)에서 확인한다.", ""]
         for field, title in [("delivered", "범위 내 산출물"), ("verificationBoundaries", "검증 근거와 한계"),
                              ("remaining", "남은 구현·검증"), ("externalConditions", "외부 조건")]:
             closing_rows += ["### " + title, "", *["- " + value for value in summary[field]], ""]
