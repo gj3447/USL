@@ -1,5 +1,22 @@
 # 검증 기록
 
+## 2026-11-29 Node 24·Lean·독립 SHACL 재검증
+
+- `781cf89` Linux/Node 24.20.0에서 전체 `test/*.test.ts` **1,161개 통과**, 실패·건너뜀 0.
+  관리형 실행 `a98e0fc665644ba791f8999b669a4c5a`의 테스트 시간은 262.15초다.
+- Lean 4.33.1(NFS toolchain)은 전체 회귀와 겹친 첫 실행에서 빌드 성공, 통합 2개 통과,
+  내보내기 2개가 30초에 시간 초과했다. 전체 회귀 종료 후 직접 `ProofAudit.lean`은 3.36초에
+  종료했고, 이어 `npm run test:lean` 단독 실행은 **4개 전부 통과**했다. 검사에는 공개 정리 54개와
+  TypeScript 대조 444건이 포함됐다. 두 실행의 부하 조건 차이는 확인했으며 지연 원인은 미확정이다.
+- 기존 CLI의 선언 JSON-LD와 규칙 정책 RDF에 같은 shape를 적용해 [pySHACL](https://github.com/RDFLib/pySHACL)
+  0.40.1과 [shacl-engine](https://github.com/rdf-ext/shacl-engine) 1.1.3(SPARQL 플러그인 포함)을
+  대조했다. 두 엔진 모두 **11개 같은 판정**이었다. 선언·정책 원본과 다른 종류의 ID 공유는 통과했다.
+  같은 종류의 Resource·Meaning·Link ID 중복, SPARQL 중복 역할, 빠진 meaning, 정책 scope 누락,
+  정책 scope와 type 동시 누락, 필수 규칙을 WARN으로 바꾼 8개는 거부했다.
+- `node --import tsx examples/context-budget.ts`에서 일반 맥락 2,831바이트, 첫 FULL 2,316바이트,
+  같은 digest의 재전송 238바이트를 재현했다. `scripts/context-remediation.ts demo`의 같은 탐색
+  예산에서 대상 우선 탐색도 재현했다. 수치의 단위는 합성 예제의 직렬화 바이트다.
+
 ## 2026-11-28 규칙·RDF 반례 수정과 Linux 검증
 
 - `622ca08`에서 권고 규칙 감점의 작은 양수, 타입을 지운 정책의 필수 속성, 같은 종류의
