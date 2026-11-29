@@ -3,7 +3,7 @@
   "id": "lineage:usl-development-2026-10-07",
   "authority": "SECONDARY_AI",
   "recordedOn": "2026-11-29",
-  "sourceCommit": "3fa1326696ef9b263939ed421fb45695f19aa1b1",
+  "sourceCommit": "609f8abff788aed5ed7b5bf28a277da69bdc6645",
   "userRequest": {
     "id": "user:usl-lineage-request-2026-10-07",
     "authority": "USER_PRIMARY",
@@ -1027,6 +1027,17 @@
       "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
       "packageIds": [
         "package:CP20",
+        "package:CP23"
+      ]
+    },
+    {
+      "id": "milestone:usl:requirement-trace-comparison-2026-11-29",
+      "commit": "609f8abff788aed5ed7b5bf28a277da69bdc6645",
+      "title": "요구사항 추적 A/B와 8 KiB 문맥 예산 검증",
+      "sourcePath": "audit/README.md",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": [
         "package:CP23"
       ]
     }
