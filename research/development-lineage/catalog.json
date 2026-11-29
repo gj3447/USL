@@ -2,8 +2,8 @@
   "schema": "usl-development-lineage-catalog/v1",
   "id": "lineage:usl-development-2026-10-07",
   "authority": "SECONDARY_AI",
-  "recordedOn": "2026-11-28",
-  "sourceCommit": "d1a48bc768e37ed7b2f039a9b34e9c88d8d63133",
+  "recordedOn": "2026-11-29",
+  "sourceCommit": "3fa1326696ef9b263939ed421fb45695f19aa1b1",
   "userRequest": {
     "id": "user:usl-lineage-request-2026-10-07",
     "authority": "USER_PRIMARY",
@@ -1010,6 +1010,18 @@
       "id": "milestone:usl:linux-shacl-verification-2026-11-28",
       "commit": "d1a48bc768e37ed7b2f039a9b34e9c88d8d63133",
       "title": "Linux 최종 Node 22 전체 회귀와 제한된 W3C SHACL 비교 기록",
+      "sourcePath": "audit/README.md",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": [
+        "package:CP20",
+        "package:CP23"
+      ]
+    },
+    {
+      "id": "milestone:usl:node24-lean-cross-shacl-2026-11-29",
+      "commit": "3fa1326696ef9b263939ed421fb45695f19aa1b1",
+      "title": "Node 24 전체 회귀·Lean 단독 재검증·독립 SHACL 비교 근거",
       "sourcePath": "audit/README.md",
       "classificationAuthority": "SECONDARY_AI",
       "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
