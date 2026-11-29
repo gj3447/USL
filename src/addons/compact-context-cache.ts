@@ -3,6 +3,7 @@
  * transport, authorization, freshness, or model-comprehension mechanism.
  */
 import { digestJson } from "../language/digest.js"
+import { expandIndexedCompactContext, indexedCompactContextSchema } from "./compact-context-indexed.js"
 
 const DIGEST = /^sha256:[a-f0-9]{64}$/u
 const MAX_TEXT_BYTES = 4 * 1024 * 1024
@@ -39,7 +40,7 @@ export type CompactContextCacheAccept =
   | { readonly status: "NEED_FULL"; readonly reason: "INVALID_PACKET" | "CACHE_MISS" }
 
 export interface CompactContextCache {
-  /** Validate and store a canonical FULL packet against a host-trusted expected descriptor. */
+  /** Validate FULL against a host-trusted descriptor and store its canonical v1 text. */
   readonly accept: (scope: CompactContextReceiverScope, text: string, expected: CompactContextExpected) => CompactContextCacheAccept
   /** Return a digest only for a locally verified FULL packet in this exact scope. */
   readonly knownContextDigest: (scope: CompactContextReceiverScope, planDigest: string) => string | null
@@ -117,6 +118,10 @@ export const createCompactContextCache = (options: CompactContextCacheOptions = 
   if (!Number.isSafeInteger(maxEntries) || maxEntries < 1 || maxEntries > 4096 || !Number.isSafeInteger(maxBytes) || maxBytes < 1 || maxBytes > MAX_TEXT_BYTES) throw new Error("invalid compact context cache limits")
   const entries = new Map<string, Entry>()
   let bytes = 0
+  const canonicalText = (text: string) => {
+    if (typeof text !== "string" || !text.startsWith(`{"schema":"${indexedCompactContextSchema}",`)) return text
+    try { return expandIndexedCompactContext(text, maxBytes) } catch { return "" }
+  }
   const key = (scope: CompactContextReceiverScope, digest: string) => `${scopeKey(scope)}\u0000${digest}`
   const remove = (entryKey: string) => { const entry = entries.get(entryKey); if (entry) { entries.delete(entryKey); bytes -= entry.descriptor.bytes } }
   const descriptor = (scope: CompactContextReceiverScope, full: Full, size: number): CompactContextCacheDescriptor => immutable({
@@ -143,8 +148,8 @@ export const createCompactContextCache = (options: CompactContextCacheOptions = 
   }
   const accept = (scope: CompactContextReceiverScope, text: string, expected: CompactContextExpected): CompactContextCacheAccept => {
     if (!validExpected(expected)) return { status: "NEED_FULL", reason: "INVALID_PACKET" }
-    const full = fullPacket(text)
-    return full === null || !matchesExpected(full.full, expected) ? { status: "NEED_FULL", reason: "INVALID_PACKET" } : store(scope, text, full.full, full.bytes)
+    const canonical = canonicalText(text), full = fullPacket(canonical)
+    return full === null || !matchesExpected(full.full, expected) ? { status: "NEED_FULL", reason: "INVALID_PACKET" } : store(scope, canonical, full.full, full.bytes)
   }
   const cache: CompactContextCache = {
     accept,
@@ -155,8 +160,8 @@ export const createCompactContextCache = (options: CompactContextCacheOptions = 
     },
     receive: (scope, text, expected) => {
       if (!validExpected(expected)) return { status: "NEED_FULL", reason: "INVALID_PACKET" }
-      const full = fullPacket(text)
-      if (full !== null) return matchesExpected(full.full, expected) ? store(scope, text, full.full, full.bytes) : { status: "NEED_FULL", reason: "INVALID_PACKET" }
+      const canonical = canonicalText(text), full = fullPacket(canonical)
+      if (full !== null) return matchesExpected(full.full, expected) ? store(scope, canonical, full.full, full.bytes) : { status: "NEED_FULL", reason: "INVALID_PACKET" }
       const unchanged = unchangedPacket(text)
       if (unchanged === null) return { status: "NEED_FULL", reason: "INVALID_PACKET" }
       if (!matchesExpected(unchanged, expected)) return { status: "NEED_FULL", reason: "CACHE_MISS" }

@@ -5,6 +5,7 @@ import { createHash } from "node:crypto"
 import { fileURLToPath } from "node:url"
 import { Either } from "effect"
 import { prepareResourceContextGraph } from "../src/addons/context-preparation.js"
+import { compactIndexedAgentContext, expandIndexedCompactContext } from "../src/addons/compact-context-indexed.js"
 import type { ResourceGraph } from "../src/integrations/resource-graph.js"
 import { compactAgentContext, type FullCompactContext } from "../src/language/compact.js"
 import { formatLocator } from "../src/locator.js"
@@ -90,7 +91,7 @@ function prepareDirect(input: string, expectedSourceDigest: string): Preparation
   } }
 }
 
-function prepareUsl(input: string, expectedSourceDigest: string): Preparation {
+function prepareUsl(input: string, expectedSourceDigest: string, indexed = false): Preparation {
   const result = prepareResourceContextGraph(input, { namespace: "trace.benchmark", profile, expectedSourceDigest })
   if (Either.isLeft(result)) {
     if (result.left.detail.includes("source digest does not match")) return { status: "STALE_GRAPH" as const }
@@ -109,11 +110,12 @@ function prepareUsl(input: string, expectedSourceDigest: string): Preparation {
   return { query: (finding, limit) => {
     const focus = identities.resources[finding]
     if (!focus) return { status: "UNKNOWN_FINDING" }
-    const packet = compactAgentContext(plan, { focus, routes, maxHops: 2, maxResources: 8, maxLinks: 16, maxVisits: 128 }, { maxBytes: limit })
+    const deliver = indexed ? compactIndexedAgentContext : compactAgentContext
+    const packet = deliver(plan, { focus, routes, maxHops: 2, maxResources: 8, maxLinks: 16, maxVisits: 128 }, { maxBytes: limit })
     if (Either.isLeft(packet) && packet.left.reason === "BUDGET_EXCEEDED") return { status: "PACKET_LIMIT" }
     const delivered = Either.getOrThrowWith(packet, error => error)
     assert.equal(delivered.mode, "FULL")
-    const context = JSON.parse(delivered.text) as FullCompactContext
+    const context = JSON.parse(indexed ? expandIndexedCompactContext(delivered.text) : delivered.text) as FullCompactContext
     const resources = new Map(context.resources.map(node => [node.name, node]))
     const links = new Map(context.links.map(link => [link.name, link]))
     const targets: Target[] = context.paths.filter(path => path.steps.length === 2).map(path => {
@@ -158,7 +160,8 @@ function readEvidence(targets: Target[], stalePath?: string) {
   return citations
 }
 
-const prepare = { direct: prepareDirect, usl: prepareUsl }
+const prepare = { direct: prepareDirect, usl: prepareUsl,
+  "usl-indexed": (input: string, expectedDigest: string) => prepareUsl(input, expectedDigest, true) }
 function run(method: keyof typeof prepare, work: TraceRequest, limit = measurementLimit, prepared?: Preparation) {
   const start = performance.now()
   const empty = { snapshotInputs: 1, gitCalls: 0, gitObjects: 0, packetBytes: 0, fullContextBytes: 0 }
@@ -195,7 +198,7 @@ const adversarial = [
   { name: "stale-git-blob", input: { ...work("target"), stalePath: "src/language/navigation.ts" }, expected: "STALE_BLOB", gitCalls: 1 },
 ] as const
 
-const methods = ["direct", "usl"] as const
+const methods = ["direct", "usl", "usl-indexed"] as const
 const results = methods.map(method => {
   const positive = requirements.map(item => {
     const answer = run(method, work(item.name))
@@ -216,6 +219,7 @@ const results = methods.map(method => {
     const limited = run(method, work(item.name), defaultLimit)
     assert.equal(limited.status, answer.packetBytes <= defaultLimit ? "VERIFIED_PINS" : "PACKET_LIMIT")
     assert.equal(limited.gitCalls, limited.status === "VERIFIED_PINS" ? 1 : 0)
+    if (method === "usl-indexed") assert.equal(limited.status, "VERIFIED_PINS", `indexed ${item.name} exceeds 8 KiB`)
     return { name: item.name, ...metrics, defaultLimitStatus: limited.status }
   })
   const negative = adversarial.map(item => {
@@ -227,18 +231,20 @@ const results = methods.map(method => {
   })
   return { method, positive, negative }
 })
-assert.deepEqual(results[0]!.positive.map(item => item.verifiedAnswerDigest), results[1]!.positive.map(item => item.verifiedAnswerDigest))
+for (const candidate of results.slice(1)) {
+  assert.deepEqual(candidate.positive.map(item => item.verifiedAnswerDigest), results[0]!.positive.map(item => item.verifiedAnswerDigest))
+}
 
 const percentile = (values: number[], p: number) => Number(values.sort((a, b) => a - b)[Math.ceil(values.length * p) - 1]!.toFixed(3))
 const summarize = (values: number[]) => ({ p50: percentile(values, 0.5), p95: percentile(values, 0.95) })
 type Sample = { trace: number; total: number }
 const timings = [false, true].map(reuse => {
-  const prepared = reuse ? { direct: prepare.direct(raw, sourceDigest), usl: prepare.usl(raw, sourceDigest) } : undefined
-  const samples: Record<keyof typeof prepare, Sample[]> = { direct: [], usl: [] }
+  const prepared = reuse ? new Map(methods.map(method => [method, prepare[method](raw, sourceDigest)])) : undefined
+  const samples: Record<keyof typeof prepare, Sample[]> = { direct: [], usl: [], "usl-indexed": [] }
   for (let trial = 0; trial < 10; trial++) for (const item of requirements) {
     const order = trial % 2 === 0 ? methods : [...methods].reverse()
     for (const method of order) {
-      const answer = run(method, work(item.name), measurementLimit, prepared?.[method])
+      const answer = run(method, work(item.name), measurementLimit, prepared?.get(method))
       assert.ok("traceMs" in answer && answer.status === "VERIFIED_PINS")
       samples[method].push({ trace: answer.traceMs, total: answer.elapsedMs })
     }

@@ -66,3 +66,30 @@ node --import tsx examples/context-budget.ts
 닫힌 역할 프로필, 속성 보존, receiver/session/epoch와 기대 digest 검사, cache miss의 FULL 재요청을
 하나의 로컬 예제로 연결한다. 근거 그래프와 RDF/SHACL·반례 검사를 포함하며 원격 전송이나
 모델 이해도 개선을 보장하지 않는다.
+
+## SDK 인덱스 전송
+
+`compactIndexedAgentContext(plan, query, { maxBytes, knownContextDigest })`는 SDK 송신자가
+선택하는 전송 형식이다. `FULL` 패킷은 `usl-agent-context-compact/v2`로 보내고,
+`expandIndexedCompactContext(text)`는 동일한 v1 `FULL` 텍스트를 바이트 단위로 복원한다.
+`contextDigest`는 복원된 v1 문맥을 가리킨다. 같은 문맥의 `UNCHANGED`는 v1 형식을 사용한다.
+송신 한도 기본값은 8,192바이트다. 인덱스 코덱의 전송 및 복원 한도는 각각 최대 4 MiB다.
+
+v2 `FULL`은 반복되는 JSON 키와 문자열을 `strings`에 한 번 싣고 `~0`, `~1` 등의 인덱스로
+참조한다. `~`로 시작하는 원래 문자열에는 `~`를 하나 더 붙인다. 같은 문자열로 복원 가능한
+JSON 객체 의미 설명은 중첩 객체로 전달한다. 복원 과정에서 v1의 고정 경로·해석 필드가
+돌아온다. 원래 역할, 의미, 메타데이터와 파일 판본을 담은 필드는 digest 검증을 거친다.
+
+`createCompactContextCache().receive(scope, text, expected)`는 v1과 인덱스 `FULL`을 받아
+검증한 v1 본문을 저장한다. `expected`는 신뢰하는 호출자가 가진 plan/context digest다. 캐시
+용량에는 복원된 본문의 크기가 들어간다. 따라서 전송 한도와 캐시 용량은 각각 설정한다.
+
+```ts
+const packet = Either.getOrThrow(compactIndexedAgentContext(plan, query))
+const ready = cache.receive(scope, packet.text, {
+  planDigest: planDigest(plan), contextDigest: packet.contextDigest,
+})
+```
+
+패킷 크기는 전송 구간의 직렬화 바이트다. 복원한 문맥을 모델에 전달하는 환경에서는 복원 후
+모델 입력 크기를 따로 잰다. [요구사항 추적 비교](../scripts/benchmark-requirement-trace.ts).
