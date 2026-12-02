@@ -1,0 +1,15 @@
+usl "0.1";
+namespace "usl.indexed_context_application";
+
+resource scenario = "git://github.com/gj3447/USL@b4cc150df1b935bf2fa1261283d989bab98be703:research/context-remediation/graph.json";
+resource sender = "git://github.com/gj3447/USL@af4f8462161e3a77725f44f447abf2691570e9be:src/addons/compact-context-indexed.ts";
+resource receiver = "git://github.com/gj3447/USL@af4f8462161e3a77725f44f447abf2691570e9be:src/addons/compact-context-cache.ts";
+resource benchmark = "git://github.com/gj3447/USL@af4f8462161e3a77725f44f447abf2691570e9be:scripts/benchmark-requirement-trace.ts";
+
+meaning indexed_delivery(scenario: git_repo, sender: git_repo, receiver: git_repo, benchmark: git_repo) = "선택한 문맥은 인덱스 전송 후 동일한 v1 문맥으로 복원된다."
+  applies "고정된 요구사항 추적 네 사례의 SDK 콤팩트 문맥 전송에 적용한다."
+  check packet_budget(scenario, sender, benchmark) = "네 FULL 패킷이 각각 8192바이트 이내인지 대조한다."
+  check exact_restore(sender, receiver) = "신뢰한 기대 다이제스트로 확인한 v1 본문이 송신 전 문맥과 바이트 단위로 같은지 대조한다."
+  check roles_and_revision(scenario, benchmark) = "역할 경로와 검증한 Git 파일 판본이 기존 조회 결과와 같은지 대조한다.";
+
+link context_application = indexed_delivery(scenario: scenario, sender: sender, receiver: receiver, benchmark: benchmark);

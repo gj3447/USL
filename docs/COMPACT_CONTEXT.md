@@ -93,3 +93,21 @@ const ready = cache.receive(scope, packet.text, {
 
 패킷 크기는 전송 구간의 직렬화 바이트다. 복원한 문맥을 모델에 전달하는 환경에서는 복원 후
 모델 입력 크기를 따로 잰다. [요구사항 추적 비교](../scripts/benchmark-requirement-trace.ts).
+
+### 인덱스 전송 적용 선언
+
+이번 적용 대상은 `b4cc150`의 고정 그래프를 사용하는 요구사항 추적 네 사례다. 예제는
+`scenario`, `sender`, `receiver`, `benchmark` 역할을 한 연결에 두고, `applies`에 범위를,
+`check`에 패킷의 8 KiB 한도·정확한 v1 복원·역할과 Git 판본 대조의 근거 역할을 선언한다.
+각 자원은 해당 파일의 고정 Git 판본으로 참조한다. [적용 선언](../examples/indexed-context-application.usl).
+
+```sh
+node --import tsx src/cli.ts check --source examples/indexed-context-application.usl
+node --import tsx src/cli.ts context --source examples/indexed-context-application.usl \
+  --focus scenario --target receiver --max-hops 1 --via indexed_delivery:scenario:receiver
+node --import tsx scripts/benchmark-requirement-trace.ts
+```
+
+`check` CLI는 선언 전체를 컴파일하고 근거 역할을 검사한다. `context`는 적용 연결을 따라가며
+네 참여 역할과 범위·근거 계약을 표시한다. 마지막 명령은 선택한 로컬 소비자로 패킷 크기와
+판본을 실제 대조한다. [인수 기록](../audit/README.md#2026-11-29-인덱스-문맥의-8-kib-인수-검증).

@@ -1,8 +1,9 @@
 import assert from "node:assert/strict"
+import { readFileSync } from "node:fs"
 import { test } from "node:test"
 import { Either } from "effect"
 import { compactAgentContext, compactIndexedAgentContext, compileSource, createCompactContextCache,
-  expandIndexedCompactContext, indexedCompactContextSchema, planDigest } from "../src/index.js"
+  expandIndexedCompactContext, indexedCompactContextSchema, planDigest, type FullCompactContext } from "../src/index.js"
 
 const structured = '{"123":"~0","~2":"~~literal","__proto__":"data property","revision":"a1","text":"한글 🙂"}'
 const plain = '{ "revision":"a1" }'
@@ -20,6 +21,37 @@ const query = { focus: "first_resource_with_a_long_name", target: "second_resour
 ] }
 const legacy = () => Either.getOrThrow(compactAgentContext(plan, query))
 const indexed = () => Either.getOrThrow(compactIndexedAgentContext(plan, query))
+
+test("application declaration carries its scope, evidence roles and Git versions through delivery", () => {
+  const text = readFileSync(new URL("../examples/indexed-context-application.usl", import.meta.url), "utf8")
+  const application = Either.getOrThrowWith(compileSource(text), error => error)
+  const applicationQuery = { focus: "scenario", target: "receiver", maxHops: 1,
+    routes: [{ meaning: "indexed_delivery", enter: "scenario", exit: "receiver" }] }
+  const original = Either.getOrThrow(compactAgentContext(application, applicationQuery))
+  const packet = Either.getOrThrow(compactIndexedAgentContext(application, applicationQuery))
+  const expanded = expandIndexedCompactContext(packet.text)
+  assert.equal(expanded, original.text)
+  const context = JSON.parse(expanded) as FullCompactContext
+  assert.deepEqual(context.target, { resource: "receiver", status: "FOUND" })
+  assert.deepEqual(Object.fromEntries(context.links[0]!.participants.map(p => [p.role, p.resource])), {
+    scenario: "scenario", sender: "sender", receiver: "receiver", benchmark: "benchmark",
+  })
+  const contract = context.meanings[0]?.contract
+  assert.ok(contract)
+  assert.match(contract.scope, /요구사항 추적 네 사례/)
+  assert.deepEqual(contract.checks.map(check => [check.name, check.evidenceRoles]), [
+    ["packet_budget", ["scenario", "sender", "benchmark"]],
+    ["exact_restore", ["sender", "receiver"]],
+    ["roles_and_revision", ["scenario", "benchmark"]],
+  ])
+  assert.equal(context.resources.length, 4)
+  for (const { locator } of context.resources) {
+    assert.ok(locator.kind === "git_repo")
+    assert.match(locator.commit ?? "", /^[a-f0-9]{40}$/)
+  }
+  const invalid = compileSource(text.replace("exact_restore(sender, receiver)", "exact_restore(sender, missing_role)"))
+  assert.ok(Either.isLeft(invalid) && /unknown evidence role missing_role/.test(invalid.left.detail))
+})
 
 test("indexed FULL recovers the exact v1 packet including descriptions, roles and Unicode", () => {
   const v1 = legacy(), packet = indexed()
