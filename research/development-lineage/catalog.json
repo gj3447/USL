@@ -2,8 +2,8 @@
   "schema": "usl-development-lineage-catalog/v1",
   "id": "lineage:usl-development-2026-10-07",
   "authority": "SECONDARY_AI",
-  "recordedOn": "2026-11-29",
-  "sourceCommit": "40ae7e96ae1a97f5c9ef73cf664715bc084a4f8e",
+  "recordedOn": "2026-12-02",
+  "sourceCommit": "7e79f28425e30e88d7752efb68a89a1be5a85cec",
   "userRequest": {
     "id": "user:usl-lineage-request-2026-10-07",
     "authority": "USER_PRIMARY",
@@ -1046,6 +1046,17 @@
       "commit": "40ae7e96ae1a97f5c9ef73cf664715bc084a4f8e",
       "title": "인덱스 문맥의 정확한 복원·수신 캐시와 8 KiB 인수 검증",
       "sourcePath": "audit/README.md",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": [
+        "package:CP23"
+      ]
+    },
+    {
+      "id": "milestone:usl:indexed-context-application-contract-2026-12-02",
+      "commit": "7e79f28425e30e88d7752efb68a89a1be5a85cec",
+      "title": "USL 설계 원칙과 적용 문법을 선택하고 인덱스 전송 근거를 결속",
+      "sourcePath": "examples/indexed-context-application.usl",
       "classificationAuthority": "SECONDARY_AI",
       "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
       "packageIds": [
