@@ -66,7 +66,7 @@ const connection = connectUsl({
 })
 ```
 
-`readLean4Export`는 호스트가 지정한 `lake env lean --json FILE`을 실행한다. 쉘 문자열은 사용하지 않는다. 성공 종료, 정확히 한 개의 export, 입력 크기·출력 크기·시간 한도를 검사하고, 실행 전후 export 파일 내용이 같아야 결과를 반환한다. 같은 파일 안에서 export 이후 오류가 발생해도 결과를 거부한다. `check.sourceDigest`는 export 파일의 원문을 pin한다.
+`readLean4Export`는 호스트가 지정한 `lake env lean --threads=1 --json FILE`을 실행한다. 쉘 문자열은 사용하지 않는다. 성공 종료, 정확히 한 개의 export, 입력 크기·출력 크기·시간 한도를 검사하고, 실행 전후 export 파일의 바이트가 같아야 결과를 반환한다. 잘못된 UTF-8 입력과 export 이후 컴파일 오류는 거부한다. `check.sourceDigest`는 BOM을 포함한 원본 파일 바이트의 SHA-256이다.
 
 `adaptLean4Export` 자체는 순수 함수다. 이미 만들어진 export JSON을 읽을 수도 있다. 이 경우 실행 기록이 없는 보고를 검증된 실행으로 표시하지 않는다. 선언은 `leanDeclarationId(sourceId, fullName)`로 식별하고 원래 명제와 공리 목록을 metadata로 보존한다. locator는 export 소스의 증거 위치이지 일반 파일 resolver가 Lean 심볼을 해석한다는 주장이 아니다.
 
@@ -133,7 +133,7 @@ theorem reachableWithin_correct {graph : Graph} {start target : String} {hops : 
 npm run test:lean
 ```
 
-위 명령은 라이브러리를 빌드하고 [ProofAudit.lean](../lean/Examples/ProofAudit.lean)의 전체 54개 정리를 export한다. 각 선언이 정리이고 unsafe/partial이 아니며 전이적 공리 의존성이 `propext`, `Classical.choice`, `Quot.sound` 안에만 있는지 검사한다. `sorryAx` 및 사용자 정의 공리 의존성은 실패 처리한다. 선언 목록 누락도 검사한다. 일반 export 기능 자체는 외부 선언의 사용자 공리를 지우지 않는다.
+위 명령은 라이브러리를 빌드하고 [ProofAudit.lean](../lean/Examples/ProofAudit.lean)의 54개 정리를 export한다. [ModelTheorems.lean](../lean/Examples/ModelTheorems.lean)은 다섯 모델 모듈의 컴파일 색인(`.ilean`)에서 공개 선언을 읽고 Lean 환경에서 종류가 정리인 이름을 모은다. 두 목록은 정확히 일치해야 한다. 각 정리가 unsafe/partial이 아니며 전이적 공리 의존성이 `propext`, `Classical.choice`, `Quot.sound` 안에만 있는지도 검사한다. `sorryAx` 및 사용자 정의 공리 의존성은 이 감사에서 실패 처리한다. 일반 export는 외부 선언의 사용자 공리를 보존한다.
 
 [Conformance.lean](../lean/Examples/Conformance.lean)의 실행 결과를 실제 TS 구현과 다음 **444건** 대조하고 별도로 Lean 경계 예시를 검사한다.
 
@@ -147,5 +147,7 @@ npm run test:lean
 - 1개 실제 relocation: 임시 workspace의 `before/item.txt`와 `after/item.txt`를 `resolveResourceRepresentation`으로 해석해 resource ID와 representation ID는 같고 locator만 달라지는지 확인한다.
 
 실제 Lean 실행의 간접 `sorry`, export 이후 오류, 중복 export, 실행 제한도 검사한다. 홉 예산 초과와 전역 비도달성의 차이, 역할 탐색의 비대칭성, 도달성이 읽기 권한을 부여하지 않는다는 세 경계 예시도 Lean에서 검사한다. [검증 기록](../audit/LEAN_PROOFS_2026-09-14.md)을 참고한다.
+
+2026-12-06 적대적 검증에서 기존 대조기는 전체 행 수가 같으면 일부 입력 조합의 누락을 놓쳤다. 현재 대조기는 각 묶음에 필요한 입력 조합과 출현 횟수를 먼저 확인한다. 일곱 묶음에서 각각 한 행을 다른 행으로 대체한 경우와, 실제 이동 사례의 자원 ID 또는 표현 ID를 바꾼 경우를 모두 거부했다. 별도 빌드에서 속성이 붙은 공개 정리를 하나 추가하고 감사 목록에서 생략한 경우에도 누락된 이름이 검출됐다. [통합 시험](../test/lean4.integration.ts)
 
 54개 정리는 **Lean의 순수 모델에 대한 증명**이다. `Attempt.lean`은 OS 프로세스가 실제로 시작·종료했는지, fsync가 영속됐는지, 영수증이 외부 효과와 원자적인지를 모델링하지 않는다. `Bindings.lean`은 ID 선택과 address 교체만 모델링하며 filesystem realpath·symlink containment, Git/HTTP 내용, worktree, 네트워크를 증명하지 않는다. TypeScript의 parser·compiler·해시·BFS 전체 구현, locator 정규화, 외부 resolver, 사용자 의미 대응도 형식 증명하지 않았다. 모델의 일반 탐색은 홉 예산만 다루며 TS의 자원·링크·방문 예산과 최대 32홉 제한까지 완전성을 주장하지 않는다. 역할 정책의 증명은 한 단계 이동에 관한 것이다. TS와 모델의 연결은 444개의 유한 대조 테스트이며 전 프로그램 refinement proof나 OS·외부 시스템 보증으로 표기하지 않는다.

@@ -41,6 +41,18 @@ test("unknown declarations, conflicting resources and malformed exports are refu
   assert.ok(Either.isLeft(adaptLean4Export(JSON.stringify(bad), options)))
 })
 
+test("two declarations can bind the same external resource regardless of JSON object key order", () => {
+  const snapshot = JSON.parse(source())
+  snapshot.declarations.push({ ...snapshot.declarations[0], name: "Demo.second" })
+  const first = { ...options.bindings![0]!, resource: { ...options.bindings![0]!.resource, metadata: { a: 1, b: 2 } } }
+  const second = { ...first, declaration: "Demo.second", resource: { ...first.resource, metadata: { b: 2, a: 1 } } }
+  const adapt = (binding: typeof second) => lean4ResourceGraph(JSON.stringify(snapshot), { ...options, bindings: [first, binding] })
+  const graph = Either.getOrThrow(adapt(second))
+  assert.equal(graph.resources.filter(resource => resource.id === "spec").length, 1)
+  assert.equal(graph.links.filter(link => link.meaning === "lean:formalizes").length, 2)
+  assert.ok(Either.isLeft(adapt({ ...second, resource: { ...second.resource, metadata: { b: 3, a: 1 } } })))
+})
+
 // A host-owned executable models Lake spawning Lean, without requiring Lean in
 // the pre-build suite. Real elaboration remains in lean4.integration.ts.
 const fakeLake = async (t: TestContext, body: string) => {
@@ -68,6 +80,16 @@ test("Lean runner preserves successful output, warnings, source pin and fixed ar
   assert.deepEqual(value.declarations, JSON.parse(source()).declarations)
   assert.equal(value.check.sourceDigest, digestSource("-- owner source\n"))
   assert.deepEqual(value.check.warnings, ["owner warning"])
+})
+
+test("Lean source pins preserve a UTF-8 BOM and refuse invalid source encoding", { skip: process.platform === "win32" }, async t => {
+  const fixture = await fakeLake(t, `process.stdout.write(${JSON.stringify(message)})`)
+  const text = "\uFEFF-- 정리\n"
+  await writeFile(fixture.file, text)
+  const value = JSON.parse(await Effect.runPromise(readLean4Export(fixture)))
+  assert.equal(value.check.sourceDigest, digestSource(text))
+  await writeFile(fixture.file, Buffer.from([45, 45, 32, 255, 10]))
+  await assert.rejects(Effect.runPromise(readLean4Export(fixture)), /UTF-8/)
 })
 
 test("Lean runner rejects nonzero output, malformed UTF-8 and combined output overflow", { skip: process.platform === "win32" }, async t => {

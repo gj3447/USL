@@ -1,8 +1,11 @@
 /** Host-owned Lean execution and pure adapters. Graph input never selects a command. */
+import { isUtf8 } from "node:buffer"
+import { createHash } from "node:crypto"
 import { resolve } from "node:path"
+import { isDeepStrictEqual } from "node:util"
 import { Effect, Either } from "effect"
 import { z } from "zod"
-import { readUtf8Bounded } from "../bounded-read.js"
+import { readBytesBounded } from "../bounded-read.js"
 import { runCliProcess } from "../cli-process.js"
 import { digestSource } from "../language/digest.js"
 import { LanguageError } from "../language/model.js"
@@ -67,7 +70,8 @@ export const readLean4Export = (input: Lean4ReadConfig): Effect.Effect<string, L
     if (!file.endsWith(".lean")) fail("Lean export input must be a .lean file")
     const timeoutMs = limit(config.timeoutMs, 30000), maxOutputBytes = limit(config.maxOutputBytes, 1024 * 1024)
     const maxSource = limit(config.maxSourceBytes, 1024 * 1024)
-    const source = await readUtf8Bounded(file, maxSource)
+    const source = await readBytesBounded(file, maxSource, { signal })
+    if (!isUtf8(source)) fail("Lean source must be valid UTF-8")
     // Bound the elaborator worker count independently of the host CPU count.
     const result = await runCliProcess({
       executable: config.lake ?? "lake", args: ["env", "lean", "--threads=1", "--json", file],
@@ -76,7 +80,7 @@ export const readLean4Export = (input: Lean4ReadConfig): Effect.Effect<string, L
     })
     if (result.reason !== null) fail(`Lean execution ${result.reason}: ${result.stderr || `exit=${result.exitCode} signal=${result.signal}`}`)
     const { stdout } = result
-    if (await readUtf8Bounded(file, maxSource) !== source) fail("Lean export source changed during execution")
+    if (!source.equals(await readBytesBounded(file, maxSource, { signal }))) fail("Lean export source changed during execution")
     const outputs: Lean4Export[] = [], warnings: string[] = []
     for (const line of stdout.split(/\r?\n/).filter(line => line.trim())) {
       const message = JSON.parse(line) as { severity?: string; data?: unknown }
@@ -88,7 +92,7 @@ export const readLean4Export = (input: Lean4ReadConfig): Effect.Effect<string, L
     }
     if (outputs.length !== 1) fail("expected exactly one #usl_export message")
     return JSON.stringify({ ...outputs[0]!, check: { status: "PROCESS_EXIT_ZERO", file,
-      sourceDigest: digestSource(source), warnings } })
+      sourceDigest: `sha256:${createHash("sha256").update(source).digest("hex")}`, warnings } })
   }, catch: error,
 })
 
@@ -126,7 +130,7 @@ export const lean4ResourceGraph = (raw: string, input: Lean4AdaptOptions): Eithe
     for (const binding of options.bindings ?? []) {
       if (!declarations.has(binding.declaration)) fail(`unknown Lean declaration: ${binding.declaration}`)
       const prior = boundResources.get(binding.resource.id)
-      if (prior && JSON.stringify(prior) !== JSON.stringify(binding.resource)) fail(`conflicting bound resource: ${binding.resource.id}`)
+      if (prior && !isDeepStrictEqual(prior, binding.resource)) fail(`conflicting bound resource: ${binding.resource.id}`)
       if (!prior) { graph.resources.push(binding.resource); boundResources.set(binding.resource.id, binding.resource) }
       const id = leanDeclarationId(source.id, binding.declaration)
       graph.links.push({ id: `${id}:formalizes:${encodeURIComponent(binding.resource.id)}`, meaning: "lean:formalizes",

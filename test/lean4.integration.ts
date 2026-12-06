@@ -1,10 +1,11 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
+import { createHash } from "node:crypto"
 import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { Effect, Either } from "effect"
-import { readLean4Export, lean4ExportSchema } from "../src/integrations/lean4.js"
+import { adaptLean4Export, leanDeclarationId, readLean4Export, lean4ExportSchema } from "../src/integrations/lean4.js"
 import { runCliProcess } from "../src/cli-process.js"
 import { adaptResourceGraph, type ResourceGraph } from "../src/integrations/resource-graph.js"
 import { agentContext } from "../src/language/navigation.js"
@@ -16,24 +17,54 @@ import { parseResourceBindings, resolveResourceRepresentation, selectResourceRep
 
 const cwd = fileURLToPath(new URL("../lean/", import.meta.url))
 
+async function readModelOutput(example: "Conformance" | "ModelTheorems") {
+  const result = await runCliProcess({ executable: "lake", args: ["env", "lean", "--threads=1", `Examples/${example}.lean`],
+    cwd, env: Object.fromEntries(Object.entries(process.env).filter((entry): entry is [string, string] => entry[1] !== undefined)),
+    input: "", timeoutMs: 30000, maxOutputBytes: 1024 * 1024 })
+  assert.equal(result.reason, null, result.stderr)
+  return JSON.parse(result.stdout)
+}
+
+// Compare the case inputs independently of their outcomes. A repeated passing row
+// must not stand in for a different hop, role policy, budget or state transition.
+function assertCaseInputs(label: string, observed: readonly unknown[], required: readonly unknown[]) {
+  const keys = (inputs: readonly unknown[]) => inputs.map(value => JSON.stringify(value)).sort()
+  assert.deepEqual(keys(observed), keys(required), label)
+}
+
 test("real Lean elaborates model proofs and exports full names, types and axiom dependencies", async () => {
   const raw = await Effect.runPromise(readLean4Export({ cwd, file: "Examples/Connections.lean" }))
   const snapshot = lean4ExportSchema.parse(JSON.parse(raw))
   assert.equal(snapshot.check?.status, "PROCESS_EXIT_ZERO")
-  assert.match(snapshot.check!.sourceDigest, /^sha256:/)
+  assert.equal(`leanprover/lean4:v${snapshot.leanVersion}`, (await readFile(join(cwd, "lean-toolchain"), "utf8")).trim())
+  const bytes = await readFile(join(cwd, "Examples/Connections.lean"))
+  assert.equal(snapshot.check!.sourceDigest, `sha256:${createHash("sha256").update(bytes).digest("hex")}`)
   assert.equal(snapshot.declarations.length, 12)
   assert.equal(snapshot.declarations.filter(declaration => declaration.name.startsWith("Usl.")).length, 10)
   assert.ok(snapshot.declarations.every(declaration => !declaration.axioms.includes("sorryAx")))
-  assert.match(snapshot.declarations.find(declaration => declaration.name === "Demo.dash_requires_ground")!.type, /grounded/)
+  const declaration = "Demo.dash_requires_ground"
+  assert.match(snapshot.declarations.find(d => d.name === declaration)!.type, /grounded/)
+  const adapted = Either.getOrThrow(adaptLean4Export(raw, {
+    namespace: "lean.integration", source: { id: "proofs", locator: "file://fixture/Connections.lean" },
+    bindings: [{ declaration, description: "Dash requires ground", resource: {
+      id: "dash", locator: "kg://fixture/dash", types: ["urn:example:Requirement"],
+    } }],
+  }))
+  const context = Either.getOrThrow(agentContext(adapted.plan, {
+    focus: adapted.identities.resources[leanDeclarationId("proofs", declaration)]!, target: adapted.identities.resources.dash!,
+  }))
+  assert.equal(context.target?.status, "FOUND")
+  const steps = context.target!.path!.steps
+  assert.deepEqual(steps.map(step => [step.enteredRole, step.exitedRole]), [["formalization", "subject"]])
+  assert.equal(context.interpretation.semanticTruth, "NOT_EVALUATED")
 })
 
 test("all 54 public model theorems pass Lean with only the allowed foundational axioms", async () => {
   const raw = await Effect.runPromise(readLean4Export({ cwd, file: "Examples/ProofAudit.lean" }))
   const snapshot = lean4ExportSchema.parse(JSON.parse(raw))
-  const sources = await Promise.all(["Core", "Verification", "Contracts", "Attempt", "Bindings"].map(name => readFile(join(cwd, "Usl", `${name}.lean`), "utf8")))
-  const names = sources.flatMap(source => [...source.matchAll(/^theorem ([A-Za-z0-9_.]+)/gm)].map(match => `Usl.${match[1]}`))
-  assert.equal(names.length, 54)
-  assert.deepEqual(snapshot.declarations.map(declaration => declaration.name).sort(), names.sort())
+  assert.equal(snapshot.declarations.length, 54)
+  const modelNames: string[] = await readModelOutput("ModelTheorems")
+  assert.deepEqual(snapshot.declarations.map(declaration => declaration.name).sort(), modelNames.sort())
   const allowedAxioms = new Set(["propext", "Classical.choice", "Quot.sound"])
   for (const declaration of snapshot.declarations) {
     assert.equal(declaration.kind, "theorem", declaration.name)
@@ -47,10 +78,15 @@ test("transitive sorry is retained; failed compilation and duplicate exports nev
   const dir = await mkdtemp(join(cwd, ".lake", "usl-test-"))
   t.after(() => rm(dir, { recursive: true, force: true }))
   const file = join(dir, "Proofs.lean")
-  await writeFile(file, "import Usl\ntheorem unfinished : True := by sorry\ntheorem indirect : True := unfinished\n#usl_export [indirect]\n")
-  const snapshot = JSON.parse(await Effect.runPromise(readLean4Export({ cwd, file })))
-  assert.ok(snapshot.declarations[0].axioms.includes("sorryAx"))
-  assert.ok(snapshot.check.warnings.length > 0)
+  await writeFile(file, [
+    "import Usl", "theorem unfinished : True := by sorry", "theorem indirect : True := unfinished",
+    "axiom fixtureAssumption : True", "theorem dependsOnFixture : True := fixtureAssumption",
+    "#usl_export [indirect, dependsOnFixture]", "",
+  ].join("\n"))
+  const snapshot = lean4ExportSchema.parse(JSON.parse(await Effect.runPromise(readLean4Export({ cwd, file }))))
+  assert.ok(snapshot.declarations.find(d => d.name === "indirect")!.axioms.includes("sorryAx"))
+  assert.deepEqual(snapshot.declarations.find(d => d.name === "dependsOnFixture")!.axioms, ["fixtureAssumption"])
+  assert.ok(snapshot.check!.warnings.length > 0)
   await writeFile(file, "import Usl\n#usl_export [True.intro]\nexample : False := by exact True.intro\n")
   await assert.rejects(Effect.runPromise(readLean4Export({ cwd, file })))
   await writeFile(file, "import Usl\n#usl_export [True.intro]\n#usl_export [True.intro]\n")
@@ -60,12 +96,7 @@ test("transitive sorry is retained; failed compilation and duplicate exports nev
 })
 
 test("100 paths, 80 role routes, 192 read budgets, 11 graph cases, attempt and binding cases agree with TypeScript", async t => {
-  const result = await runCliProcess({ executable: "lake", args: ["env", "lean", "--threads=1", "Examples/Conformance.lean"],
-    cwd, env: Object.fromEntries(Object.entries(process.env).filter((entry): entry is [string, string] => entry[1] !== undefined)),
-    input: "", timeoutMs: 30000, maxOutputBytes: 1024 * 1024 })
-  assert.equal(result.reason, null, result.stderr)
-  const { stdout } = result
-  const expected = JSON.parse(stdout)
+  const expected = await readModelOutput("Conformance")
   const input: ResourceGraph = {
     schema: "usl-resource-graph/v1",
     resources: ["a", "b", "c", "d", "isolated"].map(id => ({ id, types: ["urn:test:Resource"], locator: `file://fixture/${id}` })),
@@ -77,13 +108,42 @@ test("100 paths, 80 role routes, 192 read budgets, 11 graph cases, attempt and b
     ],
   }
   const graph = Either.getOrThrow(adaptResourceGraph(JSON.stringify(input), { namespace: "conformance" }))
+  const nodes = input.resources.map(resource => resource.id)
+  const pairs = nodes.flatMap(start => nodes.map(target => [start, target] as const))
+  assertCaseInputs("paths", expected.paths.map((p: { start: string; target: string; hops: number }) => [p.start, p.target, p.hops]),
+    pairs.flatMap(pair => [0, 1, 2, 3].map(hops => [...pair, hops])))
+  type Route = { meaning: string; enter: string; exit: string }
+  const forward = ["implements", "implementation", "specification"], backward = ["implements", "specification", "implementation"]
+  const policies = [[], [forward], [backward], [forward, backward]]
+  assertCaseInputs("role routes", expected.routes.map((r: { start: string; target: string; policy: Route[] }) =>
+    [r.start, r.target, r.policy.map(p => [p.meaning, p.enter, p.exit])]),
+    pairs.filter(([start, target]) => start !== target).flatMap(pair => policies.map(policy => [...pair, policy])))
+  const subsets = nodes.reduce<string[][]>((sets, id) => [...sets, ...sets.map(set => [...set, id])], [[]])
+  assertCaseInputs("read budgets", expected.budgets.map((b: { allowed: string[]; budget: number }) => [[...b.allowed].sort(), b.budget]),
+    subsets.flatMap(set => [0, 1, 2, 3, 4, 5].map(budget => [[...set].sort(), budget])))
+  const phases = ["PLANNED", "INTENT_DURABLE", "AUTHORIZED", "SUCCEEDED", "INDETERMINATE", "REJECTED"]
+  const events = ["INTENT_SAVED", "AUTHORIZE_START:false", "AUTHORIZE_START:true", "REJECT_BEFORE_START",
+    "FINISH:false:false", "FINISH:false:true", "FINISH:true:false", "FINISH:true:true"]
+  assertCaseInputs("attempt transitions", expected.attemptMatrix.map((a: { phase: string; event: string }) => [a.phase, a.event]),
+    phases.flatMap(phase => events.map(event => [phase, event])))
+  const intent = ["INTENT_SAVED"], authorized = [...intent, "AUTHORIZE_START:true"]
+  assertCaseInputs("attempt traces", expected.attempts.map((a: { trace: string[] }) => a.trace),
+    [[], intent, authorized, [...intent, "REJECT_BEFORE_START"],
+      ...["FINISH:false:true", "FINISH:true:true", "FINISH:true:false"].map(event => [...authorized, event])])
+  assertCaseInputs("graph cases", expected.validation.map((v: { name: string; valid: boolean }) => [v.name, v.valid]),
+    [...["valid", "selected", "unary", "same_resource_distinct_roles", "no_links"].map(name => [name, true]),
+      ...["empty_resources", "duplicate_resource", "duplicate_link", "empty_participants", "duplicate_role", "dangling_resource"].map(name => [name, false])])
+  assertCaseInputs("binding selection", expected.bindings.map((b: { name: string; representations: string[]; selected: string | null }) =>
+    [b.name, b.representations, b.selected]), [
+    ["explicit-local", ["local", "github"], "local"], ["explicit-snapshot", ["local", "github"], "github"],
+    ["explicit-missing", ["local", "github"], "archive"], ["omitted-ambiguous", ["local", "github"], null], ["omitted-single", ["only"], null],
+  ])
   for (const path of expected.paths) {
     const context = Either.getOrThrow(agentContext(graph.plan, {
       focus: graph.identities.resources[path.start]!, target: graph.identities.resources[path.target]!, maxHops: path.hops,
     }))
     assert.equal(context.target?.status === "FOUND", path.found, JSON.stringify(path))
   }
-  assert.equal(expected.paths.length, 100)
   const calls: string[] = []
   await Effect.runPromise(observeProgram(graph.plan, { allowedLocators: ["file://fixture/a", "file://fixture/c"] })
     .pipe(Effect.provideService(Resolvers, { resolve: locator => Effect.sync(() => {
@@ -108,11 +168,9 @@ test("100 paths, 80 role routes, 192 read budgets, 11 graph cases, attempt and b
         policy.meaning === step.meaning && policy.enter === step.enteredRole && policy.exit === step.exitedRole))
     }
   }
-  assert.equal(expected.routes.length, 80)
   for (const fixture of expected.validation) {
     assert.equal(Either.isRight(adaptResourceGraph(JSON.stringify(fixture.graph), { namespace: "validation" })), fixture.valid, fixture.name)
   }
-  assert.equal(expected.validation.length, 11)
   for (const fixture of expected.budgets) {
     const reads: string[] = []
     const result = await Effect.runPromise(observeProgram(graph.plan, {
@@ -133,7 +191,6 @@ test("100 paths, 80 role routes, 192 read budgets, 11 graph cases, attempt and b
       assert.ok(reads.length <= fixture.budget)
     }
   }
-  assert.equal(expected.budgets.length, 192)
   const event = (text: string): AttemptEvent => {
     if (text === "INTENT_SAVED") return { type: text }
     if (text === "REJECT_BEFORE_START") return { type: text }
@@ -146,27 +203,24 @@ test("100 paths, 80 role routes, 192 read budgets, 11 graph cases, attempt and b
     const state = fixture.trace.reduce((current: ReturnType<typeof initialAttemptState>, encoded: string) => transitionAttempt(current, event(encoded)), initialAttemptState())
     assert.equal(state.phase, fixture.phase, JSON.stringify(fixture))
   }
-  assert.equal(expected.attempts.length, 7)
   for (const fixture of expected.attemptMatrix) {
-    let result = "INVALID"
-    try { result = transitionAttempt({ phase: fixture.phase } as ReturnType<typeof initialAttemptState>, event(fixture.event)).phase } catch { /* Lean none maps to a rejected TS transition. */ }
-    assert.equal(result, fixture.result, JSON.stringify(fixture))
+    const transition = () => transitionAttempt({ phase: fixture.phase }, event(fixture.event))
+    if (fixture.result === "INVALID") assert.throws(transition, /invalid attempt transition:/, JSON.stringify(fixture))
+    else assert.equal(transition().phase, fixture.result, JSON.stringify(fixture))
   }
-  assert.equal(expected.attemptMatrix.length, 48)
   for (const fixture of expected.bindings) {
     const document = parseResourceBindings({ schema: "usl-resource-bindings/v1", resources: [{ id: "node:portable", representations: fixture.representations.map((id: string) =>
       ({ id, relation: "working-copy", kind: "workspace", workspace: "portable", path: `representations/${id}` })) }] })
     if (fixture.found) {
       const selected = selectResourceRepresentation(document, { resource: "node:portable", ...(fixture.selected === null ? {} : { representation: fixture.selected }) })
       assert.equal(selected.resource.id, "node:portable", fixture.name)
-      if (fixture.selected !== null) assert.equal(selected.representation.id, fixture.selected, fixture.name)
+      assert.equal(selected.representation.id, fixture.selected ?? fixture.representations[0], fixture.name)
     } else {
       assert.throws(() => selectResourceRepresentation(document, { resource: "node:portable", ...(fixture.selected === null ? {} : { representation: fixture.selected }) }), /ambiguous|unknown representation/, fixture.name)
     }
     assert.equal(document.resources[0]!.id, fixture.resource, fixture.name)
     assert.deepEqual(document.resources[0]!.representations.map(representation => representation.id), fixture.representationIds, fixture.name)
   }
-  assert.equal(expected.bindings.length, 5)
   const relocation = expected.relocation as { before: { resource: string; representationIds: string[]; addresses: string[] }; after: { resource: string; representationIds: string[]; addresses: string[] } }
   assert.equal(relocation.before.representationIds.length, 1); assert.equal(relocation.after.representationIds.length, 1)
   assert.equal(relocation.before.addresses.length, 1); assert.equal(relocation.after.addresses.length, 1)
@@ -182,6 +236,8 @@ test("100 paths, 80 role routes, 192 read budgets, 11 graph cases, attempt and b
   assert.equal(afterResolved.resource, relocation.after.resource)
   assert.equal(beforeResolved.representation, relocation.before.representationIds[0]!)
   assert.equal(afterResolved.representation, relocation.after.representationIds[0]!)
+  assert.equal(afterResolved.resource, beforeResolved.resource)
+  assert.equal(afterResolved.representation, beforeResolved.representation)
   assert.equal(beforeResolved.relativePath, relocation.before.addresses[0]!)
   assert.equal(afterResolved.relativePath, relocation.after.addresses[0]!)
   assert.notEqual(beforeResolved.locator, afterResolved.locator)
