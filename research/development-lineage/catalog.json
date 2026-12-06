@@ -2,8 +2,8 @@
   "schema": "usl-development-lineage-catalog/v1",
   "id": "lineage:usl-development-2026-10-07",
   "authority": "SECONDARY_AI",
-  "recordedOn": "2026-12-02",
-  "sourceCommit": "7e79f28425e30e88d7752efb68a89a1be5a85cec",
+  "recordedOn": "2026-12-06",
+  "sourceCommit": "3308caa017360a6247f9d21391c401d8ecd9ce8d",
   "userRequest": {
     "id": "user:usl-lineage-request-2026-10-07",
     "authority": "USER_PRIMARY",
@@ -1061,6 +1061,17 @@
       "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
       "packageIds": [
         "package:CP23"
+      ]
+    },
+    {
+      "id": "milestone:usl:w3c-sparql-exists-2026-12-06",
+      "commit": "3308caa017360a6247f9d21391c401d8ecd9ce8d",
+      "title": "SPARQL 1.1 EXISTS 매니페스트 6건의 공식 기대 결과와 USL 어댑터 대조",
+      "sourcePath": "docs/STANDARD_PROFILES.md",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": [
+        "package:CP20"
       ]
     }
   ],
