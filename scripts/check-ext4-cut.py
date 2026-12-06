@@ -23,7 +23,7 @@ def run(*args):
 def loop(stack, image):
     device = run("losetup", "--direct-io=on", "--find", "--show", image)
     stack.callback(run, "losetup", "--detach", device)
-    if Path(run("losetup", "--noheadings", "--output", "BACK-FILE", device)).resolve() != image.resolve():
+    if Path(run("losetup", "--list", "--noheadings", "--output", "BACK-FILE", device)).resolve() != image.resolve():
         raise RuntimeError("loop backing file mismatch")
     return device
 
