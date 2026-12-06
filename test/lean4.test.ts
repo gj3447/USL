@@ -65,9 +65,18 @@ const fakeLake = async (t: TestContext, body: string) => {
 const message = JSON.stringify({ severity: "information", data: `USL_LEAN4:${source()}` }) + "\n"
 const pause = (ms: number) => new Promise<void>(resolve => setTimeout(resolve, ms))
 const exited = async (pid: number) => {
-  try { process.kill(pid, 0) }
-  catch (error) { return (error as NodeJS.ErrnoException).code === "ESRCH" }
-  return process.platform === "linux" && /\) Z /.test(await readFile(`/proc/${pid}/stat`, "utf8").catch(() => ""))
+  try {
+    if (process.platform === "linux") {
+      const stat = await readFile(`/proc/${pid}/stat`, "utf8")
+      return stat.slice(stat.lastIndexOf(")") + 2).startsWith("Z ")
+    }
+    process.kill(pid, 0)
+    return false
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException).code
+    if (code === "ESRCH" || (process.platform === "linux" && code === "ENOENT")) return true
+    throw error
+  }
 }
 
 test("Lean runner preserves successful output, warnings, source pin and fixed arguments", { skip: process.platform === "win32" }, async t => {
@@ -123,11 +132,15 @@ for (const mode of ["timeout", "abort"] as const) {
         await pause(10)
       }
       assert.ok(pid !== undefined, "launcher must spawn the elaborator before termination")
+      assert.equal(await exited(pid), false, "the elaborator must be live before cancellation or timeout")
       if (mode === "abort") controller.abort()
       assert.notEqual(await outcome, "accepted")
       const deadlineExit = Date.now() + 1000
-      while (!await exited(pid) && Date.now() < deadlineExit) await pause(10)
-      assert.ok(await exited(pid), "elaborator must not survive its cancelled/timed-out launcher")
+      while (!await exited(pid)) {
+        assert.ok(Date.now() < deadlineExit, "elaborator must not survive its cancelled/timed-out launcher")
+        await pause(10)
+      }
+      pid = undefined
     } finally {
       controller.abort()
       if (pid !== undefined) { try { process.kill(pid, "SIGKILL") } catch { /* already exited */ } }
