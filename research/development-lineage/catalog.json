@@ -3,7 +3,7 @@
   "id": "lineage:usl-development-2026-10-07",
   "authority": "SECONDARY_AI",
   "recordedOn": "2026-12-06",
-  "sourceCommit": "daf1f84b6b2c0cd850abe807efba7c38cb2a7650",
+  "sourceCommit": "2adb71cd8761625b672b4593698282daf11a5776",
   "userRequest": {
     "id": "user:usl-lineage-request-2026-10-07",
     "authority": "USER_PRIMARY",
@@ -1083,6 +1083,17 @@
       "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
       "packageIds": [
         "package:CP20",
+        "package:CP23"
+      ]
+    },
+    {
+      "id": "milestone:usl:lean-model-coverage-audit-2026-12-06",
+      "commit": "2adb71cd8761625b672b4593698282daf11a5776",
+      "title": "Lean 모델 정리 54개와 교차 대조 444건의 누락 검출 및 원문·자원 바인딩 검증",
+      "sourcePath": "docs/LEAN4_INTEGRATION.md",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": [
         "package:CP23"
       ]
     }
