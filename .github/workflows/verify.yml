@@ -48,6 +48,9 @@ jobs:
           lint: "false"
 
       - run: npm run typecheck
+      - name: Compare the SPARQL EXISTS group with the pinned W3C answers
+        if: matrix.node == 24
+        run: node --import tsx scripts/check-w3c-sparql-exists.ts --fetch
       - run: npm test
       - run: npm run build
       - run: npm run test:package-bin

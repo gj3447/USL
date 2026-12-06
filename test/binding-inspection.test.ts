@@ -72,3 +72,13 @@ test("limits and input contracts fail before filesystem resolution", async t => 
   await assert.rejects(inspectResourceBinding(localDocument(), { resource: "node:a", representation: "local" }, { workspaces: { r: repo }, maxMetadataBytes: 0 }), /exceeded maxMetadataBytes/)
   await assert.rejects(inspectResourceBinding(localDocument(), { resource: "node:a", representation: "local" }, { workspaces: { r: repo }, extra: true } as any), /unknown binding inspection options field/)
 })
+
+test("a malformed gitfile reports a discovery error", async t => {
+  const root = await gitFixtureTemporary(t)
+  const repo = join(root, "malformed")
+  await mkdir(repo)
+  await writeFile(join(repo, ".git"), "invalid format\n")
+  await writeFile(join(repo, "a.txt"), "content")
+  await assert.rejects(inspectResourceBinding(localDocument(), { resource: "node:a", representation: "local" },
+    { workspaces: { r: repo } }), /failed during repository discovery/)
+})

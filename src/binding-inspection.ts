@@ -140,7 +140,8 @@ const runGit = async (cwd: string, args: readonly string[], budget: GitBudget): 
   return result
 }
 
-const noRepository = (result: GitResult): boolean => result.code === 128 && /not a git repository/i.test(result.stderr)
+const noRepository = (result: GitResult): boolean => result.code === 128 &&
+  /^fatal: (?:not a git repository(?:[: (]|$)|gitfile does not point to a valid repository: )/i.test(result.stderr)
 const missingOrigin = (result: GitResult): boolean => result.code === 2 && /no such remote ['`]origin['`]/i.test(result.stderr)
 const unbornHead = (result: GitResult): boolean => result.code === 128 && /(needed a single revision|unknown revision|bad revision|ambiguous argument ['`]HEAD)/i.test(result.stderr)
 const requiredGit = async (cwd: string, args: readonly string[], budget: GitBudget, operation: string): Promise<string> => {
