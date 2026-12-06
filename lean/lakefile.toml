@@ -1,5 +1,9 @@
 name = "usl"
-defaultTargets = ["Usl"]
+defaultTargets = ["Usl", "DashExample"]
 
 [[lean_lib]]
 name = "Usl"
+
+[[lean_lib]]
+name = "DashExample"
+roots = ["Examples.Dash"]

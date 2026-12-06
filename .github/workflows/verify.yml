@@ -78,6 +78,9 @@ jobs:
       - run: python3 -B scripts/test_sync_github_workspace_rules.py
       - run: npm run test:lean
       - run: npm run test:standards
+      - name: Check tracked USL graphs against RDF and the common SHACL shapes
+        if: matrix.node == 24
+        run: python3 -B scripts/verify-repository-graphs.py
       - run: npm run rule-policy:check
       - run: npm run rule-policy:standards
       - run: npm run rule-weight-review:check

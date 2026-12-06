@@ -69,6 +69,31 @@ USL은 의미 연결 문법과 실행 라이브러리다. 저장소·질의 엔�
 
 `urn:usl:vocab:`와 JSON 입력 스키마는 USL의 로컬 어휘·교환 계약이다. RDF로 내보낸 `usl:Link`는 `DECLARED` 관계 레코드다. 예를 들어 `implements`라는 이름만으로 `<코드> implements <사양>`의 참을 단정하는 트리플을 자동 생성하지 않는다.
 
+### 저장소 전체에서 확인한 범위
+
+개발 이력은 Git 추적 파일마다 경로·판본·바이트 해시를 가진 자원을 만들고 영역과 커밋에 연결한다.
+코드의 각 동작, 문서의 각 문장, 외부 KG의 실체에 관한 의미 주장은 해당 도메인 그래프가 선언한 범위에서 해석한다.
+예를 들어 라이선스 파일도 이력에서 찾을 수 있지만, 이 색인으로 조항별 의미 대응까지 검증할 수는 없다.
+[개발 이력과 포함 기준](DEVELOPMENT_LINEAGE.md)
+
+2026-12-06의 `7c69330`에서 추적 파일 1,062개를 조사했고, 추적된 `.usl` 문서 7개 모두 컴파일에 성공했다. 원본 JSON에서
+`schema = usl-resource-graph/v1`인 23개 문서의 자원 1,808개, 의미 172개, 링크 2,925개를 확인했다.
+각 문서를 SDK로 JSON-LD로 내보내고 RDFLib로 다시 읽어 문서별 ID, 자원 타입·주소·metadata,
+관계 의미, 참여 역할과 끝점, `DECLARED` 상태, 원문 바이트 해시와 PROV-O 출처를 원본에 대조했다.
+23개 모두 공통 SHACL shape를 통과했다. 의미를 지운 RDF는 SHACL이, 역할 이름을 바꾼 RDF는
+원본 대조가 거부했다. 아키텍처 그래프의 별도 검증은 역할별 타입과 수용 기준·근거를 찾는 질의 및 반례 18건을 포함한다.
+[구조·역할 계약](GRAPH_ENGINEERING_STATUS.md)
+
+모든 링크의 교환 결과에 입력 스냅샷의 바이트 해시가 있다. 그래프 수준에서 별도 원천 ID까지
+`provenance.sources`로 지정한 문서는 20개다. 나머지는 범용 자원 예제,
+`research/agent-context/research.graph.json`, `research/context-remediation/graph.json`이다.
+후자의 두 문서는 개별 출처 노드 또는 활동·주체를 다른 방식으로 기록한다.
+도메인별 의미의 정확성, 모든 국제 표준에 대한 완전한 적합성, 원격 자원의 현재 상태는 이 검사에서 판정하지 않는다.
+
+재현할 때는 저장소 루트에서 `npm ci`와 `scripts/requirements-standards.txt`의 Python 환경을 사용한다.
+`python3 -B scripts/verify-repository-graphs.py`는 현재 HEAD의 Git blob을 읽고, 현재 SDK와 해당 판본의 공통 shape를 적용한다.
+`python3 -B scripts/build-development-lineage.py --check-current`는 작업 트리와 이력 색인의 일치를 검사한다.
+
 ## 확장 범위
 
 기능 설명과 정책은 [호스트 소유 catalog](CAPABILITY_CATALOG.md)에서 결속한다. `capability_discover`와 `capability_preflight`는 SDK·CLI·MCP가 같은 application 경로를 사용하며, executor를 받지 않는다. 공통 JSON 데이터 검증은 `json-data.ts`에 두어 계약 계층이 application에 역으로 의존하지 않게 했다.

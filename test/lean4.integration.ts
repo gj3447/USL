@@ -5,7 +5,10 @@ import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promise
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { Effect, Either } from "effect"
-import { adaptLean4Export, leanDeclarationId, readLean4Export, lean4ExportSchema } from "../src/integrations/lean4.js"
+import { leanDeclarationId, readLean4Export, lean4ExportSchema } from "../src/integrations/lean4.js"
+import { dashGroundingGraph, readDashSources } from "../examples/lean4-workflow.js"
+import { canDash } from "../examples/fixtures/game-workflow/dash-controller.js"
+import { canDash as airDash } from "../examples/fixtures/game-workflow/dash-controller-reversed.js"
 import { runCliProcess } from "../src/cli-process.js"
 import { adaptResourceGraph, type ResourceGraph } from "../src/integrations/resource-graph.js"
 import { agentContext } from "../src/language/navigation.js"
@@ -32,31 +35,54 @@ function assertCaseInputs(label: string, observed: readonly unknown[], required:
   assert.deepEqual(keys(observed), keys(required), label)
 }
 
-test("real Lean elaborates model proofs and exports full names, types and axiom dependencies", async () => {
-  const raw = await Effect.runPromise(readLean4Export({ cwd, file: "Examples/Connections.lean" }))
+test("real Lean exports the dash theorem and binds the grounded clause to its source and example KG concept", async () => {
+  const raw = await Effect.runPromise(readLean4Export({ cwd, file: "Examples/Dash.lean" }))
   const snapshot = lean4ExportSchema.parse(JSON.parse(raw))
   assert.equal(snapshot.check?.status, "PROCESS_EXIT_ZERO")
   assert.equal(`leanprover/lean4:v${snapshot.leanVersion}`, (await readFile(join(cwd, "lean-toolchain"), "utf8")).trim())
-  const bytes = await readFile(join(cwd, "Examples/Connections.lean"))
+  const bytes = await readFile(join(cwd, "Examples/Dash.lean"))
   assert.equal(snapshot.check!.sourceDigest, `sha256:${createHash("sha256").update(bytes).digest("hex")}`)
-  assert.equal(snapshot.declarations.length, 12)
-  assert.equal(snapshot.declarations.filter(declaration => declaration.name.startsWith("Usl.")).length, 10)
+  assert.deepEqual(snapshot.declarations.map(d => d.name), ["Demo.canDash", "Demo.dash_requires_ground"])
   assert.ok(snapshot.declarations.every(declaration => !declaration.axioms.includes("sorryAx")))
   const declaration = "Demo.dash_requires_ground"
   assert.match(snapshot.declarations.find(d => d.name === declaration)!.type, /grounded/)
-  const adapted = Either.getOrThrow(adaptLean4Export(raw, {
-    namespace: "lean.integration", source: { id: "proofs", locator: "file://fixture/Connections.lean" },
-    bindings: [{ declaration, description: "Dash requires ground", resource: {
-      id: "dash", locator: "kg://fixture/dash", types: ["urn:example:Requirement"],
-    } }],
-  }))
+  const sources = await readDashSources()
+  const graph = dashGroundingGraph(raw, sources)
+  for (const [id, original] of [["fixture:dash-spec", sources.specification], ["fixture:kg-projection", sources.projection]] as const) {
+    assert.equal(graph.resources.find(node => node.id === id)?.metadata?.sourceDigest,
+      `sha256:${createHash("sha256").update(original).digest("hex")}`)
+  }
+  assert.equal(graph.resources.find(node => node.id === "game:dash")?.locator, "kg://example/game:dash")
+  const adapted = Either.getOrThrow(adaptResourceGraph(JSON.stringify(graph), { namespace: "lean.integration" }))
   const context = Either.getOrThrow(agentContext(adapted.plan, {
-    focus: adapted.identities.resources[leanDeclarationId("proofs", declaration)]!, target: adapted.identities.resources.dash!,
+    focus: adapted.identities.resources[leanDeclarationId("lean:usl-example", declaration)]!, target: adapted.identities.resources["game:dash"]!,
   }))
   assert.equal(context.target?.status, "FOUND")
   const steps = context.target!.path!.steps
-  assert.deepEqual(steps.map(step => [step.enteredRole, step.exitedRole]), [["formalization", "subject"]])
+  assert.deepEqual(steps.map(step => [step.enteredRole, step.exitedRole]), [["formalization", "subject"], ["clause", "concept"]])
   assert.equal(context.interpretation.semanticTruth, "NOT_EVALUATED")
+  assert.throws(() => dashGroundingGraph(raw, { ...sources, specification: Buffer.from("# Dash ability\n\nThe player may dash in the air.") }),
+    /requirement text changed/)
+  const reversed = JSON.parse(sources.projection.toString("utf8"))
+  const relation = reversed.relations.find((r: { uid: string }) => r.uid === "game:dash-implementation")
+  Object.assign(relation, { from_uid: relation.to_uid, to_uid: relation.from_uid })
+  assert.throws(() => dashGroundingGraph(raw, { ...sources, projection: Buffer.from(JSON.stringify(reversed)) }),
+    /fixture mismatch/)
+  const respectsGround = (candidate: typeof canDash) => [false, true].every(grounded =>
+    [-1, 0, 0.35].every(cooldown => !candidate(grounded, cooldown) || grounded))
+  assert.equal(respectsGround(canDash), true)
+  assert.equal(respectsGround(airDash), false)
+  assert.equal(canDash(true, 0), true)
+  assert.equal(canDash(true, 0.35), false)
+})
+
+test("the mixed Connections example still exports the two dash declarations and ten core theorems", async () => {
+  const raw = await Effect.runPromise(readLean4Export({ cwd, file: "Examples/Connections.lean" }))
+  const { declarations } = lean4ExportSchema.parse(JSON.parse(raw))
+  assert.deepEqual(declarations.filter(d => d.name.startsWith("Demo.")).map(d => d.name), ["Demo.canDash", "Demo.dash_requires_ground"])
+  assert.equal(declarations.filter(d => d.name.startsWith("Usl.") && d.kind === "theorem").length, 10)
+  assert.equal(declarations.length, 12)
+  assert.ok(declarations.every(d => !d.axioms.includes("sorryAx")))
 })
 
 test("all 54 public model theorems pass Lean with only the allowed foundational axioms", async () => {
@@ -79,7 +105,7 @@ test("transitive sorry is retained; failed compilation and duplicate exports nev
   t.after(() => rm(dir, { recursive: true, force: true }))
   const file = join(dir, "Proofs.lean")
   await writeFile(file, [
-    "import Usl", "theorem unfinished : True := by sorry", "theorem indirect : True := unfinished",
+    "import Usl.Export", "theorem unfinished : True := by sorry", "theorem indirect : True := unfinished",
     "axiom fixtureAssumption : True", "theorem dependsOnFixture : True := fixtureAssumption",
     "#usl_export [indirect, dependsOnFixture]", "",
   ].join("\n"))
@@ -87,9 +113,9 @@ test("transitive sorry is retained; failed compilation and duplicate exports nev
   assert.ok(snapshot.declarations.find(d => d.name === "indirect")!.axioms.includes("sorryAx"))
   assert.deepEqual(snapshot.declarations.find(d => d.name === "dependsOnFixture")!.axioms, ["fixtureAssumption"])
   assert.ok(snapshot.check!.warnings.length > 0)
-  await writeFile(file, "import Usl\n#usl_export [True.intro]\nexample : False := by exact True.intro\n")
+  await writeFile(file, "import Usl.Export\n#usl_export [True.intro]\nexample : False := by exact True.intro\n")
   await assert.rejects(Effect.runPromise(readLean4Export({ cwd, file })))
-  await writeFile(file, "import Usl\n#usl_export [True.intro]\n#usl_export [True.intro]\n")
+  await writeFile(file, "import Usl.Export\n#usl_export [True.intro]\n#usl_export [True.intro]\n")
   await assert.rejects(Effect.runPromise(readLean4Export({ cwd, file })), /exactly one/)
   await assert.rejects(Effect.runPromise(readLean4Export({ cwd, file, maxSourceBytes: 1 })), /maxInputBytes/)
   await assert.rejects(Effect.runPromise(readLean4Export({ cwd, file, timeoutMs: 0 })), /execution limit/)

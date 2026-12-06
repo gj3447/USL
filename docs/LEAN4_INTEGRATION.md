@@ -23,7 +23,7 @@ Lean 선언·증명과 외부 자원을 연결하는 경로, USL 자체 모델�
 `lean/Usl/Export.lean`의 `#usl_export`는 Lean 환경에 실제 존재하는 선언의 전체 이름, 종류, pretty-printed 타입, 전이적 공리 의존성, unsafe/partial 여부를 출력한다.
 
 ```lean
-import Usl
+import Usl.Export
 
 namespace Demo
 def canDash (grounded : Bool) := grounded
@@ -47,6 +47,10 @@ npm run example:lean
 
 외부 Lake 프로젝트에서는 이 저장소의 `lean` 디렉터리를 로컬 Lake 의존성으로 등록한 뒤 `import Usl`을 사용한다. 프로젝트의 Lean 버전과 맞게 빌드해야 한다. 이 저장소에서 검증한 toolchain은 `lean/lean-toolchain`의 **4.33.1**이다. 기존 4.29/4.32 프로젝트까지 테스트했다고 주장하지 않는다.
 
+선언 내보내기만 쓰는 파일은 `import Usl.Export`로 시작할 수 있다.
+실행 예제는 [Dash.lean](../lean/Examples/Dash.lean)의 대시 선언 두 개만 읽는다.
+기존 [Connections.lean](../lean/Examples/Connections.lean)은 같은 두 선언과 모델 정리 열 개를 함께 내보낸다.
+
 ## TypeScript와 연결
 
 ```ts
@@ -59,8 +63,8 @@ const connection = connectUsl({
     namespace: "project.proofs",
     source: { id: "project:proofs", locator: "file://my-host/project/Proofs/Export.lean" },
     bindings: [{
-      declaration: "Demo.grounded", description: "이 정리는 대시의 지상 조건을 형식화한다.",
-      resource: { id: "game:dash", types: ["urn:game:Requirement"], locator: "kg://canonical-neo4j/game:dash" },
+      declaration: "Demo.grounded", description: "이 정리는 명세의 지상 조건 문장을 형식화한다.",
+      resource: { id: "spec:dash:grounded", types: ["urn:game:RequirementClause"], locator: "file://fixture/dash-spec.md" },
     }],
   }),
 })
@@ -77,6 +81,37 @@ const connection = connectUsl({
 `#usl_export`는 `Lean.collectAxioms`를 사용한다. `sorryAx`가 직접·간접 의존성에 있으면 `USES_SORRY`로 보존한다. 사용자 정의 공리도 지우지 않는다. Lean 공식 문서의 [공리 의존성](https://lean-lang.org/doc/reference/latest/Axioms/)과 [증명 검증 범위](https://lean-lang.org/doc/reference/latest/ValidatingProofs/)를 따른다.
 
 정리와 KG 개념·코드 사이의 `formalizes` 연결은 작성자의 대응 주장이다. Lean이 명제를 받아들였다는 사실과 실제 코드가 그 명제에 대응한다는 사실은 다르다. `observe`의 `semanticTruth`는 계속 `NOT_EVALUATED`다.
+
+[실행 예제](../examples/lean4-workflow.ts)는 로컬 KG 예시 응답의 `game:dash` 개념, 명세 파일,
+그중 “The player may dash only while grounded.”라는 문장을 구별한다. 정리의 `formalizes`
+대상은 이 문장(`spec:dash:grounded`)이다. 원본 명세와 KG 예시 응답의 바이트 해시를 기록하고,
+개념과 문장 사이에는 명세·KG 예시 응답의 역할도 보존한다. 이 대응은 로컬 fixture 범위다.
+Lean에서 대시 허용이 지상 상태를 함의하는 타입을 검사하고, 허용·거부 양쪽의 예를 확인한다.
+TS 구현에서는 지상·공중 × 음수·0·양수 쿨다운을 대조한다. 공중 대시를 허용하는 기존 반례는
+이 조건에 실패한다. 0.35초 쿨다운 자체와 실제 게임의 시간 경과는 이 정리의 증명 범위 밖이다.
+[명세 원문](../examples/fixtures/game-workflow/dash-spec.md) · [통합 시험](../test/lean4.integration.ts)
+
+### Linux 실행 시간 진단
+
+저장소 루트에서 `python3 -B scripts/diagnose-lean-startup.py Conformance`를 실행하면 임시 사본의
+import 직후와 마지막 명령 직후에 Lean의 monotonic 시각을 기록한다. 같은 본문에 `--umbrella`를
+주면 기존 `import Usl`로 비교한다. 두 실행 모두 1개 Lean 스레드와 30초 제한을 사용한다.
+실행기는 전체 시간, 첫 Lean 프로세스 관측, import 직후까지의 시간, 본문 시간과 Linux
+스레드가 NFS/RPC 대기 상태였던 표본 수를 출력한다. 표본 수는 I/O 대기 시간의 합이 아니다.
+
+2026-12-06 NFS 도구체인에서 두 모드를 번갈아 3회씩 실행했다. 중앙값은 다음과 같다.
+
+| Conformance 입력 | 실행 시작부터 import 직후 | 본문 | 프로세스 전체 |
+|---|---:|---:|---:|
+| 기존 `import Usl` | 2.669초 | 0.448초 | 3.974초 |
+| 필요한 모듈만 import | 1.128초 | 0.456초 | 2.325초 |
+
+두 모드에서 실제 Lean 스레드의 RPC 대기를 관측했다. 이 비교에서 줄어든 구간은 import 쪽이다.
+같은 두 import 헤더에 대한 Lean `--stats`의 `number of imported bytes`는
+1,067,992,816에서 730,819,680으로 줄었다. 이는 Lean이 보고한 매핑 크기이며 네트워크 전송량은 별도다.
+과거 4건의 30초 초과 당시에는 구간 계측이 없어 그 실행의 원인을 확정할 수 없다. 이번 작업 중에도
+혼합 예제의 일반 호출에서 30초 초과가 한 번 발생했다. 원격 파일시스템의 응답 시간에는 변동이 있다.
+시간 진단은 성능 측정이고, 원본의 정리·444건 대응에 대한 합격 판정은 `npm run test:lean`이 수행한다.
 
 이 실행은 신뢰한 호스트의 Lean/Lake 코드이며 sandbox가 아니다. import한 모듈과 `.olean`, 플러그인·toolchain을 포함한 전체 의존성 pin은 프로젝트 소유자가 관리한다. export 파일 digest 하나로 전체 증명 환경의 재현성·무결성을 인증하지 않는다. pretty-printed 타입 문자열의 digest는 Lean의 definitional equality 판정이 아니다.
 

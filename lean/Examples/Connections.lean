@@ -1,14 +1,5 @@
-import Usl
-
-namespace Demo
-
-def canDash (grounded : Bool) : Bool := grounded
-
-theorem dash_requires_ground (grounded : Bool) : canDash grounded = true → grounded = true := by
-  intro h
-  exact h
-
-end Demo
+import Usl.Core
+import Examples.Dash
 
 #usl_export [Demo.canDash, Demo.dash_requires_ground,
   Usl.adjacent_symmetric, Usl.reachable_transitive, Usl.reachable_symmetric,
