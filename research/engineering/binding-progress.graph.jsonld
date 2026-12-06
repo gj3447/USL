@@ -5,9 +5,9 @@
   },
   "@graph": [
     {
-      "@id": "urn:usl:source:684e92a3cfc73e5a0e9026acf9d502f6a6e09541d7125d6bb45bdd5655044e7d",
+      "@id": "urn:usl:source:4327c296158f864d363022d4a8f978543c6d3d0bc3fa727c376001bf2f6b50fa",
       "@type": "prov:Entity",
-      "usl:sourceDigest": "sha256:684e92a3cfc73e5a0e9026acf9d502f6a6e09541d7125d6bb45bdd5655044e7d"
+      "usl:sourceDigest": "sha256:4327c296158f864d363022d4a8f978543c6d3d0bc3fa727c376001bf2f6b50fa"
     },
     {
       "@id": "urn:usl:profile:90dfbd586f02d21b59fdfe6ed9d80868b9e22d6b861c5cc8eb2d8b4e17e19ba6",
@@ -364,7 +364,7 @@
       "usl:metadata": {
         "@value": {
           "path": "src/binding-inspection.ts",
-          "sourceDigest": "sha256:bf3b42d8c32ddfacf04f9dec8104d61e202f10190ec74f9bd377340b550975e8"
+          "sourceDigest": "sha256:a33e846063394d765338d52c92bc19246facafef4a5626fc46709b4e5d5d74f0"
         },
         "@type": "@json"
       }
@@ -444,7 +444,7 @@
       "usl:metadata": {
         "@value": {
           "path": "test/binding-inspection.test.ts",
-          "sourceDigest": "sha256:445ba88e38fae43ab6ed2bac460c4bd8da6bc09efa54393056cf491d57e0d7f3",
+          "sourceDigest": "sha256:9355f8b4cce56a36cde93a600c46eeca424f141f9cebe142186ebd142eae5842",
           "evidenceKind": "TEST_DEFINITION",
           "execution": "NOT_CLAIMED",
           "finiteCoverage": "NOT_CLAIMED"
@@ -869,7 +869,7 @@
       ],
       "prov:wasDerivedFrom": [
         {
-          "@id": "urn:usl:source:684e92a3cfc73e5a0e9026acf9d502f6a6e09541d7125d6bb45bdd5655044e7d"
+          "@id": "urn:usl:source:4327c296158f864d363022d4a8f978543c6d3d0bc3fa727c376001bf2f6b50fa"
         },
         {
           "@id": "urn:usl:usl.binding.progress:resource:progress%3Agenerator"
@@ -919,7 +919,7 @@
       ],
       "prov:wasDerivedFrom": [
         {
-          "@id": "urn:usl:source:684e92a3cfc73e5a0e9026acf9d502f6a6e09541d7125d6bb45bdd5655044e7d"
+          "@id": "urn:usl:source:4327c296158f864d363022d4a8f978543c6d3d0bc3fa727c376001bf2f6b50fa"
         },
         {
           "@id": "urn:usl:usl.binding.progress:resource:progress%3Agenerator"
@@ -969,7 +969,7 @@
       ],
       "prov:wasDerivedFrom": [
         {
-          "@id": "urn:usl:source:684e92a3cfc73e5a0e9026acf9d502f6a6e09541d7125d6bb45bdd5655044e7d"
+          "@id": "urn:usl:source:4327c296158f864d363022d4a8f978543c6d3d0bc3fa727c376001bf2f6b50fa"
         },
         {
           "@id": "urn:usl:usl.binding.progress:resource:progress%3Agenerator"
@@ -1019,7 +1019,7 @@
       ],
       "prov:wasDerivedFrom": [
         {
-          "@id": "urn:usl:source:684e92a3cfc73e5a0e9026acf9d502f6a6e09541d7125d6bb45bdd5655044e7d"
+          "@id": "urn:usl:source:4327c296158f864d363022d4a8f978543c6d3d0bc3fa727c376001bf2f6b50fa"
         },
         {
           "@id": "urn:usl:usl.binding.progress:resource:progress%3Agenerator"
@@ -1072,7 +1072,7 @@
       ],
       "prov:wasDerivedFrom": [
         {
-          "@id": "urn:usl:source:684e92a3cfc73e5a0e9026acf9d502f6a6e09541d7125d6bb45bdd5655044e7d"
+          "@id": "urn:usl:source:4327c296158f864d363022d4a8f978543c6d3d0bc3fa727c376001bf2f6b50fa"
         },
         {
           "@id": "urn:usl:usl.binding.progress:resource:progress%3Agenerator"
@@ -1126,7 +1126,7 @@
       ],
       "prov:wasDerivedFrom": [
         {
-          "@id": "urn:usl:source:684e92a3cfc73e5a0e9026acf9d502f6a6e09541d7125d6bb45bdd5655044e7d"
+          "@id": "urn:usl:source:4327c296158f864d363022d4a8f978543c6d3d0bc3fa727c376001bf2f6b50fa"
         },
         {
           "@id": "urn:usl:usl.binding.progress:resource:progress%3Agenerator"
@@ -1176,7 +1176,7 @@
       ],
       "prov:wasDerivedFrom": [
         {
-          "@id": "urn:usl:source:684e92a3cfc73e5a0e9026acf9d502f6a6e09541d7125d6bb45bdd5655044e7d"
+          "@id": "urn:usl:source:4327c296158f864d363022d4a8f978543c6d3d0bc3fa727c376001bf2f6b50fa"
         },
         {
           "@id": "urn:usl:usl.binding.progress:resource:progress%3Agenerator"
@@ -1229,7 +1229,7 @@
       ],
       "prov:wasDerivedFrom": [
         {
-          "@id": "urn:usl:source:684e92a3cfc73e5a0e9026acf9d502f6a6e09541d7125d6bb45bdd5655044e7d"
+          "@id": "urn:usl:source:4327c296158f864d363022d4a8f978543c6d3d0bc3fa727c376001bf2f6b50fa"
         },
         {
           "@id": "urn:usl:usl.binding.progress:resource:progress%3Agenerator"
@@ -1279,7 +1279,7 @@
       ],
       "prov:wasDerivedFrom": [
         {
-          "@id": "urn:usl:source:684e92a3cfc73e5a0e9026acf9d502f6a6e09541d7125d6bb45bdd5655044e7d"
+          "@id": "urn:usl:source:4327c296158f864d363022d4a8f978543c6d3d0bc3fa727c376001bf2f6b50fa"
         },
         {
           "@id": "urn:usl:usl.binding.progress:resource:progress%3Agenerator"
@@ -1329,7 +1329,7 @@
       ],
       "prov:wasDerivedFrom": [
         {
-          "@id": "urn:usl:source:684e92a3cfc73e5a0e9026acf9d502f6a6e09541d7125d6bb45bdd5655044e7d"
+          "@id": "urn:usl:source:4327c296158f864d363022d4a8f978543c6d3d0bc3fa727c376001bf2f6b50fa"
         },
         {
           "@id": "urn:usl:usl.binding.progress:resource:progress%3Agenerator"
@@ -1382,7 +1382,7 @@
       ],
       "prov:wasDerivedFrom": [
         {
-          "@id": "urn:usl:source:684e92a3cfc73e5a0e9026acf9d502f6a6e09541d7125d6bb45bdd5655044e7d"
+          "@id": "urn:usl:source:4327c296158f864d363022d4a8f978543c6d3d0bc3fa727c376001bf2f6b50fa"
         },
         {
           "@id": "urn:usl:usl.binding.progress:resource:progress%3Agenerator"
@@ -1435,7 +1435,7 @@
       ],
       "prov:wasDerivedFrom": [
         {
-          "@id": "urn:usl:source:684e92a3cfc73e5a0e9026acf9d502f6a6e09541d7125d6bb45bdd5655044e7d"
+          "@id": "urn:usl:source:4327c296158f864d363022d4a8f978543c6d3d0bc3fa727c376001bf2f6b50fa"
         },
         {
           "@id": "urn:usl:usl.binding.progress:resource:progress%3Agenerator"
@@ -1488,7 +1488,7 @@
       ],
       "prov:wasDerivedFrom": [
         {
-          "@id": "urn:usl:source:684e92a3cfc73e5a0e9026acf9d502f6a6e09541d7125d6bb45bdd5655044e7d"
+          "@id": "urn:usl:source:4327c296158f864d363022d4a8f978543c6d3d0bc3fa727c376001bf2f6b50fa"
         },
         {
           "@id": "urn:usl:usl.binding.progress:resource:progress%3Agenerator"
@@ -1538,7 +1538,7 @@
       ],
       "prov:wasDerivedFrom": [
         {
-          "@id": "urn:usl:source:684e92a3cfc73e5a0e9026acf9d502f6a6e09541d7125d6bb45bdd5655044e7d"
+          "@id": "urn:usl:source:4327c296158f864d363022d4a8f978543c6d3d0bc3fa727c376001bf2f6b50fa"
         },
         {
           "@id": "urn:usl:usl.binding.progress:resource:progress%3Agenerator"
@@ -1591,7 +1591,7 @@
       ],
       "prov:wasDerivedFrom": [
         {
-          "@id": "urn:usl:source:684e92a3cfc73e5a0e9026acf9d502f6a6e09541d7125d6bb45bdd5655044e7d"
+          "@id": "urn:usl:source:4327c296158f864d363022d4a8f978543c6d3d0bc3fa727c376001bf2f6b50fa"
         },
         {
           "@id": "urn:usl:usl.binding.progress:resource:progress%3Agenerator"
@@ -1641,7 +1641,7 @@
       ],
       "prov:wasDerivedFrom": [
         {
-          "@id": "urn:usl:source:684e92a3cfc73e5a0e9026acf9d502f6a6e09541d7125d6bb45bdd5655044e7d"
+          "@id": "urn:usl:source:4327c296158f864d363022d4a8f978543c6d3d0bc3fa727c376001bf2f6b50fa"
         },
         {
           "@id": "urn:usl:usl.binding.progress:resource:progress%3Agenerator"
@@ -1691,7 +1691,7 @@
       ],
       "prov:wasDerivedFrom": [
         {
-          "@id": "urn:usl:source:684e92a3cfc73e5a0e9026acf9d502f6a6e09541d7125d6bb45bdd5655044e7d"
+          "@id": "urn:usl:source:4327c296158f864d363022d4a8f978543c6d3d0bc3fa727c376001bf2f6b50fa"
         },
         {
           "@id": "urn:usl:usl.binding.progress:resource:progress%3Agenerator"
@@ -1744,7 +1744,7 @@
       ],
       "prov:wasDerivedFrom": [
         {
-          "@id": "urn:usl:source:684e92a3cfc73e5a0e9026acf9d502f6a6e09541d7125d6bb45bdd5655044e7d"
+          "@id": "urn:usl:source:4327c296158f864d363022d4a8f978543c6d3d0bc3fa727c376001bf2f6b50fa"
         },
         {
           "@id": "urn:usl:usl.binding.progress:resource:progress%3Agenerator"
@@ -1797,7 +1797,7 @@
       ],
       "prov:wasDerivedFrom": [
         {
-          "@id": "urn:usl:source:684e92a3cfc73e5a0e9026acf9d502f6a6e09541d7125d6bb45bdd5655044e7d"
+          "@id": "urn:usl:source:4327c296158f864d363022d4a8f978543c6d3d0bc3fa727c376001bf2f6b50fa"
         },
         {
           "@id": "urn:usl:usl.binding.progress:resource:progress%3Agenerator"
@@ -1847,7 +1847,7 @@
       ],
       "prov:wasDerivedFrom": [
         {
-          "@id": "urn:usl:source:684e92a3cfc73e5a0e9026acf9d502f6a6e09541d7125d6bb45bdd5655044e7d"
+          "@id": "urn:usl:source:4327c296158f864d363022d4a8f978543c6d3d0bc3fa727c376001bf2f6b50fa"
         },
         {
           "@id": "urn:usl:usl.binding.progress:resource:progress%3Agenerator"
@@ -1900,7 +1900,7 @@
       ],
       "prov:wasDerivedFrom": [
         {
-          "@id": "urn:usl:source:684e92a3cfc73e5a0e9026acf9d502f6a6e09541d7125d6bb45bdd5655044e7d"
+          "@id": "urn:usl:source:4327c296158f864d363022d4a8f978543c6d3d0bc3fa727c376001bf2f6b50fa"
         },
         {
           "@id": "urn:usl:usl.binding.progress:resource:progress%3Agenerator"
@@ -1950,7 +1950,7 @@
       ],
       "prov:wasDerivedFrom": [
         {
-          "@id": "urn:usl:source:684e92a3cfc73e5a0e9026acf9d502f6a6e09541d7125d6bb45bdd5655044e7d"
+          "@id": "urn:usl:source:4327c296158f864d363022d4a8f978543c6d3d0bc3fa727c376001bf2f6b50fa"
         },
         {
           "@id": "urn:usl:usl.binding.progress:resource:progress%3Agenerator"
@@ -2000,7 +2000,7 @@
       ],
       "prov:wasDerivedFrom": [
         {
-          "@id": "urn:usl:source:684e92a3cfc73e5a0e9026acf9d502f6a6e09541d7125d6bb45bdd5655044e7d"
+          "@id": "urn:usl:source:4327c296158f864d363022d4a8f978543c6d3d0bc3fa727c376001bf2f6b50fa"
         },
         {
           "@id": "urn:usl:usl.binding.progress:resource:progress%3Agenerator"
@@ -2053,7 +2053,7 @@
       ],
       "prov:wasDerivedFrom": [
         {
-          "@id": "urn:usl:source:684e92a3cfc73e5a0e9026acf9d502f6a6e09541d7125d6bb45bdd5655044e7d"
+          "@id": "urn:usl:source:4327c296158f864d363022d4a8f978543c6d3d0bc3fa727c376001bf2f6b50fa"
         },
         {
           "@id": "urn:usl:usl.binding.progress:resource:progress%3Agenerator"
@@ -2106,7 +2106,7 @@
       ],
       "prov:wasDerivedFrom": [
         {
-          "@id": "urn:usl:source:684e92a3cfc73e5a0e9026acf9d502f6a6e09541d7125d6bb45bdd5655044e7d"
+          "@id": "urn:usl:source:4327c296158f864d363022d4a8f978543c6d3d0bc3fa727c376001bf2f6b50fa"
         },
         {
           "@id": "urn:usl:usl.binding.progress:resource:progress%3Agenerator"
@@ -2156,7 +2156,7 @@
       ],
       "prov:wasDerivedFrom": [
         {
-          "@id": "urn:usl:source:684e92a3cfc73e5a0e9026acf9d502f6a6e09541d7125d6bb45bdd5655044e7d"
+          "@id": "urn:usl:source:4327c296158f864d363022d4a8f978543c6d3d0bc3fa727c376001bf2f6b50fa"
         },
         {
           "@id": "urn:usl:usl.binding.progress:resource:progress%3Agenerator"
@@ -2209,7 +2209,7 @@
       ],
       "prov:wasDerivedFrom": [
         {
-          "@id": "urn:usl:source:684e92a3cfc73e5a0e9026acf9d502f6a6e09541d7125d6bb45bdd5655044e7d"
+          "@id": "urn:usl:source:4327c296158f864d363022d4a8f978543c6d3d0bc3fa727c376001bf2f6b50fa"
         },
         {
           "@id": "urn:usl:usl.binding.progress:resource:progress%3Agenerator"
@@ -2262,7 +2262,7 @@
       ],
       "prov:wasDerivedFrom": [
         {
-          "@id": "urn:usl:source:684e92a3cfc73e5a0e9026acf9d502f6a6e09541d7125d6bb45bdd5655044e7d"
+          "@id": "urn:usl:source:4327c296158f864d363022d4a8f978543c6d3d0bc3fa727c376001bf2f6b50fa"
         },
         {
           "@id": "urn:usl:usl.binding.progress:resource:progress%3Agenerator"

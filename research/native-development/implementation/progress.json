@@ -33,6 +33,7 @@
         "test/portable-transfer-git-workspace.test.ts"
       ],
       "count": 162,
+      "recordedAt": "2026-12-06T12:08:15.820945+00:00",
       "pins": {
         "package-lock.json": "sha256:8e5799ba25d44778a301c76b9c9fd431ee1d022903b0516bf0dfe23ef9e0ac1e",
         "package.json": "sha256:85ddd9a3e789bf15d87c015cf24baa756e4dfd85fd45ad87ee9814ea97bdefc2",
@@ -68,7 +69,7 @@
         "src/addons/portable-transfer-git.ts": "sha256:8db950963835bda429b06de5481e64f1f7002279c6b9e6b858a7121bf7c356fe",
         "src/application.ts": "sha256:de90e0ebb9d94142ce3de696b7bd7ab63ccfc6fd52fbd5cfee8a3a825f3d1e33",
         "src/attempt-state.ts": "sha256:15d4bb7f6465d1b39066b0f182953fef24e7eb7e208dc3a0d81f068464935e7e",
-        "src/binding-inspection.ts": "sha256:bf3b42d8c32ddfacf04f9dec8104d61e202f10190ec74f9bd377340b550975e8",
+        "src/binding-inspection.ts": "sha256:a33e846063394d765338d52c92bc19246facafef4a5626fc46709b4e5d5d74f0",
         "src/bounded-read.ts": "sha256:0c80a00c84b4bf7db9be2cf1c399c6911628192e7ef94f9de09fec695f081ce2",
         "src/capabilities.ts": "sha256:56947b7411b532f89a1a8af703885b748e5b47f70f1345225bf627301d333018",
         "src/capability-catalog.ts": "sha256:6a8b0ac0696d8afdbca1a3d8d242def7c39c0f4a73c59d53857747dab703ddbc",
@@ -145,10 +146,9 @@
         "test/portable-transfer-git-workspace.test.ts": "sha256:f1b6e6b175aa642a470f9baf33f601fef612a95cd45d9b51cef7d11b8beb31d1",
         "tsconfig.json": "sha256:30ca9a93e51148cb6791dfe5b757267a0b4455d08ce525c20fe24366c9c023c3"
       },
-      "recordedAt": "2026-11-28T12:44:56.478259+00:00",
       "output": {
         "path": "research/native-development/implementation/test-output.tap",
-        "sha256": "sha256:27271eb24b3f8e3194a4b5705a4aed9f85f8e8ae03c19c330ad311801a13a14b"
+        "sha256": "sha256:4ae79e7e67fb0a15d435154e81a039781b475d955c38ad3a31dc8afad17f1914"
       }
     }
   ],
@@ -187,7 +187,7 @@
     "src/addons/portable-transfer-git.ts": "sha256:8db950963835bda429b06de5481e64f1f7002279c6b9e6b858a7121bf7c356fe",
     "src/application.ts": "sha256:de90e0ebb9d94142ce3de696b7bd7ab63ccfc6fd52fbd5cfee8a3a825f3d1e33",
     "src/attempt-state.ts": "sha256:15d4bb7f6465d1b39066b0f182953fef24e7eb7e208dc3a0d81f068464935e7e",
-    "src/binding-inspection.ts": "sha256:bf3b42d8c32ddfacf04f9dec8104d61e202f10190ec74f9bd377340b550975e8",
+    "src/binding-inspection.ts": "sha256:a33e846063394d765338d52c92bc19246facafef4a5626fc46709b4e5d5d74f0",
     "src/bounded-read.ts": "sha256:0c80a00c84b4bf7db9be2cf1c399c6911628192e7ef94f9de09fec695f081ce2",
     "src/capabilities.ts": "sha256:56947b7411b532f89a1a8af703885b748e5b47f70f1345225bf627301d333018",
     "src/capability-catalog.ts": "sha256:6a8b0ac0696d8afdbca1a3d8d242def7c39c0f4a73c59d53857747dab703ddbc",

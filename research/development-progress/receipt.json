@@ -55,8 +55,8 @@
       ]
     }
   ],
-  "recordedAt": "2026-11-28T12:44:54.572318+00:00",
-  "sourceCommit": "d3bf701d20e5534cf92ec1dd5a16f130f884704a",
+  "recordedAt": "2026-12-06T12:08:55.343908+00:00",
+  "sourceCommit": "83a08733e2943240e1c5242a8308afd48cdfd3a5",
   "environment": {
     "system": "Linux",
     "machine": "x86_64",
@@ -166,7 +166,7 @@
     },
     {
       "path": "src/binding-inspection.ts",
-      "sha256": "sha256:bf3b42d8c32ddfacf04f9dec8104d61e202f10190ec74f9bd377340b550975e8"
+      "sha256": "sha256:a33e846063394d765338d52c92bc19246facafef4a5626fc46709b4e5d5d74f0"
     },
     {
       "path": "src/bounded-read.ts",
@@ -362,7 +362,7 @@
     },
     {
       "path": "test/binding-inspection.test.ts",
-      "sha256": "sha256:445ba88e38fae43ab6ed2bac460c4bd8da6bc09efa54393056cf491d57e0d7f3"
+      "sha256": "sha256:9355f8b4cce56a36cde93a600c46eeca424f141f9cebe142186ebd142eae5842"
     },
     {
       "path": "test/checkout-guard.test.ts",
@@ -409,7 +409,7 @@
       "sha256": "sha256:30ca9a93e51148cb6791dfe5b757267a0b4455d08ce525c20fe24366c9c023c3"
     }
   ],
-  "tapDigest": "sha256:28a4b3d6a4d72e1211d944d54b1875e6369ccb3a62bd2a167ef3ae1ec14ae409",
+  "tapDigest": "sha256:6f32effc3831f743093c3866fdd5fe0ff4eca9404bf9ce77089e38a150769697",
   "tests": [
     {
       "id": "test:0364525dd4b881035d4e9e97089c17050c75eef400622ef06f28b305a219b732",
@@ -434,6 +434,11 @@
     {
       "id": "test:669501a24954f6f549fff0c22a173365f5711989d37ed24f5a3ff31807ffc3ce",
       "name": "limits and input contracts fail before filesystem resolution",
+      "status": "PASS"
+    },
+    {
+      "id": "test:05718925534f91151ff982b31125c7be2c5dd9eff7d849880ecc5a4f89501947",
+      "name": "a malformed gitfile reports a discovery error",
       "status": "PASS"
     },
     {
@@ -828,8 +833,8 @@
     }
   ],
   "totals": {
-    "tests": 83,
-    "pass": 83,
+    "tests": 84,
+    "pass": 84,
     "fail": 0,
     "cancelled": 0,
     "skipped": 0,
@@ -852,6 +857,6 @@
     "criterion:PT04-C2",
     "criterion:PT04-C3"
   ],
-  "acceptanceDigest": "sha256:db2a42e3f9a14be9322712cbcbdd9dcbd54e4b4a68d7c2befe2f0ff1942615aa",
+  "acceptanceDigest": "sha256:649af0b152bb027e7b4cdbe64ba6801982f177585e228055a18e7b69518b910a",
   "nextTask": "task:PT03"
 }

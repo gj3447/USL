@@ -1,8 +1,8 @@
 {
   "schema": "usl-engineering-receipt/v1",
-  "runId": "urn:uuid:0a4e48ac-0b76-4bb4-8245-51b186b06f2b",
-  "startedAt": "2026-11-28T12:23:03.497Z",
-  "finishedAt": "2026-11-28T12:23:04.250Z",
+  "runId": "urn:uuid:f08d0555-1317-40b9-b41f-3d674637258a",
+  "startedAt": "2026-12-06T12:08:59.459Z",
+  "finishedAt": "2026-12-06T12:09:00.217Z",
   "catalogDigest": "sha256:9da6cfe51265097b710b2020fcb3feafe95bfdd71fa5497cab5641a025301ac8",
   "sourceRoot": "file://usl-root",
   "sourceDigests": {
@@ -14,7 +14,7 @@
     "src/adapters.ts": "sha256:1144e97842f5b990083da61fe089f5bd3d852a26cc845c7659fb556577bbcb79",
     "src/application.ts": "sha256:de90e0ebb9d94142ce3de696b7bd7ab63ccfc6fd52fbd5cfee8a3a825f3d1e33",
     "src/attempt-state.ts": "sha256:15d4bb7f6465d1b39066b0f182953fef24e7eb7e208dc3a0d81f068464935e7e",
-    "src/binding-inspection.ts": "sha256:bf3b42d8c32ddfacf04f9dec8104d61e202f10190ec74f9bd377340b550975e8",
+    "src/binding-inspection.ts": "sha256:a33e846063394d765338d52c92bc19246facafef4a5626fc46709b4e5d5d74f0",
     "src/bounded-read.ts": "sha256:0c80a00c84b4bf7db9be2cf1c399c6911628192e7ef94f9de09fec695f081ce2",
     "src/capabilities.ts": "sha256:56947b7411b532f89a1a8af703885b748e5b47f70f1345225bf627301d333018",
     "src/capability-catalog.ts": "sha256:6a8b0ac0696d8afdbca1a3d8d242def7c39c0f4a73c59d53857747dab703ddbc",
@@ -216,5 +216,5 @@
   ],
   "scope": "LOCAL_USL_COUNTEREXAMPLES",
   "upstreamExecution": "NOT_TESTED",
-  "receiptDigest": "sha256:39768c64d001f0f0ab1da69012a98799dbe0234bc0eab319665c5896565b2045"
+  "receiptDigest": "sha256:279d9d8f2cdd727cc0ab17332922cc70cca1d284037a864f384db13f3e603d87"
 }

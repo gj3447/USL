@@ -1,8 +1,8 @@
 {
   "schema": "usl-worktree-audit-receipt/v1",
   "status": "ASSERTIONS_PASS",
-  "recordedAt": "2026-11-28T12:39:36.185294+00:00",
-  "sourceCommit": "f684374be65c45c3899a3f2746a51cc2880175c6",
+  "recordedAt": "2026-12-06T12:08:39.595791+00:00",
+  "sourceCommit": "83a08733e2943240e1c5242a8308afd48cdfd3a5",
   "environment": {
     "node": "v24.20.0",
     "git": "git version 2.47.3",
@@ -63,7 +63,7 @@
     },
     {
       "path": "src/binding-inspection.ts",
-      "sha256": "sha256:bf3b42d8c32ddfacf04f9dec8104d61e202f10190ec74f9bd377340b550975e8"
+      "sha256": "sha256:a33e846063394d765338d52c92bc19246facafef4a5626fc46709b4e5d5d74f0"
     },
     {
       "path": "src/bounded-read.ts",
@@ -263,7 +263,7 @@
     },
     {
       "path": "test/binding-inspection.test.ts",
-      "sha256": "sha256:445ba88e38fae43ab6ed2bac460c4bd8da6bc09efa54393056cf491d57e0d7f3"
+      "sha256": "sha256:9355f8b4cce56a36cde93a600c46eeca424f141f9cebe142186ebd142eae5842"
     },
     {
       "path": "test/cli-operation.test.ts",
@@ -302,7 +302,7 @@
       "sha256": "sha256:30ca9a93e51148cb6791dfe5b757267a0b4455d08ce525c20fe24366c9c023c3"
     }
   ],
-  "tapDigest": "sha256:ee9164cc718236944b70e68c1a1e0b76acb69a1216741e0b31d7046c27407729",
+  "tapDigest": "sha256:692d864dfddfd5412e6f73f14280e786adb9abedccf185c29604b43accd6d1da",
   "tests": [
     {
       "id": "test:c2c297e89fceaa6e35c638f696ac372507c4284861c20885a33f6f5e9cb42bc1",
@@ -349,6 +349,12 @@
     {
       "id": "test:669501a24954f6f549fff0c22a173365f5711989d37ed24f5a3ff31807ffc3ce",
       "name": "limits and input contracts fail before filesystem resolution",
+      "path": "test/binding-inspection.test.ts",
+      "assertion": "PASS"
+    },
+    {
+      "id": "test:05718925534f91151ff982b31125c7be2c5dd9eff7d849880ecc5a4f89501947",
+      "name": "a malformed gitfile reports a discovery error",
       "path": "test/binding-inspection.test.ts",
       "assertion": "PASS"
     },
