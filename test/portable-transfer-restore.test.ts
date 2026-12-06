@@ -206,6 +206,10 @@ test("PT03-C2: authenticated policy/schema substitutions and duplicate represent
     (data: Record<string, any>) => {
       Object.assign(data["policy.json"], { snapshotProfile: "OWNER_FROZEN", expectedClosureDigest: null, ownerConsistency: "NOT_ASSERTED_BY_CLI" })
     },
+    (data: Record<string, any>) => {
+      Object.assign(data["policy.json"], { snapshotProfile: "OWNER_FROZEN", expectedClosureDigest: "sha256:" + "0".repeat(64),
+        ownerConsistency: "ASSERTED_BY_HOST_NOT_INDEPENDENTLY_VERIFIED" })
+    },
     (data: Record<string, any>) => { data["schema.json"].schema = "substituted-not-PT02" },
     (data: Record<string, any>) => { data["inventory.json"].files[0].representationId = "urn:pt03:representation:absent" },
   ]) {

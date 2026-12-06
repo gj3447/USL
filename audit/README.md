@@ -1,5 +1,37 @@
 # 검증 기록
 
+## 2026-12-06 운영 오류·장치 복원·저장소 장애·표준 미확립 범위
+
+- **운영 오류율.** 확인한 저장소 기록에는 운영 요청의 전체 수와 실패 수를 같은 기간·판본으로 집계한 원자료가 없었다.
+  2026-11-07 00:00 UTC부터 2026-12-06 13:30:45 UTC까지 `master` push의 GitHub 실행은
+  `Verify` 6회 중 3회 성공·3회 실패, `Portable transfer` 6회 모두 성공이었다.
+  로컬 SDK 단기 시험은 고정 KG 예제에 대해 8개 클라이언트로 125배치를 실행했다.
+  정상 요청 800건은 기대한 두 단계 경로와 원문 digest를 반환했고, 잘못된 홉 예산 200건은 소유자 읽기 전에 거부됐다.
+  CI 실행과 약 1초 길이의 시험은 운영 요청 실패율의 분모에 포함하지 않는다.
+- **원본 없이 복원.** [Linux 생산·세 OS 소비 실행](https://github.com/gj3447/USL/actions/runs/47655399412)의
+  번들 및 보고서 7개를 GitHub가 기록한 SHA-256과 대조했다. Linux·macOS·Windows × Node 22·24의 보고서에서
+  두 파일의 바이트·native/revision/representation ID, 역할, 번들 digest가 일치했다. 같은 번들을
+  네트워크가 분리된 로컬 프로세스에서 다시 복원했고, 한 바이트가 바뀐 복사본은 새 목적지를 게시하기 전에 거부됐다.
+  이 경로의 입력 크기는 22바이트다. CP07의 물리 장치 A→B→A, 대용량 예산 및 전체 작업공간 복원은 별도 인수 조건이다.
+- **저장소 장애.** SQLite WAL·FULL 동기화에서 64개 행과 revision을 한 트랜잭션으로 변경한 뒤 커밋 직전과 직후에
+  writer를 종료했다. 두 경우 모두 owner는 `WRITE_IN_PROGRESS`를 보존했고, 실제 DB의 `integrity_check`, revision,
+  정렬된 ID와 각 4 KiB payload를 대조한 뒤에만 복구를 진행했다. 직전은 기준 1행, 직후는 65행이었다.
+  SQLite 백업 API로 얻은 독립 이미지와 owner lease로 USL 번들을 만들고, 원본 DB·백업 작업 디렉터리·최초 번들을
+  제거한 뒤 운송 사본에서 파일과 DB 내용을 다시 검증했다.
+  이 시험이 드러낸 `OWNER_FROZEN`과 명시한 파일 목록 해시 조합의 복원 거부를 수정했다.
+  재현 명령은 Linux의 `node --import tsx --test test/sqlite-owner.integration.ts`다.
+  별도 [ext4 장애 이미지 워크플로](../.github/workflows/ext4-cut.yml)는 일회용 러너에 만든 디스크에만 접근한다.
+  초기 상태를 동기화한 뒤 커밋 경계에서 추가 I/O를 멈추고, 파일시스템을 freeze·flush하지 않고 하위 이미지를 복사한다.
+  원래 마운트를 내린 뒤 같은 위치에 복사본을 마운트하여 동일한 SQLite·USL 단언을 실행하고 오프라인 fsck를 검사한다.
+  이 방식에서 보존하는 것은 블록 장치에 도달한 쓰기다. 물리 전원 차단과 장치 자체의 휘발성 캐시는 별도다.
+- **표준 적합성.** registry revision 11의 미확립 34개(기술 33개, 초안 추적 1개)를 정확한 active pin으로 조회했다.
+  모두 등록 엔진·실행 경로가 없고 선택 결과는 `HOLD / RESEARCH_REQUIRED`였다.
+  [W3C RDF 1.2 N-Triples 구문 그룹](https://github.com/w3c/rdf-tests/tree/5d724d7c47aa213e62d396e914093b80c734fb34/rdf/rdf12/rdf-n-triples/syntax)의
+  34개 사례를 별도로 현재 RDF 1.1 reader에 입력했다. RDF 1.1 정상 대조는 성공했고 RDF 1.2 정상 8건·비정상 26건은 모두 거부됐다.
+  RDF 1.2 정상 입력을 처리하지 못하므로 그 구문 그룹에 대한 완전 적합성 주장은 기각한다.
+  나머지 기술들의 독립 표준 시험 결과는 미확립으로 유지한다.
+  재현 명령은 `node --import tsx scripts/check-open-standard-profiles.ts --fetch`다. 오프라인에서는 동일 판본의 구문 디렉터리 경로를 준다.
+
 ## 2026-11-29 인덱스 문맥의 8 KiB 인수 검증
 
 `af4f846`의 SDK `compactIndexedAgentContext`와 수신 캐시를 Linux/Node 24.20.0에서 확인했다.

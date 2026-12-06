@@ -614,8 +614,6 @@ export async function importPortableTransfer(
     ) ||
     (policy.snapshotProfile === "PINNED_BYTE_SET" &&
       typeof policy.expectedClosureDigest !== "string") ||
-    (policy.snapshotProfile === "OWNER_FROZEN" &&
-      policy.expectedClosureDigest !== null) ||
     !Array.isArray(policy.dependencyClasses) ||
     JSON.stringify(policy.dependencyClasses) !==
       JSON.stringify(["PACKAGED", "EXTERNAL_REQUIRED", "OPTIONAL"]) ||

@@ -52,6 +52,8 @@ jobs:
         if: matrix.node == 24
         run: node --import tsx scripts/check-w3c-sparql-exists.ts --fetch
       - run: npm test
+      - name: Recover SQLite WAL transactions and restore owner backups after writer termination
+        run: node --import tsx --test test/sqlite-owner.integration.ts
       - run: npm run build
       - run: npm run test:package-bin
       # Research JSON-LD outputs are gitignored and locked by digest; regenerate

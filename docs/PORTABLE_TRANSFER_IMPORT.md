@@ -16,6 +16,9 @@ receipt와 policy의 snapshot ID는 일치해야 하며 owner 일관성 선언�
 
 `OWNER_FROZEN`은 원래 exporter의 owner assertion 선언이며 importer가 당시 잠금의 정당성을 새로 인증하는 것은 아니다. `PINNED_BYTE_SET`도 원자적인 전체 파일시스템 snapshot을 뜻하지 않는다. 둘 다 복원 시에는 실제 전달받은 bytes를 검사한다.
 
+`OWNER_FROZEN`의 선택 파일 목록에도 `expectedClosureDigest`를 붙일 수 있다.
+복원기는 파일과 의존성 목록에서 해시를 다시 계산하고, 내보내기 시 명시한 값이 있으면 그 값과도 대조한다.
+
 ## 새 목적지와 반복 실행
 
 ```text

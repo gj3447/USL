@@ -1,0 +1,21 @@
+name: SQLite and ext4 crash image
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  recover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Replay unflushed block images at both SQLite commit boundaries
+        run: sudo python3 -I -B scripts/check-ext4-cut.py "$(command -v node)"
