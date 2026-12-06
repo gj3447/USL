@@ -234,3 +234,22 @@ suite 파일을 실제로 실행하고, 현재 engineering receipt의 control �
 모든 항목의 `independentConformance`는 NOT_ESTABLISHED다. PASS는 저장소 자체 시험의 통과이며
 공식 적합성·표준 상위호환이 아니다. 판정 규칙은 실패·skip·취소·빈 실행·누락 근거를 PASS로
 올리지 않으며 [반례 시험](../test/validate-standard-profiles.test.ts)으로 확인한다.
+
+### SPARQL 1.1 EXISTS 질의 대조 (2026-12-06)
+
+`assessment:sparql-query`의 RDFLib 어댑터로 [W3C EXISTS 매니페스트](https://github.com/w3c/rdf-tests/blob/202a74eb81f47bcad13bbafdd37eba69c361c1c2/sparql/sparql11/exists/manifest.ttl)의 6건을 실행했다.
+Linux / Node 24.20.0 / RDFLib 7.6.0에서 6건 모두 W3C가 배포한 XML 기대 결과와 일치했다.
+상수 조건, 이름 있는 그래프 안의 조건, 중첩 `EXISTS`와 `NOT EXISTS`, 바깥 변수에 바인딩된 그래프를 검사했다.
+매니페스트 순서대로 결과 행은 3·2·1·1·0·1개였다. 빈 결과도 변수 목록을 대조했고,
+행 순서를 지정하지 않은 여섯 질의에서 동일한 행의 출현 횟수까지 비교했다.
+
+저장소 루트에서 아래 명령으로 재현한다. `--fetch`는 고정한 W3C 판본의 16개 파일(6,436바이트)을
+메모리로 읽는다. 오프라인에서는 같은 판본의 `sparql/sparql11/exists` 디렉터리 경로를 인자로 준다.
+두 경로 모두 파싱 전에 파일명과 내용의 SHA-256을 대조한다. Python 환경은 기존 graph-engine 시험과 같다.
+
+```sh
+node --import tsx scripts/check-w3c-sparql-exists.ts --fetch
+```
+
+이 결과는 CP20의 위임 질의 엔진에 대해 공식 기대값과 대조한 추가 근거다.
+74개 판정표의 34개 미확립 항목과 SPARQL 1.1 전체 적합성은 열려 있다.
