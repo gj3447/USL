@@ -3,7 +3,7 @@
   "id": "lineage:usl-development-2026-10-07",
   "authority": "SECONDARY_AI",
   "recordedOn": "2026-12-06",
-  "sourceCommit": "e91068f322ebf367cd1d8cb67ef7d1928edd7215",
+  "sourceCommit": "24715fc35becea841708e357f6e11a0773413e0a",
   "userRequest": {
     "id": "user:usl-lineage-request-2026-10-07",
     "authority": "USER_PRIMARY",
@@ -1107,6 +1107,19 @@
       "packageIds": [
         "package:CP20",
         "package:CP23"
+      ]
+    },
+    {
+      "id": "milestone:usl:recovery-and-standard-gap-check-2026-12-06",
+      "commit": "24715fc35becea841708e357f6e11a0773413e0a",
+      "title": "SQLite owner 백업 복원·운영 표본 범위·이식성 산출물과 미확립 표준 경계 검증",
+      "sourcePath": "audit/README.md",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": [
+        "package:CP05",
+        "package:CP07",
+        "package:CP20"
       ]
     }
   ],
