@@ -3,7 +3,7 @@
   "id": "lineage:usl-development-2026-10-07",
   "authority": "SECONDARY_AI",
   "recordedOn": "2026-12-06",
-  "sourceCommit": "3308caa017360a6247f9d21391c401d8ecd9ce8d",
+  "sourceCommit": "daf1f84b6b2c0cd850abe807efba7c38cb2a7650",
   "userRequest": {
     "id": "user:usl-lineage-request-2026-10-07",
     "authority": "USER_PRIMARY",
@@ -1072,6 +1072,18 @@
       "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
       "packageIds": [
         "package:CP20"
+      ]
+    },
+    {
+      "id": "milestone:usl:exists-and-worktree-regression-2026-12-06",
+      "commit": "daf1f84b6b2c0cd850abe807efba7c38cb2a7650",
+      "title": "EXISTS 사례 누락과 오답 판별·이동한 Git worktree의 저장소 판정 회귀 검증",
+      "sourcePath": "docs/STANDARD_PROFILES.md",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": [
+        "package:CP20",
+        "package:CP23"
       ]
     }
   ],

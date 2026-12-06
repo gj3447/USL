@@ -2,7 +2,7 @@
 
 기존 그래프는 CP03 작업 상태 복원·재연결 제안의 인수 근거까지 갖고 있다. 이번 뷰는 흩어진 계획·실행 기록을 Git 이력과 연결한다. **철학적 HSWM 최적화 정도와 특정 HSWM 소프트웨어의 실행 준비는 별도 평가다.** live HSWM 실행·학습 미입증을 철학적 HSWM 점수 0으로 해석하지 않는다.
 
-기준 Git `3308caa017360a6247f9d21391c401d8ecd9ce8d`, 기록일 2026-12-06. 이 기준에서 도달 가능한 **264개 커밋과 부모 관계 전체**, AI가 선정한 **97개 주요 단계**, 기존 **23개 CP 작업**, **10개 세부 작업 명세**, **6개 HSWM 연결 평가**를 담았다.
+기준 Git `daf1f84b6b2c0cd850abe807efba7c38cb2a7650`, 기록일 2026-12-06. 이 기준에서 도달 가능한 **267개 커밋과 부모 관계 전체**, AI가 선정한 **98개 주요 단계**, 기존 **23개 CP 작업**, **10개 세부 작업 명세**, **6개 HSWM 연결 평가**를 담았다.
 
 Git 메시지는 저장소 기록이고 단계 분류는 SECONDARY_AI다. 사용자 원문은 별도 UserStatement이며, 연결이나 분류가 canon·권한·실행 성공을 만들지 않는다. 아래 전체 파일 색인은 기준 revision의 저장소 범위이며 비공개·ignored 파일, 외부 저장소 원문, 기록되지 않은 대화·실행은 포함하지 않는다.
 
@@ -54,7 +54,7 @@ Git 메시지는 저장소 기록이고 단계 분류는 SECONDARY_AI다. 사용
 
 ## 최신 저장소 내용과 개별 그래프
 
-기준 revision의 추적 파일 **1060개 전부**를 경로·Git object·mode·bytes·SHA-256으로 연결했다. **23개 USL resource graph**의 native resource/meaning/link ID 전체와 **121개 작업 참조**를 `research/development-lineage/inventory.json` (inventory; 재생성)에 보존한다. 모든 파일은 섹션 → Source → Commit으로 탐색하고, 개별 그래프는 Snapshot → GraphDocument → WorkReference로 탐색한다.
+기준 revision의 추적 파일 **1061개 전부**를 경로·Git object·mode·bytes·SHA-256으로 연결했다. **23개 USL resource graph**의 native resource/meaning/link ID 전체와 **121개 작업 참조**를 `research/development-lineage/inventory.json` (inventory; 재생성)에 보존한다. 모든 파일은 섹션 → Source → Commit으로 탐색하고, 개별 그래프는 Snapshot → GraphDocument → WorkReference로 탐색한다.
 
 파일 색인은 모든 문장을 의미 관계로 자동 분해했다는 뜻이 아니다. 실제 의미·역할·출처는 연결된 원본 그래프에 유지한다. 동일한 native ID가 여러 문서에 있어도 합치지 않으며 `graphPath + nativeId + selector`로 정확한 원문을 가리킨다. 과거 계획의 PLANNED와 후속 구현의 IMPLEMENTED_BOUNDED/VERIFIED를 모두 보존한다. 아래 상태는 해당 원문 선언이며 이번 실행의 검증 결과가 아니다.
 
@@ -76,7 +76,7 @@ Git 메시지는 저장소 기록이고 단계 분류는 SECONDARY_AI다. 사용
 | `scripts` | 82 |
 | `skills` | 5 |
 | `src` | 120 |
-| `test` | 180 |
+| `test` | 181 |
 
 | 원본 그래프 | 자원 / 연결 | 작업 참조 |
 |---|---:|---:|
@@ -332,6 +332,7 @@ flowchart LR
 | 인덱스 문맥의 정확한 복원·수신 캐시와 8 KiB 인수 검증 | `40ae7e96ae1a` | `audit/README.md` |
 | USL 설계 원칙과 적용 문법을 선택하고 인덱스 전송 근거를 결속 | `7e79f28425e3` | `examples/indexed-context-application.usl` |
 | SPARQL 1.1 EXISTS 매니페스트 6건의 공식 기대 결과와 USL 어댑터 대조 | `3308caa01736` | `docs/STANDARD_PROFILES.md` |
+| EXISTS 사례 누락과 오답 판별·이동한 Git worktree의 저장소 판정 회귀 검증 | `daf1f84b6b2c` | `docs/STANDARD_PROFILES.md` |
 
 ## 검증 근거를 읽는 방법
 
@@ -391,72 +392,72 @@ Python RDF 검증은 기존 `scripts/requirements-standards.txt` 환경을 사�
 
 | 재생성 산출물 (Git 제외) | SHA-256 | bytes |
 |---|---|---|
-| `research/development-lineage/bindings-extra.json` | `sha256:9b420b1b02b0a9590b3598f63bcf65a2ec52390bd9510d9f8728b4e645fef931` | 480093 |
-| `research/development-lineage/bindings.json` | `sha256:8315ce4afe7eb21d8162b4ed53dac03b7217474b9005a03f132c6edbfc04712b` | 433949 |
-| `research/development-lineage/graph.json` | `sha256:fa77f71dd0c38c7192c1f5878ba849fc5d9803416ea4e81bb479a5000a6a1635` | 4055172 |
+| `research/development-lineage/bindings-extra.json` | `sha256:933ba3c22d4a8ceee7b8538f6db8f8f11c64e727b2d9ca8716a106683aced1d5` | 482967 |
+| `research/development-lineage/bindings.json` | `sha256:b2e807e1b2d288310ac491ef67e8f9c7e0642a39916079a4f2292ae5b79dcc5e` | 433498 |
+| `research/development-lineage/graph.json` | `sha256:49233f7991761d45fdfdd87419eb1acb20d29ba0800e9377fc79f11d2232ee44` | 4066879 |
 | `research/development-lineage/host.json` | `sha256:b5fd120a8207c21b8c5ad3fd2ea0a4cbd254017fa8cd0c2a2bf8c6a02fc0e35e` | 153 |
-| `research/development-lineage/inventory.json` | `sha256:00871e550816efee1a39f15cd41b5d803820c6c4042902d8cc5ba443936b87f8` | 1488491 |
+| `research/development-lineage/inventory.json` | `sha256:df02d7215000245e1f9aa13fc8a70a8e1421b939b88314fa5d345ca8198357ca` | 1491004 |
 | `research/development-lineage/mcp.json` | `sha256:5be54175a63a17f5f15264c57adfdbe9e97b648d2c2618d904b6984dcf1eb6ae` | 11794 |
-| `research/development-lineage/next.graph.json` | `sha256:593d9d2da4740da65b4eb184acf637ba0b399503a61c0e664172508cea195c7c` | 62439 |
-| `research/development-lineage/philosophy.graph.json` | `sha256:09fca9b58059b647289e1cd17ac49aeef672169a890b18700f098a8cf512c68e` | 44398 |
+| `research/development-lineage/next.graph.json` | `sha256:91af89ff7bc9561b1bfb83597907373b3a7426d26b0c369851c65beb6e0eb392` | 62439 |
+| `research/development-lineage/philosophy.graph.json` | `sha256:f7c068e0fa3dd9472dbe5ce8df235b8a0f64e23bbc69b9d354602b64a8575111` | 44398 |
 | `research/development-lineage/profile.json` | `sha256:36439128b8ea3318ca7059eb825356bd0f238880c10f6236bd8af98f198d988f` | 24156 |
-| `research/development-lineage/selections.json` | `sha256:67b0a317d18d56d7923146f3e200ec40c8d3f7932db5c893d22d75b88143b120` | 286822 |
-| `research/development-lineage/trace.jsonld` | `sha256:439e9a53692f1f2881a000186cce401eb8a8413d2bd903bb44d7abf3825f93fb` | 3909478 |
-| `research/development-lineage/views/overview.graph.json` | `sha256:d6cf14a8775582c709088194af516deaf09541f9b146ba438e46618c7bfd7b2e` | 381774 |
-| `research/development-lineage/views/page-001.graph.json` | `sha256:18150d605f3ed0342686358cc54fdb95c9c902faebeb0dec5f002b770693a601` | 146193 |
-| `research/development-lineage/views/page-002.graph.json` | `sha256:dba53876b0c432b8bd3041f1025d914476b47564aee91a9d65c76e7bd171f978` | 146146 |
-| `research/development-lineage/views/page-003.graph.json` | `sha256:374809b43926a304904e6291592905169ff348d1e4e6b6035d5032eaafeda3b6` | 145225 |
-| `research/development-lineage/views/page-004.graph.json` | `sha256:14375a80ad0acb4004177aa75ab19cf67b6506ed3351281cbe0beee271c34642` | 137298 |
-| `research/development-lineage/views/page-005.graph.json` | `sha256:fa0c3c3df67df787195b93396e9b4583ec2bb89024f88d43f9998a4e9d2625b4` | 140021 |
-| `research/development-lineage/views/page-006.graph.json` | `sha256:33a7620689ef8eabcdbc9ef140bc6f47720983a24459763f3f2a4d12a23d3fc8` | 148973 |
-| `research/development-lineage/views/page-007.graph.json` | `sha256:83ca1da1dfd826f2b7069cf495f8a3a1be422b63b96689126899d2346e9426c7` | 185131 |
-| `research/development-lineage/views/page-008.graph.json` | `sha256:0c0166d35b75aaee9e73f7b62fc045faa63359d424a478404167a1633b5cab63` | 175703 |
-| `research/development-lineage/views/page-009.graph.json` | `sha256:03633ace565e728bc77ee12837c8e7d63f6a5c1277416605521aac274df18603` | 156857 |
-| `research/development-lineage/views/page-010.graph.json` | `sha256:4505c32761899bcb3e10a7bfe013a2bcf2cffce6d226e38523139d2bcd8fe9e2` | 160341 |
-| `research/development-lineage/views/page-011.graph.json` | `sha256:0f8b481865ffc36abd04682ef569fada433ba372099fbc1bf3de6dbf721f4ae1` | 164309 |
-| `research/development-lineage/views/page-012.graph.json` | `sha256:e5328aabf06943542dc9004874cd250f25352e04b8b9fecbc3d8b30339758ac6` | 115141 |
-| `research/development-lineage/views/page-013.graph.json` | `sha256:e46b9e41bf6d0dd5a6715a1c4e1d3c373c0562e11adcadde7d1a001583c1bb84` | 158086 |
-| `research/development-lineage/views/page-014.graph.json` | `sha256:1507fe27a76af9419ea07af8365fd6dc5463d61f66695b1fe9cb6ca8c05bd4dc` | 159250 |
-| `research/development-lineage/views/page-015.graph.json` | `sha256:9c929184a4ddc7eb788dfa507dbe5fe986fe8258c48fca97b90f6da1a4317708` | 150775 |
-| `research/development-lineage/views/page-016.graph.json` | `sha256:2480e940b6b65abee1e24e91d7fad1fa5fd58b0c9c5216cb3aa29e4bc5e6ed23` | 147779 |
-| `research/development-lineage/views/page-017.graph.json` | `sha256:cfc1856dc5f9286572d655f09eee04310217235820c9401c1768deb915cfdbd7` | 153039 |
-| `research/development-lineage/views/page-018.graph.json` | `sha256:16735494e91084db98dfdbaa8301f6965abebae9d8bfe5bc91a0a72d6b58bd02` | 155116 |
-| `research/development-lineage/views/page-019.graph.json` | `sha256:4abda95885e480710bf23e53459114ad582271c82e773404968be6a3ea59d4c8` | 155348 |
-| `research/development-lineage/views/page-020.graph.json` | `sha256:8f195db5119af87f2bdeba3af7bbcac16bff695b9701c354a646e03c5f902f0f` | 155312 |
-| `research/development-lineage/views/page-021.graph.json` | `sha256:3044a7da78177208ef56c1a0984fe8b047623955a19e24bc9ca6de6398e2687a` | 150270 |
-| `research/development-lineage/views/page-022.graph.json` | `sha256:a5ad3dd3d53d4ddffc615228945da50ad7c379c5cf94933ef376f8a2355dd876` | 149169 |
-| `research/development-lineage/views/page-023.graph.json` | `sha256:c6872f43ca9230c56c709d1e5ef768d98d66176b2982194b0c76c8e92f185dfc` | 146812 |
-| `research/development-lineage/views/page-024.graph.json` | `sha256:e8b523009c8414b007fa80a21e759e10b2cae77fac3e8fdea50502c574ca7618` | 148026 |
-| `research/development-lineage/views/page-025.graph.json` | `sha256:a441ef55d266a6f523e254598802d78fbf29fdc698444b6283cc5d73e5e618d7` | 163991 |
-| `research/development-lineage/views/page-026.graph.json` | `sha256:e76c6e340a979d8f6a9412a70dec8cdbe4824189546315e91d119f923f96685f` | 172135 |
-| `research/development-lineage/views/page-027.graph.json` | `sha256:d562669953825b7d4718bb2916f8c4a3da3367e0ebae2f255867ce8af9a84685` | 205297 |
-| `research/development-lineage/views/page-028.graph.json` | `sha256:fc32667ef601229db62dea867e0646c82ccdd673fe603f0e2aa4b21df1a80cd5` | 146027 |
-| `research/development-lineage/views/page-029.graph.json` | `sha256:15caf1cf385b918d08bb792b885bbc30b8610507d530e2f76eaa0c3e16cba648` | 152873 |
-| `research/development-lineage/views/page-030.graph.json` | `sha256:c843c8f56eff558bf1a2493156e5d22b21a4d2acd144bad31515123c3f4a619d` | 150639 |
-| `research/development-lineage/views/page-031.graph.json` | `sha256:706d8a8e537e9caa60cdf4eaf533aff235f241d2ae3e03f919394ed22261acdc` | 152364 |
-| `research/development-lineage/views/page-032.graph.json` | `sha256:6d8e3eec376915f676ae77241c1f6e4230d39952e1d9b9e86bfef01f9e958d78` | 156862 |
-| `research/development-lineage/views/page-033.graph.json` | `sha256:559d1869779f2062439fff82df1475d8d017a1525f8f56d8f514b8bc883d68cf` | 157260 |
-| `research/development-lineage/views/page-034.graph.json` | `sha256:96b6111101af64b1603fce9956ee8f4d6f0e405b9b0a3ed64ed0bcbf449f4f6d` | 157556 |
-| `research/development-lineage/views/page-035.graph.json` | `sha256:72b44d183b3974ed3f07467b1598c695efc61b1984b0701d7eb77bb595ceb2aa` | 153451 |
-| `research/development-lineage/views/page-036.graph.json` | `sha256:47cfb7d93776a132954995cb325b2c21436bd3de1645d8625c37f505fce5f507` | 151336 |
-| `research/development-lineage/views/page-037.graph.json` | `sha256:31fa509659f8d6342df2bd09c06edac61f7c1f95ebceae5792295487c99f4844` | 149256 |
-| `research/development-lineage/views/page-038.graph.json` | `sha256:117fd1f8f5551aae5ebe1f013587391886bd953c2486eaf3388ffff74f5d399a` | 150453 |
-| `research/development-lineage/views/page-039.graph.json` | `sha256:aeabd11cdb48ac08b0bfade4926c1c113280a434db541212f2e534447d724abc` | 105493 |
-| `research/development-lineage/views/page-040.graph.json` | `sha256:3fae904e5e7a2c82d9d95e8c11a748f8596cbd58e5665bd76c8e7adc295c4d9f` | 13439 |
-| `research/development-lineage/views/section-.github.graph.json` | `sha256:b3d3d380c7fcbd423cc4798182d41d24424629ef23d977b7bdee53565573630e` | 16284 |
-| `research/development-lineage/views/section-agent-rules.graph.json` | `sha256:ec12ce680b9a738c45bd31dfe2afefa36be0947838c99a414c57acd4933151eb` | 14186 |
-| `research/development-lineage/views/section-archive.graph.json` | `sha256:18338b3dc15738147dd99616a4fc86b3349c5c5cd40dc2bd4ee76f232661fcad` | 66495 |
-| `research/development-lineage/views/section-audit.graph.json` | `sha256:e27f42d916f2f32511e016d2c9b0a334752e8bd70685e34e7854f969c155317f` | 192318 |
-| `research/development-lineage/views/section-connections.graph.json` | `sha256:d1270144c67316ae68f715802f5df2a458f69000ef2a9f98c6f687e5f1ad4e2d` | 57250 |
-| `research/development-lineage/views/section-docs.graph.json` | `sha256:70bed27f9ceee476190b4a5770d6b046f6e2a257def829ab384745a3f50cf49b` | 202985 |
-| `research/development-lineage/views/section-examples.graph.json` | `sha256:b3926c57c34026c9f0ecc5afd0f7fe6d5181624dedc97f32e740fa54418a4aed` | 165960 |
-| `research/development-lineage/views/section-lean.graph.json` | `sha256:38582a66520e28ba4b3df1c1b9517d69181e47b8430741f932729c69477653c6` | 39169 |
-| `research/development-lineage/views/section-licenses.graph.json` | `sha256:ef03c1292cf5175424961d4257db67aafef899254f51f7036588dc5b66320951` | 22674 |
-| `research/development-lineage/views/section-observations.graph.json` | `sha256:c67e3fd3865cc5dbe1b80491723ae7af2f21ce83e11e1c8bd7e3a1e3dc90c1ef` | 55717 |
-| `research/development-lineage/views/section-repository-root.graph.json` | `sha256:ed4a52d6590cf2301d306dd7239eb550d2de86d7f3dce25ad18b6f83dd29bda6` | 45496 |
-| `research/development-lineage/views/section-research.graph.json` | `sha256:25fc1991dd9a2ca44d1ca641fd854b1595c7281806533a495600907db0e03ea4` | 660168 |
-| `research/development-lineage/views/section-schemas.graph.json` | `sha256:70a34ad1eb1978532563c28eab5415afc34dbbe71c18320dc26e9c711f1c8080` | 80227 |
-| `research/development-lineage/views/section-scripts.graph.json` | `sha256:aed0ee10838579b4baa34699ac4ea1269e507ed7f9d0602c2eff8d5b8d807222` | 185728 |
-| `research/development-lineage/views/section-skills.graph.json` | `sha256:40b482b68c6f656f7492c4ce6f97109a02c214fb1cc2023ce3e23791b40c70c4` | 22642 |
-| `research/development-lineage/views/section-src.graph.json` | `sha256:9f9fc8a0431cc31cf90429c135776ccfa6c9bab697e2bad555ad0aa61e60707f` | 263731 |
-| `research/development-lineage/views/section-test.graph.json` | `sha256:d4271a943b7f6426e9d99ba0465d6a835eb0ec8458572c840a8838546ffbeac6` | 391326 |
+| `research/development-lineage/selections.json` | `sha256:baa63ea1e474cd7301205dca1141c7ad9aa988185577a993fe6d4d2db42fb2ce` | 287666 |
+| `research/development-lineage/trace.jsonld` | `sha256:7339d013f5e97834d5536d25953a719edbea966fd436d6b0e36f6987600b1ed1` | 3920872 |
+| `research/development-lineage/views/overview.graph.json` | `sha256:281ca866edee7efb44e860a80ada602d2cd22becb923853a2f72df32b44057c5` | 381774 |
+| `research/development-lineage/views/page-001.graph.json` | `sha256:ecd7f79def0a035ec32909a9c156e519826cb5e9f7bbaf82798035f0d1c08086` | 146193 |
+| `research/development-lineage/views/page-002.graph.json` | `sha256:a3a209bf085df57942411c987f2ade1de56197bfbfc22e561f0ea348965e6475` | 146146 |
+| `research/development-lineage/views/page-003.graph.json` | `sha256:609d12b0c21474fb9e901af75c106574c5f41e108bbc57403d9b62952869986f` | 145583 |
+| `research/development-lineage/views/page-004.graph.json` | `sha256:5d710ea0af021ef380ad07b8513acb3132eb09f72d255d0bdbb25112860b6de0` | 137268 |
+| `research/development-lineage/views/page-005.graph.json` | `sha256:34165a3c20b4fbce05b5c6e7082482c6af43d13b5a6ca8533a459f17e6e1f2e4` | 139847 |
+| `research/development-lineage/views/page-006.graph.json` | `sha256:fab37c4ea790846604e31d602f568b130b820b13d5fc268322029a93f83f6203` | 148343 |
+| `research/development-lineage/views/page-007.graph.json` | `sha256:ea5c6c515dfb2908d2e4dfde568064d7e5a1cb4a2bb1e896db40183cd2d3eb7b` | 177890 |
+| `research/development-lineage/views/page-008.graph.json` | `sha256:40e103f957a407e54bcd3ace2022f8e70d0781a67ae10ed57b289909c440f486` | 174131 |
+| `research/development-lineage/views/page-009.graph.json` | `sha256:6285cc70ac338e5fa935ffbfa1fb6eb64e225fd919a669cfc1d855fbf82bde3b` | 154102 |
+| `research/development-lineage/views/page-010.graph.json` | `sha256:f12ba965eeaf957be7147d46df10cb86c09c5929b2d4360bab6038370ccebcdf` | 160559 |
+| `research/development-lineage/views/page-011.graph.json` | `sha256:551b851a9f85a3c3a358fb596987d92f3b118f4fce73c1d07f1e6c57db010c20` | 164386 |
+| `research/development-lineage/views/page-012.graph.json` | `sha256:f313cd4f669e9f7fd836e1f456b3b3692b01336699a054b79f6190e850d3181b` | 117601 |
+| `research/development-lineage/views/page-013.graph.json` | `sha256:d39a2da4c629e1ea134f5e83217c33a004eba36b349c3b18759428419a14f016` | 149309 |
+| `research/development-lineage/views/page-014.graph.json` | `sha256:63b58020740b8405da22356c8631fbc48c388c659e27cccb64339a680c39be6f` | 166055 |
+| `research/development-lineage/views/page-015.graph.json` | `sha256:66f14a254dc35a9676070a61727b248371a0134a5b13149ecd00e573d9989b85` | 150889 |
+| `research/development-lineage/views/page-016.graph.json` | `sha256:31d1ed795101de6e17f190ed7093544f30fc63aa20fe2b8d515ade6a29802d07` | 147519 |
+| `research/development-lineage/views/page-017.graph.json` | `sha256:a293252714b3af4c4fa51979fa1402ab41d9df9abe4a387234e58ea2e3b82255` | 152742 |
+| `research/development-lineage/views/page-018.graph.json` | `sha256:781020b566d35f8f176798631f18558436d7eb3315ba644800718c045f6acccd` | 155560 |
+| `research/development-lineage/views/page-019.graph.json` | `sha256:1cd737519c0add7f4bf79bf58063c0a6887d0331090a06e32b85a5aa9ffdb503` | 155346 |
+| `research/development-lineage/views/page-020.graph.json` | `sha256:cf51bcbfb22ce3b1f077de19de5424d2254f97fc5c1ee3b7da701d4707a8d33a` | 155402 |
+| `research/development-lineage/views/page-021.graph.json` | `sha256:46b69cbf8862210c30e0a1dc2a966ea025f021e29ef105ae8f8146abdb98b48c` | 150717 |
+| `research/development-lineage/views/page-022.graph.json` | `sha256:b0891037274cd8ab89f8434660f59c118c86ccf115cb44353bb564253c1c722f` | 149371 |
+| `research/development-lineage/views/page-023.graph.json` | `sha256:82ea424b6470f903c1fa4d5ca604aa816113139d4e036f196dd7e7a6873289c1` | 146655 |
+| `research/development-lineage/views/page-024.graph.json` | `sha256:b20f1dce7e91277ae5ad316410892928ee161c803cb204cc4a2493b07ca705ca` | 147890 |
+| `research/development-lineage/views/page-025.graph.json` | `sha256:c90be9eefe32bb03fd109860cd724793cd396b0a1e931e14b06cb2b37d30d411` | 161562 |
+| `research/development-lineage/views/page-026.graph.json` | `sha256:4d75f2308d147b025786f552205a9ebf8cb2118fa5db6ad53e1298a206b5a22a` | 175236 |
+| `research/development-lineage/views/page-027.graph.json` | `sha256:8580714b43c8a109014b0a7c44e7f519de5d0f2ca8d22ad79f3646d182ee458a` | 200736 |
+| `research/development-lineage/views/page-028.graph.json` | `sha256:48dcb58471c2437925f5fdbda9dea5003adad2b5fe00380e1cb0e0afdf0a1815` | 151015 |
+| `research/development-lineage/views/page-029.graph.json` | `sha256:31185292816d74a8144e50d0e0d1194bf5a5716335733588fba9d03b6964960c` | 153484 |
+| `research/development-lineage/views/page-030.graph.json` | `sha256:11558330649e409c50236765add62c4d73a45ec03c168980113b79062dcd43a6` | 150542 |
+| `research/development-lineage/views/page-031.graph.json` | `sha256:faa9675b3ace1415fe671335bd564706941dad25145e1c9dde0459334cf63c12` | 152593 |
+| `research/development-lineage/views/page-032.graph.json` | `sha256:77651eb75cf2a1bc33b89761bcc9d213123ccf1bfb7bcf8c656d4e8f1023ca07` | 156176 |
+| `research/development-lineage/views/page-033.graph.json` | `sha256:51bcc394bf6be34b0d732d06e634fd10dec34ae275417e8d544afb419e9fce75` | 157057 |
+| `research/development-lineage/views/page-034.graph.json` | `sha256:d380c8fe85f9d79042cd99d567744d3e2fc93106f2d79be73f1443de63d294af` | 157353 |
+| `research/development-lineage/views/page-035.graph.json` | `sha256:258c8d90675cf0e6d41a82506bc8bc1d0f0c20b84eafb8a405c533176b0dda92` | 154317 |
+| `research/development-lineage/views/page-036.graph.json` | `sha256:07ff3b086a3da84d9a4ce1c0d43657b595cfcd8bfd5f4ff24385d78710384ace` | 151261 |
+| `research/development-lineage/views/page-037.graph.json` | `sha256:97b85eab4011f71088f8c9464521deca1ddb2cd615b8f29a14c38c581f597f14` | 149497 |
+| `research/development-lineage/views/page-038.graph.json` | `sha256:19fcdd20665fb7d90c13c676cc5f1493cb2a1ca123a3df52abe3c78d9ed99d14` | 150379 |
+| `research/development-lineage/views/page-039.graph.json` | `sha256:754c36e30e04d6a5b91f821d19fd38dd01ac588fb0f8e9df256cffc04908419b` | 121648 |
+| `research/development-lineage/views/page-040.graph.json` | `sha256:720986ff8781a000125667864a6d7630a668101e695e28b2a51fcf7c4b607fb2` | 13439 |
+| `research/development-lineage/views/section-.github.graph.json` | `sha256:ead535e2cdbd889e7a7977697167ffdb3e6abf565e7ad81d407562f625f8e8f1` | 16295 |
+| `research/development-lineage/views/section-agent-rules.graph.json` | `sha256:5841ec26ea35b8853fd7c8bfb3fa14582881150e7d42aec3f8ff8bbb0589b805` | 14197 |
+| `research/development-lineage/views/section-archive.graph.json` | `sha256:7936eed7a8c5ce55b30a829e1746fc48aa25bf69f9f873203c758251876c6fea` | 66506 |
+| `research/development-lineage/views/section-audit.graph.json` | `sha256:b6d314092c9aafe2b992c18e88aa1b43c49a646b737f49ba2a548cdb0c3d4f7f` | 192329 |
+| `research/development-lineage/views/section-connections.graph.json` | `sha256:9c635ce63a7df46180a901a6ee2c76c685376fb3277a1a3e663dc7bdfe194271` | 57261 |
+| `research/development-lineage/views/section-docs.graph.json` | `sha256:6eaefea120927c4d42af6b5ab89fdef7efaefdf161f5af68d1b28653ad7b2bd1` | 202996 |
+| `research/development-lineage/views/section-examples.graph.json` | `sha256:8f5e675d1fd3d668963d02318ec7381cca9c0789b7d81593babff5a7f51aec3a` | 165971 |
+| `research/development-lineage/views/section-lean.graph.json` | `sha256:2ca534ad0f820b3da74d0632078fa3c290faa91974d5adc9168c9f220a59636a` | 39180 |
+| `research/development-lineage/views/section-licenses.graph.json` | `sha256:8c8ede247118132b38a68d88841e4f395bc6f8f3b29dc4225c29834c7cafcc84` | 22685 |
+| `research/development-lineage/views/section-observations.graph.json` | `sha256:4c1761bcdaf6b84e070e9197067d991ddc3644472fb4e8c1d5bd02a2a07334df` | 55728 |
+| `research/development-lineage/views/section-repository-root.graph.json` | `sha256:850f96e49eff9450d49b5726c726cc41347071a9c064d12e423e712ba1aaff26` | 45507 |
+| `research/development-lineage/views/section-research.graph.json` | `sha256:14601760f1e36ad2de76c188a32c1b55c7ffd3a222f50f0bab8aa385ddf26c4b` | 660179 |
+| `research/development-lineage/views/section-schemas.graph.json` | `sha256:cc8d4c27e2c442fe87ad7890ecad840e1d07dac7e42d5b319afbeb2a532e3efe` | 80238 |
+| `research/development-lineage/views/section-scripts.graph.json` | `sha256:415b4c54ce2db6ed86bbc37eb96e3fa0e6ab461183daac434c1485b81dc0e05a` | 185739 |
+| `research/development-lineage/views/section-skills.graph.json` | `sha256:d11559c3dfdf326e1256dbd97274514ff03728453173017e6898115b139980b9` | 22653 |
+| `research/development-lineage/views/section-src.graph.json` | `sha256:5230dabb56707bbc235f85abfb8ef651ccced98530477dbc344ac288f3e0c234` | 263742 |
+| `research/development-lineage/views/section-test.graph.json` | `sha256:ec46f9f38a586db8dc96a69d459ce3e7646e800223a2905a3cc8942b5b855e21` | 393439 |
