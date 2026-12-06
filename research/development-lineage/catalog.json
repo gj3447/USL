@@ -3,7 +3,7 @@
   "id": "lineage:usl-development-2026-10-07",
   "authority": "SECONDARY_AI",
   "recordedOn": "2026-12-06",
-  "sourceCommit": "b81c4234b5cfb16cf45a5c678c0f180118e4ac05",
+  "sourceCommit": "e91068f322ebf367cd1d8cb67ef7d1928edd7215",
   "userRequest": {
     "id": "user:usl-lineage-request-2026-10-07",
     "authority": "USER_PRIMARY",
@@ -1094,6 +1094,18 @@
       "classificationAuthority": "SECONDARY_AI",
       "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
       "packageIds": [
+        "package:CP23"
+      ]
+    },
+    {
+      "id": "milestone:usl:repository-graph-and-lean-scope-2026-12-06",
+      "commit": "e91068f322ebf367cd1d8cb67ef7d1928edd7215",
+      "title": "추적 자원 그래프 전체 RDF 대조·SHACL 검증과 Lean 지상 조건의 범위·시작 시간 계측",
+      "sourcePath": "docs/ARCHITECTURE.md",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": [
+        "package:CP20",
         "package:CP23"
       ]
     }
