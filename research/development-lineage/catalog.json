@@ -3,7 +3,7 @@
   "id": "lineage:usl-development-2026-10-07",
   "authority": "SECONDARY_AI",
   "recordedOn": "2026-12-09",
-  "sourceCommit": "73b8bb52c597903b10189c58263bcea56fd0e96d",
+  "sourceCommit": "4ce7d8cca9f3760eba58a2ae91cf31db215bbe2c",
   "userRequest": {
     "id": "user:usl-lineage-request-2026-10-07",
     "authority": "USER_PRIMARY",
@@ -1136,7 +1136,168 @@
     }
   ],
   "nextTask": "task:usl-remaining:standards-conformance",
+  "verificationEvidenceCommit": "4ce7d8cca9f3760eba58a2ae91cf31db215bbe2c",
+  "verificationInputs": [
+    {
+      "id": "input:usl-verification:power-volume",
+      "title": "전원 차단 전용 저장장치와 독립 관측 기록",
+      "availability": "OWNER_INPUT_REQUIRED",
+      "description": "데이터를 폐기할 수 있는 전용 장치와 볼륨, 장치·컨트롤러·캐시 설정, 커밋 응답과 차단 순서를 장치 밖에서 확인할 기록"
+    },
+    {
+      "id": "input:usl-verification:device-pair",
+      "title": "독립된 물리 장치 A와 B",
+      "availability": "OWNER_INPUT_REQUIRED",
+      "description": "서로 다른 장치를 식별할 로컬 표식, 양방향 운송 경로, 수신 장치에서 원본에 접근할 수 없는 조건"
+    },
+    {
+      "id": "input:usl-verification:request-counts",
+      "title": "버전·기간별 운영 요청 집계",
+      "availability": "OWNER_INPUT_REQUIRED",
+      "description": "운영 책임자가 제공하는 같은 기간의 전체 고유 요청과 최종 결과, 버전·오류 분류·누락 및 재시도 대조 기준"
+    },
+    {
+      "id": "input:usl-verification:rdf12-suite",
+      "title": "판본 고정 W3C N-Triples 구문 시험과 리더",
+      "availability": "AVAILABLE",
+      "description": "w3c/rdf-tests@5d724d7c47aa213e62d396e914093b80c734fb34의 RDF 1.2 구문 manifest, RDF 1.1 대조군, USL read-rdf 진입점"
+    },
+    {
+      "id": "input:usl-verification:registry-11",
+      "title": "revision 11의 미확립 프로필 목록",
+      "availability": "AVAILABLE",
+      "description": "research/completion-execution/standard-profiles.json의 items 중 verdict=NOT_ESTABLISHED인 34개 coverageId와 profileDigest"
+    },
+    {
+      "id": "input:usl-verification:independent-suites",
+      "title": "지원할 프로필별 엔진과 독립 시험",
+      "availability": "PER_PROFILE_REQUIRED",
+      "description": "각 지원 대상의 규격 판본, 등록 엔진·실행 경로, 독립 시험 입력·기대값·판정 출처"
+    }
+  ],
   "remaining": [
+    {
+      "id": "task:usl-remaining:rdf12-ntriples",
+      "packageId": "package:CP20",
+      "title": "RDF 1.2 N-Triples 구문 지원",
+      "dependsOn": [],
+      "owner": "USL_PROFILE_OWNER",
+      "status": "PLANNED",
+      "execution": "NOT_RUN",
+      "verificationArea": "표준 적합성",
+      "startCondition": "READY_LOCAL",
+      "requiredInputs": [
+        "input:usl-verification:rdf12-suite"
+      ],
+      "baselineStatus": "RDF12_GROUP_FAIL",
+      "baseline": "고정 RDF 1.2 구문 그룹에서 정상 8건과 비정상 26건을 모두 거부했다. RDF 1.1 구문 대조군 70건은 기대와 일치했다.",
+      "nextAction": "정상 8건의 실패 원인을 구문별로 나누고 지원 대상 리더·경로를 고정한다. 지원하기로 한 경로를 보완한 뒤 두 판본의 전체 구문 그룹을 다시 실행한다.",
+      "acceptance": "RDF 1.2 정상 8건 수용·비정상 26건 거부와 RDF 1.1 정상 41건 수용·비정상 29건 거부를 사례 ID별로 대조한다. 지원 범위를 유지하기로 하면 해당 1.2 그룹은 미지원으로 남긴다.",
+      "negativeCase": "일괄 거부, 시간 초과, 미실행을 비정상 입력의 기대 거부로 집계하지 않는다.",
+      "deliverable": "리더·코퍼스 판본과 사례별 기대값·실제값·오류 코드가 있는 구문 판정표",
+      "sourcePath": "scripts/check-open-standard-profiles.ts",
+      "evidencePaths": [
+        "audit/README.md"
+      ]
+    },
+    {
+      "id": "task:usl-remaining:profile-qualification",
+      "packageId": "package:CP20",
+      "title": "미확립 34개 프로필별 독립 판정",
+      "dependsOn": [],
+      "owner": "USL_PROFILE_OWNER",
+      "status": "PLANNED",
+      "execution": "NOT_RUN",
+      "verificationArea": "표준 적합성",
+      "startCondition": "READY_LOCAL",
+      "requiredInputs": [
+        "input:usl-verification:registry-11",
+        "input:usl-verification:independent-suites"
+      ],
+      "baselineStatus": "INDEPENDENT_EVIDENCE_MISSING",
+      "baseline": "등록 엔진·경로가 없는 34개는 기술 33개와 초안 추적 1개다. N-Triples 구문 관측은 초안 추적 범위의 일부다.",
+      "nextAction": "34개의 coverageId·profileDigest를 고정한다. 각 항목의 지원 범위를 결정하고 지원 후보부터 독립 시험과 엔진을 연결한다.",
+      "acceptance": "34개 모두에 범위·판본·판정 사유를 남긴다. 적합 판정은 실제 경로의 독립 시험 통과에만 부여하고 미지원·추적 전용·근거 부족을 구분한다.",
+      "negativeCase": "한 구문 그룹의 성공, registry HOLD 또는 엔진 등록만으로 다른 프로필을 통과 처리하지 않는다.",
+      "deliverable": "프로필별 엔진·경로·시험 판본·독립 결과 또는 보류 사유를 담은 34개 행",
+      "sourcePath": "research/standard-profiles/registry.json",
+      "evidencePaths": [
+        "audit/README.md",
+        "research/completion-execution/standard-profiles.json"
+      ]
+    },
+    {
+      "id": "task:usl-remaining:physical-power-loss",
+      "packageId": "package:CP05",
+      "title": "물리 전원 차단 후 SQLite·ext4 복구",
+      "dependsOn": [],
+      "owner": "저장장치 시험 담당자",
+      "status": "PLANNED",
+      "execution": "NOT_RUN",
+      "verificationArea": "DB·파일시스템 장애",
+      "startCondition": "AWAITING_INPUT",
+      "requiredInputs": [
+        "input:usl-verification:power-volume"
+      ],
+      "baselineStatus": "IMAGE_RECOVERY_VERIFIED",
+      "baseline": "ext4 이미지에서 커밋 직전 1행·직후 65행, DB 무결성·fsck 및 원본 없는 복원을 확인했다.",
+      "nextAction": "시험 전용 볼륨과 캐시 정책을 확인하고 커밋 직전·응답 직후 조건과 반복 횟수를 사전에 고정한다. 각 시점의 실제 전원 차단 후 장치를 다시 열고 복원한다.",
+      "acceptance": "확인된 커밋 경계별 행·내용·revision, DB 무결성, 오프라인 fsck, 원본 없는 백업 복원을 대조한다. 시점이 모호한 회차와 실패 회차도 따로 남긴다.",
+      "negativeCase": "프로세스 종료·이미지 재생·정상 종료를 물리 전원 차단 회차로 세지 않는다.",
+      "deliverable": "장치·캐시 설정, 외부 시점 기록, 회차별 복구 결과표",
+      "sourcePath": "scripts/check-ext4-cut.py",
+      "evidencePaths": [
+        "audit/README.md"
+      ]
+    },
+    {
+      "id": "task:usl-remaining:physical-file-roundtrip",
+      "packageId": "package:CP07",
+      "title": "물리 장치 A→B→A에서 선택 파일 복원",
+      "dependsOn": [],
+      "owner": "장치 A·B 담당자",
+      "status": "PLANNED",
+      "execution": "NOT_RUN",
+      "verificationArea": "장치 간 복원",
+      "startCondition": "AWAITING_INPUT",
+      "requiredInputs": [
+        "input:usl-verification:device-pair"
+      ],
+      "baselineStatus": "HOSTED_ROUNDTRIP_VERIFIED",
+      "baseline": "호스팅 Linux→Windows→새 Linux에서 압축 가능한 512 MiB, 7개 파일의 복원·재수출에 성공했다. 세 OS × 두 Node 버전의 22바이트 사례도 통과했다.",
+      "nextAction": "A에서 별도로 고정한 파일 목록·영수증을 보관한다. 원본 경로를 분리한 B가 복원 파일로 새 번들을 만들고 처음의 물리 장치 A가 빈 목적지에 복원한다.",
+      "acceptance": "양쪽의 장치 식별, 해시·경로·native/revision/representation ID, 운송한 역할·순서와 바인딩 조회를 대조한다. 선택한 크기에서 복원 바이트·전송량·시간·최대 메모리를 기록한다.",
+      "negativeCase": "같은 장치에서 경로만 바꾸거나 B가 최초 번들을 그대로 반송한 경우를 왕복 성공으로 세지 않는다.",
+      "deliverable": "두 장치의 복원·재수출 기록, 두 영수증 및 왕복 비교표",
+      "sourcePath": "scripts/check-portable-roundtrip.py",
+      "evidencePaths": [
+        "audit/README.md"
+      ]
+    },
+    {
+      "id": "task:usl-remaining:production-error-rate",
+      "packageId": "package:CP23",
+      "title": "운영 버전·기간별 요청 오류율 산출",
+      "dependsOn": [],
+      "owner": "서비스 운영 담당자",
+      "status": "PLANNED",
+      "execution": "NOT_RUN",
+      "verificationArea": "장기 운영 오류율",
+      "startCondition": "AWAITING_INPUT",
+      "requiredInputs": [
+        "input:usl-verification:request-counts"
+      ],
+      "baselineStatus": "PRODUCTION_RATE_UNKNOWN",
+      "baseline": "저장소의 합성 요청 시험은 단기 결과다. 같은 기간·버전의 실제 운영 요청 분모와 실패 분자가 확보되지 않았다.",
+      "nextAction": "관측 기간, 요청 단위, 재시도 중복 제거와 실패 정의를 먼저 고정한다. 운영 원천의 집계 범위와 누락을 대조한다.",
+      "acceptance": "동일 기간·버전에서 예상 밖 최종 실패 수 / 전체 고유 운영 요청 수를 계산하고 의도된 거부·누락을 따로 표시한다. 분모 0 또는 집계 불완전 구간은 산출 불가로 둔다.",
+      "negativeCase": "CI·합성 요청을 운영 집계에 합치거나 누락 구간을 실패율 0으로 채우지 않는다.",
+      "deliverable": "버전·기간·전체 수·예상 밖 실패 수·오류율·집계 범위가 있는 표",
+      "sourcePath": "audit/README.md",
+      "evidencePaths": [
+        "audit/README.md"
+      ]
+    },
     {
       "id": "task:usl-remaining:coordinated-export",
       "packageId": "package:CP03",

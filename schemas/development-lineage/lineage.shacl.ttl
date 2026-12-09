@@ -53,6 +53,25 @@ l:RemainingTaskShape a sh:NodeShape ;
   sh:property [ sh:path l:status ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "PLANNED" ] ;
   sh:property [ sh:path l:execution ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "NOT_RUN" ] .
 
+l:VerificationTaskShape a sh:NodeShape ;
+  sh:targetClass l:VerificationTask ;
+  sh:class l:RemainingTask ;
+  sh:property [ sh:path l:startCondition ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ("READY_LOCAL" "AWAITING_INPUT") ] ;
+  sh:property [ sh:path l:baselineStatus ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path l:baseline ; sh:minCount 1 ; sh:minLength 1 ] ;
+  sh:property [ sh:path l:nextAction ; sh:minCount 1 ; sh:minLength 1 ] ;
+  sh:property [ sh:path l:acceptance ; sh:minCount 1 ; sh:minLength 1 ] ;
+  sh:property [ sh:path l:negativeCase ; sh:minCount 1 ; sh:minLength 1 ] ;
+  sh:property [ sh:path l:deliverable ; sh:minCount 1 ; sh:minLength 1 ] ;
+  sh:property [ sh:path l:refines_package ; sh:minCount 1 ; sh:maxCount 1 ; sh:class l:Package ] ;
+  sh:property [ sh:path l:verification_baseline ; sh:minCount 1 ; sh:class l:Source ] ;
+  sh:property [ sh:path l:verification_requires ; sh:minCount 1 ; sh:class l:VerificationInput ] .
+
+l:VerificationInputShape a sh:NodeShape ;
+  sh:targetClass l:VerificationInput ;
+  sh:property [ sh:path l:description ; sh:minCount 1 ; sh:minLength 1 ] ;
+  sh:property [ sh:path l:availability ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ("AVAILABLE" "OWNER_INPUT_REQUIRED" "PER_PROFILE_REQUIRED") ] .
+
 l:ActivityShape a sh:NodeShape ;
   sh:targetClass prov:Activity ;
   sh:property [ sh:path prov:wasAssociatedWith ; sh:minCount 1 ; sh:class prov:Agent ] ;

@@ -138,6 +138,9 @@ def build():
         ("refines_package", "task", "RemainingTask", "package", "Package", "Originally planned subtask contract of an existing package; execution evidence is separate"),
         ("remaining_depends_on", "task", "RemainingTask", "prerequisite", "RemainingTask", "Required order in the original subtask plan"),
         ("remaining_source", "task", "RemainingTask", "source", "Source", "Pinned contract or scoped implementation evidence for the planned subtask"),
+        ("snapshot_verification", "snapshot", "Snapshot", "task", "VerificationTask", "Open verification question covered by this plan"),
+        ("verification_requires", "task", "VerificationTask", "input", "VerificationInput", "Input required to decide the scoped claim"),
+        ("verification_baseline", "task", "VerificationTask", "source", "Source", "Pinned source of the prior observation that motivates this task"),
         ("facet_source", "assessment", "HswmAssessment", "source", "Source", "Evidence for scoped HSWM linkage; never grants access or learning authority"),
         ("statement_source", "statement", "UserStatement", "source", "Source", "Verbatim statement preserved in a versioned source; interpretation remains separate"),
         ("requirement_source", "requirement", "Requirement", "source", "Source", "AI requirement is stored in the original development plan"),
@@ -248,8 +251,24 @@ def build():
     for short in receipt["implementations"]:
         edge("assessment_run", "assessment:usl-package:" + short, run)
 
+    verification = [task for task in catalog["remaining"] if "verificationArea" in task]
+    inputs_by_id = {row["id"]: row for row in catalog["verificationInputs"]}
+    for row in catalog["verificationInputs"]:
+        node(row["id"], "VerificationInput", row)
     for item in catalog["remaining"]:
         node(item["id"], "RemainingTask", item)
+    evidence_revision = catalog["verificationEvidenceCommit"]
+    verification_nodes = set(inputs_by_id)
+    for task in verification:
+        uid = task["id"]
+        resources[uid]["types"].append(NS + "VerificationTask")
+        edge("snapshot_verification", catalog["id"], uid, "PLANNING_RELATION")
+        for required in task["requiredInputs"]:
+            edge("verification_requires", uid, required, "PLANNING_RELATION")
+        for path in task["evidencePaths"]:
+            basis = source(path, evidence_revision)
+            edge("verification_baseline", uid, basis)
+            verification_nodes.add(basis)
     edge("snapshot_next", catalog["id"], catalog["nextTask"], "PLANNING_RELATION")
     for item in catalog["remaining"]:
         edge("refines_package", item["id"], item["packageId"], "PLANNING_RELATION")
@@ -374,6 +393,7 @@ def build():
                 "input:usl-lineage:catalog", "activity:usl-lineage", "agent:usl-lineage"}
     next_ids.update(x["id"] for x in catalog["remaining"])
     next_ids.update(x["packageId"] for x in catalog["remaining"])
+    next_ids.update(verification_nodes)
     next_graph = {**graph, "resources": [r for r in graph["resources"] if r["id"] in next_ids],
                   "links": [link for link in graph["links"] if all(p["resource"] in next_ids for p in link["participants"])]}
     philosophy_ids = {catalog["id"], philosophy["id"], context["id"], comparison["id"],
@@ -478,7 +498,24 @@ def build():
             closing_rows += ["### " + title, "", *["- " + value for value in summary[field]], ""]
         closing_rows += [summary["stopCondition"], "", "재개할 경우: " + summary["nextIfResumed"], ""]
         rows[8:8] = closing_rows
+    readiness = {"READY_LOCAL": "지금 착수 가능", "AWAITING_INPUT": "외부 입력 대기"}
+    gap_rows = ["## 네 영역의 검증 작업계획", "",
+                "RDF 1.2 구문과 미확립 프로필 목록은 지금 조사할 수 있다. 나머지 세 작업은 담당자가 장치 또는 운영 집계를 제공하면 각각 착수한다. 아래 판정 기준은 제안이며 실행 결과는 기준 관측에만 기록했다.", ""]
+    for task in verification:
+        needed = " / ".join(inputs_by_id[key]["description"] for key in task["requiredInputs"])
+        refs = " · ".join(f"[{p}]({REPO}/blob/{evidence_revision}/{p})" for p in task["evidencePaths"])
+        gap_rows += [f"### {task['title']}", "",
+                     f"`{task['id']}` · {task['packageId']} · {task['owner']} · {readiness[task['startCondition']]}", "",
+                     f"{task['baseline']} {refs}", "",
+                     f"- 필요 입력 — {needed}",
+                     f"- 첫 작업 — {task['nextAction']}",
+                     f"- 판정 기준 — {task['acceptance']}",
+                     f"- 반례 — {task['negativeCase']}",
+                     f"- 산출물 — {task['deliverable']}", ""]
+    rows[8:8] = gap_rows
     for item in catalog["remaining"]:
+        if "verificationArea" in item:
+            continue  # The scoped verification contracts are rendered in full above.
         prior = ", ".join(x.rsplit(":", 1)[1] for x in item["dependsOn"]) or "없음"
         rows.append(f"| `{item['id'].rsplit(':', 1)[1]}` · {item['title']} | {item['packageId']} | {prior} | {item['acceptance']} / {item['negativeCase']} |")
     rows += ["", f"현재 다음 작업은 **{catalog['nextTask'].rsplit(':', 1)[1]}**다. 각 CP 의존 조건을 유지하며, 실제 HSWM 접근·실행·적용은 owner workflow의 별도 범위다.", "",

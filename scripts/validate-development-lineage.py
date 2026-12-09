@@ -41,6 +41,31 @@ def dag(edges, label):
         visiting.remove(n); done.add(n)
     for node in adjacent: walk(node)
 
+def verification_questions(data, catalog):
+    """Check the task, input, availability and exact historical source returned to a planner."""
+    tasks = [task for task in catalog["remaining"] if "verificationArea" in task]
+    inputs = {row["id"]: row for row in catalog["verificationInputs"]}
+    if not tasks or not inputs:
+        fail("verification plan is empty")
+    def answers(query):
+        return {tuple(map(str, row)) for row in data.query(query, initNs={"l": NS})}
+    starts = answers("""SELECT ?task ?area ?start ?package WHERE {
+        ?snapshot a l:Snapshot ; l:snapshot_verification ?task .
+        ?task a l:VerificationTask ; l:verificationArea ?area ; l:startCondition ?start ; l:refines_package ?package .
+    }""")
+    if starts != {(t["id"], t["verificationArea"], t["startCondition"], t["packageId"]) for t in tasks}:
+        fail("verification task, readiness or package mismatch")
+    required = answers("""SELECT ?task ?input ?availability WHERE {
+        ?task l:verification_requires ?input . ?input a l:VerificationInput ; l:availability ?availability .
+    }""")
+    if required != {(t["id"], uid, inputs[uid]["availability"]) for t in tasks for uid in t["requiredInputs"]}:
+        fail("verification input or availability mismatch")
+    evidence = answers("""SELECT ?task ?rev ?path WHERE {
+        ?task l:verification_baseline ?source . ?source a l:Source ; l:sourceCommit ?rev ; l:path ?path .
+    }""")
+    if evidence != {(t["id"], catalog["verificationEvidenceCommit"], p) for t in tasks for p in t["evidencePaths"]}:
+        fail("verification baseline source or revision mismatch")
+
 def validate_model(catalog, graph, inventory, bindings):
     resource=index(graph); meanings={m["id"] for m in graph["meanings"]}
     profile=load("profile.json"); roles={m["id"]:{r["role"]:set(r["types"]) for r in m["roles"]} for m in profile["meanings"]}
@@ -199,6 +224,7 @@ def rdf_checks(trace, graph, catalog):
     shapes=Graph().parse(ROOT/"schemas/development-lineage/lineage.shacl.ttl",format="turtle")
     ok,_,report=validate(data_graph=data,shacl_graph=shapes,advanced=True,allow_infos=False,allow_warnings=False)
     if not ok: fail("SHACL failed: "+str(report))
+    verification_questions(data, catalog)
     def query(q): return {tuple(str(v) for v in row) for row in data.query(q,initNs={"l":NS,"prov":PROV})}
     # Trace is checked against the native graph projection, then every CQ checks exact tuples.
     expected_relationships={(x["participants"][0]["resource"],x["participants"][1]["resource"],x["meaning"].removeprefix(str(NS))) for x in graph["links"]}
@@ -267,6 +293,7 @@ def main():
     # Mutate RDF itself: these prove the shapes are executed, not merely loaded.
     must_reject_shacl("shacl-source-pin", lambda t: next(x for x in t["@graph"] if str(NS.Source) in x.get("@type",[])).pop("l:sha256"), trace)
     must_reject_shacl("shacl-future-acceptance", lambda t: next(x for x in t["@graph"] if str(NS.Acceptance) in x.get("@type",[])).__setitem__("l:execution","PASS"), trace)
+    must_reject_shacl("shacl-verification-claimed-complete", lambda t: next(x for x in t["@graph"] if str(NS.VerificationTask) in x.get("@type",[])).__setitem__("l:startCondition","COMPLETED"), trace)
     must_reject_shacl("shacl-snapshot-ready", lambda t: next(x for x in t["@graph"] if str(NS.Snapshot) in x.get("@type",[])).__setitem__("l:hswmExecution","READY"), trace)
     must_reject_shacl("shacl-snapshot-w-learned", lambda t: next(x for x in t["@graph"] if str(NS.Snapshot) in x.get("@type",[])).__setitem__("l:operationalLearning","W_LEARNED"), trace)
     # Mutate catalog and projection together: rejection must come from hard boundaries, not projection drift.
@@ -285,5 +312,5 @@ def main():
     must_reject_shacl("shacl-winner", lambda t: next(x for x in t["@graph"] if str(NS.ComparisonProposal) in x.get("@type",[])).__setitem__("l:winner","candidate:hswm-philosophy:standards-stack"), trace)
     must_reject_shacl("shacl-readiness-score", lambda t: next(x for x in t["@graph"] if str(NS.EvaluationFrame) in x.get("@type",[])).__setitem__("l:operationalReadinessIsScore",True), trace)
     must_reject_shacl("shacl-candidate-measured", lambda t: next(x for x in t["@graph"] if str(NS.EvaluationCandidate) in x.get("@type",[])).__setitem__("l:measurementStatus","MEASURED"), trace)
-    print(json.dumps({"status":"PASS","commits":len(inventory["commits"]),"packages":23,"criteria":47,"resources":len(graph["resources"]),"links":len(graph["links"]),"rdfTriples":triples,"relationships":relationships,"negativeMutations":29,"artifacts":len(inventory['repository']['artifacts'])},ensure_ascii=False))
+    print(json.dumps({"status":"PASS","commits":len(inventory["commits"]),"packages":23,"criteria":47,"resources":len(graph["resources"]),"links":len(graph["links"]),"rdfTriples":triples,"relationships":relationships,"negativeMutations":30,"artifacts":len(inventory['repository']['artifacts'])},ensure_ascii=False))
 if __name__=="__main__": main()
