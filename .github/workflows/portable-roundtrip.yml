@@ -1,0 +1,92 @@
+name: Portable 512 MiB round trip
+on: workflow_dispatch
+permissions:
+  contents: read
+
+jobs:
+  start:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      pin: ${{ steps.export.outputs.pin }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: npm ci
+      - id: export
+        run: |
+          python scripts/check-portable-roundtrip.py start --mib 512 --output "$RUNNER_TEMP/outgoing" > "$RUNNER_TEMP/result.json"
+          cat "$RUNNER_TEMP/result.json"
+          echo "pin=$(jq -er .receiptDigest "$RUNNER_TEMP/result.json")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: from-linux
+          path: ${{ runner.temp }}/outgoing/bundle/
+          if-no-files-found: error
+          retention-days: 1
+
+  relay:
+    needs: start
+    runs-on: windows-latest
+    timeout-minutes: 10
+    outputs:
+      pin: ${{ steps.export.outputs.pin }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: from-linux
+          path: ${{ runner.temp }}/incoming
+      - id: export
+        env:
+          INCOMING_PIN: ${{ needs.start.outputs.pin }}
+        run: |
+          $result = python scripts/check-portable-roundtrip.py relay --mib 512 --bundle "$env:RUNNER_TEMP/incoming" --receipt-digest "$env:INCOMING_PIN" --output "$env:RUNNER_TEMP/outgoing"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Write-Output $result
+          "pin=$(($result | ConvertFrom-Json).receiptDigest)" >> $env:GITHUB_OUTPUT
+      - uses: actions/upload-artifact@v4
+        with:
+          name: from-windows
+          path: ${{ runner.temp }}/outgoing/bundle/
+          if-no-files-found: error
+          retention-days: 1
+
+  verify:
+    needs: relay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: from-windows
+          path: ${{ runner.temp }}/incoming
+      - env:
+          INCOMING_PIN: ${{ needs.relay.outputs.pin }}
+        run: python scripts/check-portable-roundtrip.py verify --mib 512 --bundle "$RUNNER_TEMP/incoming" --receipt-digest "$INCOMING_PIN"
