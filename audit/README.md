@@ -4,8 +4,9 @@
 
 - Linux / Node 24.20.0에서 4바이트 파일 1,024개를 내보낸 뒤 원본을 삭제하고 복원했다. 모든 파일의 SHA-256, 경로와 세 ID가 일치했다. 1,025개 요청은 출력 디렉터리를 비워 둔 채 거부됐다.
 - 합계 12 MiB인 파일 8개에는 빈 파일과 64 KiB 경계 양옆의 크기를 포함했다. 복원 예산이 합계보다 1바이트 작으면 목적지를 예약하기 전에 거부했다. 별도 CLI 프로세스가 마지막 파일을 복사하는 중에 종료했을 때 미완료 예약만 남았고, 같은 이름으로 재시도하면 거부됐다. 새 이름에서는 전체 파일의 해시·ID를 확인했고 이후 같은 이름의 정상 재요청은 완료 결과를 재사용했다.
+- **복원한 SQLite 보관본을 다시 사용할 때.** Linux / Node 24.20.0에서 WAL 모드 DB를 복원하고 SQLite를 열기 전에는 같은 목적지를 재사용했다. `DatabaseSync(path, { readOnly: true })`로 열어 무결성 검사와 조회를 한 뒤 닫으면 8,192바이트 DB의 SHA-256은 그대로였지만 `-wal`(0바이트)과 `-shm`(32,768바이트)이 생겼다. 두 파일이 고정 목록에 없어 같은 목적지 재사용은 `unexpected bundle tree entry`로 거부됐다. 새 목적지에 다시 복원한 뒤, 그 안의 독립 백업 DB를 작업 디렉터리에 복사해 조회하자 보관본 재검증은 통과했다. 이 복사 방법의 시험 대상은 SQLite 백업 API가 이미 완성한 단일 파일이다. [SQLite의 읽기 전용 WAL 동작](https://sqlite.org/wal.html#read_only_databases)
 - [W3C RDF 1.1 N-Triples manifest의 고정 판본](https://github.com/w3c/rdf-tests/blob/5d724d7c47aa213e62d396e914093b80c734fb34/rdf/rdf11/rdf-n-triples/manifest.ttl)에 열거된 70개 입력을 USL `read-rdf`로 읽었다. 정상 41개를 수용하고 비정상 29개를 거부했다. 판정 범위는 이 판본의 구문 그룹이다.
-- [대용량 왕복 시험](../.github/workflows/portable-roundtrip.yml)은 Linux에서 내보낸 512 MiB를 Windows에서 검증·재수출하고, 새 Linux 러너에서 반환 번들을 검증한다. [시험 도구](../scripts/check-portable-roundtrip.py)는 수신한 파일의 해시와 ID를 독립적으로 생성한 기댓값과 대조하고, 함께 운송한 그래프의 역할·순서를 읽는다. 각 실행의 결과는 해당 Actions 로그에서 확인한다.
+- [대용량 왕복 실행](https://github.com/gj3447/USL/actions/runs/48233498648)에서 Linux / Node 22가 내보낸 파일 7개, 합계 512 MiB를 Windows / Node 24에서 복원했다. Windows가 복원된 파일로 만든 새 번들을 별도 Linux / Node 22 러너가 다시 복원했다. [시험 도구](../scripts/check-portable-roundtrip.py)로 양쪽에서 각 파일의 해시·경로·세 ID를 대조하고 함께 운송한 그래프를 열어 역할·순서를 확인했다. 합성 파일은 압축하기 쉬우며 전송용 ZIP은 방향별 약 1.62 MB였다. 512 MiB는 복원한 내용의 크기다.
 
 ## 2026-12-06 운영 오류·장치 복원·저장소 장애·표준 미확립 범위
 
