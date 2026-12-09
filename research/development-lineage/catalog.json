@@ -3,7 +3,7 @@
   "id": "lineage:usl-development-2026-10-07",
   "authority": "SECONDARY_AI",
   "recordedOn": "2026-12-09",
-  "sourceCommit": "47bbb23e144dc45e8c10ebc7187660416f958806",
+  "sourceCommit": "73b8bb52c597903b10189c58263bcea56fd0e96d",
   "userRequest": {
     "id": "user:usl-lineage-request-2026-10-07",
     "authority": "USER_PRIMARY",
@@ -1118,6 +1118,18 @@
       "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
       "packageIds": [
         "package:CP05",
+        "package:CP07",
+        "package:CP20"
+      ]
+    },
+    {
+      "id": "milestone:usl:portable-roundtrip-and-reuse-2026-12-09",
+      "commit": "73b8bb52c597903b10189c58263bcea56fd0e96d",
+      "title": "512 MiB Linux·Windows 왕복과 SQLite WAL 조회 후 목적지 재사용 범위",
+      "sourcePath": "audit/README.md",
+      "classificationAuthority": "SECONDARY_AI",
+      "claim": "SOURCE_CHANGE_RECORDED_NOT_RUNTIME_PASS",
+      "packageIds": [
         "package:CP07",
         "package:CP20"
       ]
